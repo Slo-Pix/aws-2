@@ -96,8 +96,14 @@ success; their attempt-start offsets are not completed-call release bounds.
 15 per region in three regions, all first-attempt successes. Completed-call
 spans support left-censored bounds, not exact-zero D_owner. Four canaries and
 one HTTP 500 setup failure are disclosed separately; cleanup is verified.
-EB owner eligibility remains pending, so full E1 and all of A3 are not
-declared complete.
+**E1 final update (27 October 2026):** the approved reduced EB campaign also
+completed, with 10/10 verified reclaims in us-east-1 and no first-attempt
+acceptance. Median request-to-acceptance was 132.726 s; maximum was 198.657 s.
+All EB observations are interval-censored, with one successful canary and five
+earlier invalid/runner-error canaries excluded. Analysis and independent
+scoped cleanup audit are complete; regional service storage/logs are retained.
+See [EB findings](results/e1/eb-findings.md). E1 is complete at 55 valid trials
+in four cells. This does not close live policy evaluation or all of A3/B2.
 
 Under the immediate-owner approximation and assumed E=1 minute, immediate
 reclaim and owner-aware DART both give **0% simulated takeover for S3** with
@@ -175,6 +181,16 @@ The current design quarantines on `OWNED_EXTERNALLY` and **leaves the DNS record
 ---
 
 ### B2 — EB reclaim path specified but not deployed
+
+**E2 status (28 October 2026): completed.** The deployed event-driven EB
+restoration path achieved 15/15 verified reclaims in us-east-1 (95% Wilson CI
+79.6%-100%). Deletion-request-to-acquisition median/p95:
+189.223/207.098 s; harness-observed verified Ready: 314.693/350.691 s.
+One successful canary is excluded, two earlier failed canary campaigns are
+preserved, and final controller teardown/independent cleanup audit passed.
+See [E2 findings](results/e2/findings.md). This completes the deployed
+restoration portion below; E3's marker-content demonstration, E4's attacker
+race, and manuscript integration remain outstanding.
 
 **What to do (pick one)**
 - **Preferred: implement and evaluate it.**

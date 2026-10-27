@@ -1,0 +1,10 @@
+{
+  "status": "stopped",
+  "pid": 2720044,
+  "error": "Deployed workflow failed: ABORTED; see execution.json",
+  "teardown": "complete_after_retry",
+  "initial_teardown_error": "Credential export exited 253; see terraform-teardown.log. CLI authentication subsequently succeeded without a new login.",
+  "teardown_retry_log": "terraform-teardown-retry.log",
+  "cleanup_audit": "verified_no_scoped_residuals",
+  "cleanup_audit_utc": "2026-10-27T16:26:09Z"
+}

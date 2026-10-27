@@ -54,13 +54,14 @@ class and region and returns the start offset, the retry spacing
 δ = ε·a<sub>min</sub>, and the attempt budget. This replaces the hand-tuned
 single `Wait` state of the static-wait baseline.
 
-Each `Reclaim` returns one of three outcomes, matching Algorithm 1:
+Each `Reclaim` returns an outcome from Algorithm 1, plus an EB provisioning state:
 
 | Outcome | Meaning | Next |
 | --- | --- | --- |
 | `SUCCESS` | The name is ours again. | Record *D* and stop. |
 | `NOT_YET` | Not released yet (e.g. S3 `OperationAborted`). | Wait δ and retry. |
 | `OWNED_EXTERNALLY` | Another account holds it (e.g. S3 `BucketAlreadyExists`). | Quarantine and stop. |
+| `PROVISIONING` | EB CNAME creation accepted; readiness and isolation not yet verified. | Wait δ and check again. |
 
 Quarantine is deliberately non-destructive: it records the name for operator
 review and leaves the DNS record untouched, because a failed reclaim is not
@@ -135,12 +136,41 @@ Lambda environment, set by `main.tf` and overridable per deployment:
 
 ### Implemented paths
 
-The S3 and Route 53 reclaim paths are deployed and measured. The Elastic IP
+The S3 and Route 53 reclaim paths have historical deployed measurements. The Elastic IP
 path is implemented but, as our measurements show, cannot succeed cross-account
-because AWS allocation is account-sticky. The Elastic Beanstalk path is
-specified but **not implemented**: our Elastic Beanstalk results measure the
-provider-side release delay from the attacker side and do not exercise a
-defender-side reclaim.
+because AWS allocation is account-sticky. The Elastic Beanstalk path is now
+implemented and offline-tested, but **new deployed E2 measurements are pending**.
+The EB owner-lifecycle measurements in the outer workspace's E1 directory
+do not exercise this event-driven path.
+
+EB is opt-in (`enable_eb=false` by default). Before enabling its event rule,
+the operator must provision an approved application, configuration template,
+no-ingress security group and runtime policy, and register each authorized
+original environment's ID and name in the history table under
+`class_region=inventory#ebs#<region>`, `ts=<identifier>`. Each item contains
+`original_id`, `original_name`, `application`, `cname_prefix`, and a Unix
+`expires_at` timestamp. The router validates account, region, event success,
+registration and expiry; unknown environments produce an explicit error and
+no resource creation.
+
+CloudTrail termination events go through the Lambda inventory router to the
+same Step Functions reclaim loop. Workflow names are deterministic per original
+environment ID, so redelivery cannot start another replacement workflow.
+Replacement names are deterministic per CNAME; matching management tags and
+CNAME are required before reusing an existing environment. Only the exact
+trial-specific DNS-name-unavailable response is retryable. Other AWS errors
+propagate; unavailability is not interpreted as another account's ownership.
+Ready alone is insufficient: the controller checks one running instance,
+no load balancer, the expected security group and no inbound rules.
+
+The generic module preserves its existing names with `name_prefix=coll-dart`.
+Use an isolated prefix such as `coll-e2` and a separate Terraform state for
+new experiments. `workflow_timeout_seconds` defaults to 86400; E2 uses 1800.
+`enable_legacy_reclaim=false` omits the shared module's S3/DNS/EIP primitive
+grants in an EB-only deployment; its default remains true for compatibility.
+The EB provisioning policy must be administrator-reviewed and supplied as
+`eb_runtime_policy_arn`; it is not automatically inferred from EB API access.
+See the outer workspace's `results/e2/README.md` for the campaign protocol.
 
 ## 📊 Reproduce the results
 

@@ -1,0 +1,106 @@
+{"checked_utc": "2026-10-27T16:43:45Z", "status": "preflight", "heartbeat_utc": "2026-10-27T16:43:45.264699+00:00", "verified_confirmatory": 0, "last_operation": null, "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T16:48:45Z", "status": "running", "heartbeat_utc": "2026-10-27T16:48:38.913326+00:00", "verified_confirmatory": 0, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T16:53:45Z", "status": "running", "heartbeat_utc": "2026-10-27T16:52:15.082387+00:00", "verified_confirmatory": 0, "last_operation": "UnregisterOriginal", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T16:58:45Z", "status": "running", "heartbeat_utc": "2026-10-27T16:58:36.664443+00:00", "verified_confirmatory": 0, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+E2 trial 0: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T17:03:45Z", "status": "running", "heartbeat_utc": "2026-10-27T17:03:33.951727+00:00", "verified_confirmatory": 0, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T17:08:45Z", "status": "running", "heartbeat_utc": "2026-10-27T17:06:54.938039+00:00", "verified_confirmatory": 1, "last_operation": "UnregisterOriginal", "error": null, "cleanup": "not_started"}
+E2 trial 1: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T17:13:45Z", "status": "running", "heartbeat_utc": "2026-10-27T17:13:35.718082+00:00", "verified_confirmatory": 1, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T17:18:45Z", "status": "running", "heartbeat_utc": "2026-10-27T17:18:44.632341+00:00", "verified_confirmatory": 1, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T17:23:45Z", "status": "running", "heartbeat_utc": "2026-10-27T17:23:29.839685+00:00", "verified_confirmatory": 2, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+E2 trial 2: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T17:28:45Z", "status": "running", "heartbeat_utc": "2026-10-27T17:28:43.011043+00:00", "verified_confirmatory": 2, "last_operation": "DescribeCurrentProviderErrors", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T17:33:45Z", "status": "running", "heartbeat_utc": "2026-10-27T17:33:13.318098+00:00", "verified_confirmatory": 3, "last_operation": "UnregisterOriginal", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T17:38:45Z", "status": "running", "heartbeat_utc": "2026-10-27T17:38:32.773901+00:00", "verified_confirmatory": 3, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+E2 trial 3: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T17:43:45Z", "status": "running", "heartbeat_utc": "2026-10-27T17:43:30.076095+00:00", "verified_confirmatory": 3, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T17:48:45Z", "status": "running", "heartbeat_utc": "2026-10-27T17:47:09.281780+00:00", "verified_confirmatory": 4, "last_operation": "UnregisterOriginal", "error": null, "cleanup": "not_started"}
+E2 trial 4: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T17:53:45Z", "status": "running", "heartbeat_utc": "2026-10-27T17:53:36.039073+00:00", "verified_confirmatory": 4, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T17:58:45Z", "status": "running", "heartbeat_utc": "2026-10-27T17:58:31.280106+00:00", "verified_confirmatory": 4, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T18:03:45Z", "status": "running", "heartbeat_utc": "2026-10-27T18:03:45.218858+00:00", "verified_confirmatory": 5, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+E2 trial 5: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T18:08:45Z", "status": "running", "heartbeat_utc": "2026-10-27T18:08:33.186522+00:00", "verified_confirmatory": 5, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T18:13:45Z", "status": "running", "heartbeat_utc": "2026-10-27T18:13:43.210350+00:00", "verified_confirmatory": 5, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T18:18:45Z", "status": "running", "heartbeat_utc": "2026-10-27T18:18:30.567786+00:00", "verified_confirmatory": 6, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+E2 trial 6: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T18:23:45Z", "status": "running", "heartbeat_utc": "2026-10-27T18:23:42.910610+00:00", "verified_confirmatory": 6, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T18:28:45Z", "status": "running", "heartbeat_utc": "2026-10-27T18:26:54.094416+00:00", "verified_confirmatory": 7, "last_operation": "UnregisterOriginal", "error": null, "cleanup": "not_started"}
+E2 trial 7: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T18:33:45Z", "status": "running", "heartbeat_utc": "2026-10-27T18:33:35.609745+00:00", "verified_confirmatory": 7, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T18:38:45Z", "status": "running", "heartbeat_utc": "2026-10-27T18:38:31.042008+00:00", "verified_confirmatory": 7, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T18:43:45Z", "status": "running", "heartbeat_utc": "2026-10-27T18:41:22.128869+00:00", "verified_confirmatory": 8, "last_operation": "UnregisterOriginal", "error": null, "cleanup": "not_started"}
+E2 trial 8: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T18:48:45Z", "status": "running", "heartbeat_utc": "2026-10-27T18:48:34.906353+00:00", "verified_confirmatory": 8, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T18:53:45Z", "status": "running", "heartbeat_utc": "2026-10-27T18:53:44.906263+00:00", "verified_confirmatory": 8, "last_operation": "DescribeCurrentProviderErrors", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T18:58:45Z", "status": "running", "heartbeat_utc": "2026-10-27T18:56:04.770375+00:00", "verified_confirmatory": 9, "last_operation": "UnregisterOriginal", "error": null, "cleanup": "not_started"}
+E2 trial 9: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T19:03:45Z", "status": "running", "heartbeat_utc": "2026-10-27T19:03:34.897224+00:00", "verified_confirmatory": 9, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T19:08:45Z", "status": "running", "heartbeat_utc": "2026-10-27T19:08:45.000240+00:00", "verified_confirmatory": 9, "last_operation": "DescribeCurrentProviderErrors", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T19:13:45Z", "status": "running", "heartbeat_utc": "2026-10-27T19:13:44.372812+00:00", "verified_confirmatory": 10, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+E2 trial 10: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T19:18:45Z", "status": "running", "heartbeat_utc": "2026-10-27T19:18:34.306224+00:00", "verified_confirmatory": 10, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T19:23:45Z", "status": "running", "heartbeat_utc": "2026-10-27T19:23:44.298828+00:00", "verified_confirmatory": 10, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T19:28:45Z", "status": "running", "heartbeat_utc": "2026-10-27T19:28:30.048337+00:00", "verified_confirmatory": 11, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+E2 trial 11: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T19:33:45Z", "status": "running", "heartbeat_utc": "2026-10-27T19:33:41.593280+00:00", "verified_confirmatory": 11, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T19:38:45Z", "status": "running", "heartbeat_utc": "2026-10-27T19:37:51.038971+00:00", "verified_confirmatory": 12, "last_operation": "UnregisterOriginal", "error": null, "cleanup": "not_started"}
+E2 trial 12: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T19:43:45Z", "status": "running", "heartbeat_utc": "2026-10-27T19:43:44.851537+00:00", "verified_confirmatory": 12, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T19:48:45Z", "status": "running", "heartbeat_utc": "2026-10-27T19:48:42.124295+00:00", "verified_confirmatory": 12, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T19:53:45Z", "status": "running", "heartbeat_utc": "2026-10-27T19:53:43.495240+00:00", "verified_confirmatory": 13, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+E2 trial 13: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T19:58:45Z", "status": "running", "heartbeat_utc": "2026-10-27T19:58:39.449956+00:00", "verified_confirmatory": 13, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T20:03:45Z", "status": "running", "heartbeat_utc": "2026-10-27T20:03:43.261122+00:00", "verified_confirmatory": 13, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T20:08:45Z", "status": "running", "heartbeat_utc": "2026-10-27T20:08:42.732325+00:00", "verified_confirmatory": 14, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+E2 trial 14: verified deployed reclaim; cleaned up
+{"checked_utc": "2026-10-27T20:13:45Z", "status": "running", "heartbeat_utc": "2026-10-27T20:13:39.061310+00:00", "verified_confirmatory": 14, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T20:18:45Z", "status": "running", "heartbeat_utc": "2026-10-27T20:18:37.508305+00:00", "verified_confirmatory": 15, "last_operation": "UnregisterOriginal", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T20:23:45Z", "status": "running", "heartbeat_utc": "2026-10-27T20:23:41.368619+00:00", "verified_confirmatory": 15, "last_operation": "DescribeEnvironments", "error": null, "cleanup": "not_started"}
+E2 trial 15: verified deployed reclaim; cleaned up
+{
+  "status": "complete",
+  "pid": 2852265,
+  "analysis": {
+    "valid_confirmatory": 15,
+    "excluded_canaries": 1,
+    "verified_ready": 15,
+    "success_wilson_95": [
+      0.7961166989641515,
+      1.0
+    ],
+    "metrics_seconds": {
+      "deletion_to_execution_start_s": {
+        "min": 3.919766,
+        "p50": 17.357144,
+        "p95": 27.78697009999999,
+        "max": 33.431964
+      },
+      "deletion_to_acquisition_s": {
+        "min": 130.476321,
+        "p50": 189.222873,
+        "p95": 207.0979576,
+        "max": 207.857487
+      },
+      "deletion_to_workflow_success_s": {
+        "min": 245.640778,
+        "p50": 305.851687,
+        "p95": 328.8369836,
+        "max": 340.994158
+      },
+      "deletion_to_verified_ready_s": {
+        "min": 265.37925623200135,
+        "p50": 314.6926316840036,
+        "p95": 350.6907368572996,
+        "max": 362.65392246999545
+      }
+    },
+    "source_sha256": "2a2ab2192ca4e4192a86da262889fa85412fed91bd248bd0c0cbf5a4834d2cbb",
+    "clock_note": "Acquisition and workflow stages use UTC across hosts; harness Ready latency uses monotonic spans. CloudTrail event time is not the precise API-request origin.",
+    "reviewer_scope": "Deployed EB reclaim only, not public content, a cross-account race, policy superiority or containment",
+    "completion": "Analysis complete; controller teardown and independent final audit must still be checked"
+  },
+  "teardown": "completed",
+  "audit": "verified_no_scoped_residuals"
+}

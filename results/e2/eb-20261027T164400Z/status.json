@@ -1,0 +1,926 @@
+{
+  "status": "collection_complete",
+  "started_utc": "2026-10-27T16:43:45.264359+00:00",
+  "trials": [
+    {
+      "index": 0,
+      "label": "canary",
+      "original": "e2-original-625cc6f973084d84",
+      "placeholder": "coll-e2-eb-41e488a2fae3cb46",
+      "cname_prefix": "coll-e2-625cc6f973084d84",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-625cc6f973084d84"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-i2uybggiub"
+        }
+      ],
+      "original_id": "e-i2uybggiub",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T16:46:13.348815+00:00",
+        "start_s": 137.97938494599657,
+        "outcome": "success",
+        "end_s": 138.54594912599714,
+        "utc_end": "2026-10-27T16:46:13.915390+00:00",
+        "request_id": "84c3b066-767d-4594-baea-6c41314944ea",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-20e5842fa470227b3f6319d8f654f0a67d0f430a",
+      "workflow_output": {
+        "cloudtrail_event_id": "5fddaa24-0d11-4587-a40c-91047f199c64",
+        "name": "coll-e2-625cc6f973084d84",
+        "original_id": "e-i2uybggiub",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T16:46:13Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 140.388797,
+          "acquired_at": "2026-10-27T16:48:40.048499+00:00",
+          "acquired_offset_seconds": 147.048528,
+          "secured": true,
+          "attempt": 75,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-2zwdz9v2cy",
+      "verified_ready_utc": "2026-10-27T16:52:08.427181+00:00",
+      "deletion_to_verified_ready_s": 355.0783682580004
+    },
+    {
+      "index": 1,
+      "label": "confirmatory",
+      "original": "e2-original-e93412d810cf4c41",
+      "placeholder": "coll-e2-eb-f9ec16cf7172eebf",
+      "cname_prefix": "coll-e2-e93412d810cf4c41",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-e93412d810cf4c41"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-yq7yb2yj3r"
+        }
+      ],
+      "original_id": "e-yq7yb2yj3r",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T17:01:23.876870+00:00",
+        "start_s": 151.25208711600135,
+        "outcome": "success",
+        "end_s": 151.85031517600146,
+        "utc_end": "2026-10-27T17:01:24.475109+00:00",
+        "request_id": "174e4f81-3815-4e35-b9ed-c8ee12fa1ac8",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-dd22df18332c18615d0649f58d3cd114e5eaa4cd",
+      "workflow_output": {
+        "cloudtrail_event_id": "3195e38a-e0b5-4c3e-aec3-722beb0bb720",
+        "name": "coll-e2-e93412d810cf4c41",
+        "original_id": "e-yq7yb2yj3r",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T17:01:24Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 183.802405,
+          "acquired_at": "2026-10-27T17:04:34.138278+00:00",
+          "acquired_offset_seconds": 190.138297,
+          "secured": true,
+          "attempt": 70,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-khni7q7tca",
+      "verified_ready_utc": "2026-10-27T17:06:52.352383+00:00",
+      "deletion_to_verified_ready_s": 328.4755254990014
+    },
+    {
+      "index": 2,
+      "label": "confirmatory",
+      "original": "e2-original-dde1bab461424bd6",
+      "placeholder": "coll-e2-eb-f82fa8e99e0600eb",
+      "cname_prefix": "coll-e2-dde1bab461424bd6",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-dde1bab461424bd6"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-stmvynmrry"
+        }
+      ],
+      "original_id": "e-stmvynmrry",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T17:15:00.149196+00:00",
+        "start_s": 134.90403740700276,
+        "outcome": "success",
+        "end_s": 135.44784391300345,
+        "utc_end": "2026-10-27T17:15:00.693015+00:00",
+        "request_id": "532bbb0e-092a-4f62-a404-7c944f17769e",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-52f5aada502846891df0225215a23becd00481cc",
+      "workflow_output": {
+        "cloudtrail_event_id": "94332236-0a79-4afb-ac47-71b6a6050703",
+        "name": "coll-e2-dde1bab461424bd6",
+        "original_id": "e-stmvynmrry",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T17:15:00Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 138.989053,
+          "acquired_at": "2026-10-27T17:17:25.552003+00:00",
+          "acquired_offset_seconds": 145.552024,
+          "secured": true,
+          "attempt": 70,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-fgkmjvjvhm",
+      "verified_ready_utc": "2026-10-27T17:20:12.259584+00:00",
+      "deletion_to_verified_ready_s": 312.11039242699917
+    },
+    {
+      "index": 3,
+      "label": "confirmatory",
+      "original": "e2-original-8c0e4a9c1e704445",
+      "placeholder": "coll-e2-eb-84a76aee0eba75e2",
+      "cname_prefix": "coll-e2-8c0e4a9c1e704445",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-8c0e4a9c1e704445"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-ycwipqwvra"
+        }
+      ],
+      "original_id": "e-ycwipqwvra",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T17:28:39.584015+00:00",
+        "start_s": 153.78938594899955,
+        "outcome": "success",
+        "end_s": 155.04526164400158,
+        "utc_end": "2026-10-27T17:28:40.839934+00:00",
+        "request_id": "2e54ba33-6c61-481d-9a9c-79feac32ec2f",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-b0627adbfd0e36a75e838e4182f6f5f9fd2f6b36",
+      "workflow_output": {
+        "cloudtrail_event_id": "e48f528b-5411-4e37-8d4a-6102d408891b",
+        "name": "coll-e2-8c0e4a9c1e704445",
+        "original_id": "e-ycwipqwvra",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T17:28:39Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 137.627498,
+          "acquired_at": "2026-10-27T17:31:02.929352+00:00",
+          "acquired_offset_seconds": 143.929378,
+          "secured": true,
+          "attempt": 59,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-scnzmf2j7n",
+      "verified_ready_utc": "2026-10-27T17:33:10.559336+00:00",
+      "deletion_to_verified_ready_s": 270.97528751700156
+    },
+    {
+      "index": 4,
+      "label": "confirmatory",
+      "original": "e2-original-5bd3d89fbfeb4b02",
+      "placeholder": "coll-e2-eb-2325b00473443290",
+      "cname_prefix": "coll-e2-5bd3d89fbfeb4b02",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-5bd3d89fbfeb4b02"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-ueji76jfsy"
+        }
+      ],
+      "original_id": "e-ueji76jfsy",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T17:41:51.619313+00:00",
+        "start_s": 136.0166172839963,
+        "outcome": "success",
+        "end_s": 136.58045460599533,
+        "utc_end": "2026-10-27T17:41:52.183165+00:00",
+        "request_id": "c3d742c6-5d1b-4031-9493-f29893b7a9f9",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-4cacefbf812a49f035758b0cd1df79e098944362",
+      "workflow_output": {
+        "cloudtrail_event_id": "7af1a6ba-4f4b-4edd-bd83-f6912293d6d3",
+        "name": "coll-e2-5bd3d89fbfeb4b02",
+        "original_id": "e-ueji76jfsy",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T17:41:51Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 186.379957,
+          "acquired_at": "2026-10-27T17:45:03.983203+00:00",
+          "acquired_offset_seconds": 192.983225,
+          "secured": true,
+          "attempt": 69,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-bw8pnmhepg",
+      "verified_ready_utc": "2026-10-27T17:47:06.311942+00:00",
+      "deletion_to_verified_ready_s": 314.6926316840036
+    },
+    {
+      "index": 5,
+      "label": "confirmatory",
+      "original": "e2-original-4611c6cef4f34fb0",
+      "placeholder": "coll-e2-eb-54335913c4921fed",
+      "cname_prefix": "coll-e2-4611c6cef4f34fb0",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-4611c6cef4f34fb0"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-z6xiybrqip"
+        }
+      ],
+      "original_id": "e-z6xiybrqip",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T17:55:49.646496+00:00",
+        "start_s": 168.31335660900368,
+        "outcome": "success",
+        "end_s": 168.8538400260004,
+        "utc_end": "2026-10-27T17:55:50.186989+00:00",
+        "request_id": "b64ce9fc-0270-4a32-804c-db771b77ed43",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-75ef48ea399db7d24c0bb6200d6d3e10481da52a",
+      "workflow_output": {
+        "cloudtrail_event_id": "dab3ab19-e711-41a2-b0af-3b931d0e04c1",
+        "name": "coll-e2-4611c6cef4f34fb0",
+        "original_id": "e-z6xiybrqip",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T17:55:50Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 135.891826,
+          "acquired_at": "2026-10-27T17:58:12.188357+00:00",
+          "acquired_offset_seconds": 142.188388,
+          "secured": true,
+          "attempt": 61,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-r5ktswms2i",
+      "verified_ready_utc": "2026-10-27T18:00:30.576187+00:00",
+      "deletion_to_verified_ready_s": 280.9296939380001
+    },
+    {
+      "index": 6,
+      "label": "confirmatory",
+      "original": "e2-original-39cd78f55132495a",
+      "placeholder": "coll-e2-eb-b6fdae39c3da3d20",
+      "cname_prefix": "coll-e2-39cd78f55132495a",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-39cd78f55132495a"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-tir5g2ejuv"
+        }
+      ],
+      "original_id": "e-tir5g2ejuv",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T18:09:26.388300+00:00",
+        "start_s": 135.83183932699467,
+        "outcome": "success",
+        "end_s": 136.38941638499819,
+        "utc_end": "2026-10-27T18:09:26.945892+00:00",
+        "request_id": "1824da92-32b0-42ae-b3fa-5180b53c3b7e",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-48e4b9fc5cc5cbd2a52a5c5b71811df70575a982",
+      "workflow_output": {
+        "cloudtrail_event_id": "1bc16fbd-955c-4895-aab0-510565dad2bb",
+        "name": "coll-e2-39cd78f55132495a",
+        "original_id": "e-tir5g2ejuv",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T18:09:26Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 136.952325,
+          "acquired_at": "2026-10-27T18:11:49.311787+00:00",
+          "acquired_offset_seconds": 143.311812,
+          "secured": true,
+          "attempt": 59,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-2f3djygmx5",
+      "verified_ready_utc": "2026-10-27T18:14:10.904925+00:00",
+      "deletion_to_verified_ready_s": 284.5166221810068
+    },
+    {
+      "index": 7,
+      "label": "confirmatory",
+      "original": "e2-original-3f8f4af8291b4e4f",
+      "placeholder": "coll-e2-eb-f2cbb6a6563eef8b",
+      "cname_prefix": "coll-e2-3f8f4af8291b4e4f",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-3f8f4af8291b4e4f"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-6drfcxkppa"
+        }
+      ],
+      "original_id": "e-6drfcxkppa",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T18:22:20.423067+00:00",
+        "start_s": 136.13598264599568,
+        "outcome": "success",
+        "end_s": 136.70341285699396,
+        "utc_end": "2026-10-27T18:22:20.990523+00:00",
+        "request_id": "8eadaf14-47fa-4ade-8bb5-ffce9bd01f69",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-da9f2823a90dd17a4a019d8a5ba84f8958be437f",
+      "workflow_output": {
+        "cloudtrail_event_id": "7225f0e0-b586-46d6-bd6c-8cbc4da657c0",
+        "name": "coll-e2-3f8f4af8291b4e4f",
+        "original_id": "e-6drfcxkppa",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T18:22:20Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 136.472929,
+          "acquired_at": "2026-10-27T18:24:43.006896+00:00",
+          "acquired_offset_seconds": 143.006916,
+          "secured": true,
+          "attempt": 59,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-umjnxqr4af",
+      "verified_ready_utc": "2026-10-27T18:26:50.918118+00:00",
+      "deletion_to_verified_ready_s": 270.49503760300286
+    },
+    {
+      "index": 8,
+      "label": "confirmatory",
+      "original": "e2-original-adf4c4d668a540b9",
+      "placeholder": "coll-e2-eb-79c3d86cbfc2c42e",
+      "cname_prefix": "coll-e2-adf4c4d668a540b9",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-adf4c4d668a540b9"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-bnmm3imv3f"
+        }
+      ],
+      "original_id": "e-bnmm3imv3f",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T18:35:33.418234+00:00",
+        "start_s": 168.29173690599418,
+        "outcome": "success",
+        "end_s": 168.86222836099478,
+        "utc_end": "2026-10-27T18:35:33.988739+00:00",
+        "request_id": "4199f68e-0641-4d26-b0dd-43fe7fb9a5b1",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-3200374fa0104f9ec38fceb1a56971898e96e4b0",
+      "workflow_output": {
+        "cloudtrail_event_id": "bd24111f-4f1d-4db0-ab1c-8adce47552ab",
+        "name": "coll-e2-adf4c4d668a540b9",
+        "original_id": "e-bnmm3imv3f",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T18:35:33Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 200.280631,
+          "acquired_at": "2026-10-27T18:38:59.397364+00:00",
+          "acquired_offset_seconds": 206.397381,
+          "secured": true,
+          "attempt": 78,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-2kvptq3ymj",
+      "verified_ready_utc": "2026-10-27T18:41:18.981894+00:00",
+      "deletion_to_verified_ready_s": 345.5636573090014
+    },
+    {
+      "index": 9,
+      "label": "confirmatory",
+      "original": "e2-original-f0e7b7a14fa745ac",
+      "placeholder": "coll-e2-eb-e15b240b419cc947",
+      "cname_prefix": "coll-e2-f0e7b7a14fa745ac",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-f0e7b7a14fa745ac"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-mwe5zihppt"
+        }
+      ],
+      "original_id": "e-mwe5zihppt",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T18:50:32.090856+00:00",
+        "start_s": 167.76899340700038,
+        "outcome": "success",
+        "end_s": 168.33161714000016,
+        "utc_end": "2026-10-27T18:50:32.653499+00:00",
+        "request_id": "b94f7182-bb4c-44c0-bf34-7f256741bb1c",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-3062ea8ae47df98623c935e4b2d54738004ec860",
+      "workflow_output": {
+        "cloudtrail_event_id": "9a4685c2-46a5-4162-8821-6013b28764bc",
+        "name": "coll-e2-f0e7b7a14fa745ac",
+        "original_id": "e-mwe5zihppt",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T18:50:32Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 200.422123,
+          "acquired_at": "2026-10-27T18:53:58.863301+00:00",
+          "acquired_offset_seconds": 206.863316,
+          "secured": true,
+          "attempt": 74,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-esk22ma2ew",
+      "verified_ready_utc": "2026-10-27T18:56:01.596144+00:00",
+      "deletion_to_verified_ready_s": 329.5052791230046
+    },
+    {
+      "index": 10,
+      "label": "confirmatory",
+      "original": "e2-original-0f2aa97923424a93",
+      "placeholder": "coll-e2-eb-d91450f79c1bfbdb",
+      "cname_prefix": "coll-e2-0f2aa97923424a93",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-0f2aa97923424a93"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-d2n2ufsxit"
+        }
+      ],
+      "original_id": "e-d2n2ufsxit",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T19:05:00.550586+00:00",
+        "start_s": 136.23569316400244,
+        "outcome": "success",
+        "end_s": 136.80478073700215,
+        "utc_end": "2026-10-27T19:05:01.119692+00:00",
+        "request_id": "533943f4-6771-4c95-b6ef-9a5ae2257099",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-189688463ebe8180e9d370b92fe5144404fbe2b3",
+      "workflow_output": {
+        "cloudtrail_event_id": "f4bc6c8e-8405-43d2-bd7d-4198bb6a1f40",
+        "name": "coll-e2-0f2aa97923424a93",
+        "original_id": "e-d2n2ufsxit",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T19:05:00Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 184.625276,
+          "acquired_at": "2026-10-27T19:08:11.040212+00:00",
+          "acquired_offset_seconds": 191.040227,
+          "secured": true,
+          "attempt": 71,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-xpdrcypuu3",
+      "verified_ready_utc": "2026-10-27T19:10:29.612500+00:00",
+      "deletion_to_verified_ready_s": 329.0619044299965
+    },
+    {
+      "index": 11,
+      "label": "confirmatory",
+      "original": "e2-original-18382f8f922c482f",
+      "placeholder": "coll-e2-eb-6c51628a9df0ea76",
+      "cname_prefix": "coll-e2-18382f8f922c482f",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-18382f8f922c482f"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-p5sdmqwqxi"
+        }
+      ],
+      "original_id": "e-p5sdmqwqxi",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T19:19:27.844174+00:00",
+        "start_s": 184.16262491800444,
+        "outcome": "success",
+        "end_s": 184.62258494699927,
+        "utc_end": "2026-10-27T19:19:28.304158+00:00",
+        "request_id": "8e79c8a1-12aa-4af7-9704-ff5370dcf3d3",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-38a12a8b74ef1635376fcc5df1b76a067b5296ce",
+      "workflow_output": {
+        "cloudtrail_event_id": "ca7986c3-a2d9-4c8d-aa16-20b28259d4b8",
+        "name": "coll-e2-18382f8f922c482f",
+        "original_id": "e-p5sdmqwqxi",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T19:19:28Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 200.108131,
+          "acquired_at": "2026-10-27T19:22:54.352157+00:00",
+          "acquired_offset_seconds": 206.352173,
+          "secured": true,
+          "attempt": 76,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-h2ut3j2hte",
+      "verified_ready_utc": "2026-10-27T19:24:56.900610+00:00",
+      "deletion_to_verified_ready_s": 329.0564231399985
+    },
+    {
+      "index": 12,
+      "label": "confirmatory",
+      "original": "e2-original-aae76cb397f740ac",
+      "placeholder": "coll-e2-eb-5ee14016162d1e20",
+      "cname_prefix": "coll-e2-aae76cb397f740ac",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-aae76cb397f740ac"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-vsnmpjmjde"
+        }
+      ],
+      "original_id": "e-vsnmpjmjde",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T19:33:22.722222+00:00",
+        "start_s": 152.23195825400035,
+        "outcome": "success",
+        "end_s": 152.6719635690024,
+        "utc_end": "2026-10-27T19:33:23.162247+00:00",
+        "request_id": "035eef69-06a0-49d6-af98-2d8dcdb4ac34",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-578b92578c718c5d259b62a3cb1c105c828f2695",
+      "workflow_output": {
+        "cloudtrail_event_id": "534c2a6e-e234-4f8b-af54-de2d0181cf21",
+        "name": "coll-e2-aae76cb397f740ac",
+        "original_id": "e-vsnmpjmjde",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T19:33:23Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 123.395284,
+          "acquired_at": "2026-10-27T19:35:33.198543+00:00",
+          "acquired_offset_seconds": 130.198575,
+          "secured": true,
+          "attempt": 58,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-jm6gptpiby",
+      "verified_ready_utc": "2026-10-27T19:37:48.274200+00:00",
+      "deletion_to_verified_ready_s": 265.55197189500177
+    },
+    {
+      "index": 13,
+      "label": "confirmatory",
+      "original": "e2-original-f53ab5d9f1fe4dfe",
+      "placeholder": "coll-e2-eb-90acc712fe26f62d",
+      "cname_prefix": "coll-e2-f53ab5d9f1fe4dfe",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-f53ab5d9f1fe4dfe"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-ngpj9mhtzh"
+        }
+      ],
+      "original_id": "e-ngpj9mhtzh",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T19:46:00.376036+00:00",
+        "start_s": 138.18588029799866,
+        "outcome": "success",
+        "end_s": 138.7505183040048,
+        "utc_end": "2026-10-27T19:46:00.940690+00:00",
+        "request_id": "278f41f4-4800-48ab-8cd9-2968555ac7a8",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-98058924690e6e70be02873512475bfe8233f897",
+      "workflow_output": {
+        "cloudtrail_event_id": "b5ad0293-4452-41ab-bf7c-c215f3316cae",
+        "name": "coll-e2-f53ab5d9f1fe4dfe",
+        "original_id": "e-ngpj9mhtzh",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T19:46:00Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 138.416886,
+          "acquired_at": "2026-10-27T19:48:24.714379+00:00",
+          "acquired_offset_seconds": 144.714403,
+          "secured": true,
+          "attempt": 56,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-jeff3ccf2n",
+      "verified_ready_utc": "2026-10-27T19:50:25.755292+00:00",
+      "deletion_to_verified_ready_s": 265.37925623200135
+    },
+    {
+      "index": 14,
+      "label": "confirmatory",
+      "original": "e2-original-49734f9fc9b44b43",
+      "placeholder": "coll-e2-eb-fb626260954815ff",
+      "cname_prefix": "coll-e2-49734f9fc9b44b43",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-49734f9fc9b44b43"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-2qjmva8zpr"
+        }
+      ],
+      "original_id": "e-2qjmva8zpr",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T19:58:20.338842+00:00",
+        "start_s": 136.2392083720042,
+        "outcome": "success",
+        "end_s": 136.79754232299456,
+        "utc_end": "2026-10-27T19:58:20.897198+00:00",
+        "request_id": "cc46901c-0b66-4447-85f1-ffdcffebd986",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-eb24b1c18e5a327eed5da647de152294dc5af6a5",
+      "workflow_output": {
+        "cloudtrail_event_id": "79a1fac6-76f6-47a2-a6e2-a4f76875e79a",
+        "name": "coll-e2-49734f9fc9b44b43",
+        "original_id": "e-2qjmva8zpr",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T19:58:20Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 201.713451,
+          "acquired_at": "2026-10-27T20:01:48.196329+00:00",
+          "acquired_offset_seconds": 208.196358,
+          "secured": true,
+          "attempt": 80,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-fsytfapr8m",
+      "verified_ready_utc": "2026-10-27T20:04:22.992776+00:00",
+      "deletion_to_verified_ready_s": 362.65392246999545
+    },
+    {
+      "index": 15,
+      "label": "confirmatory",
+      "original": "e2-original-e2081f6a044c472f",
+      "placeholder": "coll-e2-eb-91294fa05b8435f6",
+      "cname_prefix": "coll-e2-e2081f6a044c472f",
+      "status": "verified_ready",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-e2081f6a044c472f"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-uazi3tm9sf"
+        }
+      ],
+      "original_id": "e-uazi3tm9sf",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T20:13:19.732365+00:00",
+        "start_s": 136.33307634899393,
+        "outcome": "success",
+        "end_s": 136.90391152800294,
+        "utc_end": "2026-10-27T20:13:20.303215+00:00",
+        "request_id": "3146d1ef-a87d-4c3c-9ce3-aac7d98c2880",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-110996670d5c9b5c867117017fb959125b80b171",
+      "workflow_output": {
+        "cloudtrail_event_id": "76fb94bc-025d-48c0-a617-a89bced82933",
+        "name": "coll-e2-e2081f6a044c472f",
+        "original_id": "e-uazi3tm9sf",
+        "region": "us-east-1",
+        "resource_class": "ebs",
+        "started_at": "2026-10-27T20:13:20Z",
+        "plan": {
+          "start_offset_seconds": 0,
+          "max_attempts": 401,
+          "delta_seconds": 3
+        },
+        "recl": {
+          "last_fail_offset_seconds": 182.637523,
+          "acquired_at": "2026-10-27T20:16:28.955238+00:00",
+          "acquired_offset_seconds": 188.955253,
+          "secured": true,
+          "attempt": 71,
+          "outcome": "SUCCESS"
+        }
+      },
+      "reclaimed_environment_id": "e-haxy2xeai2",
+      "verified_ready_utc": "2026-10-27T20:18:34.539317+00:00",
+      "deletion_to_verified_ready_s": 314.8069466260058
+    }
+  ],
+  "cleanup": "trial_resources_cleaned",
+  "budget_usd": 10,
+  "runtime_hours": 6,
+  "config": {
+    "account": "065247282231",
+    "application": "coll-e2-eb-20261027",
+    "function_name": "coll-e2-reclaim",
+    "history_table": "coll-e2-d-history",
+    "region": "us-east-1",
+    "rule_name": "coll-e2-on-eb-delete",
+    "security_group": "sg-0c8f1a60095465456",
+    "state_machine_arn": "arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim",
+    "template": "e2-no-ingress",
+    "trail_name": "coll-e2-trail"
+  },
+  "collection_deadline_utc": "2026-10-27T22:04:10.442789+00:00",
+  "heartbeat_utc": "2026-10-27T20:25:21.057925+00:00",
+  "pid": 2852265,
+  "last_operation": "ExportHistory",
+  "defender_source_sha256": "2a2ab2192ca4e4192a86da262889fa85412fed91bd248bd0c0cbf5a4834d2cbb",
+  "lambda_code_sha256": "aerhzO6iFy2OAnLNKTtzPzt9uS35O0Ak8St9kXsLJkg=",
+  "lambda_timeout_seconds": 90,
+  "cleanup_failures": [],
+  "retained": "Terraform controller resources, logs, shared EB storage; administrator teardown/audit required"
+}

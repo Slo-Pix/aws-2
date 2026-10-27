@@ -1,4 +1,83 @@
-# Reduced EB E1 campaign: blocked canary, no valid measurements
+# Reduced EB E1 campaign: completed owner-reclaim measurements
+
+## Final outcome (27 October 2026; supersedes historical blockers below)
+
+Campaign [eb-20261027T064926Z](eb-20261027T064926Z/status.json) completed
+at 08:40:54 UTC (14:10:54 IST). All **10 confirmatory trials** reached Ready
+with the expected reclaimed CNAME, one instance, no load balancer, and the
+designated no-ingress security group. The separately labeled canary also
+succeeded and is excluded from statistics.
+
+Verified reclaim was 10/10 (95% Wilson CI 72.2%-100%); first-attempt
+acceptance was 0/10 (95% Wilson CI 0%-27.8%). Every confirmatory trial had
+one or more exact, trial-specific DNS-name-unavailable responses before
+CreateEnvironment was accepted. No unrelated AWS error was treated as a
+release-window observation.
+
+| Observed metric (seconds) | Min | p50 | p95 | Max |
+| --- | --- | --- | --- | --- |
+| Eligibility lower bound | 65.278 | 114.353 | 179.725 | 180.280 |
+| Eligibility upper bound / request-to-acceptance | 83.557 | 132.726 | 198.055 | 198.657 |
+| Termination-response-to-acceptance | 83.046 | 132.182 | 197.488 | 198.044 |
+| Request-to-observed verified Ready | 212.998 | 275.966 | 334.410 | 342.012 |
+
+These are interval-censored bounds and observed latencies, not exact
+provider release times. The lower bound is the last unavailable call's
+start; the upper bound is successful create response completion, relative
+to termination request start. Endpoint quantiles do not identify exact
+release-time quantiles. Polling sleeps were 15 seconds plus call overhead.
+Ready includes provisioning and isolation checks; it is not content served
+through a public hostname.
+
+The [analyzer](analyze_eb.py) cross-checks the saved raw spans, attempt counts,
+classified failures, expected Ready CNAMEs, environment IDs, terminal absence
+observations, and successful post-create isolation-check calls. Reproduce:
+
+```bash
+.venv/bin/python -B -c "import boto3,runpy,sys; sys.path.insert(0,'results/e1'); runpy.run_path('results/e1/analyze_eb.py',run_name='__main__')"
+.venv/bin/python -B -m unittest discover -s results/e1 -p 'test_*.py' -v
+```
+
+Outputs: [CSV](eb-20261027T064926Z/trials.csv),
+[summary and raw-evidence hashes](eb-20261027T064926Z/summary.json),
+[table](eb-20261027T064926Z/table.md), and
+[interval plot](eb-20261027T064926Z/owner-intervals.png).
+Raw response bodies for isolation checks were not retained; their successful
+logged calls and the runner's fail-closed checks support that configuration
+verification. Do not describe this as an independent replay of those bodies.
+
+### Final cleanup and residuals
+
+The runner completed cleanup without failures. An independent, read-only,
+paginated [AWS inventory audit](eb-20261027T064926Z/cleanup-audit.json)
+at 08:58:49 UTC found no scoped E1 applications, active environments,
+security groups, non-terminated instances, volumes, addresses, Auto Scaling
+groups, non-deleted recorded stacks, or S3 trial buckets. Scope is recorded
+E1 names/IDs and propagated E1 tags, not an account-wide emptiness guarantee.
+
+The regional shared EB support bucket was deliberately retained. It now
+contains the service marker **and deployment log objects**, recorded in the
+audit; earlier statements that it was empty describe earlier snapshots only.
+No shared bucket, pre-existing VPC, subnet, or instance role was deleted.
+Actual billing remains unqueried; do not claim zero cost or a measured spend.
+The temporary broad EB policy should be removed by the administrator after
+all authorized EB work, including any separately approved E2 run, is cleaned up.
+
+### Reviewer disposition and exclusions
+
+The approved reduced E1 scope is complete: 45 S3 trials across three regions
+and 10 EB trials in us-east-1, not the original 90-trial six-cell design.
+This closes E1's owner-window measurement work, including the EB measurement
+input to A3/B2. It establishes neither a measured owner-versus-cross-account
+advantage nor adaptive-policy superiority. E2, E3, and E4 remain separate
+obligations for the deployed responder, content takeover, and live races.
+
+Five earlier EB campaigns contain setup-invalid or runner-error canaries;
+none contributes a confirmatory timing observation. Their raw status, event,
+and provider evidence remains preserved. The final successful canary is also
+excluded. Historical blockers below explain the sequence, not current status.
+
+## Historical attempt notes (superseded)
 
 ## Managed-policy canary: launch succeeded, retry-classifier bug found
 

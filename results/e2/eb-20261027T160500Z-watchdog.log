@@ -1,0 +1,11 @@
+{"checked_utc": "2026-10-27T16:04:23.132383+00:00", "process_alive": true, "heartbeat_age_s": 1.8829, "campaign_status": "running", "cleanup": "not_started", "error": null, "verified_confirmatory": 0, "last_operation": "CreateOriginal", "supervisor_status": null}
+{"checked_utc": "2026-10-27T16:09:23.133478+00:00", "process_alive": true, "heartbeat_age_s": 11.77159, "campaign_status": "running", "cleanup": "not_started", "error": null, "verified_confirmatory": 0, "last_operation": "DescribeExecution", "supervisor_status": null}
+{"checked_utc": "2026-10-27T16:14:40.271705+00:00", "process_alive": true, "heartbeat_age_s": 15.051594, "campaign_status": "running", "cleanup": "not_started", "error": null, "verified_confirmatory": 0, "last_operation": "DescribeExecution", "supervisor_status": null}
+{"checked_utc": "2026-10-27T16:19:40.272747+00:00", "process_alive": true, "heartbeat_age_s": 4.655132, "campaign_status": "running", "cleanup": "not_started", "error": null, "verified_confirmatory": 0, "last_operation": "DescribeExecution", "supervisor_status": null}
+{"checked_utc": "2026-10-27T16:24:40.274129+00:00", "process_alive": false, "heartbeat_age_s": 60.380777, "campaign_status": "stopped", "cleanup": "trial_resources_cleaned", "error": "Deployed workflow failed: ABORTED; see execution.json", "verified_confirmatory": 0, "last_operation": "ExportHistory", "supervisor_status": "stopped"}
+Traceback (most recent call last):
+  File "/home/slopixel/aws/results/e2/watch.py", line 57, in <module>
+    main()
+  File "/home/slopixel/aws/results/e2/watch.py", line 48, in main
+    raise RuntimeError("E2 supervisor stopped before verified completion; inspect saved evidence")
+RuntimeError: E2 supervisor stopped before verified completion; inspect saved evidence

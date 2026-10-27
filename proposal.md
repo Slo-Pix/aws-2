@@ -37,18 +37,31 @@ are excluded, and an earlier HTTP 500 setup failure is disclosed separately.
 All successfully created test buckets were cleaned up and the final prefix
 audit was empty. See [E1 findings](results/e1/findings.md).
 
-**Still pending:** EB owner eligibility and the remaining E1 cells. The old
-victim profile still fails authentication; the S3 campaign used the separately
-authorized working research account in the owner role. The deployed controller
-and manuscript PDF have not been changed by this update.
+**E1 completed in the approved reduced scope:** EB contributed 10 verified
+same-owner reclaims in us-east-1 plus one excluded successful canary. None was
+accepted on the first attempt. Request-to-acceptance median/p95/max were
+132.726/198.055/198.657 s, with interval-censored eligibility bounds;
+verified-reclaim 95% Wilson CI is 72.2%-100%. An independent inventory audit
+found no scoped trial resources; shared regional EB storage and deployment logs
+remain intentionally retained. Earlier failed canaries are excluded and
+disclosed in [EB evidence](results/e1/eb-findings.md).
+E1 totals 55 valid trials in four service/region cells, not 90 in six cells.
+No three-region EB, exact release-time, cross-account advantage, or deployed
+responder claim follows from E1. E2's deployed-restoration evidence is
+summarized below; E3/E4 and manuscript PDF integration remain separate.
 
-**Reduced EB scope and blocker:** EB E1 was reduced to 10 confirmatory trials
-in us-east-1 plus an excluded canary, under a six-hour runtime limit and USD 10
-budget. Setup succeeded, but the canary failed before readiness because the role
-lacks cloudformation:CreateStack. Zero valid EB trials ran. Cleanup removed the
-application and security group; no trial compute remains. An empty regional
-EB support bucket was retained. See [EB evidence](results/e1/eb-findings.md).
-This reduced design cannot support three-region EB owner-window claims.
+**E2 completed:** 15/15 sequential deployed EB restorations in us-east-1
+reached verified Ready after real termination events triggered the
+CloudTrail/EventBridge/Lambda/Step Functions pipeline (95% Wilson CI
+79.6%-100%). Deletion-request-to-acquisition median/p95 were
+189.223/207.098 s; harness-observed verified Ready median/p95 were
+314.693/350.691 s. One successful canary was excluded, and two earlier failed
+canary campaigns are preserved. Controller teardown and independent cleanup
+audit completed at 20:27:36 UTC on 27 October (01:57:36 IST on 28 October).
+Shared EB support storage/logs remain retained; actual billing was not queried.
+See [E2 findings](results/e2/findings.md). This closes the deployed-restoration
+portion of B2, not E3's content demonstration, E4's cross-account races, E5's
+simulator validation or E7's containment.
 
 ---
 
@@ -96,12 +109,17 @@ We will drop the generic attack-walkthrough contribution and the multi-cloud con
 
 ## 5. Experimental Plan
 
-All experiments use the existing two-account testbed: a victim account that owns the hosted zone, and a separate attacker account. Each cell reports a rate with a 95% Wilson interval, and every release delay as an interval [last failed attempt, first successful attempt].
+Owner-lifecycle E1 and deployed-restoration E2 use the approved working account.
+Cross-account reuse, content-takeover and policy-race experiments use a victim
+account and a separate attacker account. E5 runs offline using saved live
+evidence. Each measured cell reports a rate with a 95% Wilson interval;
+release delays are bounded by failed-attempt starts and successful-call
+completion, not treated as exact release times.
 
 | ID | Experiment | Design | n | Metrics | RQ / reviewer |
 | --- | --- | --- | --- | --- | --- |
-| **E1** | Owner release window | Delete the resource, then have the owner re-create the same name immediately and retry until it succeeds | S3: 15 × 3 regions (complete); EB: 10 in us-east-1 (blocked; reduced scope) | *D_owner* bounds and observed completion latency | RQ1 · A3 |
-| **E2** | EB reclaim path | Implement EB reclaim in the deployed Lambda: on `TerminateEnvironment`, re-create a minimal placeholder environment with the same CNAME prefix | 15 (us-east-1); other regions if budget allows | Reclaim success, deletion-to-reclaim latency | RQ1, RQ2 · B2 |
+| **E1** | Owner release window | Delete the resource, then have the owner re-create the same name immediately and retry until it succeeds | S3: 15 × 3 regions; EB: 10 in us-east-1; all 55 complete (reduced scope) | *D_owner* bounds and observed completion latency | RQ1 · A3 |
+| **E2** | EB reclaim path | Deployed Lambda re-creates an isolated placeholder with the same CNAME prefix after a real `TerminateEnvironment` event; Ready/isolation verified | 15/15 complete in us-east-1; analyzed and cleanup-audited | Reclaim success, deletion-to-acquisition and verified-Ready latency | RQ1, RQ2 · B2 |
 | **E3** | Full EB content takeover | Give the attacker account the EB/CloudFormation/Auto Scaling permissions it lacked; the attacker deploys an environment serving a marker | 15 | Marker served through the dangling subdomain | RQ1 · B2 |
 | **E4** | Live policy race | For each of five policies, the deployed pipeline defends while the attacker polls every 15 s. Episodes run in parallel. | 15 per policy × {S3, EB} = 150 | Takeover %, permanent-takeover %, attacker control time | RQ2, RQ3 · A2 |
 | **E5** | Simulator validation | Feed the measured *D_owner*, *D_cross* and *E* into the corrected simulator; compare its predictions with E4 | — | Agreement with live results (whether the prediction falls inside the live CI) | RQ3 · A2, A3 |
@@ -209,7 +227,7 @@ These are planning estimates, and all resources are torn down after each episode
 | --- | --- |
 | A1 Recent AWS mitigations | E8, E9, §7 mitigations section |
 | A2 Simulation-only evaluation | E4, E5 |
-| A3 Owner's immediate reclaim ignored | Offline model/baseline/results corrected; E1 S3 owner trials complete (15 per region, 3 regions); EB pending |
+| A3 Owner's immediate reclaim ignored | Offline model/baseline corrected; reduced E1 complete (45 S3 + 10 EB), with timing bounds and cleanup audit; live policy comparison remains pending |
 | A4 No post-takeover response | E7, containment action, reconciliation sweep |
 | B1 Limited novelty | Revised contributions (§3), comparison table, expanded related work |
 | B2 EB path not deployed | E2, E3 |

@@ -1,0 +1,12 @@
+{
+  "account": "065247282231",
+  "application": "coll-e2-eb-20261027",
+  "function_name": "coll-e2-reclaim",
+  "history_table": "coll-e2-d-history",
+  "region": "us-east-1",
+  "rule_name": "coll-e2-on-eb-delete",
+  "security_group": "sg-09a36190872836fbe",
+  "state_machine_arn": "arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim",
+  "template": "e2-no-ingress",
+  "trail_name": "coll-e2-trail"
+}

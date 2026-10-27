@@ -1,0 +1,1290 @@
+module.controller.data.archive_file.reclaim_zip: Reading...
+module.controller.data.archive_file.reclaim_zip: Read complete after 0s [id=f9a7dbb4c572cec9172fb78c3f8b87626d708ea1]
+data.aws_caller_identity.current: Reading...
+aws_iam_policy.eb_runtime[0]: Refreshing state... [id=arn:aws:iam::065247282231:policy/coll-e2-eb-runtime]
+aws_elastic_beanstalk_application.placeholder: Refreshing state... [id=coll-e2-eb-20261027]
+module.controller.aws_iam_role.sfn: Refreshing state... [id=coll-e2-sfn]
+module.controller.data.aws_caller_identity.current: Reading...
+module.controller.aws_dynamodb_table.d_history: Refreshing state... [id=coll-e2-d-history]
+module.controller.aws_cloudwatch_log_group.eb_reclaim[0]: Refreshing state... [id=/aws/lambda/coll-e2-reclaim]
+module.controller.aws_cloudwatch_event_rule.on_delete: Refreshing state... [id=coll-e2-on-delete]
+module.controller.aws_iam_role.lambda: Refreshing state... [id=coll-e2-reclaim-lambda]
+module.controller.aws_iam_role.events: Refreshing state... [id=coll-e2-events]
+module.controller.data.aws_caller_identity.current: Read complete after 0s [id=065247282231]
+data.aws_caller_identity.current: Read complete after 0s [id=065247282231]
+module.controller.aws_cloudwatch_event_rule.on_eb_delete[0]: Refreshing state... [id=coll-e2-on-eb-delete]
+module.controller.aws_s3_bucket.trail_logs: Refreshing state... [id=coll-trail-logs-065247282231-coll-e2]
+aws_security_group.placeholder: Refreshing state... [id=sg-09a36190872836fbe]
+module.controller.aws_iam_role_policy_attachment.eb_runtime[0]: Refreshing state... [id=coll-e2-reclaim-lambda-20261027160143543800000001]
+module.controller.aws_iam_role_policy.lambda: Refreshing state... [id=coll-e2-reclaim-lambda:dart-reclaim-policy]
+aws_elastic_beanstalk_configuration_template.placeholder: Refreshing state... [id=e2-no-ingress]
+module.controller.aws_lambda_function.reclaim: Refreshing state... [id=coll-e2-reclaim]
+module.controller.aws_s3_bucket_policy.trail_logs: Refreshing state... [id=coll-trail-logs-065247282231-coll-e2]
+module.controller.aws_cloudtrail.dart: Refreshing state... [id=arn:aws:cloudtrail:us-east-1:065247282231:trail/coll-e2-trail]
+module.controller.aws_iam_role_policy.sfn: Refreshing state... [id=coll-e2-sfn:dart-sfn-policy]
+module.controller.aws_lambda_permission.eb_events[0]: Refreshing state... [id=AllowRegisteredEBDeletionEvents]
+module.controller.aws_sfn_state_machine.dart: Refreshing state... [id=arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim]
+module.controller.aws_cloudwatch_event_target.eb_to_router[0]: Refreshing state... [id=coll-e2-on-eb-delete-terraform-20261027160202830800000002]
+module.controller.aws_iam_role_policy.events: Refreshing state... [id=coll-e2-events:dart-events-policy]
+aws_iam_role_policy.campaign_operator: Refreshing state... [id=coll-attacker:E2CampaignControl]
+module.controller.aws_cloudwatch_event_target.to_sfn: Refreshing state... [id=coll-e2-on-delete-terraform-20261027160205268300000003]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_elastic_beanstalk_application.placeholder will be destroyed
+  - resource "aws_elastic_beanstalk_application" "placeholder" {
+      - arn         = "arn:aws:elasticbeanstalk:us-east-1:065247282231:application/coll-e2-eb-20261027" -> null
+      - id          = "coll-e2-eb-20261027" -> null
+      - name        = "coll-e2-eb-20261027" -> null
+      - tags        = {
+          - "CleanupRequired" = "true"
+          - "Project"         = "E2-deployed-reclaim"
+        } -> null
+      - tags_all    = {
+          - "CleanupRequired" = "true"
+          - "Project"         = "E2-deployed-reclaim"
+        } -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_elastic_beanstalk_configuration_template.placeholder will be destroyed
+  - resource "aws_elastic_beanstalk_configuration_template" "placeholder" {
+      - application         = "coll-e2-eb-20261027" -> null
+      - id                  = "e2-no-ingress" -> null
+      - name                = "e2-no-ingress" -> null
+      - solution_stack_name = "64bit Amazon Linux 2023 v4.13.11 running Python 3.12" -> null
+        # (1 unchanged attribute hidden)
+
+      - setting {
+          - name      = "AssociatePublicIpAddress" -> null
+          - namespace = "aws:ec2:vpc" -> null
+          - value     = "true" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - setting {
+          - name      = "DisableDefaultEC2SecurityGroup" -> null
+          - namespace = "aws:autoscaling:launchconfiguration" -> null
+          - value     = "true" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - setting {
+          - name      = "DisableIMDSv1" -> null
+          - namespace = "aws:autoscaling:launchconfiguration" -> null
+          - value     = "true" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - setting {
+          - name      = "EnvironmentType" -> null
+          - namespace = "aws:elasticbeanstalk:environment" -> null
+          - value     = "SingleInstance" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - setting {
+          - name      = "IamInstanceProfile" -> null
+          - namespace = "aws:autoscaling:launchconfiguration" -> null
+          - value     = "aws-elasticbeanstalk-ec2-role" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - setting {
+          - name      = "InstanceTypes" -> null
+          - namespace = "aws:ec2:instances" -> null
+          - value     = "t3.micro" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - setting {
+          - name      = "RootVolumeSize" -> null
+          - namespace = "aws:autoscaling:launchconfiguration" -> null
+          - value     = "8" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - setting {
+          - name      = "RootVolumeType" -> null
+          - namespace = "aws:autoscaling:launchconfiguration" -> null
+          - value     = "gp3" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - setting {
+          - name      = "SecurityGroups" -> null
+          - namespace = "aws:autoscaling:launchconfiguration" -> null
+          - value     = "sg-09a36190872836fbe" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - setting {
+          - name      = "Subnets" -> null
+          - namespace = "aws:ec2:vpc" -> null
+          - value     = "subnet-0121ec86846c6cb8d" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - setting {
+          - name      = "SystemType" -> null
+          - namespace = "aws:elasticbeanstalk:healthreporting:system" -> null
+          - value     = "basic" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - setting {
+          - name      = "VPCId" -> null
+          - namespace = "aws:ec2:vpc" -> null
+          - value     = "vpc-08f4794ea95bf2e12" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_iam_policy.eb_runtime[0] will be destroyed
+  - resource "aws_iam_policy" "eb_runtime" {
+      - arn              = "arn:aws:iam::065247282231:policy/coll-e2-eb-runtime" -> null
+      - attachment_count = 1 -> null
+      - description      = "Temporary isolated E2 EB runtime provisioning, including stack/ASG dependencies" -> null
+      - id               = "arn:aws:iam::065247282231:policy/coll-e2-eb-runtime" -> null
+      - name             = "coll-e2-eb-runtime" -> null
+      - path             = "/" -> null
+      - policy           = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "elasticbeanstalk:CreateEnvironment",
+                          - "elasticbeanstalk:TerminateEnvironment",
+                          - "elasticbeanstalk:ListTagsForResource",
+                          - "elasticbeanstalk:AddTags",
+                          - "elasticbeanstalk:RemoveTags",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:elasticbeanstalk:us-east-1:065247282231:application/coll-e2-eb-20261027",
+                          - "arn:aws:elasticbeanstalk:us-east-1:065247282231:configurationtemplate/coll-e2-eb-20261027/e2-no-ingress",
+                          - "arn:aws:elasticbeanstalk:us-east-1:065247282231:environment/coll-e2-eb-20261027/coll-e2-eb-*",
+                          - "arn:aws:elasticbeanstalk:us-east-1::solutionstack/*",
+                        ]
+                      - Sid      = "E2EnvironmentLifecycle"
+                    },
+                  - {
+                      - Action    = [
+                          - "elasticbeanstalk:Describe*",
+                          - "elasticbeanstalk:ListAvailableSolutionStacks",
+                          - "ec2:Describe*",
+                          - "autoscaling:Describe*",
+                          - "cloudformation:Describe*",
+                          - "cloudformation:List*",
+                          - "cloudformation:Get*",
+                          - "cloudformation:ValidateTemplate",
+                        ]
+                      - Condition = {
+                          - StringEquals = {
+                              - "aws:RequestedRegion" = "us-east-1"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Resource  = "*"
+                      - Sid       = "RegionalProvisioningDiscovery"
+                    },
+                  - {
+                      - Action   = [
+                          - "cloudformation:CreateStack",
+                          - "cloudformation:UpdateStack",
+                          - "cloudformation:DeleteStack",
+                          - "cloudformation:SignalResource",
+                          - "cloudformation:TagResource",
+                          - "cloudformation:UntagResource",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:cloudformation:us-east-1:065247282231:stack/awseb-e-*/*"
+                      - Sid      = "GeneratedEBStacks"
+                    },
+                  - {
+                      - Action   = "autoscaling:*"
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:autoscaling:us-east-1:065247282231:launchConfiguration:*:launchConfigurationName/awseb-e-*",
+                          - "arn:aws:autoscaling:us-east-1:065247282231:autoScalingGroup:*:autoScalingGroupName/awseb-e-*",
+                        ]
+                      - Sid      = "GeneratedEBAutoScaling"
+                    },
+                  - {
+                      - Action    = [
+                          - "ec2:RunInstances",
+                          - "ec2:CreateLaunchTemplate",
+                          - "ec2:CreateLaunchTemplateVersion",
+                          - "ec2:DeleteLaunchTemplate",
+                          - "ec2:DeleteLaunchTemplateVersions",
+                          - "ec2:CreateTags",
+                          - "ec2:DeleteTags",
+                          - "ec2:AllocateAddress",
+                          - "ec2:AssociateAddress",
+                          - "ec2:DisassociateAddress",
+                          - "ec2:ReleaseAddress",
+                        ]
+                      - Condition = {
+                          - StringEquals = {
+                              - "aws:RequestedRegion" = "us-east-1"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Resource  = "*"
+                      - Sid       = "RegionalInstanceProvisioning"
+                    },
+                  - {
+                      - Action    = "ec2:TerminateInstances"
+                      - Condition = {
+                          - StringLike = {
+                              - "ec2:ResourceTag/aws:cloudformation:stack-id" = "arn:aws:cloudformation:us-east-1:065247282231:stack/awseb-e-*/*"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Resource  = "arn:aws:ec2:us-east-1:065247282231:instance/*"
+                      - Sid       = "TerminateOnlyEBStackInstances"
+                    },
+                  - {
+                      - Action   = [
+                          - "iam:GetRole",
+                          - "iam:GetInstanceProfile",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:iam::065247282231:role/aws-elasticbeanstalk-ec2-role",
+                          - "arn:aws:iam::065247282231:instance-profile/aws-elasticbeanstalk-ec2-role",
+                          - "arn:aws:iam::065247282231:role/aws-service-role/elasticbeanstalk.amazonaws.com/AWSServiceRoleForElasticBeanstalk",
+                        ]
+                      - Sid      = "ReadApprovedInstanceIdentity"
+                    },
+                  - {
+                      - Action    = "iam:PassRole"
+                      - Condition = {
+                          - StringEquals = {
+                              - "iam:PassedToService" = [
+                                  - "ec2.amazonaws.com",
+                                  - "elasticbeanstalk.amazonaws.com",
+                                ]
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Resource  = "arn:aws:iam::065247282231:role/aws-elasticbeanstalk-ec2-role"
+                      - Sid       = "PassOnlyApprovedInstanceRole"
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:GetBucketLocation",
+                          - "s3:ListBucket",
+                          - "s3:GetObject",
+                          - "s3:PutObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::elasticbeanstalk-us-east-1-065247282231",
+                          - "arn:aws:s3:::elasticbeanstalk-us-east-1-065247282231/*",
+                        ]
+                      - Sid      = "RegionalEBServiceStorage"
+                    },
+                  - {
+                      - Action   = "s3:GetObject"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::elasticbeanstalk-platform-assets-us-east-1/*"
+                      - Sid      = "ReadProviderSampleApplication"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - policy_id        = "ANPAQ6MIKQQ3757DQZAJX" -> null
+      - tags             = {} -> null
+      - tags_all         = {} -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.campaign_operator will be destroyed
+  - resource "aws_iam_role_policy" "campaign_operator" {
+      - id          = "coll-attacker:E2CampaignControl" -> null
+      - name        = "E2CampaignControl" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "lambda:GetFunction",
+                          - "lambda:GetFunctionConfiguration",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:lambda:us-east-1:065247282231:function:coll-e2-reclaim"
+                    },
+                  - {
+                      - Action   = [
+                          - "states:ListExecutions",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim"
+                    },
+                  - {
+                      - Action   = [
+                          - "states:DescribeExecution",
+                          - "states:GetExecutionHistory",
+                          - "states:StopExecution",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:*"
+                    },
+                  - {
+                      - Action   = [
+                          - "dynamodb:PutItem",
+                          - "dynamodb:GetItem",
+                          - "dynamodb:DeleteItem",
+                          - "dynamodb:Query",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:dynamodb:us-east-1:065247282231:table/coll-e2-d-history"
+                    },
+                  - {
+                      - Action   = [
+                          - "events:DescribeRule",
+                          - "events:EnableRule",
+                          - "events:DisableRule",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:events:us-east-1:065247282231:rule/coll-e2-on-eb-delete"
+                    },
+                  - {
+                      - Action   = [
+                          - "cloudtrail:GetTrailStatus",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:cloudtrail:us-east-1:065247282231:trail/coll-e2-trail"
+                    },
+                  - {
+                      - Action   = [
+                          - "logs:FilterLogEvents",
+                          - "logs:DescribeLogStreams",
+                          - "logs:GetLogEvents",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:logs:us-east-1:065247282231:log-group:/aws/lambda/coll-e2-reclaim:*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "coll-attacker" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.placeholder will be destroyed
+  - resource "aws_security_group" "placeholder" {
+      - arn                    = "arn:aws:ec2:us-east-1:065247282231:security-group/sg-09a36190872836fbe" -> null
+      - description            = "Isolated E2 placeholder: no inbound access" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-09a36190872836fbe" -> null
+      - ingress                = [] -> null
+      - name                   = "coll-e2-no-ingress" -> null
+      - owner_id               = "065247282231" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "CleanupRequired" = "true"
+          - "Project"         = "E2-deployed-reclaim"
+        } -> null
+      - tags_all               = {
+          - "CleanupRequired" = "true"
+          - "Project"         = "E2-deployed-reclaim"
+        } -> null
+      - vpc_id                 = "vpc-08f4794ea95bf2e12" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.controller.aws_cloudtrail.dart will be destroyed
+  - resource "aws_cloudtrail" "dart" {
+      - arn                           = "arn:aws:cloudtrail:us-east-1:065247282231:trail/coll-e2-trail" -> null
+      - enable_log_file_validation    = false -> null
+      - enable_logging                = true -> null
+      - home_region                   = "us-east-1" -> null
+      - id                            = "arn:aws:cloudtrail:us-east-1:065247282231:trail/coll-e2-trail" -> null
+      - include_global_service_events = false -> null
+      - is_multi_region_trail         = false -> null
+      - is_organization_trail         = false -> null
+      - name                          = "coll-e2-trail" -> null
+      - s3_bucket_name                = "coll-trail-logs-065247282231-coll-e2" -> null
+      - tags                          = {} -> null
+      - tags_all                      = {} -> null
+        # (6 unchanged attributes hidden)
+
+      - event_selector {
+          - exclude_management_event_sources = [] -> null
+          - include_management_events        = true -> null
+          - read_write_type                  = "WriteOnly" -> null
+        }
+    }
+
+  # module.controller.aws_cloudwatch_event_rule.on_delete will be destroyed
+  - resource "aws_cloudwatch_event_rule" "on_delete" {
+      - arn                 = "arn:aws:events:us-east-1:065247282231:rule/coll-e2-on-delete" -> null
+      - event_bus_name      = "default" -> null
+      - event_pattern       = jsonencode(
+            {
+              - detail      = {
+                  - eventName         = [
+                      - "DeleteBucket",
+                    ]
+                  - eventSource       = [
+                      - "s3.amazonaws.com",
+                    ]
+                  - requestParameters = {
+                      - bucketName = [
+                          - {
+                              - prefix = "coll-e2-"
+                            },
+                        ]
+                    }
+                }
+              - detail-type = [
+                  - "AWS API Call via CloudTrail",
+                ]
+              - source      = [
+                  - "aws.s3",
+                ]
+            }
+        ) -> null
+      - force_destroy       = false -> null
+      - id                  = "coll-e2-on-delete" -> null
+      - is_enabled          = false -> null
+      - name                = "coll-e2-on-delete" -> null
+      - state               = "DISABLED" -> null
+      - tags                = {} -> null
+      - tags_all            = {} -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.controller.aws_cloudwatch_event_rule.on_eb_delete[0] will be destroyed
+  - resource "aws_cloudwatch_event_rule" "on_eb_delete" {
+      - arn                 = "arn:aws:events:us-east-1:065247282231:rule/coll-e2-on-eb-delete" -> null
+      - event_bus_name      = "default" -> null
+      - event_pattern       = jsonencode(
+            {
+              - account     = [
+                  - "065247282231",
+                ]
+              - detail      = {
+                  - errorCode   = [
+                      - {
+                          - exists = false
+                        },
+                    ]
+                  - eventName   = [
+                      - "TerminateEnvironment",
+                    ]
+                  - eventSource = [
+                      - "elasticbeanstalk.amazonaws.com",
+                    ]
+                }
+              - detail-type = [
+                  - "AWS API Call via CloudTrail",
+                ]
+              - region      = [
+                  - "us-east-1",
+                ]
+              - source      = [
+                  - "aws.elasticbeanstalk",
+                ]
+            }
+        ) -> null
+      - force_destroy       = false -> null
+      - id                  = "coll-e2-on-eb-delete" -> null
+      - is_enabled          = false -> null
+      - name                = "coll-e2-on-eb-delete" -> null
+      - state               = "DISABLED" -> null
+      - tags                = {} -> null
+      - tags_all            = {} -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.controller.aws_cloudwatch_event_target.eb_to_router[0] will be destroyed
+  - resource "aws_cloudwatch_event_target" "eb_to_router" {
+      - arn            = "arn:aws:lambda:us-east-1:065247282231:function:coll-e2-reclaim" -> null
+      - event_bus_name = "default" -> null
+      - force_destroy  = false -> null
+      - id             = "coll-e2-on-eb-delete-terraform-20261027160202830800000002" -> null
+      - rule           = "coll-e2-on-eb-delete" -> null
+      - target_id      = "terraform-20261027160202830800000002" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # module.controller.aws_cloudwatch_event_target.to_sfn will be destroyed
+  - resource "aws_cloudwatch_event_target" "to_sfn" {
+      - arn            = "arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim" -> null
+      - event_bus_name = "default" -> null
+      - force_destroy  = false -> null
+      - id             = "coll-e2-on-delete-terraform-20261027160205268300000003" -> null
+      - role_arn       = "arn:aws:iam::065247282231:role/coll-e2-events" -> null
+      - rule           = "coll-e2-on-delete" -> null
+      - target_id      = "terraform-20261027160205268300000003" -> null
+        # (2 unchanged attributes hidden)
+
+      - input_transformer {
+          - input_paths    = {
+              - "bucket" = "$.detail.requestParameters.bucketName"
+              - "region" = "$.detail.awsRegion"
+              - "time"   = "$.time"
+            } -> null
+          - input_template = jsonencode(
+                {
+                  - name           = "<bucket>"
+                  - region         = "<region>"
+                  - resource_class = "s3"
+                  - started_at     = "<time>"
+                }
+            ) -> null
+        }
+    }
+
+  # module.controller.aws_cloudwatch_log_group.eb_reclaim[0] will be destroyed
+  - resource "aws_cloudwatch_log_group" "eb_reclaim" {
+      - arn               = "arn:aws:logs:us-east-1:065247282231:log-group:/aws/lambda/coll-e2-reclaim" -> null
+      - id                = "/aws/lambda/coll-e2-reclaim" -> null
+      - log_group_class   = "STANDARD" -> null
+      - name              = "/aws/lambda/coll-e2-reclaim" -> null
+      - retention_in_days = 7 -> null
+      - skip_destroy      = false -> null
+      - tags              = {} -> null
+      - tags_all          = {} -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.controller.aws_dynamodb_table.d_history will be destroyed
+  - resource "aws_dynamodb_table" "d_history" {
+      - arn                         = "arn:aws:dynamodb:us-east-1:065247282231:table/coll-e2-d-history" -> null
+      - billing_mode                = "PAY_PER_REQUEST" -> null
+      - deletion_protection_enabled = false -> null
+      - hash_key                    = "class_region" -> null
+      - id                          = "coll-e2-d-history" -> null
+      - name                        = "coll-e2-d-history" -> null
+      - range_key                   = "ts" -> null
+      - read_capacity               = 0 -> null
+      - stream_enabled              = false -> null
+      - table_class                 = "STANDARD" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {} -> null
+      - write_capacity              = 0 -> null
+        # (3 unchanged attributes hidden)
+
+      - attribute {
+          - name = "class_region" -> null
+          - type = "S" -> null
+        }
+      - attribute {
+          - name = "ts" -> null
+          - type = "S" -> null
+        }
+
+      - point_in_time_recovery {
+          - enabled                 = false -> null
+          - recovery_period_in_days = 0 -> null
+        }
+
+      - ttl {
+          - enabled        = false -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.controller.aws_iam_role.events will be destroyed
+  - resource "aws_iam_role" "events" {
+      - arn                   = "arn:aws:iam::065247282231:role/coll-e2-events" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "events.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-10-27T16:01:41Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "coll-e2-events" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "coll-e2-events" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {} -> null
+      - unique_id             = "AROAQ6MIKQQ3YSOLTHXOM" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "dart-events-policy" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "states:StartExecution",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # module.controller.aws_iam_role.lambda will be destroyed
+  - resource "aws_iam_role" "lambda" {
+      - arn                   = "arn:aws:iam::065247282231:role/coll-e2-reclaim-lambda" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "lambda.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-10-27T16:01:41Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "coll-e2-reclaim-lambda" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::065247282231:policy/coll-e2-eb-runtime",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "coll-e2-reclaim-lambda" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {} -> null
+      - unique_id             = "AROAQ6MIKQQ3R5FSOQMLZ" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "dart-reclaim-policy" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "logs:CreateLogGroup",
+                              - "logs:CreateLogStream",
+                              - "logs:PutLogEvents",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "dynamodb:PutItem",
+                              - "dynamodb:Query",
+                              - "dynamodb:GetItem",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:dynamodb:us-east-1:065247282231:table/coll-e2-d-history"
+                        },
+                      - {
+                          - Action   = [
+                              - "states:StartExecution",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # module.controller.aws_iam_role.sfn will be destroyed
+  - resource "aws_iam_role" "sfn" {
+      - arn                   = "arn:aws:iam::065247282231:role/coll-e2-sfn" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "states.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-10-27T16:01:41Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "coll-e2-sfn" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "coll-e2-sfn" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {} -> null
+      - unique_id             = "AROAQ6MIKQQ3VELHZPTWT" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "dart-sfn-policy" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "lambda:InvokeFunction",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:lambda:us-east-1:065247282231:function:coll-e2-reclaim"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # module.controller.aws_iam_role_policy.events will be destroyed
+  - resource "aws_iam_role_policy" "events" {
+      - id          = "coll-e2-events:dart-events-policy" -> null
+      - name        = "dart-events-policy" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "states:StartExecution",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "coll-e2-events" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.controller.aws_iam_role_policy.lambda will be destroyed
+  - resource "aws_iam_role_policy" "lambda" {
+      - id          = "coll-e2-reclaim-lambda:dart-reclaim-policy" -> null
+      - name        = "dart-reclaim-policy" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "logs:CreateLogGroup",
+                          - "logs:CreateLogStream",
+                          - "logs:PutLogEvents",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "dynamodb:PutItem",
+                          - "dynamodb:Query",
+                          - "dynamodb:GetItem",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:dynamodb:us-east-1:065247282231:table/coll-e2-d-history"
+                    },
+                  - {
+                      - Action   = [
+                          - "states:StartExecution",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "coll-e2-reclaim-lambda" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.controller.aws_iam_role_policy.sfn will be destroyed
+  - resource "aws_iam_role_policy" "sfn" {
+      - id          = "coll-e2-sfn:dart-sfn-policy" -> null
+      - name        = "dart-sfn-policy" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "lambda:InvokeFunction",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:lambda:us-east-1:065247282231:function:coll-e2-reclaim"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "coll-e2-sfn" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.controller.aws_iam_role_policy_attachment.eb_runtime[0] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "eb_runtime" {
+      - id         = "coll-e2-reclaim-lambda-20261027160143543800000001" -> null
+      - policy_arn = "arn:aws:iam::065247282231:policy/coll-e2-eb-runtime" -> null
+      - role       = "coll-e2-reclaim-lambda" -> null
+    }
+
+  # module.controller.aws_lambda_function.reclaim will be destroyed
+  - resource "aws_lambda_function" "reclaim" {
+      - architectures                  = [
+          - "x86_64",
+        ] -> null
+      - arn                            = "arn:aws:lambda:us-east-1:065247282231:function:coll-e2-reclaim" -> null
+      - code_sha256                    = "M/64vqrJyD2i+f86A5GqGlOW5ETWumn1+BnMpbhPZYE=" -> null
+      - filename                       = "../../../Subdomain-Takeover-in-AWS/framework/build/reclaim_lambda.zip" -> null
+      - function_name                  = "coll-e2-reclaim" -> null
+      - handler                        = "reclaim_lambda.handler" -> null
+      - id                             = "coll-e2-reclaim" -> null
+      - invoke_arn                     = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:065247282231:function:coll-e2-reclaim/invocations" -> null
+      - last_modified                  = "2026-10-27T16:01:54.175+0000" -> null
+      - layers                         = [] -> null
+      - memory_size                    = 128 -> null
+      - package_type                   = "Zip" -> null
+      - publish                        = false -> null
+      - qualified_arn                  = "arn:aws:lambda:us-east-1:065247282231:function:coll-e2-reclaim:$LATEST" -> null
+      - qualified_invoke_arn           = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:065247282231:function:coll-e2-reclaim:$LATEST/invocations" -> null
+      - reserved_concurrent_executions = -1 -> null
+      - role                           = "arn:aws:iam::065247282231:role/coll-e2-reclaim-lambda" -> null
+      - runtime                        = "python3.12" -> null
+      - skip_destroy                   = false -> null
+      - source_code_hash               = "M/64vqrJyD2i+f86A5GqGlOW5ETWumn1+BnMpbhPZYE=" -> null
+      - source_code_size               = 6927 -> null
+      - tags                           = {} -> null
+      - tags_all                       = {} -> null
+      - timeout                        = 90 -> null
+      - version                        = "$LATEST" -> null
+        # (6 unchanged attributes hidden)
+
+      - environment {
+          - variables = {
+              - "DART_ACCOUNT_ID"            = "065247282231"
+              - "DART_A_MIN_SECONDS"         = "60"
+              - "DART_EB_APPLICATION"        = "coll-e2-eb-20261027"
+              - "DART_EB_CNAME_PREFIX"       = "coll-e2-"
+              - "DART_EB_ENVIRONMENT_PREFIX" = "coll-e2-eb-"
+              - "DART_EB_HORIZON_SECONDS"    = "1200"
+              - "DART_EB_REGION"             = "us-east-1"
+              - "DART_EB_SECURITY_GROUP_ID"  = "sg-09a36190872836fbe"
+              - "DART_EB_TEMPLATE"           = "e2-no-ingress"
+              - "DART_EPSILON"               = "0.05"
+              - "DART_HISTORY_TABLE"         = "coll-e2-d-history"
+              - "DART_HOSTED_ZONE_ID"        = null
+              - "DART_STATE_MACHINE_ARN"     = "arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim"
+            } -> null
+        }
+
+      - ephemeral_storage {
+          - size = 512 -> null
+        }
+
+      - logging_config {
+          - log_format            = "Text" -> null
+          - log_group             = "/aws/lambda/coll-e2-reclaim" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - tracing_config {
+          - mode = "PassThrough" -> null
+        }
+    }
+
+  # module.controller.aws_lambda_permission.eb_events[0] will be destroyed
+  - resource "aws_lambda_permission" "eb_events" {
+      - action                 = "lambda:InvokeFunction" -> null
+      - function_name          = "coll-e2-reclaim" -> null
+      - id                     = "AllowRegisteredEBDeletionEvents" -> null
+      - principal              = "events.amazonaws.com" -> null
+      - source_account         = "065247282231" -> null
+      - source_arn             = "arn:aws:events:us-east-1:065247282231:rule/coll-e2-on-eb-delete" -> null
+      - statement_id           = "AllowRegisteredEBDeletionEvents" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.controller.aws_s3_bucket.trail_logs will be destroyed
+  - resource "aws_s3_bucket" "trail_logs" {
+      - arn                         = "arn:aws:s3:::coll-trail-logs-065247282231-coll-e2" -> null
+      - bucket                      = "coll-trail-logs-065247282231-coll-e2" -> null
+      - bucket_domain_name          = "coll-trail-logs-065247282231-coll-e2.s3.amazonaws.com" -> null
+      - bucket_regional_domain_name = "coll-trail-logs-065247282231-coll-e2.s3.us-east-1.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z3AQBSTGFYJSTF" -> null
+      - id                          = "coll-trail-logs-065247282231-coll-e2" -> null
+      - object_lock_enabled         = false -> null
+      - policy                      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:GetBucketAcl"
+                      - Condition = {
+                          - StringEquals = {
+                              - "aws:SourceArn" = "arn:aws:cloudtrail:us-east-1:065247282231:trail/coll-e2-trail"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "cloudtrail.amazonaws.com"
+                        }
+                      - Resource  = "arn:aws:s3:::coll-trail-logs-065247282231-coll-e2"
+                      - Sid       = "AWSCloudTrailAclCheck"
+                    },
+                  - {
+                      - Action    = "s3:PutObject"
+                      - Condition = {
+                          - StringEquals = {
+                              - "aws:SourceArn" = "arn:aws:cloudtrail:us-east-1:065247282231:trail/coll-e2-trail"
+                              - "s3:x-amz-acl"  = "bucket-owner-full-control"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "cloudtrail.amazonaws.com"
+                        }
+                      - Resource  = "arn:aws:s3:::coll-trail-logs-065247282231-coll-e2/AWSLogs/065247282231/*"
+                      - Sid       = "AWSCloudTrailWrite"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - region                      = "us-east-1" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {} -> null
+        # (2 unchanged attributes hidden)
+
+      - grant {
+          - id          = "51ab22ba35724169402a3d68d4e8da4f755b3810424b6c21bbdb476dd5b2697e" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # module.controller.aws_s3_bucket_policy.trail_logs will be destroyed
+  - resource "aws_s3_bucket_policy" "trail_logs" {
+      - bucket = "coll-trail-logs-065247282231-coll-e2" -> null
+      - id     = "coll-trail-logs-065247282231-coll-e2" -> null
+      - policy = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:GetBucketAcl"
+                      - Condition = {
+                          - StringEquals = {
+                              - "aws:SourceArn" = "arn:aws:cloudtrail:us-east-1:065247282231:trail/coll-e2-trail"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "cloudtrail.amazonaws.com"
+                        }
+                      - Resource  = "arn:aws:s3:::coll-trail-logs-065247282231-coll-e2"
+                      - Sid       = "AWSCloudTrailAclCheck"
+                    },
+                  - {
+                      - Action    = "s3:PutObject"
+                      - Condition = {
+                          - StringEquals = {
+                              - "aws:SourceArn" = "arn:aws:cloudtrail:us-east-1:065247282231:trail/coll-e2-trail"
+                              - "s3:x-amz-acl"  = "bucket-owner-full-control"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "cloudtrail.amazonaws.com"
+                        }
+                      - Resource  = "arn:aws:s3:::coll-trail-logs-065247282231-coll-e2/AWSLogs/065247282231/*"
+                      - Sid       = "AWSCloudTrailWrite"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+    }
+
+  # module.controller.aws_sfn_state_machine.dart will be destroyed
+  - resource "aws_sfn_state_machine" "dart" {
+      - arn                       = "arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim" -> null
+      - creation_date             = "2026-10-27T16:02:04Z" -> null
+      - definition                = jsonencode(
+            {
+              - Comment        = "DART reclaim loop: plan -> wait start -> (reclaim -> check -> wait delta)*. The waiting lives here (Step Functions), not in Lambda, so the 15-minute limit never applies."
+              - StartAt        = "Plan"
+              - States         = {
+                  - Done        = {
+                      - Type = "Succeed"
+                    }
+                  - GaveUp      = {
+                      - Cause = "max attempts reached before securing the name"
+                      - Error = "DartExhausted"
+                      - Type  = "Fail"
+                    }
+                  - Init        = {
+                      - Next       = "WaitStart"
+                      - Result     = {
+                          - acquired_at              = ""
+                          - acquired_offset_seconds  = 0
+                          - attempt                  = 0
+                          - last_fail_offset_seconds = 0
+                          - outcome                  = "NOT_YET"
+                          - secured                  = false
+                        }
+                      - ResultPath = "$.recl"
+                      - Type       = "Pass"
+                    }
+                  - Plan        = {
+                      - Next           = "Init"
+                      - Parameters     = {
+                          - FunctionName = "arn:aws:lambda:us-east-1:065247282231:function:coll-e2-reclaim"
+                          - Payload      = {
+                              - action             = "plan"
+                              - "region.$"         = "$.region"
+                              - "resource_class.$" = "$.resource_class"
+                            }
+                        }
+                      - Resource       = "arn:aws:states:::lambda:invoke"
+                      - ResultPath     = "$.plan"
+                      - ResultSelector = {
+                          - "delta_seconds.$"        = "$.Payload.delta_seconds"
+                          - "max_attempts.$"         = "$.Payload.max_attempts"
+                          - "start_offset_seconds.$" = "$.Payload.start_offset_seconds"
+                        }
+                      - Retry          = [
+                          - {
+                              - BackoffRate     = 2
+                              - ErrorEquals     = [
+                                  - "Lambda.ServiceException",
+                                  - "Lambda.AWSLambdaException",
+                                  - "Lambda.SdkClientException",
+                                  - "Lambda.TooManyRequestsException",
+                                ]
+                              - IntervalSeconds = 2
+                              - MaxAttempts     = 3
+                            },
+                        ]
+                      - Type           = "Task"
+                    }
+                  - Quarantined = {
+                      - Comment = "The identifier is held by another account. The Lambda recorded the quarantine; the DNS record is left untouched for operator review."
+                      - Type    = "Succeed"
+                    }
+                  - Reclaim     = {
+                      - Next           = "Secured?"
+                      - Parameters     = {
+                          - FunctionName = "arn:aws:lambda:us-east-1:065247282231:function:coll-e2-reclaim"
+                          - Payload      = {
+                              - "acquired_at.$"              = "$.recl.acquired_at"
+                              - "acquired_offset_seconds.$"  = "$.recl.acquired_offset_seconds"
+                              - action                       = "reclaim"
+                              - "attempt.$"                  = "$.recl.attempt"
+                              - "last_fail_offset_seconds.$" = "$.recl.last_fail_offset_seconds"
+                              - "name.$"                     = "$.name"
+                              - "region.$"                   = "$.region"
+                              - "resource_class.$"           = "$.resource_class"
+                              - "started_at.$"               = "$.started_at"
+                            }
+                        }
+                      - Resource       = "arn:aws:states:::lambda:invoke"
+                      - ResultPath     = "$.recl"
+                      - ResultSelector = {
+                          - "acquired_at.$"              = "$.Payload.acquired_at"
+                          - "acquired_offset_seconds.$"  = "$.Payload.acquired_offset_seconds"
+                          - "attempt.$"                  = "$.Payload.attempt"
+                          - "last_fail_offset_seconds.$" = "$.Payload.last_fail_offset_seconds"
+                          - "outcome.$"                  = "$.Payload.outcome"
+                          - "secured.$"                  = "$.Payload.secured"
+                        }
+                      - Retry          = [
+                          - {
+                              - BackoffRate     = 2
+                              - ErrorEquals     = [
+                                  - "Lambda.ServiceException",
+                                  - "Lambda.AWSLambdaException",
+                                  - "Lambda.SdkClientException",
+                                  - "Lambda.TooManyRequestsException",
+                                  - "EBTransientError",
+                                ]
+                              - IntervalSeconds = 2
+                              - MaxAttempts     = 3
+                            },
+                        ]
+                      - Type           = "Task"
+                    }
+                  - "Secured?"  = {
+                      - Choices = [
+                          - {
+                              - Next         = "Done"
+                              - StringEquals = "SUCCESS"
+                              - Variable     = "$.recl.outcome"
+                            },
+                          - {
+                              - Next         = "Quarantined"
+                              - StringEquals = "OWNED_EXTERNALLY"
+                              - Variable     = "$.recl.outcome"
+                            },
+                          - {
+                              - Next                         = "GaveUp"
+                              - NumericGreaterThanEqualsPath = "$.plan.max_attempts"
+                              - Variable                     = "$.recl.attempt"
+                            },
+                        ]
+                      - Default = "WaitDelta"
+                      - Type    = "Choice"
+                    }
+                  - WaitDelta   = {
+                      - Next        = "Reclaim"
+                      - SecondsPath = "$.plan.delta_seconds"
+                      - Type        = "Wait"
+                    }
+                  - WaitStart   = {
+                      - Next        = "Reclaim"
+                      - SecondsPath = "$.plan.start_offset_seconds"
+                      - Type        = "Wait"
+                    }
+                }
+              - TimeoutSeconds = 1800
+            }
+        ) -> null
+      - id                        = "arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim" -> null
+      - name                      = "coll-e2-reclaim" -> null
+      - publish                   = false -> null
+      - role_arn                  = "arn:aws:iam::065247282231:role/coll-e2-sfn" -> null
+      - status                    = "ACTIVE" -> null
+      - tags                      = {} -> null
+      - tags_all                  = {} -> null
+      - type                      = "STANDARD" -> null
+        # (4 unchanged attributes hidden)
+
+      - encryption_configuration {
+          - kms_data_key_reuse_period_seconds = 0 -> null
+          - type                              = "AWS_OWNED_KEY" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - logging_configuration {
+          - include_execution_data = false -> null
+          - level                  = "OFF" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - tracing_configuration {
+          - enabled = false -> null
+        }
+    }
+
+Plan: 0 to add, 0 to change, 24 to destroy.
+
+Changes to Outputs:
+  - campaign = {
+      - account           = "065247282231"
+      - application       = "coll-e2-eb-20261027"
+      - function_name     = "coll-e2-reclaim"
+      - history_table     = "coll-e2-d-history"
+      - region            = "us-east-1"
+      - rule_name         = "coll-e2-on-eb-delete"
+      - security_group    = "sg-09a36190872836fbe"
+      - state_machine_arn = "arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim"
+      - template          = "e2-no-ingress"
+      - trail_name        = "coll-e2-trail"
+    } -> null
+module.controller.aws_iam_role_policy_attachment.eb_runtime[0]: Destroying... [id=coll-e2-reclaim-lambda-20261027160143543800000001]
+module.controller.aws_iam_role_policy.lambda: Destroying... [id=coll-e2-reclaim-lambda:dart-reclaim-policy]
+module.controller.aws_iam_role_policy.sfn: Destroying... [id=coll-e2-sfn:dart-sfn-policy]
+aws_iam_role_policy.campaign_operator: Destroying... [id=coll-attacker:E2CampaignControl]
+module.controller.aws_iam_role_policy.events: Destroying... [id=coll-e2-events:dart-events-policy]
+module.controller.aws_cloudtrail.dart: Destroying... [id=arn:aws:cloudtrail:us-east-1:065247282231:trail/coll-e2-trail]
+module.controller.aws_cloudwatch_event_target.eb_to_router[0]: Destroying... [id=coll-e2-on-eb-delete-terraform-20261027160202830800000002]
+module.controller.aws_cloudwatch_event_target.to_sfn: Destroying... [id=coll-e2-on-delete-terraform-20261027160205268300000003]
+module.controller.aws_iam_role_policy.lambda: Destruction complete after 2s
+module.controller.aws_cloudwatch_event_target.eb_to_router[0]: Destruction complete after 2s
+module.controller.aws_lambda_permission.eb_events[0]: Destroying... [id=AllowRegisteredEBDeletionEvents]
+module.controller.aws_iam_role_policy.sfn: Destruction complete after 2s
+module.controller.aws_cloudwatch_event_target.to_sfn: Destruction complete after 2s
+aws_iam_role_policy.campaign_operator: Destruction complete after 2s
+module.controller.aws_cloudwatch_event_rule.on_delete: Destroying... [id=coll-e2-on-delete]
+module.controller.aws_cloudtrail.dart: Destruction complete after 2s
+module.controller.aws_s3_bucket_policy.trail_logs: Destroying... [id=coll-trail-logs-065247282231-coll-e2]
+module.controller.aws_iam_role_policy.events: Destruction complete after 2s
+module.controller.aws_iam_role.events: Destroying... [id=coll-e2-events]
+module.controller.aws_sfn_state_machine.dart: Destroying... [id=arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim]
+module.controller.aws_iam_role_policy_attachment.eb_runtime[0]: Destruction complete after 2s
+module.controller.aws_cloudwatch_event_rule.on_delete: Destruction complete after 0s
+module.controller.aws_iam_role.events: Destruction complete after 1s
+module.controller.aws_lambda_permission.eb_events[0]: Destruction complete after 1s
+module.controller.aws_cloudwatch_event_rule.on_eb_delete[0]: Destroying... [id=coll-e2-on-eb-delete]
+module.controller.aws_s3_bucket_policy.trail_logs: Destruction complete after 1s
+module.controller.aws_s3_bucket.trail_logs: Destroying... [id=coll-trail-logs-065247282231-coll-e2]
+module.controller.aws_cloudwatch_event_rule.on_eb_delete[0]: Destruction complete after 1s
+module.controller.aws_s3_bucket.trail_logs: Destruction complete after 4s
+module.controller.aws_sfn_state_machine.dart: Still destroying... [id=arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim, 10s elapsed]
+module.controller.aws_sfn_state_machine.dart: Still destroying... [id=arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim, 20s elapsed]
+module.controller.aws_sfn_state_machine.dart: Still destroying... [id=arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim, 30s elapsed]
+module.controller.aws_sfn_state_machine.dart: Still destroying... [id=arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim, 40s elapsed]
+module.controller.aws_sfn_state_machine.dart: Destruction complete after 48s
+module.controller.aws_iam_role.sfn: Destroying... [id=coll-e2-sfn]
+module.controller.aws_lambda_function.reclaim: Destroying... [id=coll-e2-reclaim]
+module.controller.aws_lambda_function.reclaim: Destruction complete after 0s
+module.controller.aws_cloudwatch_log_group.eb_reclaim[0]: Destroying... [id=/aws/lambda/coll-e2-reclaim]
+aws_iam_policy.eb_runtime[0]: Destroying... [id=arn:aws:iam::065247282231:policy/coll-e2-eb-runtime]
+module.controller.aws_iam_role.lambda: Destroying... [id=coll-e2-reclaim-lambda]
+module.controller.aws_dynamodb_table.d_history: Destroying... [id=coll-e2-d-history]
+aws_elastic_beanstalk_configuration_template.placeholder: Destroying... [id=e2-no-ingress]
+module.controller.aws_iam_role.sfn: Destruction complete after 1s
+aws_iam_policy.eb_runtime[0]: Destruction complete after 1s
+aws_elastic_beanstalk_configuration_template.placeholder: Destruction complete after 2s
+aws_elastic_beanstalk_application.placeholder: Destroying... [id=coll-e2-eb-20261027]
+aws_security_group.placeholder: Destroying... [id=sg-09a36190872836fbe]
+module.controller.aws_iam_role.lambda: Destruction complete after 2s
+module.controller.aws_cloudwatch_log_group.eb_reclaim[0]: Destruction complete after 2s
+aws_security_group.placeholder: Destruction complete after 3s
+aws_elastic_beanstalk_application.placeholder: Destruction complete after 3s
+module.controller.aws_dynamodb_table.d_history: Destruction complete after 7s
+
+Destroy complete! Resources: 24 destroyed.

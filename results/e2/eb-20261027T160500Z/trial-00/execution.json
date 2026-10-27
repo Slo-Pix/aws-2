@@ -1,0 +1,29 @@
+{
+  "executionArn": "arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-2df0ce88235d1b3daa23cc5712b630666c835a56",
+  "stateMachineArn": "arn:aws:states:us-east-1:065247282231:stateMachine:coll-e2-reclaim",
+  "name": "eb-2df0ce88235d1b3daa23cc5712b630666c835a56",
+  "status": "ABORTED",
+  "startDate": "2026-10-27 21:37:12.642000+05:30",
+  "stopDate": "2026-10-27 21:49:55.039000+05:30",
+  "input": "{\"cloudtrail_event_id\": \"a89557f9-20f0-48ee-bf7f-5098578d80d3\", \"name\": \"coll-e2-06981e25292d4c08\", \"original_id\": \"e-mnd5kptwbc\", \"region\": \"us-east-1\", \"resource_class\": \"ebs\", \"started_at\": \"2026-10-27T16:07:05Z\"}",
+  "inputDetails": {
+    "included": true
+  },
+  "traceHeader": "Root=1-6ae0cc2f-09c73e9827bc9e1e45b92162;Parent=24976274e6bf5b47;Sampled=0",
+  "error": "CanaryProvisioningPermissionFailure",
+  "cause": "EB provider events report s3:GetObjectAcl denied; preserve failed canary and clean up",
+  "redriveCount": 0,
+  "redriveStatus": "REDRIVABLE",
+  "ResponseMetadata": {
+    "RequestId": "04d3fbbc-2125-47f4-b0bd-4edb8f03b610",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "x-amzn-requestid": "04d3fbbc-2125-47f4-b0bd-4edb8f03b610",
+      "date": "Tue, 27 Oct 2026 16:20:08 GMT",
+      "content-type": "application/x-amz-json-1.0",
+      "content-length": "982",
+      "connection": "keep-alive"
+    },
+    "RetryAttempts": 0
+  }
+}

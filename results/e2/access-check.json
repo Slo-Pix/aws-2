@@ -1,0 +1,34 @@
+{
+  "checked_utc": "2026-10-27T16:03:06.488105+00:00",
+  "account": "065247282231",
+  "identity_arn": "arn:aws:sts::065247282231:assumed-role/coll-attacker/coll-attacker-cli",
+  "status": "read_access_verified",
+  "probes": [
+    {
+      "service": "lambda",
+      "operation": "get_function_configuration",
+      "outcome": "success",
+      "request_id": "64d47ce7-e56f-41ea-b72d-32332c3ba47e"
+    },
+    {
+      "service": "stepfunctions",
+      "operation": "list_executions",
+      "outcome": "success",
+      "request_id": "3cfbdf35-7f6a-4a03-86c1-a2b9c3e0696c"
+    },
+    {
+      "service": "events",
+      "operation": "describe_rule",
+      "outcome": "success",
+      "request_id": "51c0bd8b-5ec1-422a-b8c8-3edebaf31103"
+    },
+    {
+      "service": "cloudtrail",
+      "operation": "get_trail_status",
+      "outcome": "success",
+      "request_id": "a4accb20-04b4-47d4-ba14-25e4e7731cc4"
+    }
+  ],
+  "mutation_performed": false,
+  "scope": "Read access only; no claim that deployment, downstream IAM or write operations are validated"
+}

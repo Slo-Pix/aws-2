@@ -2,63 +2,22 @@
 
 ## Status
 
-**S3 COMPLETE; FULL E1 PARTIAL.**
+**COMPLETE IN THE APPROVED REDUCED SCOPE: 45 S3 + 10 EB valid trials.**
+Both services are analyzed, and an independent AWS residual-resource audit
+found no scoped E1 trial resources. This is 55 trials in four service/region
+cells, not the original 90-trial six-cell design.
 
-Current attempt superseding all launch notes below:
-`eb-20261027T064926Z` started at 06:49:29 UTC (12:19:29 IST).
-The prior managed-policy canary launched successfully, but exposed a runner
-bug: AWS says "DNS name ... is not available", while the classifier expected
-"cname". The exact trial-specific error is now retryable, with regression tests;
-other errors still stop collection. Prior cleanup was independently verified.
-See [current status](eb-20261027T064926Z/status.json) and
-[current log](eb-background-classifier-fix-20261027.log).
-Process, AWS Launching state, and five-minute monitor were verified.
-This is not yet a completed EB measurement.
-
-Current attempt (supersedes historical statuses below): the user attached
-AdministratorAccess-AWSElasticBeanstalk, verified through IAM. Campaign
-`eb-20261027T064254Z` started at 06:42:58 UTC (12:12:58 IST), with the approved
-no-ingress configuration. Process heartbeat, Launching canary, and five-minute
-monitor were verified. See [current status](eb-20261027T064254Z/status.json)
-and [current log](eb-background-managed-policy-20261027.log).
-Collection limit is approximately 18:12:58 IST; cleanup may extend afterward.
-The broad temporary managed policy must be removed after final cleanup.
-No successful EB measurement is claimed from the launch alone.
-
-Latest verified outcome: attempt `eb-20261027T063428Z` has stopped with a
-setup-invalid canary and zero confirmatory EB trials. The provider explicitly
-denied cloudformation:GetTemplate on the generated experiment stack. The runner
-records cleanup completed; provider events record EIP deletion. The following
-launch status is historical, not evidence of an active campaign.
-
-Current attempt: after verifying SuspendProcesses/ResumeProcesses permissions
-and reviewing the prior instance bootstrap log, a new campaign started at
-06:34:31 UTC (12:04:31 IST). Process and AWS Launching state were verified.
-See [current live status](eb-20261027T063428Z/status.json),
-[current background log](eb-background-retry2-20261027.log), and
-[five-minute monitor observations](eb-five-minute-monitor.jsonl).
-Six-hour collection limit: approximately 18:04:31 IST. This start is not a
-valid EB result; all outcomes below describe historical attempts.
-
-Latest outcome: the retry below has now stopped. AWS denied
-`autoscaling:SuspendProcesses` during canary setup; zero confirmatory EB trials
-ran. Cleanup completed, and independent AWS checks confirmed the environment
-Terminated and no active trial compute. See [EB findings](eb-findings.md).
-The following start/monitoring details are historical, not a running-status claim.
-
-Latest execution: the consolidated CloudFormation/Auto Scaling permission update
-was verified. The previous failed environment terminated, its application and
-security group were removed, and its runner exited. A new detached campaign
-started at 06:22:53 UTC (11:52:53 IST) on 27 October 2026. Its process was verified
-running and AWS reported the new canary Launching. This is progress, not
-successful measurement evidence.
-See [live campaign status](eb-20261027T062249Z/status.json) and
-[persistent background log](eb-background-retry-20261027.log).
-Status includes heartbeat timestamp and last operation; readiness/termination
-polls run every 15 seconds. The six-hour collection deadline is approximately
-17:52:53 IST; cleanup can extend beyond collection. This is automated polling,
-not a guarantee against process/host failure or an external monitoring service.
-Historical blocked attempts remain part of sample accounting.
+EB campaign [eb-20261027T064926Z](eb-20261027T064926Z/status.json)
+completed at 08:40:54 UTC (14:10:54 IST). All 10 confirmatory reclaims reached
+verified Ready; none was accepted on the first attempt. Request-to-acceptance
+median/p95/max were 132.726/198.055/198.657 s, with interval-censored
+eligibility. One successful canary and five earlier invalid/runner-error
+canaries are excluded. See [EB findings](eb-findings.md),
+[generated analysis](eb-20261027T064926Z/table.md), and
+[independent cleanup inventory](eb-20261027T064926Z/cleanup-audit.json).
+Shared EB regional storage and deployment logs remain intentionally retained;
+actual billing was not queried. No three-region EB, deployed Lambda, public
+content, cross-account advantage, or policy-superiority claim is established.
 
 On 27 October 2026, 45 confirmatory S3 owner-reclaim trials completed:
 15 per region across us-east-1, ap-south-1, and eu-west-1. All succeeded on the
@@ -67,32 +26,21 @@ are excluded; one earlier setup failed with AWS HTTP 500 and is disclosed.
 See [findings and reviewer mapping](findings.md) and the
 [generated table](s3-20261027-run02/table.md).
 
-EB scope was reduced by the user to 10 confirmatory trials in us-east-1 plus
-one excluded canary, with a six-hour limit. The provisioned canary failed
-because the role lacks CloudFormation CreateStack; no valid EB trials ran.
-Application/security-group cleanup and absence of trial compute were verified;
-an empty EB regional support bucket remains. See [EB findings](eb-findings.md).
-Do not mark E1 complete or claim three-region EB evidence.
+### Preparation and excluded attempts
 
-### Preparation history (superseded where noted above)
+The original victim credentials could not authenticate. Both services used
+the separately authorized working account in the original-owner role.
+The user reduced EB from the original three-region design to ten valid
+us-east-1 trials, with outbound-only public IPv4, no inbound access, a
+six-hour collection guard and the shared E1 USD 10 budget.
 
-On 27 October 2026, the local profile listing did not include `e1-owner`.
-An identity check using that profile failed because the profile was absent.
-The previously configured victim credentials also failed authentication.
-This is not evidence that a different account can or cannot create resources.
-No resources were created or deleted during this preparation.
-
-Subsequent read-only checks authenticated `coll-attacker` to the existing
-research account and successfully listed S3 buckets and EB applications in
-`us-east-1`. The EB application listing was empty. These checks do not establish
-permission to create/delete resources or that the account is unrestricted.
-Attempts to inspect role-policy names through the bootstrap profile returned
-AccessDenied; no permissions were changed or bypassed.
-
-The user initially approved the full 90-trial scope and later reduced EB to
-10 trials in one region. The USD 10 ceiling remains. Outbound-only public IPv4
-and a six-hour EB collection limit were approved. The attempted canary is
-blocked by deployment permissions; no permission escalation was performed.
+Five earlier EB campaigns stopped during excluded canaries: four encountered
+provisioning/permission problems and one exposed an overly narrow retry
+classifier. The user/administrator supplied the permission changes; the agent
+did not broaden its own role. The corrected classifier accepts only the exact
+trial-specific unavailable-name error. Prior raw evidence and the chronological
+permission/debugging history are preserved in [EB findings](eb-findings.md)
+and each archived campaign directory. They do not contribute confirmatory data.
 
 ## Safety and ethics boundaries
 
@@ -159,7 +107,7 @@ with first-attempt success. They explicitly state that the sidecars captured
 attempt-start offsets rather than completed-call latency. This is a documented
 historical claim, not a new verification of those four raw trials here.
 It does not establish D_owner = 0 or a precise upper-bound distribution.
-EB owner eligibility remains unmeasured according to those documents.
+The new EB campaign above supersedes the earlier unmeasured-owner status.
 
 The [original artifact results](../../Subdomain-Takeover-in-AWS/results/README.md)
 also contain deployed-responder measurements and cross-account datasets.
@@ -172,7 +120,7 @@ availability is not proof of same-owner creation. Do not relabel these as E1.
 - Original proposal: 15 valid trials per service per region across
   `us-east-1`, `ap-south-1`, and `eu-west-1`: 90 trials in six cells.
 - User-approved reduced execution: S3 45 trials in three regions (complete);
-  EB 10 valid trials in us-east-1 (blocked). Target: **55 valid trials** in
+  EB 10 valid trials in us-east-1 (complete). Total: **55 valid trials** in
   four cells, with regional generalization restricted accordingly.
 - Unique experiment-owned names, with no third-party names or existing workloads.
 - S3 account regional namespaces belong to E8, not the E1 global-name baseline.

@@ -2,7 +2,9 @@
 
 Date: 27 October 2026.
 
-**Status: S3 complete; full E1 incomplete because EB has not run.**
+**Status: E1 complete in the approved reduced scope: 45 S3 + 10 EB trials.**
+EB analysis and independent cleanup audit are complete; see
+[final EB findings](eb-findings.md). This is not completion of E2-E4.
 
 ## What was measured
 
@@ -58,9 +60,12 @@ The [final prefix audit](s3-20261027-run02/cleanup-prefix-audit.json)
 also returned an empty list. No E1 residual buckets were found.
 Existing non-E1 buckets were untouched.
 
-No EB compute, gateways, endpoints, or other billable infrastructure was
-provisioned. Billing was not queried, so no exact dollar spend or zero-cost
-claim is made. The approved ceiling remains USD 10 for future work.
+EB compute was subsequently provisioned and removed for the reduced campaign.
+The final independent audit found no scoped E1 trial resources. Shared regional
+EB storage, including deployment logs, was retained and inventoried in
+[the cleanup audit](eb-20261027T064926Z/cleanup-audit.json).
+Billing was not queried, so no exact dollar spend or zero-cost claim is made.
+The E1 approval was USD 10; it is not an unlimited future-work budget.
 
 ## Reviewer disposition
 
@@ -91,13 +96,15 @@ of A3 or of the revision.
 
 ### B2 and EB-related A3 interpretation
 
-EB owner eligibility remains unmeasured. The approved EB scope was subsequently
-reduced to 10 trials in us-east-1. Setup and a canary were attempted; provisioning
-failed because the role lacks cloudformation:CreateStack. No confirmatory EB
-trials ran. The application and security group were removed, the environment
-terminated, and no trial instances remain; an empty service-managed regional
-bucket was retained. See [EB findings and permission blocker](eb-findings.md).
-EB is not demonstrated as immediately reclaimable or as requiring delayed retry.
+EB owner eligibility was measured in 10 confirmatory trials in us-east-1.
+All ten reclaimed and reached verified Ready; none was accepted on the first
+attempt. The observed request-to-acceptance median was 132.726 s, with maximum
+198.657 s, and all release observations are interval-censored. Verified-reclaim
+95% Wilson CI is 72.2%-100%. See [EB findings](eb-findings.md) for lower/upper
+bounds, readiness latency, exclusions, prior blockers, and cleanup inventory.
+These observations show that immediate attempts encountered unavailable names
+in this configuration; they do not prove that adaptive retry outperforms
+fixed retries, or compare the owner to another account.
 
 E2-E4 remain necessary for the deployed EB responder, controlled content
 verification, and live policy comparison. E1 S3 observations do not close B2.
@@ -110,7 +117,8 @@ the tool, namespace, and prevalence requests.
 
 ## Limitations
 
-One account, one date, 15 trials per region, private empty buckets, no concurrent
+One account, one date, 15 S3 trials per region and 10 EB trials in one region,
+private empty buckets/no-ingress EB environments, no concurrent
 claimants, and a sequential workload limit generalization. API/network latency
 is included. First-attempt success does not prove a guaranteed owner-only
 window, universal availability, exact-zero timing, or defence effectiveness.

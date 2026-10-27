@@ -1,0 +1,15 @@
+{
+  "ApplicationVersions": [],
+  "ResponseMetadata": {
+    "RequestId": "9fd4037a-ba10-4a21-9e47-d50481d93f18",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "date": "Tue, 27 Oct 2026 16:20:12 GMT",
+      "content-type": "text/xml",
+      "content-length": "351",
+      "connection": "keep-alive",
+      "x-amzn-requestid": "9fd4037a-ba10-4a21-9e47-d50481d93f18"
+    },
+    "RetryAttempts": 0
+  }
+}

@@ -1,10 +1,19 @@
 {
   "Comment": "DART reclaim loop: plan -> wait start -> (reclaim -> check -> wait delta)*. The waiting lives here (Step Functions), not in Lambda, so the 15-minute limit never applies.",
   "StartAt": "Plan",
+  "TimeoutSeconds": ${workflow_timeout_seconds},
   "States": {
     "Plan": {
       "Type": "Task",
       "Resource": "arn:aws:states:::lambda:invoke",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 2,
+          "BackoffRate": 2,
+          "MaxAttempts": 3
+        }
+      ],
       "Parameters": {
         "FunctionName": "${reclaim_lambda_arn}",
         "Payload": {
@@ -23,7 +32,7 @@
     },
     "Init": {
       "Type": "Pass",
-      "Result": { "attempt": 0, "secured": false, "outcome": "NOT_YET", "last_fail_offset_seconds": 0 },
+      "Result": { "attempt": 0, "secured": false, "outcome": "NOT_YET", "last_fail_offset_seconds": 0, "acquired_at": "", "acquired_offset_seconds": 0 },
       "ResultPath": "$.recl",
       "Next": "WaitStart"
     },
@@ -35,6 +44,14 @@
     "Reclaim": {
       "Type": "Task",
       "Resource": "arn:aws:states:::lambda:invoke",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException", "EBTransientError"],
+          "IntervalSeconds": 2,
+          "BackoffRate": 2,
+          "MaxAttempts": 3
+        }
+      ],
       "Parameters": {
         "FunctionName": "${reclaim_lambda_arn}",
         "Payload": {
@@ -44,14 +61,18 @@
           "region.$": "$.region",
           "started_at.$": "$.started_at",
           "attempt.$": "$.recl.attempt",
-          "last_fail_offset_seconds.$": "$.recl.last_fail_offset_seconds"
+          "last_fail_offset_seconds.$": "$.recl.last_fail_offset_seconds",
+          "acquired_at.$": "$.recl.acquired_at",
+          "acquired_offset_seconds.$": "$.recl.acquired_offset_seconds"
         }
       },
       "ResultSelector": {
         "secured.$": "$.Payload.secured",
         "outcome.$": "$.Payload.outcome",
         "attempt.$": "$.Payload.attempt",
-        "last_fail_offset_seconds.$": "$.Payload.last_fail_offset_seconds"
+        "last_fail_offset_seconds.$": "$.Payload.last_fail_offset_seconds",
+        "acquired_at.$": "$.Payload.acquired_at",
+        "acquired_offset_seconds.$": "$.Payload.acquired_offset_seconds"
       },
       "ResultPath": "$.recl",
       "Next": "Secured?"

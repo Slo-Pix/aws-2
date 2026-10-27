@@ -55,15 +55,18 @@ eligibility. Four canaries are excluded and an earlier HTTP 500 setup failure
 is disclosed separately. Cleanup was verified.
 See [the measurements and limitations](results/e1/findings.md).
 
-EB owner eligibility remains unmeasured; equal-delay and immediate-owner
-sensitivity scenarios are explicitly labeled as assumptions. EB measurements
-and live policy evaluation are still needed before claiming where adaptive
-retry is empirically necessary.
-
-The current EB E1 plan is limited to 10 trials in us-east-1. Its initial canary
-failed before readiness because the experiment role lacks CloudFormation
-CreateStack, so no valid EB observations are available. This is a deployment
-blocker, not evidence about release timing. See [the recorded EB outcome](results/e1/eb-findings.md).
+We additionally completed the reduced EB E1 scope: 10 same-owner trials in
+us-east-1, all reaching verified Ready after reclaim (95% Wilson CI
+72.2%-100%). None was accepted on the first attempt. Median and maximum
+termination-request-to-create-acceptance spans were 132.726 s and 198.657 s.
+Eligibility is interval-censored; these are not exact provider release times.
+One successful canary and five earlier invalid/runner-error canaries are
+excluded. Cleanup was independently audited; shared regional service storage
+and deployment logs are retained. See [the EB evidence](results/e1/eb-findings.md).
+E1 is complete at 55 valid trials in four cells, not the original six-cell
+design. Existing EB simulation sensitivity scenarios remain assumptions until
+explicitly recalibrated; live policy evaluation is still needed before claiming
+where adaptive retry is empirically necessary.
 
 **A4. No response after an attacker has already taken over.**
 We will add an explicit containment action and evaluate it.
@@ -90,7 +93,22 @@ We will add a comparison table against prior work and tools, covering:
 The table compares trigger model, detection delay, automatic remediation, use of the owner window, and handling of already-hijacked resources. We will also expand the related-work section accordingly.
 
 **B2. Elastic Beanstalk measured but not deployed.**
-We will implement the Elastic Beanstalk reclaim path in the deployed Lambda. The defender re-creates the environment with the released CNAME prefix as a minimal placeholder. We will evaluate it live (n=15), including *D_owner*, deletion-to-reclaim latency and a race against the attacker. We will also grant the attacker account the permissions it previously lacked, so that the paper demonstrates full content takeover through the dangling subdomain, not only name availability.
+We implemented and evaluated the deployed EB restoration path in E2:
+real termination events traversed CloudTrail, EventBridge, Lambda and
+Step Functions, and 15/15 confirmatory replacements reached verified Ready
+with the original CNAME and required isolation (95% Wilson CI 79.6%-100%).
+Deletion-request-to-acquisition median/p95 were 189.223/207.098 s;
+harness-observed verified Ready median/p95 were 314.693/350.691 s.
+One successful canary is excluded; two earlier failed canary campaigns and
+their corrections are disclosed. Controller teardown and independent final
+cleanup were verified; shared EB support storage/logs remain retained.
+See [E2 findings](results/e2/findings.md).
+
+This is same-account deployed restoration, not a two-account race.
+E1 separately reports owner-window bounds. The attacker race remains E4;
+full marker content through the research subdomain remains E3, including
+the attacker permissions previously missing. Those parts of B2 are not
+claimed complete by E2.
 
 **B3. Limited real-world prevalence.**
 We will add a passive, ethical prevalence measurement.

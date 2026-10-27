@@ -1,0 +1,1626 @@
+[
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118612423,
+    "message": "INIT_START Runtime Version: python:3.12.mainlinev2.v43\tRuntime Version ARN: arn:aws:lambda:us-east-1::runtime:36aeb19f3326e129d9f096dea0a3c6a9ca8dce2610e62d2b2060747602d863ae\n",
+    "ingestionTime": 1793118616990,
+    "eventId": "39987881286388110628191807680054771664177862747509555200"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118612954,
+    "message": "START RequestId: 5030b4ef-0aee-4c98-9059-88bfcc7fbbe0 Version: $LATEST\n",
+    "ingestionTime": 1793118616990,
+    "eventId": "39987881298229806328611568568210238066954142707185156097"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118613676,
+    "message": "[INFO]\t2026-10-27T16:30:13.676Z\t5030b4ef-0aee-4c98-9059-88bfcc7fbbe0\t{\"operation\": \"RouteEBDeletion\", \"input\": {\"resource_class\": \"ebs\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"started_at\": \"2026-10-27T16:29:58Z\", \"original_id\": \"e-uxfnrzfxei\", \"cloudtrail_event_id\": \"7bb15c94-e3c1-4cf5-8c61-c3716adc8cd2\"}, \"execution_arn\": \"arn:aws:states:us-east-1:065247282231:execution:coll-e2-reclaim:eb-96a4296339c25d294e9e0de4edad0fbabeb77495\"}\n",
+    "ingestionTime": 1793118616990,
+    "eventId": "39987881314330944361950678476399026659806259714503016450"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118613693,
+    "message": "END RequestId: 5030b4ef-0aee-4c98-9059-88bfcc7fbbe0\n",
+    "ingestionTime": 1793118616990,
+    "eventId": "39987881314710057030325699069805133870441281860104683523"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118613693,
+    "message": "REPORT RequestId: 5030b4ef-0aee-4c98-9059-88bfcc7fbbe0\tDuration: 738.26 ms\tBilled Duration: 1266 ms\tMemory Size: 128 MB\tMax Memory Used: 91 MB\tInit Duration: 527.38 ms\t\n",
+    "ingestionTime": 1793118616990,
+    "eventId": "39987881314710057030325699069805133870441281860104683524"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118613777,
+    "message": "START RequestId: 9146fdb1-354e-4d82-becd-50b9feefce7c Version: $LATEST\n",
+    "ingestionTime": 1793118616990,
+    "eventId": "39987881316583319627002271413694134205343744226607038469"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118613833,
+    "message": "END RequestId: 9146fdb1-354e-4d82-becd-50b9feefce7c\n",
+    "ingestionTime": 1793118616990,
+    "eventId": "39987881317832161358119986309620134428612052470941941766"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118613833,
+    "message": "REPORT RequestId: 9146fdb1-354e-4d82-becd-50b9feefce7c\tDuration: 55.38 ms\tBilled Duration: 56 ms\tMemory Size: 128 MB\tMax Memory Used: 91 MB\t\n",
+    "ingestionTime": 1793118616990,
+    "eventId": "39987881317832161358119986309620134428612052470941941767"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118613948,
+    "message": "START RequestId: 929abb10-5209-40e0-b04b-822889903fcc Version: $LATEST\n",
+    "ingestionTime": 1793118616990,
+    "eventId": "39987881320396747055951007970896742029966614044129689608"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118615254,
+    "message": "[INFO]\t2026-10-27T16:30:15.254Z\t929abb10-5209-40e0-b04b-822889903fcc\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"bc73ac2e-22c2-4b90-90cc-ccd649399b6b\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:30:15 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"bc73ac2e-22c2-4b90-90cc-ccd649399b6b\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:30:14.362597+00:00\", \"utc_end\": \"2026-10-27T16:30:15.254730+00:00\"}\n",
+    "ingestionTime": 1793118616990,
+    "eventId": "39987881349521520285232001793742390094045374170940112905"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118615273,
+    "message": "[INFO]\t2026-10-27T16:30:15.273Z\t929abb10-5209-40e0-b04b-822889903fcc\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 1, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:30:15.273180+00:00\", \"last_fail_offset_seconds\": 15.948514, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118616990,
+    "eventId": "39987881349945234444004083633431568741225693039553740810"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118615313,
+    "message": "END RequestId: 929abb10-5209-40e0-b04b-822889903fcc\n",
+    "ingestionTime": 1793118616990,
+    "eventId": "39987881350837264251945308559092997472131627499792957451"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118615313,
+    "message": "REPORT RequestId: 929abb10-5209-40e0-b04b-822889903fcc\tDuration: 1364.94 ms\tBilled Duration: 1365 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118616990,
+    "eventId": "39987881350837264251945308559092997472131627499792957452"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118618439,
+    "message": "START RequestId: 029c936e-3240-409f-b798-c1bd5f557039 Version: $LATEST\n",
+    "ingestionTime": 1793118627461,
+    "eventId": "39987881420549393742552036512192619673883156662674128896"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118619577,
+    "message": "[INFO]\t2026-10-27T16:30:19.577Z\t029c936e-3240-409f-b798-c1bd5f557039\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"e456abdb-13b8-49d4-8eec-dccce69f9ec8\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:30:19 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"e456abdb-13b8-49d4-8eec-dccce69f9ec8\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:30:18.762455+00:00\", \"utc_end\": \"2026-10-27T16:30:19.577641+00:00\"}\n",
+    "ingestionTime": 1793118627461,
+    "eventId": "39987881445927641778479885647260267068156992056479842305"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118619579,
+    "message": "[INFO]\t2026-10-27T16:30:19.579Z\t029c936e-3240-409f-b798-c1bd5f557039\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 2, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:30:19.579088+00:00\", \"last_fail_offset_seconds\": 20.440019, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118627461,
+    "eventId": "39987881445972243268876946893543338504702288779491803138"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118619614,
+    "message": "END RequestId: 029c936e-3240-409f-b798-c1bd5f557039\n",
+    "ingestionTime": 1793118627461,
+    "eventId": "39987881446752769350825518703497088644244981432201117699"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118619614,
+    "message": "REPORT RequestId: 029c936e-3240-409f-b798-c1bd5f557039\tDuration: 1173.71 ms\tBilled Duration: 1174 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118627461,
+    "eventId": "39987881446752769350825518703497088644244981432201117700"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118622767,
+    "message": "START RequestId: cf17de1b-8010-44f5-ba5a-efcd34e1f04d Version: $LATEST\n",
+    "ingestionTime": 1793118627461,
+    "eventId": "39987881517067018961792573468759208357905265260557369349"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118623923,
+    "message": "[INFO]\t2026-10-27T16:30:23.923Z\tcf17de1b-8010-44f5-ba5a-efcd34e1f04d\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"1fe3a823-7bc8-45aa-9fca-6c2e72e4a17b\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:30:23 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"1fe3a823-7bc8-45aa-9fca-6c2e72e4a17b\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:30:23.063551+00:00\", \"utc_end\": \"2026-10-27T16:30:23.923081+00:00\"}\n",
+    "ingestionTime": 1793118627461,
+    "eventId": "39987881542846680411293973820374498681086771161470730246"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118623933,
+    "message": "[INFO]\t2026-10-27T16:30:23.933Z\tcf17de1b-8010-44f5-ba5a-efcd34e1f04d\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 3, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:30:23.932930+00:00\", \"last_fail_offset_seconds\": 24.768191, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118627461,
+    "eventId": "39987881543069687863279280051789855863813254776530534407"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118623973,
+    "message": "END RequestId: cf17de1b-8010-44f5-ba5a-efcd34e1f04d\n",
+    "ingestionTime": 1793118627461,
+    "eventId": "39987881543961717671220504977451284594719189236769751048"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118623973,
+    "message": "REPORT RequestId: cf17de1b-8010-44f5-ba5a-efcd34e1f04d\tDuration: 1205.32 ms\tBilled Duration: 1206 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118627461,
+    "eventId": "39987881543961717671220504977451284594719189236769751049"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118627073,
+    "message": "START RequestId: 5cd6cced-18f1-4483-ba28-83023e096142 Version: $LATEST\n",
+    "ingestionTime": 1793118627461,
+    "eventId": "39987881613094027786665436716212011239929109905309040650"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118628238,
+    "message": "[INFO]\t2026-10-27T16:30:28.238Z\t5cd6cced-18f1-4483-ba28-83023e096142\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"49ab3a50-0d8a-4bbe-9dcd-bea30c0ff9a2\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:30:28 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"49ab3a50-0d8a-4bbe-9dcd-bea30c0ff9a2\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:30:27.401884+00:00\", \"utc_end\": \"2026-10-27T16:30:28.238268+00:00\"}\n",
+    "ingestionTime": 1793118637257,
+    "eventId": "39987881639074395942953612687943925251014400465863442432"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118628272,
+    "message": "[INFO]\t2026-10-27T16:30:28.239Z\t5cd6cced-18f1-4483-ba28-83023e096142\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 4, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:30:28.239658+00:00\", \"last_fail_offset_seconds\": 29.073787, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118637257,
+    "eventId": "39987881639832621279703653874756139672284444757066776577"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118628274,
+    "message": "END RequestId: 5cd6cced-18f1-4483-ba28-83023e096142\n",
+    "ingestionTime": 1793118637257,
+    "eventId": "39987881639877222770100715121039211108829741480078737410"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118628274,
+    "message": "REPORT RequestId: 5cd6cced-18f1-4483-ba28-83023e096142\tDuration: 1200.27 ms\tBilled Duration: 1201 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118637257,
+    "eventId": "39987881639877222770100715121039211108829741480078737411"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118631423,
+    "message": "START RequestId: f77019d6-15e2-43d3-b6c9-0d6c9f001750 Version: $LATEST\n",
+    "ingestionTime": 1793118637257,
+    "eventId": "39987881710102269400273647393735187949399431862411067396"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118632652,
+    "message": "[INFO]\t2026-10-27T16:30:32.652Z\tf77019d6-15e2-43d3-b6c9-0d6c9f001750\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"d9cd493f-4905-4fd6-8320-70c07fe42ed3\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:30:32 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"d9cd493f-4905-4fd6-8320-70c07fe42ed3\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:30:31.714901+00:00\", \"utc_end\": \"2026-10-27T16:30:32.652315+00:00\"}\n",
+    "ingestionTime": 1793118637257,
+    "eventId": "39987881737509885249267783234682585706484268153260998661"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118632654,
+    "message": "[INFO]\t2026-10-27T16:30:32.653Z\tf77019d6-15e2-43d3-b6c9-0d6c9f001750\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 5, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:30:32.653662+00:00\", \"last_fail_offset_seconds\": 33.423455, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118637257,
+    "eventId": "39987881737554486739664844480965657143029564876272959494"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118632673,
+    "message": "END RequestId: f77019d6-15e2-43d3-b6c9-0d6c9f001750\n",
+    "ingestionTime": 1793118637257,
+    "eventId": "39987881737978200898436926320654835790209883744886587399"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118632673,
+    "message": "REPORT RequestId: f77019d6-15e2-43d3-b6c9-0d6c9f001750\tDuration: 1249.87 ms\tBilled Duration: 1250 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118637257,
+    "eventId": "39987881737978200898436926320654835790209883744886587400"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118635844,
+    "message": "START RequestId: 3b2c86c8-ee4d-40e6-bc98-0730350c7350 Version: $LATEST\n",
+    "ingestionTime": 1793118637257,
+    "eventId": "39987881808693863922977532302464598432777838080350486537"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118637029,
+    "message": "[INFO]\t2026-10-27T16:30:37.029Z\t3b2c86c8-ee4d-40e6-bc98-0730350c7350\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"28c5f6fa-60ab-4fd3-be56-98a59408b78b\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:30:37 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"28c5f6fa-60ab-4fd3-be56-98a59408b78b\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:30:36.144859+00:00\", \"utc_end\": \"2026-10-27T16:30:37.029425+00:00\"}\n",
+    "ingestionTime": 1793118637257,
+    "eventId": "39987881835120246983236320725184424585866146464937279498"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118637033,
+    "message": "[INFO]\t2026-10-27T16:30:37.033Z\t3b2c86c8-ee4d-40e6-bc98-0730350c7350\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 6, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:30:37.033163+00:00\", \"last_fail_offset_seconds\": 37.845339, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118637257,
+    "eventId": "39987881835209449964030443217750567458956739910961201163"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118637053,
+    "message": "END RequestId: 3b2c86c8-ee4d-40e6-bc98-0730350c7350\n",
+    "ingestionTime": 1793118637257,
+    "eventId": "39987881835655464868001055680581281824409707141080809484"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118637053,
+    "message": "REPORT RequestId: 3b2c86c8-ee4d-40e6-bc98-0730350c7350\tDuration: 1207.95 ms\tBilled Duration: 1208 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118637257,
+    "eventId": "39987881835655464868001055680581281824409707141080809485"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118640186,
+    "message": "START RequestId: f22c32da-1d38-42df-a592-dc3c0a57b4ab Version: $LATEST\n",
+    "ingestionTime": 1793118649206,
+    "eventId": "39987881905523699574997497997457885364190681542270976000"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118641490,
+    "message": "[INFO]\t2026-10-27T16:30:41.490Z\tf22c32da-1d38-42df-a592-dc3c0a57b4ab\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"e29f37d7-4bd6-43d1-b17d-278685316bc3\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:30:41 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"e29f37d7-4bd6-43d1-b17d-278685316bc3\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:30:40.477025+00:00\", \"utc_end\": \"2026-10-27T16:30:41.490815+00:00\"}\n",
+    "ingestionTime": 1793118649206,
+    "eventId": "39987881934603871313881430574020461991724144946069438465"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118641532,
+    "message": "[INFO]\t2026-10-27T16:30:41.532Z\tf22c32da-1d38-42df-a592-dc3c0a57b4ab\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 7, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:30:41.532200+00:00\", \"last_fail_offset_seconds\": 42.187409, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118649206,
+    "eventId": "39987881935540502612219716745964962159175376129320615938"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118641534,
+    "message": "END RequestId: f22c32da-1d38-42df-a592-dc3c0a57b4ab\n",
+    "ingestionTime": 1793118649206,
+    "eventId": "39987881935585104102616777992248033595720672852332576771"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118641534,
+    "message": "REPORT RequestId: f22c32da-1d38-42df-a592-dc3c0a57b4ab\tDuration: 1347.08 ms\tBilled Duration: 1348 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118649206,
+    "eventId": "39987881935585104102616777992248033595720672852332576772"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118644689,
+    "message": "START RequestId: 21a74fe0-9d7e-4887-9650-ccdbdba57198 Version: $LATEST\n",
+    "ingestionTime": 1793118649206,
+    "eventId": "39987882005943955203980894003793224745926253403700789253"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118645812,
+    "message": "[INFO]\t2026-10-27T16:30:45.812Z\t21a74fe0-9d7e-4887-9650-ccdbdba57198\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"7f944760-bec1-4fe6-9864-380ea49e15d2\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:30:45 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"7f944760-bec1-4fe6-9864-380ea49e15d2\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:30:45.019486+00:00\", \"utc_end\": \"2026-10-27T16:30:45.812412+00:00\"}\n",
+    "ingestionTime": 1793118649206,
+    "eventId": "39987882030987692061930783791737836366110363374916796422"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118645814,
+    "message": "[INFO]\t2026-10-27T16:30:45.813Z\t21a74fe0-9d7e-4887-9650-ccdbdba57198\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 8, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:30:45.813761+00:00\", \"last_fail_offset_seconds\": 46.690348, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118649206,
+    "eventId": "39987882031032293552327845038020907802655660097928757255"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118645833,
+    "message": "END RequestId: 21a74fe0-9d7e-4887-9650-ccdbdba57198\n",
+    "ingestionTime": 1793118649206,
+    "eventId": "39987882031456007711099926877710086449835978966542385160"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118645833,
+    "message": "REPORT RequestId: 21a74fe0-9d7e-4887-9650-ccdbdba57198\tDuration: 1142.91 ms\tBilled Duration: 1143 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118649206,
+    "eventId": "39987882031456007711099926877710086449835978966542385161"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118648967,
+    "message": "START RequestId: 8e3dcead-3db0-4736-9a6e-ccac92dca15e Version: $LATEST\n",
+    "ingestionTime": 1793118649206,
+    "eventId": "39987882101346543163294899803283027516315943926285008906"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118649972,
+    "message": "[INFO]\t2026-10-27T16:30:49.972Z\t8e3dcead-3db0-4736-9a6e-ccac92dca15e\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"62ac5da4-b596-49a7-880b-6e05d742d4b9\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:30:49 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"62ac5da4-b596-49a7-880b-6e05d742d4b9\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:30:49.227221+00:00\", \"utc_end\": \"2026-10-27T16:30:49.972611+00:00\"}\n",
+    "ingestionTime": 1793118658993,
+    "eventId": "39987882123758792087818176072358543691037218319616311296"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118649974,
+    "message": "[INFO]\t2026-10-27T16:30:49.973Z\t8e3dcead-3db0-4736-9a6e-ccac92dca15e\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 9, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:30:49.973916+00:00\", \"last_fail_offset_seconds\": 50.967494, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118658993,
+    "eventId": "39987882123803393578215237318641615127582515042628272129"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118650013,
+    "message": "END RequestId: 8e3dcead-3db0-4736-9a6e-ccac92dca15e\n",
+    "ingestionTime": 1793118658993,
+    "eventId": "39987882124673122640957931621161508140215801141361508354"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118650013,
+    "message": "REPORT RequestId: 8e3dcead-3db0-4736-9a6e-ccac92dca15e\tDuration: 1045.82 ms\tBilled Duration: 1046 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118658993,
+    "eventId": "39987882124673122640957931621161508140215801141361508355"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118653121,
+    "message": "START RequestId: 5a838406-d5f1-476f-a5bb-7a7e6aaee2f7 Version: $LATEST\n",
+    "ingestionTime": 1793118658993,
+    "eventId": "39987882193983838717991108345054520531606908701948641284"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118654210,
+    "message": "[INFO]\t2026-10-27T16:30:54.210Z\t5a838406-d5f1-476f-a5bb-7a7e6aaee2f7\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"39c1b121-8768-467d-af88-2a348c7eb8b5\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:30:54 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"39c1b121-8768-467d-af88-2a348c7eb8b5\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:30:53.412555+00:00\", \"utc_end\": \"2026-10-27T16:30:54.209937+00:00\"}\n",
+    "ingestionTime": 1793118658993,
+    "eventId": "39987882218269350239190956946186917730520974381961314309"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118654213,
+    "message": "[INFO]\t2026-10-27T16:30:54.213Z\t5a838406-d5f1-476f-a5bb-7a7e6aaee2f7\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 10, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:30:54.213174+00:00\", \"last_fail_offset_seconds\": 55.122191, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118658993,
+    "eventId": "39987882218336252474786548815611524885338919466479255558"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118654233,
+    "message": "END RequestId: 5a838406-d5f1-476f-a5bb-7a7e6aaee2f7\n",
+    "ingestionTime": 1793118658993,
+    "eventId": "39987882218782267378757161278442239250791886696598863879"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118654233,
+    "message": "REPORT RequestId: 5a838406-d5f1-476f-a5bb-7a7e6aaee2f7\tDuration: 1111.18 ms\tBilled Duration: 1112 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118658993,
+    "eventId": "39987882218782267378757161278442239250791886696598863880"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118657380,
+    "message": "START RequestId: 2d0ef772-6f17-4a6a-ba40-9135df191a3c Version: $LATEST\n",
+    "ingestionTime": 1793118658993,
+    "eventId": "39987882288962712518533032304855144654816280355919233033"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118658588,
+    "message": "[INFO]\t2026-10-27T16:30:58.588Z\t2d0ef772-6f17-4a6a-ba40-9135df191a3c\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"f25453ee-35b3-45b8-bfe0-7cc1868eba3c\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:30:58 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"f25453ee-35b3-45b8-bfe0-7cc1868eba3c\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:30:57.665821+00:00\", \"utc_end\": \"2026-10-27T16:30:58.588418+00:00\"}\n",
+    "ingestionTime": 1793118658993,
+    "eventId": "39987882315902012718358025059830292328175501055143575562"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118658590,
+    "message": "[INFO]\t2026-10-27T16:30:58.589Z\t2d0ef772-6f17-4a6a-ba40-9135df191a3c\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 11, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:30:58.589905+00:00\", \"last_fail_offset_seconds\": 59.381055, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118658993,
+    "eventId": "39987882315946614208755086306113363764720797778155536395"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118658613,
+    "message": "END RequestId: 2d0ef772-6f17-4a6a-ba40-9135df191a3c\n",
+    "ingestionTime": 1793118658993,
+    "eventId": "39987882316459531348321290638368685284991710092793085964"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118658613,
+    "message": "REPORT RequestId: 2d0ef772-6f17-4a6a-ba40-9135df191a3c\tDuration: 1232.33 ms\tBilled Duration: 1233 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118658993,
+    "eventId": "39987882316459531348321290638368685284991710092793085965"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118661750,
+    "message": "START RequestId: dfd71941-8cd3-4ae7-9c71-39fa12ad7e62 Version: $LATEST\n",
+    "ingestionTime": 1793118670769,
+    "eventId": "39987882386416969036111855447602183069896767653915656192"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118662929,
+    "message": "[INFO]\t2026-10-27T16:31:02.929Z\tdfd71941-8cd3-4ae7-9c71-39fa12ad7e62\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"22c99073-1247-4fa4-953d-be154efd692a\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:31:02 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"22c99073-1247-4fa4-953d-be154efd692a\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:31:02.079578+00:00\", \"utc_end\": \"2026-10-27T16:31:02.929101+00:00\"}\n",
+    "ingestionTime": 1793118670769,
+    "eventId": "39987882412709547625179460131472794913349185869466566657"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118662931,
+    "message": "[INFO]\t2026-10-27T16:31:02.930Z\tdfd71941-8cd3-4ae7-9c71-39fa12ad7e62\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 12, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:31:02.930556+00:00\", \"last_fail_offset_seconds\": 63.750537, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118670769,
+    "eventId": "39987882412754149115576521377755866349894482592478527490"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118662953,
+    "message": "END RequestId: dfd71941-8cd3-4ae7-9c71-39fa12ad7e62\n",
+    "ingestionTime": 1793118670769,
+    "eventId": "39987882413244765509944195086869652151892746545610096643"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118662953,
+    "message": "REPORT RequestId: dfd71941-8cd3-4ae7-9c71-39fa12ad7e62\tDuration: 1202.90 ms\tBilled Duration: 1203 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118670769,
+    "eventId": "39987882413244765509944195086869652151892746545610096644"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118666073,
+    "message": "START RequestId: 86dcb5ba-c523-42e9-a9b4-e5a77b743882 Version: $LATEST\n",
+    "ingestionTime": 1793118670769,
+    "eventId": "39987882482823090529359739288461093162555634444268994565"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118667105,
+    "message": "[INFO]\t2026-10-27T16:31:07.105Z\t86dcb5ba-c523-42e9-a9b4-e5a77b743882\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"b66943ee-f373-4a72-bd7e-3042048cb914\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:31:07 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"b66943ee-f373-4a72-bd7e-3042048cb914\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:31:06.369281+00:00\", \"utc_end\": \"2026-10-27T16:31:07.105701+00:00\"}\n",
+    "ingestionTime": 1793118670769,
+    "eventId": "39987882505837459574243342370525954419928743518440783878"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118667113,
+    "message": "[INFO]\t2026-10-27T16:31:07.113Z\t86dcb5ba-c523-42e9-a9b4-e5a77b743882\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 13, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:31:07.113284+00:00\", \"last_fail_offset_seconds\": 68.073845, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118670769,
+    "eventId": "39987882506015865535831587355658240166109930410488627207"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118667133,
+    "message": "END RequestId: 86dcb5ba-c523-42e9-a9b4-e5a77b743882\n",
+    "ingestionTime": 1793118670769,
+    "eventId": "39987882506461880439802199818488954531562897640608235528"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118667133,
+    "message": "REPORT RequestId: 86dcb5ba-c523-42e9-a9b4-e5a77b743882\tDuration: 1059.48 ms\tBilled Duration: 1060 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118670769,
+    "eventId": "39987882506461880439802199818488954531562897640608235529"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118670261,
+    "message": "START RequestId: f73420ab-e9cb-440c-80de-f6f9a39f7339 Version: $LATEST\n",
+    "ingestionTime": 1793118670769,
+    "eventId": "39987882576218611420805989005212681288406972431314976778"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118671419,
+    "message": "[INFO]\t2026-10-27T16:31:11.419Z\tf73420ab-e9cb-440c-80de-f6f9a39f7339\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"51110511-2ff4-4434-8218-d6663891e5e3\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:31:11 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"51110511-2ff4-4434-8218-d6663891e5e3\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:31:10.573535+00:00\", \"utc_end\": \"2026-10-27T16:31:11.419813+00:00\"}\n",
+    "ingestionTime": 1793118680442,
+    "eventId": "39987882602042874360704450614805105182861636165664112640"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118671433,
+    "message": "[INFO]\t2026-10-27T16:31:11.433Z\tf73420ab-e9cb-440c-80de-f6f9a39f7339\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 14, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:31:11.433553+00:00\", \"last_fail_offset_seconds\": 72.261637, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118680442,
+    "eventId": "39987882602355084793483879338786605238678713226747838465"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118671453,
+    "message": "END RequestId: f73420ab-e9cb-440c-80de-f6f9a39f7339\n",
+    "ingestionTime": 1793118680442,
+    "eventId": "39987882602801099697454491801617319604131680456867446786"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118671453,
+    "message": "REPORT RequestId: f73420ab-e9cb-440c-80de-f6f9a39f7339\tDuration: 1192.10 ms\tBilled Duration: 1193 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118680442,
+    "eventId": "39987882602801099697454491801617319604131680456867446787"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118674646,
+    "message": "START RequestId: 7e2634cd-0a27-4300-a7e6-a70916b43da5 Version: $LATEST\n",
+    "ingestionTime": 1793118680442,
+    "eventId": "39987882674007379116362771492540868048697898745462915076"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118676010,
+    "message": "[INFO]\t2026-10-27T16:31:16.010Z\t7e2634cd-0a27-4300-a7e6-a70916b43da5\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"e65edb89-e480-40dc-a3f5-db3a41ef9391\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:31:16 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"e65edb89-e480-40dc-a3f5-db3a41ef9391\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:31:15.043141+00:00\", \"utc_end\": \"2026-10-27T16:31:16.009981+00:00\"}\n",
+    "ingestionTime": 1793118680442,
+    "eventId": "39987882704425595567158541457595587772590263839620202501"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118676011,
+    "message": "[INFO]\t2026-10-27T16:31:16.011Z\t7e2634cd-0a27-4300-a7e6-a70916b43da5\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 15, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:31:16.011508+00:00\", \"last_fail_offset_seconds\": 76.647178, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118680442,
+    "eventId": "39987882704447896312357072080737123490862912201126182918"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118676053,
+    "message": "END RequestId: 7e2634cd-0a27-4300-a7e6-a70916b43da5\n",
+    "ingestionTime": 1793118680442,
+    "eventId": "39987882705384527610695358252681623658314143384377360391"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118676053,
+    "message": "REPORT RequestId: 7e2634cd-0a27-4300-a7e6-a70916b43da5\tDuration: 1406.54 ms\tBilled Duration: 1407 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118680442,
+    "eventId": "39987882705384527610695358252681623658314143384377360392"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118679197,
+    "message": "START RequestId: 08165857-9af2-436a-8fc5-5f7ca2b19f1b Version: $LATEST\n",
+    "ingestionTime": 1793118680442,
+    "eventId": "39987882775498070514875637409669921907520591959179788297"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118680545,
+    "message": "[INFO]\t2026-10-27T16:31:20.545Z\t08165857-9af2-436a-8fc5-5f7ca2b19f1b\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"c9a347c5-6adf-4aa3-bd32-2b5be1da64d0\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:31:20 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"c9a347c5-6adf-4aa3-bd32-2b5be1da64d0\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:31:19.523271+00:00\", \"utc_end\": \"2026-10-27T16:31:20.545770+00:00\"}\n",
+    "ingestionTime": 1793118689566,
+    "eventId": "39987882805559475042494917415490545927923239289065766912"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118680547,
+    "message": "[INFO]\t2026-10-27T16:31:20.547Z\t08165857-9af2-436a-8fc5-5f7ca2b19f1b\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 16, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:31:20.547360+00:00\", \"last_fail_offset_seconds\": 81.19837, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118689566,
+    "eventId": "39987882805604076532891978661773617364468536012077727745"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118680573,
+    "message": "END RequestId: 08165857-9af2-436a-8fc5-5f7ca2b19f1b\n",
+    "ingestionTime": 1793118689566,
+    "eventId": "39987882806183895908053774863453546039557393411233218562"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118680573,
+    "message": "REPORT RequestId: 08165857-9af2-436a-8fc5-5f7ca2b19f1b\tDuration: 1374.89 ms\tBilled Duration: 1375 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118689566,
+    "eventId": "39987882806183895908053774863453546039557393411233218563"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118683748,
+    "message": "START RequestId: 8b1fc4e2-900c-4610-a021-6c37ee3e6387 Version: $LATEST\n",
+    "ingestionTime": 1793118689566,
+    "eventId": "39987882876988761913388503337829451555215941192721039364"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118684938,
+    "message": "[INFO]\t2026-10-27T16:31:24.938Z\t8b1fc4e2-900c-4610-a021-6c37ee3e6387\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"8abc06f6-f496-4e8d-a331-43b6241e2622\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:31:24 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"8abc06f6-f496-4e8d-a331-43b6241e2622\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:31:24.013817+00:00\", \"utc_end\": \"2026-10-27T16:31:24.938095+00:00\"}\n",
+    "ingestionTime": 1793118689566,
+    "eventId": "39987882903526648699639944876256956299667491384837734405"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118684953,
+    "message": "[INFO]\t2026-10-27T16:31:24.953Z\t8b1fc4e2-900c-4610-a021-6c37ee3e6387\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 17, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:31:24.953105+00:00\", \"last_fail_offset_seconds\": 85.749113, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118689566,
+    "eventId": "39987882903861159877617904223379992073757216807427440646"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118684973,
+    "message": "END RequestId: 8b1fc4e2-900c-4610-a021-6c37ee3e6387\n",
+    "ingestionTime": 1793118689566,
+    "eventId": "39987882904307174781588516686210706439210184037547048967"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118684973,
+    "message": "REPORT RequestId: 8b1fc4e2-900c-4610-a021-6c37ee3e6387\tDuration: 1224.10 ms\tBilled Duration: 1225 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118689566,
+    "eventId": "39987882904307174781588516686210706439210184037547048968"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118688113,
+    "message": "START RequestId: 6e3d61a7-fb4f-4228-9b18-28ee6786546b Version: $LATEST\n",
+    "ingestionTime": 1793118689566,
+    "eventId": "39987882974331514704974673350632861815326039166325555209"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118689240,
+    "message": "[INFO]\t2026-10-27T16:31:29.240Z\t6e3d61a7-fb4f-4228-9b18-28ee6786546b\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"486ac5ad-5c50-47da-a7bc-6c384565f9f3\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:31:29 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"486ac5ad-5c50-47da-a7bc-6c384565f9f3\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:31:28.405851+00:00\", \"utc_end\": \"2026-10-27T16:31:29.240694+00:00\"}\n",
+    "ingestionTime": 1793118689566,
+    "eventId": "39987882999464454543718685631143616308600742583565484042"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118689242,
+    "message": "[INFO]\t2026-10-27T16:31:29.242Z\t6e3d61a7-fb4f-4228-9b18-28ee6786546b\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 18, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:31:29.242085+00:00\", \"last_fail_offset_seconds\": 90.114445, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118689566,
+    "eventId": "39987882999509056034115746877426687745146039306577444875"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118689273,
+    "message": "END RequestId: 6e3d61a7-fb4f-4228-9b18-28ee6786546b\n",
+    "ingestionTime": 1793118689566,
+    "eventId": "39987883000200379135270196194814295011598138513262837772"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118689273,
+    "message": "REPORT RequestId: 6e3d61a7-fb4f-4228-9b18-28ee6786546b\tDuration: 1158.79 ms\tBilled Duration: 1159 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118689566,
+    "eventId": "39987883000200379135270196194814295011598138513262837773"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118692451,
+    "message": "START RequestId: 0140dfe9-d9f6-471d-9fda-76c20a3057c8 Version: $LATEST\n",
+    "ingestionTime": 1793118701470,
+    "eventId": "39987883071072147376200516553005808922217114224327458816"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118693531,
+    "message": "[INFO]\t2026-10-27T16:31:33.530Z\t0140dfe9-d9f6-471d-9fda-76c20a3057c8\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"9333068b-cba0-4893-8fe8-3b5f17e122e7\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:31:33 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"9333068b-cba0-4893-8fe8-3b5f17e122e7\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:31:32.760871+00:00\", \"utc_end\": \"2026-10-27T16:31:33.530837+00:00\"}\n",
+    "ingestionTime": 1793118701470,
+    "eventId": "39987883095156952190613589545864384656677344650786308097"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118693573,
+    "message": "[INFO]\t2026-10-27T16:31:33.572Z\t0140dfe9-d9f6-471d-9fda-76c20a3057c8\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 19, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:31:33.572452+00:00\", \"last_fail_offset_seconds\": 94.452301, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118701470,
+    "eventId": "39987883096093583488951875717808884824128575834037485570"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118693593,
+    "message": "END RequestId: 0140dfe9-d9f6-471d-9fda-76c20a3057c8\n",
+    "ingestionTime": 1793118701470,
+    "eventId": "39987883096539598392922488180639599189581543064157093891"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118693593,
+    "message": "REPORT RequestId: 0140dfe9-d9f6-471d-9fda-76c20a3057c8\tDuration: 1140.71 ms\tBilled Duration: 1141 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118701470,
+    "eventId": "39987883096539598392922488180639599189581543064157093892"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118696710,
+    "message": "START RequestId: b8c855ef-fc26-45b0-9908-8193d3a69001 Version: $LATEST\n",
+    "ingestionTime": 1793118701470,
+    "eventId": "39987883166051021176742440512806433045426485878298050565"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118697925,
+    "message": "[INFO]\t2026-10-27T16:31:37.925Z\tb8c855ef-fc26-45b0-9908-8193d3a69001\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"f474f2b2-723a-4d70-9908-08ade2b36bc2\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:31:37 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"f474f2b2-723a-4d70-9908-08ade2b36bc2\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:31:37.034879+00:00\", \"utc_end\": \"2026-10-27T16:31:37.925492+00:00\"}\n",
+    "ingestionTime": 1793118701470,
+    "eventId": "39987883193146426592957147629772330746694245108064256006"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118697927,
+    "message": "[INFO]\t2026-10-27T16:31:37.927Z\tb8c855ef-fc26-45b0-9908-8193d3a69001\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 20, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:31:37.927176+00:00\", \"last_fail_offset_seconds\": 98.711209, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118701470,
+    "eventId": "39987883193191028083354208876055402183239541831076216839"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118697953,
+    "message": "END RequestId: b8c855ef-fc26-45b0-9908-8193d3a69001\n",
+    "ingestionTime": 1793118701470,
+    "eventId": "39987883193770847458516005077735330858328399230231707656"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118697953,
+    "message": "REPORT RequestId: b8c855ef-fc26-45b0-9908-8193d3a69001\tDuration: 1242.04 ms\tBilled Duration: 1243 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118701470,
+    "eventId": "39987883193770847458516005077735330858328399230231707657"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118701078,
+    "message": "START RequestId: c85ffb49-96c8-4133-8a8b-74fffca2a2c2 Version: $LATEST\n",
+    "ingestionTime": 1793118701470,
+    "eventId": "39987883263460676203924202395034450460354528936420507658"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118702672,
+    "message": "[INFO]\t2026-10-27T16:31:42.672Z\tc85ffb49-96c8-4133-8a8b-74fffca2a2c2\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"c0783fd4-aef2-48fd-8fd0-6a318d922464\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:31:42 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"c0783fd4-aef2-48fd-8fd0-6a318d922464\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:31:41.821171+00:00\", \"utc_end\": \"2026-10-27T16:31:42.672830+00:00\"}\n",
+    "ingestionTime": 1793118711694,
+    "eventId": "39987883299008064050382015695002052542429732012312363008"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118702674,
+    "message": "[INFO]\t2026-10-27T16:31:42.674Z\tc85ffb49-96c8-4133-8a8b-74fffca2a2c2\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 21, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:31:42.674274+00:00\", \"last_fail_offset_seconds\": 103.078675, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118711694,
+    "eventId": "39987883299052665540779076941285123978975028735324323841"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118702713,
+    "message": "END RequestId: c85ffb49-96c8-4133-8a8b-74fffca2a2c2\n",
+    "ingestionTime": 1793118711694,
+    "eventId": "39987883299922394603521771243805016991608314834057560066"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118702713,
+    "message": "REPORT RequestId: c85ffb49-96c8-4133-8a8b-74fffca2a2c2\tDuration: 1634.63 ms\tBilled Duration: 1635 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118711694,
+    "eventId": "39987883299922394603521771243805016991608314834057560067"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118705830,
+    "message": "START RequestId: 78239130-70c5-411e-972c-aa8eb61b5ddd Version: $LATEST\n",
+    "ingestionTime": 1793118711694,
+    "eventId": "39987883369433817387341723575971850847453257648198516740"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118706880,
+    "message": "[INFO]\t2026-10-27T16:31:46.880Z\t78239130-70c5-411e-972c-aa8eb61b5ddd\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"30fb4be6-062f-4411-b94d-b1bf5c578880\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:31:46 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"30fb4be6-062f-4411-b94d-b1bf5c578880\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:31:46.112852+00:00\", \"utc_end\": \"2026-10-27T16:31:46.880369+00:00\"}\n",
+    "ingestionTime": 1793118711694,
+    "eventId": "39987883392849599845798877874584355033734037229477953541"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118706893,
+    "message": "[INFO]\t2026-10-27T16:31:46.893Z\t78239130-70c5-411e-972c-aa8eb61b5ddd\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 22, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:31:46.893194+00:00\", \"last_fail_offset_seconds\": 107.831026, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118711694,
+    "eventId": "39987883393139509533379775975424319371278465929055698950"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118706933,
+    "message": "END RequestId: 78239130-70c5-411e-972c-aa8eb61b5ddd\n",
+    "ingestionTime": 1793118711694,
+    "eventId": "39987883394031539341321000901085748102184400389294915591"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118706933,
+    "message": "REPORT RequestId: 78239130-70c5-411e-972c-aa8eb61b5ddd\tDuration: 1101.94 ms\tBilled Duration: 1102 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118711694,
+    "eventId": "39987883394031539341321000901085748102184400389294915592"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118710044,
+    "message": "START RequestId: 46d5e151-60dd-4f51-9bc2-0ccbfac5ac50 Version: $LATEST\n",
+    "ingestionTime": 1793118711694,
+    "eventId": "39987883463409157653949769494403367648393453034399989769"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118711065,
+    "message": "[INFO]\t2026-10-27T16:31:51.065Z\t46d5e151-60dd-4f51-9bc2-0ccbfac5ac50\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"b66e8122-8f0a-4a2b-808d-731913bd818a\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:31:51 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"b66e8122-8f0a-4a2b-808d-731913bd818a\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:31:50.335838+00:00\", \"utc_end\": \"2026-10-27T16:31:51.065293+00:00\"}\n",
+    "ingestionTime": 1793118711694,
+    "eventId": "39987883486178218501649535721911336004767430132005994506"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118711067,
+    "message": "[INFO]\t2026-10-27T16:31:51.066Z\t46d5e151-60dd-4f51-9bc2-0ccbfac5ac50\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 23, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:31:51.066774+00:00\", \"last_fail_offset_seconds\": 112.04454, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118711694,
+    "eventId": "39987883486222819992046596968194407441312726855017955339"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118711093,
+    "message": "END RequestId: 46d5e151-60dd-4f51-9bc2-0ccbfac5ac50\n",
+    "ingestionTime": 1793118711694,
+    "eventId": "39987883486802639367208393169874336116401584254173446156"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118711093,
+    "message": "REPORT RequestId: 46d5e151-60dd-4f51-9bc2-0ccbfac5ac50\tDuration: 1048.67 ms\tBilled Duration: 1049 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118711694,
+    "eventId": "39987883486802639367208393169874336116401584254173446157"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118714190,
+    "message": "START RequestId: 9c8584bf-d082-40ef-863f-7da6e1a4ca01 Version: $LATEST\n",
+    "ingestionTime": 1793118723221,
+    "eventId": "39987883555868047247057733053145660353850411718208651264"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118715345,
+    "message": "[INFO]\t2026-10-27T16:31:55.345Z\t9c8584bf-d082-40ef-863f-7da6e1a4ca01\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"020c81cc-e1c3-47f7-83df-ce6bacb1d020\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:31:55 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"020c81cc-e1c3-47f7-83df-ce6bacb1d020\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:31:54.477000+00:00\", \"utc_end\": \"2026-10-27T16:31:55.345421+00:00\"}\n",
+    "ingestionTime": 1793118723221,
+    "eventId": "39987883581625407951360602781619414958759269257616031745"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118715347,
+    "message": "[INFO]\t2026-10-27T16:31:55.347Z\t9c8584bf-d082-40ef-863f-7da6e1a4ca01\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 24, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:31:55.347064+00:00\", \"last_fail_offset_seconds\": 116.190713, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118723221,
+    "eventId": "39987883581670009441757664027902486395304565980627992578"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118715393,
+    "message": "END RequestId: 9c8584bf-d082-40ef-863f-7da6e1a4ca01\n",
+    "ingestionTime": 1793118723221,
+    "eventId": "39987883582695843720890072692413129435846390609903091715"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118715393,
+    "message": "REPORT RequestId: 9c8584bf-d082-40ef-863f-7da6e1a4ca01\tDuration: 1202.60 ms\tBilled Duration: 1203 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118723221,
+    "eventId": "39987883582695843720890072692413129435846390609903091716"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118718508,
+    "message": "START RequestId: 9ae58eee-c1d7-440b-b830-d69fd4b85f19 Version: $LATEST\n",
+    "ingestionTime": 1793118723221,
+    "eventId": "39987883652162665014312963778296891855146036701032087557"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118719652,
+    "message": "[INFO]\t2026-10-27T16:31:59.652Z\t9ae58eee-c1d7-440b-b830-d69fd4b85f19\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"0a5b9bac-4921-481a-8a77-4bdcff42f746\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:31:59 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"0a5b9bac-4921-481a-8a77-4bdcff42f746\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:31:58.778028+00:00\", \"utc_end\": \"2026-10-27T16:31:59.652812+00:00\"}\n",
+    "ingestionTime": 1793118723221,
+    "eventId": "39987883677674717521431996652213753559055762263873683462"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118719654,
+    "message": "[INFO]\t2026-10-27T16:31:59.654Z\t9ae58eee-c1d7-440b-b830-d69fd4b85f19\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 25, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:31:59.654233+00:00\", \"last_fail_offset_seconds\": 120.50887, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118723221,
+    "eventId": "39987883677719319011829057898496824995601058986885644295"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118719693,
+    "message": "END RequestId: 9ae58eee-c1d7-440b-b830-d69fd4b85f19\n",
+    "ingestionTime": 1793118723221,
+    "eventId": "39987883678589048074571752201016718008234345085618880520"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118719693,
+    "message": "REPORT RequestId: 9ae58eee-c1d7-440b-b830-d69fd4b85f19\tDuration: 1184.32 ms\tBilled Duration: 1185 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118723221,
+    "eventId": "39987883678589048074571752201016718008234345085618880521"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118722808,
+    "message": "START RequestId: 31bea408-b39f-4c45-a0d5-975a0e132275 Version: $LATEST\n",
+    "ingestionTime": 1793118723221,
+    "eventId": "39987883748055869367994643286900480427533991176747876362"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118724039,
+    "message": "[INFO]\t2026-10-27T16:32:04.039Z\t31bea408-b39f-4c45-a0d5-975a0e132275\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"245b0a8d-7d74-472a-84ac-b63d1e194dff\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:32:04 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"245b0a8d-7d74-472a-84ac-b63d1e194dff\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:32:03.166406+00:00\", \"utc_end\": \"2026-10-27T16:32:04.038990+00:00\"}\n",
+    "ingestionTime": 1793118733058,
+    "eventId": "39987883775508086707385840386023283733301389427226836992"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118724053,
+    "message": "[INFO]\t2026-10-27T16:32:04.052Z\t31bea408-b39f-4c45-a0d5-975a0e132275\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 26, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:32:04.052617+00:00\", \"last_fail_offset_seconds\": 124.808809, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118733058,
+    "eventId": "39987883775820297140165269110004783789118466488310562817"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118724093,
+    "message": "END RequestId: 31bea408-b39f-4c45-a0d5-975a0e132275\n",
+    "ingestionTime": 1793118733058,
+    "eventId": "39987883776712326948106494035666212520024400948549779458"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118724093,
+    "message": "REPORT RequestId: 31bea408-b39f-4c45-a0d5-975a0e132275\tDuration: 1284.13 ms\tBilled Duration: 1285 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118733058,
+    "eventId": "39987883776712326948106494035666212520024400948549779459"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118727234,
+    "message": "START RequestId: 4b1c6ea7-a5e3-4d15-962a-23334aa9b659 Version: $LATEST\n",
+    "ingestionTime": 1793118733058,
+    "eventId": "39987883846758967616691181323229903614412904438834266116"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118728352,
+    "message": "[INFO]\t2026-10-27T16:32:08.352Z\t4b1c6ea7-a5e3-4d15-962a-23334aa9b659\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"dacc3061-e4df-41cb-9928-bddd81ae09ba\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:32:08 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"dacc3061-e4df-41cb-9928-bddd81ae09ba\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:32:07.503475+00:00\", \"utc_end\": \"2026-10-27T16:32:08.352217+00:00\"}\n",
+    "ingestionTime": 1793118733058,
+    "eventId": "39987883871691200748648417995466836643233772602520371205"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118728354,
+    "message": "[INFO]\t2026-10-27T16:32:08.353Z\t4b1c6ea7-a5e3-4d15-962a-23334aa9b659\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 27, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:32:08.353757+00:00\", \"last_fail_offset_seconds\": 129.235278, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118733058,
+    "eventId": "39987883871735802239045479241749908079779069325532332038"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118728393,
+    "message": "END RequestId: 4b1c6ea7-a5e3-4d15-962a-23334aa9b659\n",
+    "ingestionTime": 1793118733058,
+    "eventId": "39987883872605531301788173544269801092412355424265568263"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118728393,
+    "message": "REPORT RequestId: 4b1c6ea7-a5e3-4d15-962a-23334aa9b659\tDuration: 1157.78 ms\tBilled Duration: 1158 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118733058,
+    "eventId": "39987883872605531301788173544269801092412355424265568264"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118731531,
+    "message": "START RequestId: cc7f9cbd-a747-43f6-9645-092cf62103d6 Version: $LATEST\n",
+    "ingestionTime": 1793118733058,
+    "eventId": "39987883942585269734777268962408885031982913830032113673"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118732674,
+    "message": "[INFO]\t2026-10-27T16:32:12.674Z\tcc7f9cbd-a747-43f6-9645-092cf62103d6\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"91cdc8e4-6b9b-4fff-8813-1d9fc7ce1bf1\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:32:12 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"91cdc8e4-6b9b-4fff-8813-1d9fc7ce1bf1\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:32:11.838766+00:00\", \"utc_end\": \"2026-10-27T16:32:12.674054+00:00\"}\n",
+    "ingestionTime": 1793118733058,
+    "eventId": "39987883968075021496697771213184211017619991031367729162"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118732675,
+    "message": "[INFO]\t2026-10-27T16:32:12.675Z\tcc7f9cbd-a747-43f6-9645-092cf62103d6\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 28, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:32:12.675412+00:00\", \"last_fail_offset_seconds\": 133.531597, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118733058,
+    "eventId": "39987883968097322241896301836325746735892639392873709579"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118732713,
+    "message": "END RequestId: cc7f9cbd-a747-43f6-9645-092cf62103d6\n",
+    "ingestionTime": 1793118733058,
+    "eventId": "39987883968944750559440465515704104030253277130100965388"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118732713,
+    "message": "REPORT RequestId: cc7f9cbd-a747-43f6-9645-092cf62103d6\tDuration: 1182.16 ms\tBilled Duration: 1183 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118733058,
+    "eventId": "39987883968944750559440465515704104030253277130100965389"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118735838,
+    "message": "START RequestId: 93e8c9ad-6ff7-4522-910e-f617b74755a7 Version: $LATEST\n",
+    "ingestionTime": 1793118744862,
+    "eventId": "39987884038634579304848662847273343018465963452578529280"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118736997,
+    "message": "[INFO]\t2026-10-27T16:32:16.997Z\t93e8c9ad-6ff7-4522-910e-f617b74755a7\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"88f42a92-d31e-435e-b21d-117a5a020148\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:32:16 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"88f42a92-d31e-435e-b21d-117a5a020148\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:32:16.123884+00:00\", \"utc_end\": \"2026-10-27T16:32:16.997675+00:00\"}\n",
+    "ingestionTime": 1793118744862,
+    "eventId": "39987884064481142989945655068313240496465414438009831425"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118737014,
+    "message": "[INFO]\t2026-10-27T16:32:17.013Z\t93e8c9ad-6ff7-4522-910e-f617b74755a7\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 29, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:32:17.013651+00:00\", \"last_fail_offset_seconds\": 137.839278, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118744862,
+    "eventId": "39987884064860255658320675661719347707100436583611498498"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118737053,
+    "message": "END RequestId: 93e8c9ad-6ff7-4522-910e-f617b74755a7\n",
+    "ingestionTime": 1793118744862,
+    "eventId": "39987884065729984721063369964239240719733722682344734723"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118737053,
+    "message": "REPORT RequestId: 93e8c9ad-6ff7-4522-910e-f617b74755a7\tDuration: 1214.05 ms\tBilled Duration: 1215 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118744862,
+    "eventId": "39987884065729984721063369964239240719733722682344734724"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118740149,
+    "message": "START RequestId: e38c005f-14a9-4244-bd8a-f1a6c80b80cb Version: $LATEST\n",
+    "ingestionTime": 1793118744862,
+    "eventId": "39987884134773091855714179210433824491853049904860102661"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118741347,
+    "message": "[INFO]\t2026-10-27T16:32:21.347Z\te38c005f-14a9-4244-bd8a-f1a6c80b80cb\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"28947ff3-3e20-4de2-9afb-a34f8f813ef0\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:32:21 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"28947ff3-3e20-4de2-9afb-a34f8f813ef0\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:32:20.450775+00:00\", \"utc_end\": \"2026-10-27T16:32:21.347254+00:00\"}\n",
+    "ingestionTime": 1793118744862,
+    "eventId": "39987884161489384603553865733993614982485786989024641030"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118741353,
+    "message": "[INFO]\t2026-10-27T16:32:21.352Z\te38c005f-14a9-4244-bd8a-f1a6c80b80cb\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 30, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:32:21.352724+00:00\", \"last_fail_offset_seconds\": 142.150085, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118744862,
+    "eventId": "39987884161623189074745049472842829292121677158060523527"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118741373,
+    "message": "END RequestId: e38c005f-14a9-4244-bd8a-f1a6c80b80cb\n",
+    "ingestionTime": 1793118744862,
+    "eventId": "39987884162069203978715661935673543657574644388180131848"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118741373,
+    "message": "REPORT RequestId: e38c005f-14a9-4244-bd8a-f1a6c80b80cb\tDuration: 1223.11 ms\tBilled Duration: 1224 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118744862,
+    "eventId": "39987884162069203978715661935673543657574644388180131849"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118744517,
+    "message": "START RequestId: d0342471-63f3-457b-8bed-a74eaca8a720 Version: $LATEST\n",
+    "ingestionTime": 1793118744862,
+    "eventId": "39987884232182746882895941092661841906781092962982559754"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118745757,
+    "message": "[INFO]\t2026-10-27T16:32:25.757Z\td0342471-63f3-457b-8bed-a74eaca8a720\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"0a9466b0-44d1-4465-9d78-3448917b1905\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:32:25 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"0a9466b0-44d1-4465-9d78-3448917b1905\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:32:24.870137+00:00\", \"utc_end\": \"2026-10-27T16:32:25.757295+00:00\"}\n",
+    "ingestionTime": 1793118754778,
+    "eventId": "39987884259835670929073913800154279701087600540818145280"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118745759,
+    "message": "[INFO]\t2026-10-27T16:32:25.758Z\td0342471-63f3-457b-8bed-a74eaca8a720\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 31, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:32:25.758667+00:00\", \"last_fail_offset_seconds\": 146.517977, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118754778,
+    "eventId": "39987884259880272419470975046437351137632897263830106113"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118745793,
+    "message": "END RequestId: d0342471-63f3-457b-8bed-a74eaca8a720\n",
+    "ingestionTime": 1793118754778,
+    "eventId": "39987884260638497756221016233249565558902941555033440258"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118745793,
+    "message": "REPORT RequestId: d0342471-63f3-457b-8bed-a74eaca8a720\tDuration: 1275.09 ms\tBilled Duration: 1276 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118754778,
+    "eventId": "39987884260638497756221016233249565558902941555033440259"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118748906,
+    "message": "START RequestId: cf5308b3-fe69-410d-9381-e5bad2a226f0 Version: $LATEST\n",
+    "ingestionTime": 1793118754778,
+    "eventId": "39987884330060717559246846072850256541657290923150475268"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118750065,
+    "message": "[INFO]\t2026-10-27T16:32:30.065Z\tcf5308b3-fe69-410d-9381-e5bad2a226f0\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"63c7c521-646b-420a-b986-35a7bce3cfb7\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:32:30 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"63c7c521-646b-420a-b986-35a7bce3cfb7\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:32:29.210533+00:00\", \"utc_end\": \"2026-10-27T16:32:30.065204+00:00\"}\n",
+    "ingestionTime": 1793118754778,
+    "eventId": "39987884355907281244343838293890154019656741908581777413"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118750067,
+    "message": "[INFO]\t2026-10-27T16:32:30.066Z\tcf5308b3-fe69-410d-9381-e5bad2a226f0\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 32, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:32:30.066635+00:00\", \"last_fail_offset_seconds\": 150.906712, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118754778,
+    "eventId": "39987884355951882734740899540173225456202038631593738246"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118750093,
+    "message": "END RequestId: cf5308b3-fe69-410d-9381-e5bad2a226f0\n",
+    "ingestionTime": 1793118754778,
+    "eventId": "39987884356531702109902695741853154131290896030749229063"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118750093,
+    "message": "REPORT RequestId: cf5308b3-fe69-410d-9381-e5bad2a226f0\tDuration: 1186.39 ms\tBilled Duration: 1187 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118754778,
+    "eventId": "39987884356531702109902695741853154131290896030749229064"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118753188,
+    "message": "START RequestId: 8e7be476-0e9b-44a5-a325-df957bc5e31c Version: $LATEST\n",
+    "ingestionTime": 1793118754778,
+    "eventId": "39987884425552508499354974364906202185137574891758616585"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118754418,
+    "message": "[INFO]\t2026-10-27T16:32:34.418Z\t8e7be476-0e9b-44a5-a325-df957bc5e31c\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"5a9db3e0-d720-4a3f-ae74-da49466691f4\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:32:34 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"5a9db3e0-d720-4a3f-ae74-da49466691f4\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:32:33.513178+00:00\", \"utc_end\": \"2026-10-27T16:32:34.418618+00:00\"}\n",
+    "ingestionTime": 1793118754778,
+    "eventId": "39987884452982425093547640828995135660495059544114528266"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118754452,
+    "message": "[INFO]\t2026-10-27T16:32:34.452Z\t8e7be476-0e9b-44a5-a325-df957bc5e31c\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 33, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:32:34.452232+00:00\", \"last_fail_offset_seconds\": 155.1891, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118754778,
+    "eventId": "39987884453740650430297682015807350081765103835317862411"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118754473,
+    "message": "END RequestId: 8e7be476-0e9b-44a5-a325-df957bc5e31c\n",
+    "ingestionTime": 1793118754778,
+    "eventId": "39987884454208966079466825101779600165490719426943451148"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118754473,
+    "message": "REPORT RequestId: 8e7be476-0e9b-44a5-a325-df957bc5e31c\tDuration: 1284.06 ms\tBilled Duration: 1285 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118754778,
+    "eventId": "39987884454208966079466825101779600165490719426943451149"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118757609,
+    "message": "START RequestId: faff9b18-1f5e-440f-a850-3e99a18a93fe Version: $LATEST\n",
+    "ingestionTime": 1793118766629,
+    "eventId": "39987884524144103022058859287962492404641325549641924608"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118758725,
+    "message": "[INFO]\t2026-10-27T16:32:38.725Z\tfaff9b18-1f5e-440f-a850-3e99a18a93fe\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"9178bede-f0bb-4eea-88c7-3423b0617d18\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:32:38 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"9178bede-f0bb-4eea-88c7-3423b0617d18\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:32:37.908587+00:00\", \"utc_end\": \"2026-10-27T16:32:38.725361+00:00\"}\n",
+    "ingestionTime": 1793118766629,
+    "eventId": "39987884549031734663619034713916353996916896990316068865"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118758733,
+    "message": "[INFO]\t2026-10-27T16:32:38.732Z\tfaff9b18-1f5e-440f-a850-3e99a18a93fe\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 34, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:32:38.732928+00:00\", \"last_fail_offset_seconds\": 159.61016, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118766629,
+    "eventId": "39987884549210140625207279699048639743098083882363912194"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118758753,
+    "message": "END RequestId: faff9b18-1f5e-440f-a850-3e99a18a93fe\n",
+    "ingestionTime": 1793118766629,
+    "eventId": "39987884549656155529177892161879354108551051112483520515"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118758753,
+    "message": "REPORT RequestId: faff9b18-1f5e-440f-a850-3e99a18a93fe\tDuration: 1142.78 ms\tBilled Duration: 1143 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118766629,
+    "eventId": "39987884549656155529177892161879354108551051112483520516"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118761870,
+    "message": "START RequestId: cc9c35ba-f887-4c9d-be57-f2dc9c7cba97 Version: $LATEST\n",
+    "ingestionTime": 1793118766629,
+    "eventId": "39987884619167578312997844494046187964395993926624477189"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118763072,
+    "message": "[INFO]\t2026-10-27T16:32:43.072Z\tcc9c35ba-f887-4c9d-be57-f2dc9c7cba97\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"d1a4e533-3204-4e38-b8f7-839e62784b1f\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:32:43 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"d1a4e533-3204-4e38-b8f7-839e62784b1f\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:32:42.153034+00:00\", \"utc_end\": \"2026-10-27T16:32:43.072647+00:00\"}\n",
+    "ingestionTime": 1793118766629,
+    "eventId": "39987884645973074041631653510172121328119324456812937222"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118763074,
+    "message": "[INFO]\t2026-10-27T16:32:43.074Z\tcc9c35ba-f887-4c9d-be57-f2dc9c7cba97\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 35, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:32:43.074114+00:00\", \"last_fail_offset_seconds\": 163.870934, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118766629,
+    "eventId": "39987884646017675532028714756455192764664621179824898055"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118763132,
+    "message": "END RequestId: cc9c35ba-f887-4c9d-be57-f2dc9c7cba97\n",
+    "ingestionTime": 1793118766629,
+    "eventId": "39987884647311118753543490898664264424478226147171762184"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118763133,
+    "message": "REPORT RequestId: cc9c35ba-f887-4c9d-be57-f2dc9c7cba97\tDuration: 1261.94 ms\tBilled Duration: 1262 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118766629,
+    "eventId": "39987884647333419498742021521805800142750874508677742601"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118766228,
+    "message": "START RequestId: 3a3e44d0-8380-43fa-9938-9c9d230c94d1 Version: $LATEST\n",
+    "ingestionTime": 1793118766629,
+    "eventId": "39987884716354225888194300144858848196597553369687130122"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118767330,
+    "message": "[INFO]\t2026-10-27T16:32:47.330Z\t3a3e44d0-8380-43fa-9938-9c9d230c94d1\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"c09fd4cd-a8bc-480f-8a16-31d76888095b\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:32:47 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"c09fd4cd-a8bc-480f-8a16-31d76888095b\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:32:46.498420+00:00\", \"utc_end\": \"2026-10-27T16:32:47.330766+00:00\"}\n",
+    "ingestionTime": 1793118776349,
+    "eventId": "39987884740929647096975046858581827709587901772422381568"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118767352,
+    "message": "[INFO]\t2026-10-27T16:32:47.352Z\t3a3e44d0-8380-43fa-9938-9c9d230c94d1\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 36, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:32:47.352409+00:00\", \"last_fail_offset_seconds\": 168.228717, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118776349,
+    "eventId": "39987884741420263491342720567695613511586165725553950721"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118767392,
+    "message": "END RequestId: 3a3e44d0-8380-43fa-9938-9c9d230c94d1\n",
+    "ingestionTime": 1793118776349,
+    "eventId": "39987884742312293299283945493357042242492100185793167362"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118767392,
+    "message": "REPORT RequestId: 3a3e44d0-8380-43fa-9938-9c9d230c94d1\tDuration: 1164.11 ms\tBilled Duration: 1165 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118776349,
+    "eventId": "39987884742312293299283945493357042242492100185793167363"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118770563,
+    "message": "START RequestId: 27160fd9-60c8-421b-8706-ec6620014dd8 Version: $LATEST\n",
+    "ingestionTime": 1793118776349,
+    "eventId": "39987884813027956323824551475166804885060054521257066500"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118771652,
+    "message": "[INFO]\t2026-10-27T16:32:51.652Z\t27160fd9-60c8-421b-8706-ec6620014dd8\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"aef5ec46-67b6-420b-a3e5-8d5ff25da077\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:32:51 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"aef5ec46-67b6-420b-a3e5-8d5ff25da077\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:32:50.846927+00:00\", \"utc_end\": \"2026-10-27T16:32:51.652063+00:00\"}\n",
+    "ingestionTime": 1793118776349,
+    "eventId": "39987884837313467845024400076299202083974120201269739525"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118771653,
+    "message": "[INFO]\t2026-10-27T16:32:51.653Z\t27160fd9-60c8-421b-8706-ec6620014dd8\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 37, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:32:51.653449+00:00\", \"last_fail_offset_seconds\": 172.563835, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118776349,
+    "eventId": "39987884837335768590222930699440737802246768562775719942"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118771673,
+    "message": "END RequestId: 27160fd9-60c8-421b-8706-ec6620014dd8\n",
+    "ingestionTime": 1793118776349,
+    "eventId": "39987884837781783494193543162271452167699735792895328263"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118771673,
+    "message": "REPORT RequestId: 27160fd9-60c8-421b-8706-ec6620014dd8\tDuration: 1109.40 ms\tBilled Duration: 1110 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118776349,
+    "eventId": "39987884837781783494193543162271452167699735792895328264"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118774805,
+    "message": "START RequestId: b7f7a51b-0d60-4346-a800-ace21bac5e69 Version: $LATEST\n",
+    "ingestionTime": 1793118776349,
+    "eventId": "39987884907627717455991454841561321797634404029625991177"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118775933,
+    "message": "[INFO]\t2026-10-27T16:32:55.933Z\tb7f7a51b-0d60-4346-a800-ace21bac5e69\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"ad5917e1-2541-4602-bda0-7fe75e014aff\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:32:55 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"ad5917e1-2541-4602-bda0-7fe75e014aff\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:32:55.083932+00:00\", \"utc_end\": \"2026-10-27T16:32:55.933170+00:00\"}\n",
+    "ingestionTime": 1793118776349,
+    "eventId": "39987884932782958039933997745213612009181755808371900426"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118775953,
+    "message": "[INFO]\t2026-10-27T16:32:55.953Z\tb7f7a51b-0d60-4346-a800-ace21bac5e69\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 38, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:32:55.953064+00:00\", \"last_fail_offset_seconds\": 176.805903, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118776349,
+    "eventId": "39987884933228972943904610208044326374634723038491508747"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118775993,
+    "message": "END RequestId: b7f7a51b-0d60-4346-a800-ace21bac5e69\n",
+    "ingestionTime": 1793118776349,
+    "eventId": "39987884934121002751845835133705755105540657498730725388"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118775993,
+    "message": "REPORT RequestId: b7f7a51b-0d60-4346-a800-ace21bac5e69\tDuration: 1187.02 ms\tBilled Duration: 1188 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118776349,
+    "eventId": "39987884934121002751845835133705755105540657498730725389"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118779103,
+    "message": "START RequestId: c0c8e1c8-5efa-4d7d-a302-645c56bffc8d Version: $LATEST\n",
+    "ingestionTime": 1793118788124,
+    "eventId": "39987885003476320319276073118116785025656323481361252352"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118780307,
+    "message": "[INFO]\t2026-10-27T16:33:00.307Z\tc0c8e1c8-5efa-4d7d-a302-645c56bffc8d\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"426bab81-b67f-490a-bd8a-7886a1ac5fcf\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:33:00 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"426bab81-b67f-490a-bd8a-7886a1ac5fcf\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:32:59.416427+00:00\", \"utc_end\": \"2026-10-27T16:33:00.307535+00:00\"}\n",
+    "ingestionTime": 1793118788124,
+    "eventId": "39987885030326417538306943380525789825924950734561673217"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118780313,
+    "message": "[INFO]\t2026-10-27T16:33:00.313Z\tc0c8e1c8-5efa-4d7d-a302-645c56bffc8d\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 39, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:33:00.313044+00:00\", \"last_fail_offset_seconds\": 181.103916, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118788124,
+    "eventId": "39987885030460222009498127119375004135560840903597555714"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118780333,
+    "message": "END RequestId: c0c8e1c8-5efa-4d7d-a302-645c56bffc8d\n",
+    "ingestionTime": 1793118788124,
+    "eventId": "39987885030906236913468739582205718501013808133717164035"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118780333,
+    "message": "REPORT RequestId: c0c8e1c8-5efa-4d7d-a302-645c56bffc8d\tDuration: 1229.21 ms\tBilled Duration: 1230 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118788124,
+    "eventId": "39987885030906236913468739582205718501013808133717164036"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118783467,
+    "message": "START RequestId: 884a9c45-5183-4403-bee5-127ec95d5caa Version: $LATEST\n",
+    "ingestionTime": 1793118788124,
+    "eventId": "39987885100796772365663712507778659567493773093459787781"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118784598,
+    "message": "[INFO]\t2026-10-27T16:33:04.598Z\t884a9c45-5183-4403-bee5-127ec95d5caa\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"c969b2cf-203c-443b-8c8d-9f5801a24f5b\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:33:04 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"c969b2cf-203c-443b-8c8d-9f5801a24f5b\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:33:03.756027+00:00\", \"utc_end\": \"2026-10-27T16:33:04.598564+00:00\"}\n",
+    "ingestionTime": 1793118788124,
+    "eventId": "39987885126018915185201847280855556933859069956723638278"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118784613,
+    "message": "[INFO]\t2026-10-27T16:33:04.613Z\t884a9c45-5183-4403-bee5-127ec95d5caa\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 40, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:33:04.612966+00:00\", \"last_fail_offset_seconds\": 185.467461, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118788124,
+    "eventId": "39987885126353426363179806627978592707948795379313344519"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118784633,
+    "message": "END RequestId: 884a9c45-5183-4403-bee5-127ec95d5caa\n",
+    "ingestionTime": 1793118788124,
+    "eventId": "39987885126799441267150419090809307073401762609432952840"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118784633,
+    "message": "REPORT RequestId: 884a9c45-5183-4403-bee5-127ec95d5caa\tDuration: 1165.59 ms\tBilled Duration: 1166 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118788124,
+    "eventId": "39987885126799441267150419090809307073401762609432952841"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118787766,
+    "message": "START RequestId: 5c58de65-7322-4fc0-a589-acc4c01ef856 Version: $LATEST\n",
+    "ingestionTime": 1793118788124,
+    "eventId": "39987885196667675974146861393240712421609079207669596170"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118788933,
+    "message": "[INFO]\t2026-10-27T16:33:08.933Z\t5c58de65-7322-4fc0-a589-acc4c01ef856\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"d85d6d88-35d2-4072-9067-09295c000b71\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:33:08 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"d85d6d88-35d2-4072-9067-09295c000b71\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:33:08.083332+00:00\", \"utc_end\": \"2026-10-27T16:33:08.933371+00:00\"}\n",
+    "ingestionTime": 1793118797953,
+    "eventId": "39987885222692645620832098611295828187378536508324577280"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118788935,
+    "message": "[INFO]\t2026-10-27T16:33:08.935Z\t5c58de65-7322-4fc0-a589-acc4c01ef856\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 41, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:33:08.934933+00:00\", \"last_fail_offset_seconds\": 189.767098, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118797953,
+    "eventId": "39987885222737247111229159857578899623923833231336538113"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118788973,
+    "message": "END RequestId: 5c58de65-7322-4fc0-a589-acc4c01ef856\n",
+    "ingestionTime": 1793118797953,
+    "eventId": "39987885223584675428773323536957256918284470968563793922"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118788973,
+    "message": "REPORT RequestId: 5c58de65-7322-4fc0-a589-acc4c01ef856\tDuration: 1206.40 ms\tBilled Duration: 1207 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118797953,
+    "eventId": "39987885223584675428773323536957256918284470968563793923"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118792121,
+    "message": "START RequestId: d270cb79-1804-45b1-811b-fb1a2cd32799 Version: $LATEST\n",
+    "ingestionTime": 1793118797953,
+    "eventId": "39987885293787421313747725186511698040581512989390143492"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118793247,
+    "message": "[INFO]\t2026-10-27T16:33:13.247Z\td270cb79-1804-45b1-811b-fb1a2cd32799\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"074b8121-5ef1-4bb5-a802-e3b166f9aa5f\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:33:13 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"074b8121-5ef1-4bb5-a802-e3b166f9aa5f\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:33:12.406036+00:00\", \"utc_end\": \"2026-10-27T16:33:13.246957+00:00\"}\n",
+    "ingestionTime": 1793118797953,
+    "eventId": "39987885318898060407293206843880916815583568045124091909"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118793253,
+    "message": "[INFO]\t2026-10-27T16:33:13.253Z\td270cb79-1804-45b1-811b-fb1a2cd32799\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 42, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:33:13.253181+00:00\", \"last_fail_offset_seconds\": 194.12144, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118797953,
+    "eventId": "39987885319031864878484390582730131125219458214159974406"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118793292,
+    "message": "END RequestId: d270cb79-1804-45b1-811b-fb1a2cd32799\n",
+    "ingestionTime": 1793118797953,
+    "eventId": "39987885319901593941227084885250024137852744312893210631"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118793293,
+    "message": "REPORT RequestId: d270cb79-1804-45b1-811b-fb1a2cd32799\tDuration: 1171.44 ms\tBilled Duration: 1172 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118797953,
+    "eventId": "39987885319923894686425615508391559856125392674399191048"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118796392,
+    "message": "START RequestId: 30025ba7-46cf-42fb-8e3b-77f2fc107cb3 Version: $LATEST\n",
+    "ingestionTime": 1793118797953,
+    "eventId": "39987885389033904056672016624010750783062664981432500233"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118797620,
+    "message": "[INFO]\t2026-10-27T16:33:17.620Z\t30025ba7-46cf-42fb-8e3b-77f2fc107cb3\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"NOT_YET\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"error\": {\"Error\": {\"Type\": \"Sender\", \"Code\": \"InvalidParameterValue\", \"Message\": \"DNS name (coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com) is not available.\"}, \"ResponseMetadata\": {\"RequestId\": \"d1a45343-d027-495f-bfb4-ccf4577a8738\", \"HTTPStatusCode\": 400, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:33:17 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"350\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"d1a45343-d027-495f-bfb4-ccf4577a8738\"}, \"RetryAttempts\": 0}}, \"utc_start\": \"2026-10-27T16:33:16.669617+00:00\", \"utc_end\": \"2026-10-27T16:33:17.620790+00:00\"}\n",
+    "ingestionTime": 1793118797953,
+    "eventId": "39987885416419219160467621841816612821874852910776451082"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118797633,
+    "message": "[INFO]\t2026-10-27T16:33:17.632Z\t30025ba7-46cf-42fb-8e3b-77f2fc107cb3\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 43, \"outcome\": \"NOT_YET\", \"utc_end\": \"2026-10-27T16:33:17.632886+00:00\", \"last_fail_offset_seconds\": 198.39284, \"acquired_at\": \"\", \"acquired_offset_seconds\": 0.0}\n",
+    "ingestionTime": 1793118797953,
+    "eventId": "39987885416709128848048519942656577159419281610354196491"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118797672,
+    "message": "END RequestId: 30025ba7-46cf-42fb-8e3b-77f2fc107cb3\n",
+    "ingestionTime": 1793118797953,
+    "eventId": "39987885417578857910791214245176470172052567709087432716"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118797672,
+    "message": "REPORT RequestId: 30025ba7-46cf-42fb-8e3b-77f2fc107cb3\tDuration: 1280.24 ms\tBilled Duration: 1281 ms\tMemory Size: 128 MB\tMax Memory Used: 93 MB\t\n",
+    "ingestionTime": 1793118797953,
+    "eventId": "39987885417578857910791214245176470172052567709087432717"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118800796,
+    "message": "START RequestId: 06e39884-67a6-4dc8-a0d1-87b421d27d63 Version: $LATEST\n",
+    "ingestionTime": 1793118809818,
+    "eventId": "39987885487246385911000880953677467471037791282632327168"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118802812,
+    "message": "[INFO]\t2026-10-27T16:33:22.812Z\t06e39884-67a6-4dc8-a0d1-87b421d27d63\t{\"operation\": \"CreateEnvironment\", \"outcome\": \"PROVISIONING\", \"name\": \"coll-e2-eb-c61fc1e6b81edf3e\", \"cname\": \"coll-e2-db47f43884d649ef.us-east-1.elasticbeanstalk.com\", \"environment_id\": \"e-puzsaiz4uv\", \"utc_start\": \"2026-10-27T16:33:21.083078+00:00\", \"utc_end\": \"2026-10-27T16:33:22.812015+00:00\", \"metadata\": {\"RequestId\": \"a23fa7f0-b463-4f8a-9690-51c7cfe554a6\", \"HTTPStatusCode\": 200, \"HTTPHeaders\": {\"date\": \"Tue, 27 Oct 2026 16:33:22 GMT\", \"content-type\": \"text/xml\", \"content-length\": \"1183\", \"connection\": \"keep-alive\", \"x-amzn-requestid\": \"a23fa7f0-b463-4f8a-9690-51c7cfe554a6\"}, \"RetryAttempts\": 0}}\n",
+    "ingestionTime": 1793118809818,
+    "eventId": "39987885532204688231238617207013475508696888078688845825"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118802813,
+    "message": "[INFO]\t2026-10-27T16:33:22.813Z\t06e39884-67a6-4dc8-a0d1-87b421d27d63\t{\"operation\": \"EBAttempt\", \"name\": \"coll-e2-db47f43884d649ef\", \"region\": \"us-east-1\", \"attempt\": 44, \"outcome\": \"PROVISIONING\", \"utc_end\": \"2026-10-27T16:33:22.813466+00:00\", \"last_fail_offset_seconds\": 198.39284, \"acquired_at\": \"2026-10-27T16:33:22.813444+00:00\", \"acquired_offset_seconds\": 204.81346}\n",
+    "ingestionTime": 1793118809818,
+    "eventId": "39987885532226988976437147830155011226969536440194826242"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118802853,
+    "message": "END RequestId: 06e39884-67a6-4dc8-a0d1-87b421d27d63\n",
+    "ingestionTime": 1793118809818,
+    "eventId": "39987885533119018784378372755816439957875470900434042883"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118802853,
+    "message": "REPORT RequestId: 06e39884-67a6-4dc8-a0d1-87b421d27d63\tDuration: 2056.19 ms\tBilled Duration: 2057 ms\tMemory Size: 128 MB\tMax Memory Used: 94 MB\t\n",
+    "ingestionTime": 1793118809818,
+    "eventId": "39987885533119018784378372755816439957875470900434042884"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118806031,
+    "message": "START RequestId: d5df01ea-5686-4f3b-8628-11051878b049 Version: $LATEST\n",
+    "ingestionTime": 1793118809818,
+    "eventId": "39987885603990787025308693099616952628351963766439804933"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118806601,
+    "message": "[ERROR] RuntimeError: Existing EB environment is not this controller's placeholder\nTraceback (most recent call last):\n\u00a0\u00a0File \"/var/task/reclaim_lambda.py\", line 81, in handler\n\u00a0\u00a0\u00a0\u00a0return reclaim_once(event)\n\u00a0\u00a0File \"/var/task/reclaim_lambda.py\", line 179, in reclaim_once\n\u00a0\u00a0\u00a0\u00a0outcome = _try_reclaim(resource_class, name, region, bool(event.get(\"acquired_at\")))\n\u00a0\u00a0File \"/var/task/reclaim_lambda.py\", line 226, in _try_reclaim\n\u00a0\u00a0\u00a0\u00a0return _reclaim_ebs(name, region, allow_create=not acquired)\n\u00a0\u00a0File \"/var/task/reclaim_lambda.py\", line 372, in _reclaim_ebs\n\u00a0\u00a0\u00a0\u00a0raise RuntimeError(\"Existing EB environment is not this controller's placeholder\")",
+    "ingestionTime": 1793118809818,
+    "eventId": "39987885616702211788471148290292312043761529824848642054"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118806613,
+    "message": "END RequestId: d5df01ea-5686-4f3b-8628-11051878b049\n",
+    "ingestionTime": 1793118809818,
+    "eventId": "39987885616969820730853515767990740663033310162920407047"
+  },
+  {
+    "logStreamName": "2026/10/27/[$LATEST]5a16a93a6ed141d5a2eb0c77f7f11c64",
+    "timestamp": 1793118806613,
+    "message": "REPORT RequestId: d5df01ea-5686-4f3b-8628-11051878b049\tDuration: 581.31 ms\tBilled Duration: 582 ms\tMemory Size: 128 MB\tMax Memory Used: 94 MB\t\n",
+    "ingestionTime": 1793118809818,
+    "eventId": "39987885616969820730853515767990740663033310162920407048"
+  }
+]
