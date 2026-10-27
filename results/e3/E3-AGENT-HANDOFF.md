@@ -318,7 +318,26 @@ With 15/15 observed successes, the 95% Wilson interval is approximately
 79.6%-100%, not proof of certainty or universal exploitability. A one-region
 two-account experiment does not establish all-account/all-region behavior.
 
-Store under `results/e3/<unique-campaign>/`:
+Store all E3 results under **`results/e3/<unique-campaign>/` relative to the
+cloned repository root**. This is the same top-level `results/` directory that
+contains `e1/` and `e2/`; do not use the legacy
+`Subdomain-Takeover-in-AWS/results/` directory, a singular `result/` directory,
+or an external output folder. Create the unique campaign subdirectory without
+overwriting existing results. Leave `results/e1/` and `results/e2/` untouched.
+
+Expected placement:
+
+```text
+<repository-root>/
+  results/
+    e1/                         # Existing E1 evidence: do not modify
+    e2/                         # E2 evidence: do not modify
+    e3/
+      E3-AGENT-HANDOFF.md
+      <unique-campaign>/        # Teammate's complete E3 result package
+```
+
+Inside that E3 campaign directory, retain:
 
 ```text
 protocol.md
