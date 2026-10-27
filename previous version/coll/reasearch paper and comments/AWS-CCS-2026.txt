@@ -1,0 +1,307 @@
+                                                                               Debanjan Sadhya <debanjan.sadhya@gmail.com>
+
+
+
+[AsiaCCS 2026 Cycle 2] Submission #28 "Examining the Subdomain Takeover..."
+1 message
+
+AsiaCCS 2026 Cycle 2 HotCRP <noreply-asiaccs2026b@hotcrp.com>                                     Thu, Jan 22, 2026 at 3:05 PM
+Reply-To: debdeep.mukhopadhyay@gmail.com, kenny.paterson@inf.ethz.ch
+To: Debanjan Sadhya <debanjan.sadhya@gmail.com>
+
+ Dear Debanjan Sadhya,
+
+ Thank you very much for submitting your work to AsiaCCS 2026. We are writing to inform you that your paper:
+
+ * Title: Examining the Subdomain Takeover Vulnerability in Amazon Web Services due to Dangling Resources
+ * Site: https://asiaccs2026a.hotcrp.com/paper/28
+
+ has regrettably not been selected for AsiaCCS 2026 and will not appear at the conference.
+
+ The reviews of your paper are included below.
+
+ We hope that the reviews are constructive and will help you to improve the work for future submissions.
+
+ Please feel free to contact us (by replying to this message) if you have any questions or concerns by emailing us at:
+ asiaccs2026-pcchairs@acm.org.
+
+ Sincerely,
+
+ Kenny & Debdeep
+
+ Review #28A
+ ===========================================================================
+
+ Paper summary (Using your own words, give a brief summary of the
+ contribution of the submission.)
+
+ ---------------------------------------------------------------------------
+ This paper deals with subdomain takeover attack in DNS. The authors suggest a system that follows the logs of AWS, and
+ allocate the subdomain again to prevent a potential attacker from taking it over. This approach shows promising results.
+
+ Correctness & verifiability - Grade
+ -----------------------------------
+ 2. Some substantial concern, but it might be fixable
+
+ Correctness & verifiability - Justify your grade (be concrete with your
+ concerns in case of a grade < 4).
+
+ ---------------------------------------------------------------------------
+ There were a couple of issues here that needs some substantial work:
+
+ 1. Record type: A and CNAME are not enough to prevent attack surface. There are other DNS records that should be
+ noted. A and CNAME records are indeed RRs that are popular, but even less popular records, such as AAAA are also
+ plausible, and also, although less likely, DNAMEs. A full capture of the vulnerable RRs should be noted and taken care of.
+ A full capture of these records through another experiment/carefully founded claim will ensure that the method is
+ preventive of subdomain takeover.
+
+ 2. Section 5.1.1 "5-minute interval for 30 minutes, 𝑎𝑡 = 7.". This sentence is confusing, as the numbers make ambiguous
+ claim on its validity. This should be clearer as to what the numbers examplify.
+
+ 3.Sections 5.1.3-5.1.5- the explanation as to why these metrics are included is lacking. why do we need to measure the
+ memory, CPU and network? it is not explicitly mentioned, and raise the question as to why the ASR and detection time
+ are not enough.
+4. Section 5.1.2 - The Subdomain Control Time should be defined as detection time, such as in: Roumani, Yaman.
+"Detection time of data breaches." Computers & Security 112 (2022): 102508.‫‏‬
+Introducing a new metric is exciting, but if existing metrics exist, it may be redundent.
+
+Degree of Challenge - Grade
+---------------------------
+4. Some non-trivial technical or conceptual challenges had to be overcome
+
+Relevance/Motivation - Grade
+----------------------------
+4. Yes, certainly has some relevance or motivation
+
+Personal (subjective) opinion - Explain your grade.
+---------------------------------------------------
+This paper is interesting in means that it solves an interesting problem in the DNS ecosystem. However, there are some
+flaws in the methodology that needs to be fixed to pass the acceptance bar.
+
+Overall recommendation - Grade
+------------------------------
+2. Weak reject (I recommend rejection but can also live with acceptance)
+
+Overall recommendation - Summary of the main reason(s) for your
+recommendation.
+
+---------------------------------------------------------------------------
+The fixes in the methodology can take some time, to be able to have claims on needed flaws. An additional experiment in
+AWS may be needed, thus a minor revision might not be enough. I am open for a discussion.
+
+Confidence level
+----------------
+2. Not directly my area, so I cannot exclude that I’ve missed something
+
+Further (minor) comments and suggestions for improving the paper
+----------------------------------------------------------------
+typos: "costs footnote https://aws.amazon.com/step-functions/pricing" in cost estimation. this is not a footnote but actual
+text the was mentioned there.
+
+
+**************************************
+
+
+Review #28B
+===========================================================================
+
+Paper summary (Using your own words, give a brief summary of the
+contribution of the submission.)
+
+---------------------------------------------------------------------------
+This paper explores subdomain takeover vulnerabilities in AWS that arise from dangling resources and proposes an
+automated prevention framework built on AWS-native logging and event services. By monitoring resource deletion events
+through AWS-provided services, the system aims to detect and prevent subdomain takeovers caused by improperly
+deallocated S3 buckets and EBS environments.
+
+Correctness & verifiability - Grade
+-----------------------------------
+1. Seriously flawed, (probably) without an easy fix
+
+Correctness & verifiability - Justify your grade (be concrete with your
+concerns in case of a grade < 4).
+
+---------------------------------------------------------------------------
+The evaluation lacks a clear ground truth and does not include any direct comparison with existing studies. The scenarios
+under which dangling resources arise are customized by the authors themselves, which raises concerns about the
+generality of the results. In addition, the paper does not evaluate false positives or the impact of the framework under
+benign conditions, making it difficult to assess correctness and reliability in practice.
+
+Degree of Challenge - Grade
+---------------------------
+2. Mainly using known techniques, put together as one would expect
+
+Degree of Challenge - Justify your grade (be concrete with your concerns in
+case of a grade < 4).
+
+---------------------------------------------------------------------------
+The work is practical and readily applicable in real-world settings; however, it is heavily AWS-specific. The overall design
+primarily consists of orchestrating existing AWS services, which limits the technical challenge involved and makes it
+difficult to extend the approach to other public cloud environments. In addition, the conditions under which dangling-
+resource–induced subdomain takeover can occur are narrowly scoped, and the evaluation focuses on a limited set of
+resources, namely S3 buckets and EBS volumes.
+
+Relevance/Motivation - Grade
+----------------------------
+2. Quite a stretch, little motivation or impact
+
+Relevance/Motivation - Justify your grade (be concrete with your concerns
+in case of a grade < 4).
+
+---------------------------------------------------------------------------
+Subdomain takeover can arise not only from dangling resources but also from a broader range of issues (e.g.,
+misconfigurations and violations of the principle of least privilege). In this context, the paper addresses only one specific
+manifestation of the threat. Moreover, the proposed solution is tightly coupled to a single CSP and heavily rely on AWS
+services, which makes the scope limitation explicit and constrains the broader relevance of the contribution.
+
+Personal (subjective) opinion - Explain your grade.
+---------------------------------------------------
+Clearly below the bar for AsiaCCS, especially in terms of the evaluation and overall approach.
+
+Overall recommendation - Grade
+------------------------------
+1. Reject (clearly below the bar)
+
+Overall recommendation - Summary of the main reason(s) for your
+recommendation.
+
+---------------------------------------------------------------------------
+Overall, this is a meaningful piece of engineering work that tackles a practical problem, but it does not quite meet the bar
+for an academic research venue.
+
+- The main contribution (using audit trails to identify cases of improper resource deallocation) feels incremental and
+closely tied to existing logging and monitoring mechanisms already available in the cloud platform. It does not clearly push
+beyond what prior work or standard operational practices already provide.
+
+- The evaluation raises several concerns. The ground truth is not well described, which makes it hard to judge the validity
+of the results or to reproduce them. The baselines and metrics also feel somewhat opaque, and there is no clear
+comparison against existing approaches that target similar cloud misconfiguration or resource management issues.
+
+- The design is heavily AWS-specific and largely consists of stitching together managed services. This limits both the
+technical challenge and the generality of the approach, and makes it difficult to view the work as advancing the state of
+the art.
+
+Confidence level
+----------------
+3. Quite knowledgeable in this area and I’m confident in my evaluation
+
+Question(s) to the authors? Is there a pressing question whose answer may
+affect your final recommendation substantially? Typical examples: You can
+pinpoint an (apparent) gap in the proof, or there seems to be a much
+simpler solution.
+---------------------------------------------------------------------------
+In Section 3.5.1, CloudTrail costs are not discussed. Is there a reason these fees are excluded from the cost analysis?
+
+Are there any references that the simulated attack procedures are based on?
+
+Further (minor) comments and suggestions for improving the paper
+----------------------------------------------------------------
+The threat model is currently introduced in Section 4, but moving it earlier in the paper (e.g., before the system design)
+
+
+**************************************
+
+
+Review #28C
+===========================================================================
+
+Paper summary (Using your own words, give a brief summary of the
+contribution of the submission.)
+
+---------------------------------------------------------------------------
+This paper studies the risk of subdomain takeover in cloud environments, focusing on a common AWS setting where an
+enterprise deletes cloud resources (e.g., S3 static website buckets and Elastic Beanstalk environments) but leaves DNS
+records that still point to the corresponding cloud service endpoints. Such “dangling” subdomains may later be re-bound
+by attackers who provision matching resources and thereby take control of the subdomain. The paper reproduces the
+attack from an attacker’s perspective and characterizes the post-deletion attack window using metrics such as the attack
+success ratio α and the subdomain control time τ, analyzing how the waiting time w_t affects takeover feasibility.
+
+Building on this analysis, the authors propose and implement an automated, enterprise-internal detection and defense
+framework. The framework leverages internal AWS audit logs (e.g., CloudTrail) to capture resource deletion events,
+iterates over the organization’s Route 53 hosted zones to identify potentially dangling A/CNAME records, and then triages
+actions based on whether the subdomain appears already taken over. For not-yet-taken-over cases, it attempts sinkhole-
+style remediation by re-provisioning a dummy resource to block takeover. If re-provisioning fails or takeover is suspected,
+it removes the DNS record and sends alerts. The authors evaluate the approach in a self-built AWS setup covering S3
+and Elastic Beanstalk scenarios and provide a deployment/cost discussion, showing that the system can mitigate
+takeover risk under the tested configurations at low operational cost.
+
+Correctness & verifiability - Grade
+-----------------------------------
+2. Some substantial concern, but it might be fixable
+
+Degree of Challenge - Grade
+---------------------------
+2. Mainly using known techniques, put together as one would expect
+
+Relevance/Motivation - Grade
+----------------------------
+4. Yes, certainly has some relevance or motivation
+
+Overall recommendation - Grade
+------------------------------
+2. Weak reject (I recommend rejection but can also live with acceptance)
+
+Overall recommendation - Summary of the main reason(s) for your
+recommendation.
+
+---------------------------------------------------------------------------
+### Strengths
+(1) The authors reproduce AWS subdomain takeover from an attacker’s perspective and show that both success
+probability and attacker control time depend strongly on timing after deletion. They use CloudTrail deletion events and
+DNS targets as a high confidence signal to pinpoint risky cases.
+
+(2) The paper replaces Internet scale external scanning with enterprise internal log driven detection. This substantially
+reduces computation and improves coverage. It is especially helpful for S3 static sites without SSL that are often missed
+by CT log based enumeration.
+(3) Beyond detection, the authors implement an automated defense loop that triages deletion events by takeover status. It
+prioritizes sinkhole style re provisioning to block potential takeover. It falls back to DNS cleanup and alerting when re
+provisioning fails or takeover is suspected.
+
+### Weaknesses
+(1) The evaluation is largely conducted in a small setup, whose experimental settings are not sufficiently representative.
+Specifically, the authors configure only 4 subdomain records pointing to S3/EBS resources (Table 1), which is vastly
+inconsistent with real-world scenarios where large-scale websites typically possess thousands of subdomains. The paper
+then compute the attack success ratio (\alpha) and the subdomain control time (\tau) under a fixed attacker schedule with
+seven takeover attempts after deletion. This single-account, low-volume, short-horizon design reads more like a feasibility
+demonstration. It does not capture enterprise realities such as multiple hosted zones, heterogeneous service
+dependencies, operational churn, or diverse DNS routing policies. Collaborating with enterprises to conduct experiments
+on real-world enterprise-level datasets would better validate the framework’s adaptability to complex environments and
+enhance the generalizability of the results.
+
+(2) The core logic of the framework is tightly coupled with AWS-native services, including CloudTrail for log collection,
+EventBridge for event filtering, Step Functions for delay control, and Lambda for core computation. It also depends on
+AWS-exclusive mechanisms such as Route 53 alias records and resource deallocation queues. This high degree of
+dependency renders the framework difficult to directly migrate to other cloud service providers. These providers adopt
+distinct log systems, event-driven architectures, and resource management mechanisms, requiring extensive
+reconstruction of core modules. The paper does not discuss the framework’s portability nor provide a generalized design
+adaptable to heterogeneous cloud environments.
+
+(3) Lack of a mechanism to distinguish the nature of resource squatting, leading to a high risk of false positives in DNS
+record deletion. If resource recreation fails, it directly deletes the corresponding DNS record (Algorithm 1). However, the
+framework lacks a mechanism to differentiate between malicious squatting by external attackers and legitimate reclaiming
+by the organization itself (e.g., re-applying for a resource shortly after accidental deletion). This blind deletion strategy
+may result in unnecessary service disruptions and affect business continuity.
+(4) Over-reliance on (w_t). The defense loop depends critically on a single waiting-time parameter that is workload- and
+service-dependent, making the policy fragile without an adaptive, generalizable way to set (w_t).
+
+(5) Table 1 lists the S3 A-record subdomain as s3a.shambhavi.link, while Section 5.5 describes the A-record Alias
+experiment using s3arecord.shambhavi.link. The paper does not clarify whether these refer to the same DNS record or
+different ones. Please unify the naming and explicitly map each experiment to the corresponding subdomain and record
+type.
+
+(6) Retry/backoff strategy is constrained by Lambda’s 15-minute timeout, which limits remediation options under long and
+variable deallocation delays (e.g., queued S3 deletions) and lacks a systematic discussion of stateful orchestration across
+invocations.
+
+(7) The required IAM permissions appear overly broad (e.g., route53:*, ses:*, and high-privilege Elastic Beanstalk
+access), potentially expanding the attack surface and conflicting with least-privilege expectations for real-world
+deployment.
+
+Confidence level
+----------------
+2. Not directly my area, so I cannot exclude that I’ve missed something
+
+
+- AsiaCCS 2026 Cycle 2 Submissions
+https://asiaccs2026b.hotcrp.com
+

@@ -1,0 +1,362 @@
+                                                                         Debanjan Sadhya <debanjan.sadhya@gmail.com>
+
+
+
+Transactions on the Web - Decision on Manuscript ID TWEB-26-0034
+1 message
+
+Transactions on the Web <onbehalfof@manuscriptcentral.com>                                        Tue, May 12, 2026 at 6:06 AM
+Reply-To: ryenwhite@gmail.com
+To: debanjan.sadhya@gmail.com
+Cc: tweb@acm.org, shambhavishandilya1@gmail.com, debanjan.sadhya@gmail.com
+
+ 11-May-2026
+
+ Dear Dr. Sadhya:
+
+ I write you in regards to manuscript # TWEB-26-0034 entitled "Examining the Subdomain Takeover Vulnerability in AWS
+ due to Dangling Resources" which you submitted to the Transactions on the Web.
+
+ In view of the criticisms of the reviewer(s) found at the bottom of this letter, your manuscript has been denied publication
+ in the Transactions on the Web. Note that this decision is final, and any revision will not be eligible for resubmission.
+
+ Thank you for considering the Transactions on the Web for the publication of your research. I hope the outcome of this
+ specific submission will not discourage you from the submission of future manuscripts.
+
+ Sincerely,
+ Dr. Ryen White
+ Editor-in-Chief, Transactions on the Web
+
+
+
+ Associate Editor's Comments to Author:
+
+ Associate Editor: Son, Sooel
+ Comments to the Author:
+ Thank you for submitting your valuable work to ACM Transactions on the Web. However, as noted by the reviewers, the
+ current manuscript does not yet demonstrate sufficient scientific/engineering novelty or comprehensive evaluation. We
+ hope that the feedback provided will help improve the quality and clarity of the work.
+
+
+
+ Reviewer(s)' Comments to Author:
+
+ Reviewer: 1
+
+ Recommendation: Revise & Resubmit
+
+ Comments:
+ STRENGTHS
+ --------------------
+ - event-driven automated detection & remediation of subdomain takeover vulnerabilities
+ - very low-cost implementation, both financially and in terms of maintenance requirements
+ - subdomain enumeration works across cloud DNS providers (not tied to AWS)
+ - empirical evaluation of optimal remediation timing
+
+ WEAKNESSES
+ --------------------
+ - limitation: assumes insider knowledge; must be deployed by individual organizations rather than as a global defense
+ - advantage unclear over e.g. a "safe-delete" tool that checks org's DNS entries before running DeleteBucket
+ - generalizability would be stronger if equivalent event log ingesting were explored in other cloud environments
+ - potential conceptual error in preferring re-instantiation over deletion of DNS record
+
+ COMMENTS
+--------------------
+
+Overall, the proposed framework is a neat idea, the event-driven approach is novel
+ and the low operational cost is a key advantage, particularly for smaller organizations
+(which are arguably most likely to make deprovisioning mistakes).
+
+At this point, however, it strikes me as more of a "tools" paper or technical report than
+a full research paper. With the empirical evaluation of the optimal waiting period before
+initiating re-instantiation there is a somewhat stronger academic contribution, but this
+also stands on shaky ground for me; specifically:
+
+The paper argues that a stale DNS record is removed as a last resort, favoring re-instantiation
+of the deleted resource, because this might break dependent components. But why would simply
+re-registering the missing resource be different? Unless I'm missing something, this would
+create an empty resource that would no longer be hosting the objects or endpoints that
+downstream components would expect, thereby also causing failures.
+As such, I'm not convinced there is an advantage to this distinction and the better alternative
+would always be to remove the stale record, thus obviating the need for a waiting period and
+respective empirical evaluation.
+
+Furthermore, this delete-and-recreate loop (with all of the involved AWS components) begs
+the question: why not simply create tool that searches the org's subdomains as a pre-deletion
+sanity check before issuing e.g. the DeleteBucket command in the first place; a kind of
+"safe-delete" script? This strikes me as much more efficient, but is not at all discussed
+by the paper.
+
+
+Nits:
+
+- worth adding Prisma cloud to the comparison lineup (which is reactive, not
+  event-driven and without automated remediation; but worth highlighting for
+  the paper's distinction)
+
+- mismatch for reference [1] -> cited as Borgolte, but is different reference
+- 'footnote https://aws.amazon.com/step-functions/pricing' misrendered
+- comparison to "azure network security" reads as "only [..] in Azure environment" rather
+  than "only identifies"; since the difference isn't the scope of cloud environments but
+  identification+remediation, this should be reworded for clarity.
+- I think the title could be better chosen. The paper's focus is the automated remediation pipeline and the evaluation of the
+associated re-instantiation timing. This has less to do with "examining" the vulnerability in my view.
+
+Additional Questions:
+Is the paper in the expected journal style?: Yes
+
+If not, please note what key sections or components are missing (abstract, related work, evaluation, references, etc).:
+
+Are the references comprehensive and appropriate?: No
+
+If key references are missing, please list them. If there are too many self-citations, please suggest alternatives.: mismatch
+for reference [1] -> cited as Borgolte, but is "Alowaisheq et al., 2020, Zombie Awakening". Needs to be replaced with the
+proper Borgolte reference.
+
+Relative to the subject material, is the paper understandable without requiring too much effort on the part of the reader?:
+Yes
+
+Please rate the relevance of the paper to TWEB from 1 to 5, 1 being the lowest/poorest score.: 4
+
+Is there enough new content in this paper to distinguish it from other works?
+
+In answering this question, you can use the Manuscript Central capabilities for external searches on both the authors and
+title as well as the "Search for a Companion Paper" feature. If significant parts of the paper have been previously
+published, authors are supposed to indicate this with their submission. Unfortunately, not all authors do this.: Yes
+
+If the paper is an extended version of a conference paper, does the submission provide enough new material for journal
+publication?: Yes
+If the answer to either of these questions is no, please explain.:
+
+Manuscripts submitted to TWEB should not be concurrently under review for publication in another conference or journal.
+If you suspect that the same paper is simultaneously being considered for publication elsewhere, the editor should be
+notified.:
+
+Is the work primarily theoretical, practical or is it a survey?: P
+
+Is the content technically sound?: Yes
+
+Please explain if not or if you are unsure.:
+
+Rate the level of originality and innovation of the work reported from 1 to 5, 1 being the lowest/poorest score.: 3
+
+Describe how the submission advances the state of the art in the field.: The paper proposes an AWS-native, event-driven
+framework leveraging
+AWS CloudTrails, EventBridge, Step Function and Lambda for automated
+detection and remediation of subdomain takeover vulnerabilites arising
+from deletion of S3 buckets and Elastic Beanstalk instances that would
+leave dangling DNS pointers. Remediation is achieved by re-instantiating
+the respective resource (if still inactive) or removing the dangling
+DNS pointer (if the resource has already been re-registered by attackers).
+Given the inherent deallocation delays, this framework requires appropriately
+timing the re-instantiation, which the authors evaluate empirically.
+This results in a practical, low-cost sanity check on deletion of cloud resources to prevent subdomain takeovers for the
+organization.
+
+Rate the impact of this work on the research community, 1 being the lowest/poorest score.: 2
+
+Suggest beneficiaries from the work.: Researchers looking at dynamic cloud environments might benefit from the
+empirical analysis of the delay in resource deallocation. The paper hints at differences in deallocation time for Elastic
+Beanstalk instances based on workload, but the insight is a bit coarse.
+
+Rate the impact of this work on the wider community, 1 being the lowest/poorest score.: 4
+
+Suggest beneficiaries from the work.: Organizations that manage cloud deployments could benefit directly from the
+proposed framework as a guard against accidental creation of subdomain takeover vulnerabilities.
+
+Please help ACM create a more efficient time-to-publication process: Using your best judgment, what amount of copy
+editing do you think this paper needs?: None
+
+Most ACM journal papers are researcher-oriented. Is this paper of potential interest to developers and engineers?: Yes
+
+
+Reviewer: 2
+
+Recommendation: Reject
+
+Comments:
+This paper proposes a framework for mitigating subdomain takeover vulnerabilities. The proposed framework specifically
+focuses on dangling DNS records resulting from improper deallocation of Amazon S3 buckets and AWS Elastic Beanstalk
+environments. It begins by analyzing AWS log data to extract identifiers of deleted resources, such as bucket names or
+environment IDs. It then searches DNS records for matching A or CNAME entries. If a matching DNS record is found and
+the subdomain has not yet been compromised (i.e., the deleted resource can be recreated), the framework creates a
+dummy S3 bucket or rebuilds the Elastic Beanstalk environment to preserve DNS validity. If the subdomain has already
+been compromised, the framework immediately removes the DNS record and notifies the administrator. The authors
+implement and evaluate the framework in AWS, showing reduced attack success rates and attacker control time.
+
+While this paper provides useful empirical observations and a practical mitigation workflow, I find its contribution limited.
+My concerns are as follows.
+
+<b>Limited technical novelty.</b> The proposed framework is a useful engineering integration of existing AWS services,
+but its technical novelty is limited. In Section 3.1, the authors argue that the framework avoids subdomain enumeration
+and manual subdomain-to-resource mapping. However, this advantage mainly stems from the defender's assumed
+access to AWS logs and Route 53 records. It would be better to more clearly distinguish between methodological novelty
+and the practical benefit of using cloud-provider-side information.
+
+<b>Potential functional breakage.</b> Once a subdomain has been compromised, the proposed framework removes the
+corresponding DNS record. However, as the authors acknowledge, deleting the DNS record may disrupt legitimate
+services that depend on the subdomain. While the framework notifies administrators after deletion, notification alone does
+not mitigate the resulting service disruption and may require substantial engineering burden to address the subsequent
+issues. I recommend that the authors consider safer remediation policies that avoid disrupting legitimate live services.
+
+<b>Unclear advantage over preventive AWS-native designs.</b> As noted in Section 3, AWS CloudFront mitigates
+subdomain takeover risks by using randomized URLs, making it difficult for attackers to recreate the referenced resource
+even when a DNS record is dangling. I recommend the authors compare the proposed framework more explicitly with
+such preventive designs. In my view, the CloudFront approach seems more preferable as it reduces the likelihood of
+successful exploitation in the first place, rather than remediating after a dangling record has already been exploited.
+
+<b>Insufficient evaluation.</b> According to Sections 6.2 and 6.3, the timing of actual resource deallocation is critical to
+the framework's ability to mitigate subdomain takeover vulnerabilities. Although the authors evaluate the framework under
+"lightweight" and "heavy" workload scenarios, it is unclear why these scenarios meaningfully represent different
+deallocation-timing conditions. My understanding is that resource deallocation delay depends on AWS's deletion queue
+and is unpredictable. Therefore, it remains unclear whether the evaluated scenarios faithfully capture the variability of
+real-world deallocation delays. I recommend that the authors consider more realistic and diverse evaluation settings that
+better reflect practical deployment conditions.
+
+Additional Questions:
+Is the paper in the expected journal style?: Yes
+
+If not, please note what key sections or components are missing (abstract, related work, evaluation, references, etc).:
+
+Are the references comprehensive and appropriate?: Yes
+
+If key references are missing, please list them. If there are too many self-citations, please suggest alternatives.:
+
+Relative to the subject material, is the paper understandable without requiring too much effort on the part of the reader?:
+Yes
+
+Please rate the relevance of the paper to TWEB from 1 to 5, 1 being the lowest/poorest score.: 4
+
+Is there enough new content in this paper to distinguish it from other works?
+
+In answering this question, you can use the Manuscript Central capabilities for external searches on both the authors and
+title as well as the "Search for a Companion Paper" feature. If significant parts of the paper have been previously
+published, authors are supposed to indicate this with their submission. Unfortunately, not all authors do this.: Yes
+
+If the paper is an extended version of a conference paper, does the submission provide enough new material for journal
+publication?: Yes
+
+If the answer to either of these questions is no, please explain.:
+
+Manuscripts submitted to TWEB should not be concurrently under review for publication in another conference or journal.
+If you suspect that the same paper is simultaneously being considered for publication elsewhere, the editor should be
+notified.:
+
+Is the work primarily theoretical, practical or is it a survey?: P
+
+Is the content technically sound?: Yes
+
+Please explain if not or if you are unsure.:
+
+Rate the level of originality and innovation of the work reported from 1 to 5, 1 being the lowest/poorest score.: 2
+
+Describe how the submission advances the state of the art in the field.: This paper presents a framework for mitigating
+subdomain takeover attacks targeting Amazon S3 buckets and AWS EBS environments. While this paper provides
+several useful empirical insights, it has limited technical novelty.
+
+Rate the impact of this work on the research community, 1 being the lowest/poorest score.: 2
+Suggest beneficiaries from the work.: This work is relevant to researchers who study subdomain takeover vulnerabilities
+and mitigation strategies.
+
+Rate the impact of this work on the wider community, 1 being the lowest/poorest score.: 3
+
+Suggest beneficiaries from the work.: This work is beneficial for practitioners who aim to mitigate subdomain takeovers in
+AWS environments.
+
+Please help ACM create a more efficient time-to-publication process: Using your best judgment, what amount of copy
+editing do you think this paper needs?: Heavy
+
+Most ACM journal papers are researcher-oriented. Is this paper of potential interest to developers and engineers?: Maybe
+
+
+Reviewer: 3
+
+Recommendation: Reject
+
+Comments:
+The paper addresses an important and practical problem. Subdomain takeover caused by dangling DNS records after
+AWS resources are deleted. The proposed framework uses existing AWS services to detect deletion events and either
+recreate a placeholder resource or remove the DNS record. The prototype and the observation about remediation timing
+are useful. I also agree that the paper is well written and the content is easy to understand.
+
+However, the current version is not yet strong enough as a research contribution. The system mainly orchestrates existing
+AWS services around a known security problem. The paper should more clearly explain what new technical insight or
+general design principle it contributes beyond an AWS operational playbook.
+
+Moreover, the evaluation is too limited. Table 1 uses only a small number of subdomains and AWS resource
+configurations, and the attack experiments in Section 6 use 5-minute attack intervals. A realistic attacker could poll and
+attempt resource creation much more aggressively. The paper should evaluate repeated trials, finer-grained attacker
+behavior, DNS propagation, CloudTrail/EventBridge delays, and different AWS regions and configurations.
+
+The mitigation logic also needs more precision. Algorithm 1 appears to match DNS records to deleted resources by
+comparing record values with the bucket name or Elastic Beanstalk CNAME. This may not cover realistic Route 53 alias
+records, S3 website endpoints, or more complex Elastic Beanstalk configurations. The authors should provide and
+evaluate a more precise matching procedure against more adversarial settings.
+
+Additional Questions:
+Is the paper in the expected journal style?: Yes
+
+If not, please note what key sections or components are missing (abstract, related work, evaluation, references, etc).:
+
+Are the references comprehensive and appropriate?: Yes
+
+If key references are missing, please list them. If there are too many self-citations, please suggest alternatives.:
+
+Relative to the subject material, is the paper understandable without requiring too much effort on the part of the reader?:
+Yes
+
+Please rate the relevance of the paper to TWEB from 1 to 5, 1 being the lowest/poorest score.: 4
+
+Is there enough new content in this paper to distinguish it from other works?
+
+In answering this question, you can use the Manuscript Central capabilities for external searches on both the authors and
+title as well as the "Search for a Companion Paper" feature. If significant parts of the paper have been previously
+published, authors are supposed to indicate this with their submission. Unfortunately, not all authors do this.: No
+
+If the paper is an extended version of a conference paper, does the submission provide enough new material for journal
+publication?: No
+
+If the answer to either of these questions is no, please explain.: No. Subdomain takeover and dangling DNS records are
+known problems. The paper’s main contribution is a useful but incremental AWS-native remediation workflow using
+existing AWS services.
+The evaluation is also limited to a small controlled setup. The authors should better distinguish their work from existing
+scanners.
+
+Manuscripts submitted to TWEB should not be concurrently under review for publication in another conference or journal.
+If you suspect that the same paper is simultaneously being considered for publication elsewhere, the editor should be
+notified.: I am not aware of any evidence suggesting that this manuscript is concurrently under review at another venue.
+
+Is the work primarily theoretical, practical or is it a survey?: P
+
+Is the content technically sound?: Yes
+
+Please explain if not or if you are unsure.:
+
+Rate the level of originality and innovation of the work reported from 1 to 5, 1 being the lowest/poorest score.: 2
+
+Describe how the submission advances the state of the art in the field.: The paper is useful from an engineering
+perspective, but it reads more like an AWS operational guideline than a research contribution. The proposed system
+mainly orchestrates existing AWS services to monitor resource deletion and remediate dangling DNS records. While this
+is practical, the paper does not provide enough new technical insight or generalizable design principles beyond an
+implementation-oriented workflow.
+
+Rate the impact of this work on the research community, 1 being the lowest/poorest score.: 3
+
+Suggest beneficiaries from the work.: The impact on the research community is limited. The work may interest
+researchers studying web security, DNS misconfiguration, and cloud resource reuse, but the technical novelty is modest.
+
+The evaluation is too small and controlled to establish broad or generalizable research insight. A stronger contribution
+would need larger-scale experiments, and clearer comparison with existing scanners and cloud remediation systems.
+
+Rate the impact of this work on the wider community, 1 being the lowest/poorest score.: 4
+
+Suggest beneficiaries from the work.: The work may be more useful to practitioners than to researchers. AWS
+administrators, DevOps engineers, and cloud security teams could benefit from an automated workflow for detecting and
+mitigating dangling DNS records. However, before production use, the system would need stronger validation, safer
+permission design, and more robust handling of timing and retry behavior.
+
+Please help ACM create a more efficient time-to-publication process: Using your best judgment, what amount of copy
+editing do you think this paper needs?: Moderate
+
+Most ACM journal papers are researcher-oriented. Is this paper of potential interest to developers and engineers?: Yes
+

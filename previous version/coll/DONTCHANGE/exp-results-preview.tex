@@ -1,0 +1,336 @@
+% PREVIEW of revised Sections 5-7 (Experimental Design, Results, Conclusion).
+% Direction (2026-08-20): consolidate onto OUR example (slopixel.site); remove
+% shambhavi.link links; DROP the old static-w_t graphs (ebs_l/ebs_h/comp) and
+% alpha/tau tables; KEEP the Attack Procedure (nslookup/curl/404 images);
+% present OUR two-account campaign results/tables; TRACKED CHANGES
+% (\textcolor{blue}{added} / \sout{removed}); target ~6 pages.
+\documentclass[sigconf]{acmart}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{textcomp}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{hyperref}
+
+\setlength{\emergencystretch}{3em}
+
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
+\setcopyright{rightsretained}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[Preview]{Preview}{2026}{Preview}
+\acmDOI{}
+\acmISBN{}
+
+\begin{document}
+\title{Experiments \& Results --- Consolidated Preview (Sections 5--7)}
+\author{Preview}
+\affiliation{\institution{Preview}\city{}\country{}}
+\email{preview@example.com}
+\renewcommand{\shortauthors}{Preview}
+\maketitle
+
+\section{Experimental Design}
+\label{section:setup}
+
+\subsection{Simulation Setup}
+To evaluate our design we registered the domain \sout{shambhavi.link}\textcolor{blue}{\textit{slopixel.site}} on AWS Route~53 and created subdomains that point to resources in our AWS environment. We hosted a public zone that is accessible online, so anyone can query its DNS records to find the addresses associated with the domain names. We \sout{also enabled}\textcolor{blue}{did not turn on} DNSSEC key signing for our hosted \sout{domain}\textcolor{blue}{zone}. \textcolor{blue}{When DNSSEC is on, Route~53 adds a Delegation Signer (DS) record in the parent zone to prove that the DNS answers are genuine. We left it off because the problem we study comes from reusing a freed name or address, which does not depend on whether the record is signed.} Furthermore, we added \sout{four }DNS records to the public zone and associated them with AWS resources \textcolor{blue}{across \textit{us-east-1}, \textit{ap-south-1} and \textit{eu-west-1}}, as mentioned in Table~\ref{table:exp setup}.
+
+\begin{table}[H]
+\caption{\textcolor{blue}{Subdomains (under \textit{slopixel.site}) and their associated resources in the measurement testbed.}}
+\label{table:exp setup}
+\centering
+\small
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Subdomain} & \textbf{DNS} & \textbf{Associated resource} & \textbf{Region(s)} \\ \hline
+s3cname & CNAME & S3 website bucket & us-east-1 \\ \hline
+s3alias & Alias A & S3 website bucket & us-east-1 \\ \hline
+ebcname & CNAME & \begin{tabular}[c]{@{}l@{}}EB single-instance\\ environment\end{tabular} & \begin{tabular}[c]{@{}l@{}}us-east-1,\\ ap-south-1,\\ eu-west-1\end{tabular} \\ \hline
+eip & A & Elastic IP & us-east-1 \\ \hline
+\end{tabular}
+\end{table}
+
+As described in the previous section, all framework components were enabled, created and deployed in our AWS environment. \sout{All components were hosted on the us-east-1 AWS region.}\textcolor{blue}{We ran the main framework in \textit{us-east-1}\footnote{https://aws.amazon.com/about-aws/global-infrastructure/regions\_az} and repeated the Elastic Beanstalk test in \textit{ap-south-1} and \textit{eu-west-1}.} Table~\ref{table: sim setup} shows the additional permissions required for each framework component. The details of the components are described as follows.
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{AWS CloudTrail}: We created a new trail that captured the \textit{Management events} and the API activities of \textsf{Read} and \textsf{Write}.
+    \item \textbf{AWS EventBridge}: We created two different EventBridge rules to filter out the trail log. The first rule filters the bucket-deletion log, and the other filters the environment-termination log. We then connected them with the two associated AWS State machines.
+    \item \textbf{AWS Step Functions}: Similar to EventBridge, we created two standard state machines. The S3 state machine connects the S3 EventBridge rule with the Lambda function to identify wrongly deallocated S3 buckets, while the EB state machine connects the EB EventBridge rule with the corresponding dangling-EB detection Lambda function. Each state machine has two states: a Wait state and a Lambda Invoke state. The wait-state time configuration is adjusted according to the experimental results.
+    \item \textbf{Amazon SES}: To enable notifications from our framework through e-mails, we created a new identity of type \textit{Email address}, which we further verified.
+    \item \textbf{AWS Lambda}: We created two separate Lambda functions for the Amazon S3 deletion and AWS Elastic Beanstalk environment-termination paths. We chose the runtime as \textit{Node.js 20.x} and the architecture as \textit{x86\_64}, and enabled CloudWatch Lambda Insights to collect system-level metrics such as CPU time, memory, disk and network usage.
+\end{itemize}
+
+\begin{table}[H]
+\caption{Framework components permissions for various AWS components.}
+\centering
+\label{table: sim setup}
+\small
+\begin{tabular}{|l|l|}
+\hline
+\textbf{AWS Components} & \textbf{Permissions}  \\ \hline
+AWS Step Function       & lambda:InvokeFunction \\ \hline
+AWS Lambda: S3          & \begin{tabular}[c]{@{}l@{}}route53:*\\ ses:*\\ logs:CreateLogGroup\\ logs:CreateLogStream\\ logs:PutLogEvents\\ s3:createBucket\\ s3:Get*\\ s3:List*\end{tabular} \\ \hline
+AWS Lambda: EB         & \begin{tabular}[c]{@{}l@{}}route53:*\\ ses:*\\ logs:CreateLogGroup\\ logs:CreateLogStream\\ logs:PutLogEvents\\ AdministratorAccess-\\ AWSElasticBeanstalk\end{tabular} \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{\textcolor{blue}{Controlled Measurement Testbed}}
+\label{sub:testbed}
+\textcolor{blue}{To measure how long the exposure lasts, we ran a repeated-trial experiment on two AWS accounts that we own: one account is the victim (it also hosts the DNS), and a separate account is the attacker.\footnote{The real identifiers (victim \texttt{150572493366}, attacker \texttt{065247282231}) are recorded in our artifacts and will be anonymized for submission.} The victim account owns the public Route~53 zone for \textit{slopixel.site}. We create the resources in \textit{us-east-1}, and repeat the Elastic Beanstalk test in \textit{ap-south-1} and \textit{eu-west-1}. Every test stays inside these two accounts and this one zone. We run each case (one resource type with one record form in one region) $15$ times so we can report a rate with a confidence interval.}
+
+\begin{table}[H]
+\caption{\textcolor{blue}{Controlled measurement matrix (all cells $n=15$).}}
+\label{tab:matrix}
+\centering
+\begin{tabular}{|l|l|l|c|}
+\hline
+\textbf{Resource class} & \textbf{DNS / record form} & \textbf{Region(s)} & \textbf{$n$} \\ \hline
+S3 website & Bucket name (no DNS) & us-east-1 & 15 \\ \hline
+S3 website & CNAME & us-east-1 & 15 \\ \hline
+S3 website & Alias A & us-east-1 & 15 \\ \hline
+Elastic Beanstalk & Environment CNAME & \begin{tabular}[c]{@{}l@{}}us-east-1,\\ ap-south-1,\\ eu-west-1\end{tabular} & 15/reg. \\ \hline
+Elastic IP & Ordinary A & us-east-1 & 15 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Attack Procedure}
+We conducted the subdomain takeover attack from the attacker's perspective and studied the response to get insights into the framework's accuracy. \textcolor{blue}{The walkthrough and the two screenshots in this section (Figures~\ref{fig:dangling ebs} and~\ref{fig:dangling s3}) document our original controlled demonstration on the author-owned \textit{shambhavi.link} domain; the repeated-trial measurement campaign described above instead uses the author-owned \textit{slopixel.site} domain.} For our scenario, the attacker knows the parent target domain through the following steps.
+
+\subsubsection{Discovering Subdomains}
+The first step in an attack is to enumerate all the subdomains of a targeted domain. Numerous tools are available to scrape DNS data and list subdomains. For example, the list of subdomains of the target domain can be generated using \emph{owasp-amass}\footnote{\url{https://github.com/owasp-amass/amass}}. Since this list may not be exhaustive, combining multiple tools is necessary.
+
+\subsubsection{Identification of Dangling EB Application}
+Next, we identify the subdomain that uses the AWS Elastic Beanstalk (EB) service. We used \textsf{nslookup}\footnote{https://www.nslookup.io} to check the CNAME record details. We also identified that the EB environment can only be taken over for CNAME records and not A records, since an alias A record ensures that only the account owning the Route~53 record can serve the EB application. We used the following command,
+
+\begin{center}
+\begin{BVerbatim}
+nslookup -type=CNAME <subdomain url>
+\end{BVerbatim}
+\end{center}
+
+We then check two conditions. Firstly, the CNAME is in the format \textit{name.region.elasticbeanstalk.com}. Secondly, the subdomain fails to resolve with the errors (browser dependent) \textsf{ERR\_NAME\_NOT\_RESOLVED} or \textsf{NS\_ERROR\_UNKNOWN\_HOST}, as shown in Figure~\ref{fig:dangling ebs}. If both hold, the EB application is dangling and can be taken over by creating a new environment with the same URL.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Images/dangling-ebs-error.jpg}
+    \caption{Identification of a dangling DNS associated with an EB environment on the Google Chrome browser with the error \textsf{ERR\_NAME\_NOT\_RESOLVED}.}
+    \label{fig:dangling ebs}
+\end{figure}
+
+\subsubsection{Identification of Dangling Amazon S3 Bucket}
+Next, we identify the subdomain that uses Amazon S3 static website hosting. We start with a \textsf{curl}\footnote{https://curl.se/} \textsf{GET} request to check whether the page is hosted on S3:
+
+\begin{center}
+\begin{BVerbatim}
+curl -i <subdomain>
+\end{BVerbatim}
+\end{center}
+
+If the \textsf{Server} header is `AmazonS3', the website uses S3 hosting. We then check the response status code as described in Table~\ref{table:Response Status Code of an S3 hosted subdomain with Attack Possibility}. If the code is 404 (Figure~\ref{fig:dangling s3}), the DNS record is dangling and the attacker can create a new bucket with the same name, so the attack succeeds.
+
+\begin{table}[H]
+\caption{Response Status Code of an S3-hosted subdomain with attack possibility.}
+\centering
+\begin{tabular}{|p{2.6cm}|p{4.4cm}|}
+\hline
+ \textbf{Response Code} & \textbf{Details}\\
+ \hline 
+ 200: OK & The subdomain owner controls the bucket; it cannot be taken over.
+ \\
+ \hline
+ 403: Forbidden & The bucket is present but not yet configured to host content (e.g., \textsf{Access Denied}).
+ \\
+\hline
+404: Not Found & The S3 bucket is dangling and can be recreated.
+ \\
+ \hline
+\end{tabular}
+\label{table:Response Status Code of an S3 hosted subdomain with Attack Possibility}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Images/danglimg-s3-bucket.png}
+    \caption{Screenshot depicting a dangling DNS associated with a deleted S3 bucket.}
+    \label{fig:dangling s3}
+\end{figure}
+
+\subsection{\textcolor{blue}{Measurement Protocol and Ground Truth}}
+\textcolor{blue}{Each test turns the attacker steps above into an automatic loop that runs from the second account. In one run the victim creates the resource, publishes its DNS record, checks that it works, and then deletes the resource so the record is left dangling. From that moment the attacker account keeps trying to take back the freed name or address at a fixed interval until it succeeds or time runs out. We count a run as a real takeover only when the attacker's create call succeeds \emph{and} the attacker can read back its own marker file through the resource's normal path (for S3, a \textsf{GetObject} of the marker), while the dangling record still points to the attacker. For each case we report the takeover rate $\hat{p}=k/n$ (with a $95\%$ Wilson confidence interval) and the release time $D$, given as the gap between the last failed and the first successful try:}
+{\color{blue}
+\begin{equation*}
+\hat{p}=\frac{k}{n},\qquad
+D \in \big[\,t_{\text{last fail}},\; t_{\text{first success}}\,\big].
+\end{equation*}
+}
+
+\section{Results and Analysis}
+\label{section:exp}
+
+\sout{Subdomain takeover attacks were conducted at different intervals after the resource was deleted. Due to the lack of AWS-provided mechanisms for identifying the precise moment of resource deallocation, we performed a series of experiments to determine the optimal waiting period for our preventive framework. In these experiments, we simulated a subdomain takeover attack at 5-minute intervals. We systematically varied the wait time parameter within the framework, starting at 5 minutes and increasing by 5 minutes up to a maximum of 30 minutes.} \textcolor{blue}{We now report our controlled two-account experiment. Instead of one wait-time sweep on a single account, we measure each resource type over $15$ independent runs from a separate attacker account, and for each we report a takeover rate with a confidence interval together with the measured release time $D$.}
+
+\subsection{Metrics Used}
+We use a few metrics to evaluate the \sout{framework's utility}\textcolor{blue}{exposure and the timing of our defense}. We explain them in the following subsections.
+
+\subsubsection{\sout{Attack Success Ratio} \textcolor{blue}{Takeover Rate ($\hat{p}$)}}
+\sout{This metric represents the successful attempts of the attacker to take over the target subdomain. It was the number of successful attack attempts divided by the total number of attempts, with seven attempts made at five-minute intervals over thirty minutes.} \textcolor{blue}{This metric is the share of runs in which the attacker took over the freed name or address. It is defined as:}
+{\color{blue}
+\begin{equation*}
+\hat{p} = \frac{k}{n}
+\end{equation*}
+}
+\textcolor{blue}{where $k$ is the number of runs the attacker won and $n = 15$ is the number of runs for that case.}
+
+\subsubsection{\textcolor{blue}{Confidence Interval}}
+\textcolor{blue}{Because each takeover rate comes from only $15$ runs, we report a $95\%$ Wilson confidence interval around it. We use the Wilson interval instead of the usual normal approximation because it stays accurate when the rate is close to $0$ or $1$, as it often is here.}
+
+\subsubsection{\sout{Subdomain Control Time} \textcolor{blue}{Release Time ($D$)}}
+\sout{This parameter indicated the time for which the subdomain stayed under the attacker's control before the prevention framework deleted the dangling DNS entry, measured as the time of deletion minus the time the attack succeeded.} \textcolor{blue}{This metric is how long after deletion the freed name or address can be taken by another account. We only see it between two tries, so we report it as the gap between the last failed try and the first successful try:}
+{\color{blue}
+\begin{equation*}
+D \in \big[\,t_{\text{last fail}},\; t_{\text{first success}}\,\big]
+\end{equation*}
+}
+\textcolor{blue}{and summarize it by the midpoint of this gap.}
+
+\textcolor{blue}{We no longer report the mitigation Lambda's own resource use, since our results are about exposure and timing rather than the cost of the framework.} \sout{These metrics were the memory usage (the maximum memory used as a percentage of the 128 MB allocated to the Lambda), the CPU time usage (the sum of kernel and user time), and the network usage (the sum of bytes sent and received).}
+
+\subsection{\sout{Amazon S3 Bucket with CNAME Record Alias} \textcolor{blue}{Amazon S3 Website Name Takeover}}
+\sout{This study created an S3 bucket, hosted it as a static website, and pointed a CNAME record at it. Attacking every five minutes, the account that deleted the bucket could recreate it at once, while the attacker's create call failed with the error in Figure~\ref{fig:create_error}, giving an attack success ratio of zero within the tested window. The study noted, however, that an attacker could recreate the bucket after about sixty-eight minutes.} \textcolor{blue}{We test three S3 website set-ups that separate the cause of the exposure: a bucket name with no DNS at all, a dangling CNAME, and a native Route~53 alias A record. In all $15$ runs of each set-up the attacker account took the freed name after about $59$--$61$~minutes, confirmed by reading back its own marker through the S3 API (over $899$, $900$, and $879$ tries); for the CNAME and alias A set-ups the dangling record then pointed to the attacker. This confirms and extends the earlier note: within the first hour the attacker's create still fails (Figure~\ref{fig:create_error}), but once AWS releases the name, another account can take it. Table~\ref{tab:s3-forms} gives the numbers.}
+
+\begin{table}[H]
+\caption{\textcolor{blue}{S3 website name takeover by record form (all cells $n=15$, us-east-1).}}
+\label{tab:s3-forms}
+\centering
+\footnotesize
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Record form} & \textbf{Taken over} & \textbf{95\% Wilson CI} & \textbf{Release window} & \textbf{Tries} \\ \hline
+Bucket name (no DNS) & 15/15 & 1.000 (0.796--1.000) & $\approx 59$--$61$ min & 899 \\ \hline
+Website CNAME & 15/15 & 1.000 (0.796--1.000) & $\approx 59.2$--$60.3$ min & 900 \\ \hline
+Website alias A & 15/15 & 1.000 (0.796--1.000) & $\approx 59$--$61$ min & 879 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Images/create-error.png}
+    \caption{Within the first hour, the attacker's attempt to re-create the S3 bucket fails, because AWS still holds the released name.}
+    \label{fig:create_error}
+\end{figure}
+
+\subsection{\sout{Amazon S3 Bucket with A Record Alias} \textcolor{blue}{S3 Release and Alias Verification}}
+\sout{The final experiment used an alias A record pointing at the S3 website endpoint. As before, the account that deleted the bucket could recreate it at once while the attacker was blocked, giving an attack success ratio of zero for every wait time, and an attacker could recreate the bucket after about sixty-one minutes. This confirmed that AWS queues bucket-name deletion at the back end, taking roughly an hour, which makes the exact deallocation time hard to pin down.} \textcolor{blue}{Figure~\ref{fig:s3-release} shows the narrow bucket-name release intervals measured across the $15$ CNAME trials. For the alias A configuration, the DNS response contains addresses from the shared S3 website pool and therefore cannot identify the bucket owner. We verified attacker control by retrieving the attacker-created marker through the S3 API while confirming that the alias A record remained resolvable.}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{Images/s3-release.png}
+    \caption{\textcolor{blue}{S3 bucket-name release for the $15$ CNAME runs: each line is the gap between the last failed and the first successful attacker try. Every name freed at about $59$--$60$ minutes.}}
+    \label{fig:s3-release}
+\end{figure}
+
+\subsection{\sout{Elastic Beanstalk with Light Workload Instance} \textcolor{blue}{Elastic Beanstalk CNAME Takeover}}
+\sout{The first experiment deleted an Elastic Beanstalk environment with a single t3.micro EC2 instance and a CNAME record, then attacked it every five minutes, seven times, while varying the wait time. The environment deallocated within the first five minutes, and the attack success ratio and subdomain control time were read from the wait-time graph.} \textcolor{blue}{We instead measure the CNAME that AWS gives each Elastic Beanstalk environment (\textit{prefix.region.elasticbeanstalk.com}). The victim starts a healthy single-instance environment, publishes the CNAME, and then terminates it; from the second (attacker) account we ask AWS whether the name is free again using \textsf{check-dns-availability}. We confirm that the name becomes free again, not that we served live content, because Elastic Beanstalk builds each environment through a CloudFormation stack and Auto Scaling group that our limited attacker role cannot create; we therefore report the full content-takeover as $0$ to stay honest. In \textit{us-east-1} all $15$ CNAMEs became free again about $3.1$--$3.8$~minutes after deletion (over $84$ checks) --- more than ten times faster than an S3 name at about $60$~minutes. Table~\ref{tab:eb-region} gives the numbers for every region.}
+
+\begin{table}[H]
+\caption{\textcolor{blue}{Elastic Beanstalk CNAME takeover by region (all cells $n=15$).}}
+\label{tab:eb-region}
+\centering
+\footnotesize
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Region} & \textbf{Reclaimed} & \textbf{95\% Wilson CI} & \textbf{Release window} & \textbf{Checks} \\ \hline
+us-east-1 & 15/15 & 1.000 (0.796--1.000) & $\approx 184$--$229$ s & 84 \\ \hline
+ap-south-1 & 15/15 & 1.000 (0.796--1.000) & $\approx 182$--$227$ s & 79 \\ \hline
+eu-west-1 & 15/15 & 1.000 (0.796--1.000) & $\approx 138$--$183$ s & 78 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{\sout{Elastic Beanstalk with Heavy Workload Instance} \textcolor{blue}{Robustness Across Regions}}
+\sout{The second experiment repeated the test with a heavier t3.large instance, which deallocated between five and ten minutes, so the ideal wait time rose to about ten minutes. From these two runs the earlier work concluded that the wait time must be tuned to the workload.} \textcolor{blue}{Because the earlier light-versus-heavy split was about tuning a wait time we no longer use, we instead check whether the release time is stable across AWS regions. We repeated the Elastic Beanstalk test in \textit{ap-south-1} and \textit{eu-west-1}. As Figure~\ref{fig:eb-region} shows, the release window stays at about the same few minutes in all three regions, so this short delay is a property of the Elastic Beanstalk service, not of one region.}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{Images/eb-region.png}
+    \caption{\textcolor{blue}{Elastic Beanstalk CNAME release window (in seconds, between the last failed and the first successful attacker check) in three regions. The window is a few minutes everywhere.}}
+    \label{fig:eb-region}
+\end{figure}
+
+\subsection{\textcolor{blue}{Elastic IP --- the Contrast Case}}
+\textcolor{blue}{This experiment uses an address instead of a name: an ordinary A record left pointing at a released Elastic IP. The attacker keeps allocating Elastic IPs in its own account, hoping to get back the exact address the victim let go. Across $15$ runs and $300$ allocations the attacker never got the victim's address back (takeover rate $0.000$, $95\%$ Wilson $0.000$--$0.204$); in fact only $9$ different addresses showed up across all $300$ tries. AWS tends to hand an account back its own recently released addresses, so allocating in bulk never reaches another account's freed address. This is a genuine negative result: freed names (S3, EB) can be taken by any account, but freed addresses are protected by the way AWS hands them out. A quick check also shows Route~53 will not create a DNAME record and AWS gives no reusable IPv6 address to leave dangling, so AAAA and DNAME add nothing. Table~\ref{tab:sidebyside} lists all cases.}
+
+\begin{table*}[t]
+\caption{\textcolor{blue}{Cross-account exposure by resource class and record form ($n=15$ per cell).}}
+\label{tab:sidebyside}
+\centering
+\begin{tabular}{|l|l|c|c|c|c|}
+\hline
+\textbf{Resource / form} & \textbf{Outcome} & \textbf{95\% Wilson CI} & \textbf{Release window $D$} & \textbf{Attacker attempts} & \textbf{Cleanup} \\ \hline
+S3 bucket name (no DNS) & 15/15 reclaimed & 1.000 (0.796--1.000) & $\approx 59$--$61$ min & 899 & 15/15 \\ \hline
+S3 website CNAME & 15/15 taken over & 1.000 (0.796--1.000) & $\approx 59.2$--$60.3$ min & 900 & 15/15 \\ \hline
+S3 website alias A & 15/15 taken over & 1.000 (0.796--1.000) & $\approx 59$--$61$ min & 879 & 15/15 \\ \hline
+Elastic Beanstalk CNAME & 15/15 reclaimable & 1.000 (0.796--1.000) & $\approx 3.1$--$3.8$ min & 84 & 15/15 \\ \hline
+Elastic IP ordinary A & 0/15 (censored) & 0.000 (0.000--0.204) & no finite $D$ & 300 & 15/15 \\ \hline
+\end{tabular}
+\end{table*}
+
+\subsection{\textcolor{blue}{The Owner's Delay is Near-Zero}}
+\textcolor{blue}{To see how fast the owner can act, we ran the same loop using only the owner account. In $4$ live runs the owner re-created its own just-deleted S3 bucket name on the very first try, less than a millisecond after deletion ($0.0004$--$0.0006$~s), confirmed by its marker, with nothing left behind. So the delay is one-sided: about $0$~s for the owner, but about $60$~min for another account. This means the measured $D$ is really a safe window the defender can use, not a limit on the defender. In fact, an automatic responder we deployed closed the gap on its own in about $18.7$~s (median) --- well inside even the $\approx 3$~minute Elastic Beanstalk window.}
+
+\subsection{\textcolor{blue}{Adaptive vs Static Timing}}
+\textcolor{blue}{Feeding these measured times into our timing model gives the main result. The three S3 forms behave the same, so we pool them; Elastic IP is left out (no takeover). Table~\ref{tab:measuredD} gives the fitted times: an S3 name is held for $60.09$~minutes on average, while an Elastic Beanstalk CNAME is freed after just $3.14$~minutes --- a $19\times$ gap.}
+
+\begin{table}[H]
+\caption{\textcolor{blue}{Measured deallocation delay $D$ (bracket-midpoint estimate).}}
+\label{tab:measuredD}
+\centering
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Cell} & \textbf{$n$} & \textbf{mean $D$} & \textbf{sd} & \textbf{p95 $D$} \\ \hline
+S3 name & 45 & 60.09 min & 0.35 min & 60.45 min \\ \hline
+Elastic Beanstalk CNAME & 15 & 3.14 min & 0.37 min & 3.45 min \\ \hline
+\end{tabular}
+\end{table}
+
+\textcolor{blue}{We compare five ways to respond: do nothing; wait once for the average time $D$; wait once for the $95$th-percentile time; delete or re-secure the record early after a short delay $L$ (``safe-delete''); and DART, which retries on a schedule spread across the expected delay. Table~\ref{tab:headtohead} gives the takeover and permanent-takeover rates against a fast attacker that retries every $15$~s ($4000$ runs per case).}
+
+\begin{table}[H]
+\caption{\textcolor{blue}{Policy head-to-head on measured delays (takeover \% / permanent \%), $15$~s attacker.}}
+\label{tab:headtohead}
+\centering
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Cell} & \textbf{No def.} & \textbf{Static} & \textbf{Blind p95} & \textbf{Safe-del.} & \textbf{DART} \\ \hline
+S3 name & 100/100 & 90/49 & 94/6 & 0/0 & 4/0 \\ \hline
+EB CNAME & 100/100 & 85/49 & 89/6 & 0/0 & 4/0 \\ \hline
+\end{tabular}
+\end{table}
+
+\textcolor{blue}{Waiting once loses the name for good about half the time, because that single early try is never repeated once the attacker wins. Waiting for the $95$th-percentile time avoids the permanent loss, but a fast attacker still grabs the name briefly in about $90\%$ of runs. DART keeps takeover at $4\%$ or less with no permanent loss for both a $60$-minute and a $3$-minute service using the same setting, and needs only about $73$--$78$ cheap retries. Safe-delete reaches $0\%$ as long as the responder acts within the real delay, but the catch is shown in Table~\ref{tab:grace}: a response time that is safe for S3 ($5$~min) already loses on Elastic Beanstalk ($\approx 3$~min). This is the concrete reason to time remediation per service, based on the measured delay, instead of using one fixed wait.}
+
+\begin{table}[H]
+\caption{\textcolor{blue}{Grace-period budget: safe-delete / re-secure takeover rate vs responder latency $L$ ($15$~s attacker).}}
+\label{tab:grace}
+\centering
+\small
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Latency $L$} & \textbf{\begin{tabular}[c]{@{}c@{}}S3 name\\ $D\!\approx\!60$\,min\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}EB CNAME\\ $D\!\approx\!3$\,min\end{tabular}} \\ \hline
+1 min & 0\% & 0\% \\ \hline
+3 min & 0\% & 15\% \\ \hline
+5 min & 0\% & 100\% \\ \hline
+60 min & 17\% & 100\% \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Critical Findings}
+\sout{Analyzing the results across the four experiments, the study concluded that the Attack Success Ratio is minimized when resource recreation occurs within the ideal wait-time window, that this window is dynamic for Elastic Beanstalk environments (about five minutes for a light and ten for a heavy workload) and about one hour for S3 buckets, and that the Lambda memory, CPU-time and network usage showed no dependence on the wait time.} \textcolor{blue}{Our experiment gives three findings. First, the risk depends on the resource type: freed names (S3 buckets, EB CNAMEs) can be taken by any account, while freed addresses (Elastic IP) cannot. Second, when the risk exists, the release time is a fixed, measurable value per service --- about $60$~minutes for an S3 name but only about $3$~minutes for an EB CNAME (a $19\times$ gap) --- so one fixed wait cannot fit both. Third, the delay is one-sided: the owner can take its own name back in about $0$~s, so the measured cross-account delay is really a safe window an automatic responder can use. Together these point to remediation timing that adapts to each service.}
+
+\section{Conclusion}
+\label{section:conclusion}
+This study examines the subdomain takeover vulnerabilities that arise from improper resource deallocation within the AWS environment. We presented a prevention framework that leverages AWS log data and simulated attacker behavior to identify and mitigate these vulnerabilities. \sout{The framework demonstrates significant effectiveness in reducing attack success rates and the time required for attackers to control vulnerable subdomains. Although the ideal recreation window is dynamic for Elastic Beanstalk environments, the deletion time frame associated with S3 buckets (recreation within one hour) underscores the importance of prompt action.} \textcolor{blue}{Our two-account experiment then measures the exposure the framework defends against. The release time depends on the resource type and can be measured per service: an S3 bucket name is held for about an hour, an EB environment CNAME is freed in about three minutes, and an Elastic IP address cannot practically be taken by another account because AWS hands accounts back their own addresses. Because the owner can re-create its own deleted name almost instantly, the measured cross-account delay is really a safe window for the defender. These results show that one fixed wait is fragile, while a timing policy that adapts to the measured per-service delay keeps both brief and permanent takeover low with a single setting. Remediation timing should therefore be measured and adaptive, not assumed and fixed.}
+
+\end{document}

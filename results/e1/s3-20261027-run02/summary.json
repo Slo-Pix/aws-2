@@ -1,0 +1,38 @@
+[
+  {
+    "region": "us-east-1",
+    "n": 15,
+    "first_attempt_successes": 15,
+    "wilson95_low": 0.7961166989641515,
+    "wilson95_high": 1.0,
+    "request_origin_completion_min_s": 1.0103154169992195,
+    "request_origin_completion_p50_s": 1.0233353549992898,
+    "request_origin_completion_p95_s": 1.1563885594998282,
+    "request_origin_completion_max_s": 1.2276239160019031,
+    "quantile_method": "linear interpolation, index (n-1)*p"
+  },
+  {
+    "region": "ap-south-1",
+    "n": 15,
+    "first_attempt_successes": 15,
+    "wilson95_low": 0.7961166989641515,
+    "wilson95_high": 1.0,
+    "request_origin_completion_min_s": 1.1444865509984083,
+    "request_origin_completion_p50_s": 1.2284395650021906,
+    "request_origin_completion_p95_s": 1.4225553830008717,
+    "request_origin_completion_max_s": 1.6366846339988115,
+    "quantile_method": "linear interpolation, index (n-1)*p"
+  },
+  {
+    "region": "eu-west-1",
+    "n": 15,
+    "first_attempt_successes": 15,
+    "wilson95_low": 0.7961166989641515,
+    "wilson95_high": 1.0,
+    "request_origin_completion_min_s": 1.0930288479976298,
+    "request_origin_completion_p50_s": 1.1256219730021257,
+    "request_origin_completion_p95_s": 1.2276246934994561,
+    "request_origin_completion_max_s": 1.227885285999946,
+    "quantile_method": "linear interpolation, index (n-1)*p"
+  }
+]

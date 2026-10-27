@@ -1,0 +1,6 @@
+stage,field,measured,n,mean_s,p50_s,p95_s,min_s,max_s
+Deletion API call,deletion_api_latency_s,True,113,0.572074,0.518768,1.035218,0.192332,1.332397
+CloudTrail -> EventBridge ingestion (subsumed in deployed pipeline),event_ingestion_latency_s,False,0,0.000000,0.000000,0.000000,0.000000,0.000000
+Delete event -> automated reclaim (deployed pipeline),detection_latency_s,True,15,18.767000,18.673000,21.328600,16.186000,21.449000
+DNS publish -> resolvable,dns_observation_latency_s,True,79,0.310382,0.162035,0.550256,0.031724,5.264717
+Owner reclaim / containment,containment_latency_s,True,6,0.461939,0.000549,1.562576,0.000401,1.740298

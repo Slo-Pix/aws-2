@@ -1,0 +1,1254 @@
+Examining the Subdomain Takeover Vulnerability in AWS
+due to Dangling Resources
+SHAMBHAVI SHANDILYA and DEBANJAN SADHYA∗ , ABV-Indian Institute of Information
+Technology and Managemen, India
+Securing cloud environments remains a critical concern, with vulnerabilities such as subdomain takeovers
+posing a significant threat to organizations. These attacks exploit misconfigured DNS records, essentially
+hijacking a subdomain and redirecting users to malicious websites for phishing or malware distribution. Our
+study primarily focuses on subdomain takeover resulting from the improper deallocation of Amazon Simple
+Storage Service (S3) buckets and Amazon Web Services (AWS) Elastic Beanstalk (EBS) environments. This
+paper investigates vulnerability by systematically conducting attacks and gaining insights into the attack
+surface. We also introduce a novel subdomain takeover prevention framework, which analyzes AWS log data to
+identify dangling DNS records susceptible to subdomain takeover attempts. Finally, we deployed and tested our
+prevention framework within an AWS environment. The results demonstrate a significant decrease in attack
+success rates and attacker control time over vulnerable subdomains. Our empirical analysis also reveals that
+the precise time of resource deallocation plays a vital role in the developed prevention framework. Hence, our
+study addresses the subdomain takeover vulnerabilities in cloud environments specifically designed for AWS.
+A demo of our framework is hosted at https://github.com/savi-1311/subdomain-takeover-aws-prevention.
+CCS Concepts: • Information systems → Web services; • Security and privacy → Web application
+security.
+Additional Key Words and Phrases: Cloud security, Dangling DNS, Subdomain takeover, AWS
+ACM Reference Format:
+Shambhavi Shandilya and Debanjan Sadhya. 2018. Examining the Subdomain Takeover Vulnerability in
+AWS due to Dangling Resources. ACM Trans. Web 37, 4, Article 111 (August 2018), 27 pages. https://doi.org/
+XXXXXXX.XXXXXXX
+
+1    Introduction
+The adaptation of cloud computing has revolutionized information technology, offering on-demand
+access to scalable computing resources. Cloud platforms provide organizations with cost-effective
+solutions for storage, processing power, and a wide range of software services. However, while the
+benefits of cloud adoption are undeniable, security remains a paramount concern. Cloud security is
+a shared responsibility between cloud providers and their users. Although providers invest heavily
+in securing their infrastructure, user misconfigurations and improper management practices can
+create security vulnerabilities [17, 18, 20]. Human errors (such as granting excessive permissions
+or leaving publicly accessible resources) can expose sensitive data and services to unauthorized
+access. Implementing robust access controls, following security best practices, and continuously
+monitoring cloud environments are crucial for mitigating misconfiguration risks [9].
+Authors’ Contact Information: Shambhavi Shandilya, shambhavishandilya01@gmail.com; Debanjan Sadhya, debanjan.
+sadhya@gmail.com, ABV-Indian Institute of Information Technology and Managemen, Gwalior, Madhya Pradesh, India.
+
+Permission to make digital or hard copies of all or part of this work for personal or classroom use is granted without fee
+provided that copies are not made or distributed for profit or commercial advantage and that copies bear this notice and the
+full citation on the first page. Copyrights for components of this work owned by others than the author(s) must be honored.
+Abstracting with credit is permitted. To copy otherwise, or republish, to post on servers or to redistribute to lists, requires
+prior specific permission and/or a fee. Request permissions from permissions@acm.org.
+© 2018 Copyright held by the owner/author(s). Publication rights licensed to ACM.
+ACM 1559-114X/2018/8-ART111
+https://doi.org/XXXXXXX.XXXXXXX
+
+
+                                                ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+111:2                                                                         Shambhavi Shandilya and Debanjan Sadhya
+
+
+   Improper cloud resource deprovisioning, such as shutting down and removing unused resources,
+can lead to various security issues because of the shared resource pool. Apart from unnecessary
+costs, these improperly deallocated resources can lead to dangling configurations. A class of
+vulnerability that has been well-researched is the improper deallocation of public elastic IPs. When
+allocated to a user, the IP address can be used to reference resources, services within the cloud,
+third-party services, or even Domain Name System (DNS) records [1, 11]. It is important to remove
+all references to the IP address when deprovisioning these resources. After the IP is deallocated,
+it is free for cloud service providers to allocate it again to any other user. Attackers can exploit
+these vulnerabilities to gain unauthorized access to data, disrupt services, or launch further attacks
+within the cloud environment [16].
+   Amazon Web Services (AWS) stands as the predominant cloud service provider (CSP) with over
+31% market share1 within the cloud computing landscape. AWS offers a comprehensive suite of
+cloud computing services that enable businesses of all sizes to leverage scalable and on-demand
+computing resources. This facilitates everything from data storage and processing to application
+development and deployment. Notably, Amazon Route 53 is utilized as a DNS service provider
+by an estimated 4.7% of all websites globally2 . Reports show that it is heavily used by websites
+experiencing high traffic3 . If the subdomains of these websites are taken over, the attack will have
+a greater impact on the affected users. This dominance necessitates a deeper understanding of the
+potential security vulnerability associated with subdomain takeover in AWS deployments.
+   A subdomain takeover is a security vulnerability that allows attackers to gain control of a
+subdomain within a larger domain name. This happens when a subdomain’s DNS record (which
+translates the subdomain name into an IP address) is misconfigured. Within AWS, subdomain
+takeover vulnerabilities often involve exploiting misconfigurations in AWS Route 534 (the service
+responsible for managing DNS records for domains hosted on AWS). Although multiple AWS
+resources can serve as an alias to a subdomain, we have filtered out the two services vulnerable to
+the attack: Amazon S3 bucket5 and AWS Elastic Beanstalk environment6 . The breakdown of the
+complete process is shown in Figure 1.
+   1 Dangling DNS Record: An organization might have a subdomain that was previously used
+     for a specific purpose but is no longer needed. If the corresponding DNS record in Route 53
+     is not removed during the deprovisioning of the associated resource (viz., the Amazon S3
+     bucket or the AWS EBS environment), it becomes a dangling record.
+   2 Attacker Discovers Dangling Record: The attacker identifies the dangling DNS record in
+     Route 53 through various techniques like automated scanning or reverse DNS lookup.
+   3 Exploiting the Vulnerability: The attacker creates a new resource (either an S3 bucket or an
+     EBS environment) based on the dangling DNS record. The created resource has the same
+     configurations and subsequently takes over the vulnerable subdomain.
+   Once control is established, the attacker can redirect users attempting to access the subdomain to
+their malicious content hosted on the compromised service. HackerOne7 bug bounty reports have
+disclosed the former existence of this vulnerability in popular organizations such as StackBucks8 ,
+
+1 https://www.statista.com/chart/18819/worldwide-market-share-of-leading-cloud-infrastructure-service-providers/
+2 https://w3techs.com/technologies/overview/dns_server
+3 https://w3techs.com/technologies/market/dns_server
+4 https://aws.amazon.com/route53
+5 https://aws.amazon.com/s3
+6 https://aws.amazon.com/elasticbeanstalk
+7 https://www.hackerone.com
+8 https://hackerone.com/reports/186766
+
+
+
+ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+Examining the Subdomain Takeover Vulnerability in AWS due to Dangling Resources                                111:3
+
+
+
+
+                                                                     1 Organization creates an S3 bucket
+Fig. 1. Exploiting dangling DNS record associated with an S3 bucket: ○
+subdomain.example.com and adds a CNAME entry for subdomain.example.com ○        2 Organization deletes
+the S3 bucket ○  3 Attacker creates a bucket with the same name subdomain.example.com and takes over
+subdomain.example.com
+
+
+
+
+X (formerly Twitter)9 and Uber10 . There have been studies [3, 19] to determine the impact of
+subdomain takeover. Suppose that an attacker can gain control of a subdomain (related-domain
+attacker). In that case, they may be able to read cookies that the primary domain has set, engage
+in cross-site scripting, abuse CORS, use postMessage, or circumvent content security rules. This
+process allows them to intercept protected information (login details, passwords) or send harmful
+content to unaware users.
+
+
+9 https://hackerone.com/reports/1406335
+10 https://hackerone.com/reports/219205
+
+
+
+                                          ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+111:4                                                                         Shambhavi Shandilya and Debanjan Sadhya
+
+
+1.1     Motivation and Contributions
+Apart from the general threats of a subdomain takeover attack (e.g., reading cookies), AWS-specific
+attacks can have a wider range of possibilities because there is no threshold on the number of
+vulnerable resources an attacker can compromise. For compromised subdomains served by S3
+buckets, the new static website hosted by the attacker can imitate the originally hosted website (and
+extract user credentials). A greater threat arises when a subdomain served by an EBS application is
+compromised. Since an EBS environment enables cloud users to host web applications, the attacker
+can distribute malware through these applications. If the permissions are not set to allow the least
+privileged access to the EBS entity, attackers can exploit the subdomain to make internal calls
+through the authenticated EBS application to the AWS infrastructure and perform a Server-Side-
+Request-Forgery attack. It is important to note that while a subdomain takeover does not necessarily
+compromise the underlying AWS infrastructure directly, it severely undermines the organization’s
+security posture and reputation.
+   This study investigates the vulnerability of improper resource deallocation in the AWS infras-
+tructure. It is uniquely identified by a combination of parameters, such as the resource name
+and the resource’s AWS home region. Specifically, this study examines the subdomain takeover
+vulnerability within the AWS environment. The contributions of this study are explicitly stated as
+follows.
+• We conduct the subdomain takeover attack from the attacker’s perspective to get insights into
+  the attacker’s visibility and the attack surface. This simulated attack allows us to understand
+  how attackers discover and exploit vulnerabilities, empowering organizations to develop more
+  targeted preventive strategies.
+• We introduce a novel framework that assists in the automated detection and prevention of
+  subdomain takeover vulnerabilities in the AWS cloud environment. The framework utilizes
+  the existing log details provided by AWS to identify improper deallocation of S3 buckets and
+  EBS environments, which could lead to a potential subdomain takeover. The detection program
+  supports the detection of dangling CNAME and A type DNS records.
+• We deploy our prevention framework on the AWS infrastructure and conduct a series of ex-
+  periments. We observe that the framework can help decrease the attack success ratio and the
+  attacker’s subdomain control time to zero by providing optimal time parameters.
+
+2     Pre-requisites
+In this section, we first understand the type of DNS records that can become vulnerable due to
+dangling resources in AWS. Subsequently, we explain how these DNS records are leveraged to
+host content within the AWS infrastructure. Building upon this foundation, an introduction to the
+subdomain takeover vulnerability is presented.
+
+2.1     Domain Name Resolution
+DNS resource records are data entries in a DNS zone file that provide information about domain
+names and their associated resources, such as IP addresses, mail servers, and other attributes.
+These resource records are used by DNS servers to resolve domain names to the corresponding
+IP addresses or to provide other critical information for network and application services. Each
+resource record is identified by a specific record type code that indicates the type of data it contains.
+Some common DNS resource record types include (i) A (Address) Record that maps a hostname to
+an IPv4 address, and (ii) CNAME (Canonical Name) Record, which provides an alias or canonical
+name for a domain or subdomain.
+
+ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+Examining the Subdomain Takeover Vulnerability in AWS due to Dangling Resources                                   111:5
+
+
+2.2   DNS Hosting Service
+A DNS hosting service is an infrastructure that manages DNS servers for domain names. These
+services can be freely available or commercially offered, and are often included with domain
+registration by some providers. One prominent example is Amazon Route 53, a scalable and highly
+available DNS web service provided by AWS. Key record types utilized include CNAME records for
+linking to external domain names and the AWS-specific Alias record feature, which enables users
+to directly map a domain name to an AWS resource. AWS Route 53’s seamless integration with
+other AWS services simplifies the process of connecting CNAME records to AWS resources (such
+as Elastic Compute Cloud (EC2) instances11 , S3 buckets, or CloudFront distributions12 ).
+
+2.3   Virtual Host
+Once an organization utilizes a DNS Hosting Service to manage its subdomains, the next step
+involves connecting those domains to the actual web content or application. This destination
+resource (which hosts the website or application contents for a specific domain entry) is commonly
+referred to as a virtual host. A cloud user configures a DNS record within their DNS hosting service
+to point toward this specific resource. For our study, we identified two AWS services that can be
+used as a virtual host with CNAME and A entries on Amazon Route 53.
+• Amazon S3 bucket: An S3 bucket can be configured to function as a website for static content
+  (HTML, CSS, JavaScript files). This involves enabling static website hosting in the bucket settings
+  and potentially adjusting access controls to allow public access to specific objects. The bucket
+  can be hosted on a subdomain with the same name as the bucket.
+• AWS Elastic Beanstalk: With EBS, users can host a web application. By default, EBS assigns the
+  environment a URL in a format environmentname.region.elasticbeanstalk.com. This URL can be
+  configured to create a CNAME record for the custom domain name in a compatible DNS service.
+   If users utilize the alias feature of Route 53, AWS will create an A record to host contents from the
+S3 bucket or EBS application13 . The two resources in our study (S3 bucket and EBS environment)
+cannot be configured as other types of DNS records (namely, MX or NS records). This happens
+because their primary functionalities do not align with the requirements of a mail server or an
+authoritative name server.
+
+2.4   Subdomain Takeover
+When an attacker seizes control of a target domain’s subdomain, it is referred to as a subdomain
+takeover. This typically occurs when a subdomain in the DNS has a dangling record entry. A
+dangling record can occur when a virtual host has not been deployed yet or has already been
+deleted from the entry. An attacker can seize control of the vulnerable subdomain by offering
+their virtual host. Security researchers have discovered more than 400,000 subdomains14 with
+misconfigured CNAME records, leaving many at risk of malicious takeover. The different categories
+of dangling DNS entries that can potentially lead to subdomain takeover are:
+• Dangling A records: This scenario occurs when a subdomain points to an IP address that the
+  original owner has now deallocated.
+• Dangling CNAME records: These occur when the redirecting canonical domain gets deprovi-
+  sioned, expired, or has its ownership transferred.
+11 https://aws.amazon.com/pm/ec2/
+12 https://aws.amazon.com/cloudfront/
+13 https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html
+14 https://portswigger.net/daily-swig/rampant-cname-misconfiguration-leaves-thousands-of-organizations-open-to-
+
+subdomain-takeover-attacks-nbsp-research
+
+
+                                            ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+111:6                                                                         Shambhavi Shandilya and Debanjan Sadhya
+
+
+3   Related Work
+In this section, we discuss some previous studies that focus on the problem of subdomain takeover.
+In their analysis of hijacked subdomains, Frieß et al. [7] highlight that the most prevalent form of
+exploitation for dangling DNS records involves search engine optimization (SEO) manipulation.
+The authors demonstrate how attackers leverage subdomains belonging to reputable organizations
+to elevate the ranking of their malicious content within search engine results pages. Their work
+highlights the financial strain associated with subdomain takeover attempts, where attackers
+employ a trial-and-error method to identify the IP address associated with the dangling DNS entry.
+This approach redirects attackers to the comparatively easier method of exploiting dangling DNS
+records associated with cloud resources. It can be recreated using text-based parameters, such as
+unique names.
+   Some studies have worked on detecting latent configurations or their impact (subdomain
+takeover). Zhang et al. [21] developed a novel framework that efficiently detects domains vul-
+nerable to takeover hosted on discontinued services. The framework detected 10,351 vulnerable
+domains during the 7-month measurement on the top 1 million domains. They concluded their
+work by presenting a list of over 65 vulnerable services. Among the list, AWS Elastic Beanstalk
+was also highlighted as a vulnerable service. Laprade et al. [10] also worked on classifying the
+subdomain takeover vulnerability and identified the potential threat in AWS.
+   Degani et al. [6] utilized Generative Adversarial Networks (GAN) for subdomain enumeration.
+Working on the same area of enumerating subdomains, Biswas et al. [2] used multiple techniques
+such as Certificate Transparency, Google Dorking, DNS Aggregators (Github, Virustotal, etc), ASN
+Enumeration, DNS Enum using Cloudflare, Subject Alternate Name (SAN), and Public Datasets to
+collect subdomains. Subsequently, the authors checked the subdomain’s vulnerability to integrate
+the result notifications with popular channels, such as Slack, GitHub and email. Shamini et al. [14]
+utilized the idea behind a popular subdomain enumeration tool sublist3r15 for the subdomain listing
+phase in their vulnerability scanner.
+   Squarcina et al. [19] enumerated the different ways in which a DNS record can become dangling.
+They occur mostly because of expired domains, discontinued services and deprovisioned cloud
+instances. As a Proof of Concept, they collected a set of IP ranges from six major providers, including
+Amazon AWS, and identified if the IP is completely deprovisioned or vulnerable to a takeover.
+Continella et al. [4] addressed the security of misconfigured S3 buckets. In their work, they identified
+the vulnerability of dangling DNS records that can occur when they are not removed or updated
+after the deletion of the associated Amazon S3 bucket. They highlighted that Amazon S3 does not
+require domain ownership verification before allowing access to a bucket through a custom CNAME
+alias. They also identified 13 websites that load resources from dangling buckets. If configured as a
+CNAME alias, the same buckets can be vulnerable to subdomain takeover.
+   The concept of dangling public IPs scoped for an EC2 instance was discussed in the works of Liu
+et al. [11] and Borgolte et al. [1]. Later, Pauley et al. [16] designed a public telescope to identify
+dangling public IPs of various AWS services (such as EC2 and Simple Notification Service (SNS)16 )
+in a single region of the AWS cloud infrastructure. As a mitigation technique, the paper introduces
+some best practices and the concept of IP tagging that CSPs can utilize to ensure that vulnerable
+IPs are not easily granted to an attacker. Although the following methods detect a dangling DNS
+record or a latently configured public IP, they require a heavy infrastructure to be deployed. It
+takes months to complete the scanning of several domains. At the same time, it generates a list of
+
+
+15 https://github.com/aboul3la/Sublist3r
+16 https://aws.amazon.com/sns
+
+
+
+ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+Examining the Subdomain Takeover Vulnerability in AWS due to Dangling Resources                                     111:7
+
+
+possible vulnerable resources. This is not a feasible solution for small-scale organizations to look
+for only their resource and get notified about the same.
+   From the cloud tenant’s perspective, CSPs provide several cloud-native solutions to detect
+dangling resources. Venugopal and Jayaprakash [8] performed a comparative analysis of these
+services and presented a framework to deal with their shortcomings. The framework deployed
+by the researchers identified orphaned DNS records associated with Google DNS and determined
+whether the subdomain had been taken over, with an average time of 10 seconds. For domains
+utilizing the AWS infrastructure, their work discusses the prevention measures introduced by AWS,
+such as Amazon CloudFront and Domain Name System Security Extensions (DNSSEC) measures.
+In the work of Torjus [5], an open-sourced solution named tko-subs17 is presented. It is used
+for detecting potentially vulnerable S3 buckets. It checks the subdomain’s response to having
+certain strings, such as NoSuchBucket and The specified bucket does not exist. Another work by
+Vishnubhai et al. [15] checks if a subdomain returns 404 status and determines that the subdomain
+is vulnerable to takeover. Neither of these solutions can identify wheather malicious content has
+already taken over the subdomain.
+   Mishra et al. [12] and Narula et al. [13] discussed the best practices enterprises should employ for
+their AWS infrastructural security. As a preventive measure for subdomain takeover vulnerability,
+AWS services provide warning prompts to users before deleting a resource that might have an
+associated CNAME entry. Upon receiving the warning during the resource deletion, the user can
+cross-reference the designated resource with corresponding Route 53 records. This is followed by
+deleting the associated DNS record to ensure proper deallocation. This measure is inefficient while
+performing the deletion operation programmatically. The deletion process can happen via AWS
+SDK18 , command line, AWS Cloud API, etc.
+   Another preventive measure introduced by AWS is Amazon CloudFront. AWS CloudFront is a
+Content Delivery Network (CDN) service offered by AWS. It is designed to enhance the performance
+and security of web content by delivering it to users from geographically distributed edge locations
+worldwide. AWS recommends using CloudFront Distribution to host web content through AWS
+Services. Since 2020, AWS has employed certain mitigation measures to prevent subdomain takeover
+of CloudFront distributions. One of the methods used was to generate a random distribution URL
+instead of providing control to users. This process has highly randomized the resource name and
+hence cannot be easily recreated by the attacker, even if the DNS record is dangling. Although
+this serves as an efficient solution with additional cost implications, it is not enforced. Therefore,
+this does not eliminate the subdomain takeover vulnerability for static website hosting on S3 and
+Elastic Beanstalk.
+
+3.1   Existing Limitations and Novelty
+In contrast to prior studies, our work focuses development of a prevention framework that is
+specific to a commercial cloud provider (viz., AWS). The work by Squarcina et al. [19] analyzes the
+security implications of related-domain attackers at the application layer. The study characterizes
+how control of a subdomain can undermine mechanisms such as CORS through trust relationships.
+Alternatively, Frieß et al. [7] conduct an empirical study of dangling resource abuse across cloud
+platforms. They introducing measurement schemes to detect real-world domain hijacks and char-
+acterize attacker behavior at scale. The study of Zhang et al. [21] conducts a large-scale analysis of
+dangling domains across numerous public services (including AWS). Its primary contribution lies
+in demonstrating that hosting-based takeover threats remain widespread across the global domain
+
+17 https://github.com/anshumanbh/tko-subs
+18 https://aws.amazon.com/sdk-for-javascript
+
+
+
+                                               ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+111:8                                                                         Shambhavi Shandilya and Debanjan Sadhya
+
+
+ecosystem. By contrast, our work specifically targets the deploying services on AWS. We identify
+limitations of existing detection approaches and propose an automated framework that prevents
+subdomain takeover in near real time. Furthermore, our work addresses gaps in native AWS security
+tooling and emphasizes practical usability (demonstrated using real-life AWS accounts).
+   In the context of current AWS security, the available offerings include AWS GuardDuty19 , AWS
+Config20 and Amazon Inspector21 . However, these services lack native capabilities for detecting
+dangling DNS entries. Organizations seeking this functionality must construct frameworks that
+leverage available AWS resources and services tailored to their specific requirements. The existing
+solutions for detecting subdomain takeover vulnerabilities are generalized to apply to any subdo-
+main takeover scenario. Moreover, the official AWS documentation on subdomain takeover22 only
+addresses dangling NS records. We highlight the following limitations in the existing literature spe-
+cific to the vulnerability in the AWS infrastructure. We also explain how our framework overcomes
+these limitations.
+• High Computation and Missed Subdomains: In our study, we identify that the subdomain
+  enumeration and the website’s response parsing majorly contribute to the computation time
+  of the current solutions since they do not utilize any metadata provided by the organization.
+  Most existing techniques utilize CA (Certificate Authority) logs to enumerate subdomains. Since
+  the static S3 bucket website does not support SSL, these subdomains cannot be easily tracked.
+  This results in multiple missed positives regarding the AWS infrastructure. To address these
+  limitations, we adopted an enterprise-centric approach to make our prevention system more
+  enterprise-friendly. This approach leverages specific permissions granted by the organization
+  to gain insight into its AWS infrastructure. By focusing on identifying improperly deallocated
+  resources rather than vulnerable subdomains themselves, we achieve substantial performance
+  improvement within the framework.
+• Manual Mapping: Even if an organization can list its own subdomains to reduce the computation
+  time, identifying vulnerable subdomains is not a trivial task. The administrator should be well-
+  versed in the complete architecture of the organization to identify dangling subdomains during
+  the enumeration of all the subdomains. Mapping subdomains with the corresponding resource
+  will require maintaining a persistent database and will incur cost overhead. Additionally, a simple
+  string pattern check may not be sufficient for detecting the corresponding dangling resource
+  (since the CNAME can differ entirely from the associated resource attributes). For example, the
+  user can set the CNAME and the application name entirely differently while creating an EBS
+  application. Consequently, simply monitoring the subdomain list cannot be enough to identify
+  if the associated resource has been deleted. Our framework eliminates the error-prone step of
+  mapping resources to CNAME and hosting a separate dataset through an automated approach.
+• Taken Over Subdomains: The detection systems only flag the subdomains that return empty
+  responses, such as Response Timed-Out or 404 errors. Such measures can only detect vulnerable
+  subdomains, not those that have already been compromised and are hosting malicious content.
+  Since the developed framework has insights into the AWS resources deployed by the organiza-
+  tion, it can also identify subdomains that have been hijacked and perform remediation actions
+  accordingly.
+
+
+
+19 https://aws.amazon.com/guardduty
+20 https://aws.amazon.com/config
+21 https://aws.amazon.com/inspector
+22 https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/protection-from-dangling-dns.html
+
+
+
+ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+Examining the Subdomain Takeover Vulnerability in AWS due to Dangling Resources                                   111:9
+
+
+
+
+                                                   1 An S3 bucket or an EBS environment is deleted ○
+Fig. 2. AWS components of the prevention framework ○                                                   2
+The logs are generated by AWS CloudTrail ○ 3 AWS EventBridge filters and captures the deletion log as an
+                 4 AWS Step function introduces a delay in the next course of actions as specified by the
+actionable event ○
+user ○5 The AWS Lambda function performs the detection and the creation of a dummy resource in case a
+dangling DNS entry is created.
+
+
+
+
+4   Proposed Prevention System
+This paper proposes an automated framework to prevent the security vulnerability of dangling
+DNS records in the AWS environment caused by improper deallocation of S3 buckets and Elastic
+Beanstalk environments. The proposed framework leverages several AWS services to identify
+resource deletion events. It subsequently triggers a response based on the subdomain’s takeover
+status. If the subdomain has not been compromised, a dummy resource is created to maintain a valid
+DNS record and eliminate the vulnerability. For the deleted S3 bucket, we have used the create-
+bucket 23 API. For the deleted EBS environment, since it can be restored within 42 days24 range, we
+used the rebuild-environment 25 API. If the subdomain has been taken over, the corresponding DNS
+record is immediately removed. This process removes the attacker’s control over the subdomain. It
+is noticeable that we specifically perform DNS record cleanup because other systems or applications
+might have relied on the subdomain. Another alternative approach might involve deleting the stale
+DNS records immediately after the associated S3 bucket resources have been removed. However, the
+deletion process could break these dependencies, resulting in unexpected errors or downtime. This
+process can indirectly create security risks by disrupting critical services such as the authentication
+path. By deleting the DNS record as a last resort and notifying the users of the response taken,
+we ensure that this prevention process does not introduce newer vulnerabilities due to broken
+dependencies. In this section, we describe the underlying architecture and the program flow of the
+proposed prevention framework. The schematic diagram of the framework is presented in Figure 2.
+
+
+23 https://docs.aws.amazon.com/cli/latest/reference/s3api/create-bucket.html
+24 https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environment-management-rebuild.html
+25 https://docs.aws.amazon.com/cli/latest/reference/elasticbeanstalk/rebuild-environment.html
+
+
+
+                                             ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+111:10                                                                        Shambhavi Shandilya and Debanjan Sadhya
+
+
+4.1      Log Collection and Filtering
+The prevention framework is triggered when an S3 bucket or an Elastic Beanstalk environment is
+deleted. To monitor these events, we have leveraged the logs generated by AWS. After collecting all
+the logs, we filter out events specifically on the deletion of the aforementioned type of resources.
+The services used to achieve this are explained below.
+
+4.1.1 AWS CloudTrail. AWS CloudTrail26 is an AWS service that helps organizations track user
+activity and API usage across their AWS accounts. It acts as a log file, recording all API calls made
+to AWS services by users, roles, or other AWS services. This information provides a comprehensive
+audit trail of activity within the AWS environment. AWS CloudTrail acts as the framework’s initial
+detection mechanism. When any management event is recorded in the CloudTrail logs, it serves as
+the trigger for the framework’s subsequent actions.
+
+4.1.2 Amazon EventBridge. Amazon EventBridge27 is a serverless event bus service offered by AWS.
+It acts as a central hub for ingesting, routing and delivering real-time event data across the AWS
+infrastructure. Our system continuously monitors the CloudTrail log stream and identifies events
+that signify the required type of resource deletion. Once a relevant event is identified, EventBridge
+extracts the necessary details, such as the deleted resource type and its unique identifier. This
+information is forwarded as an actionable event to the next component in the workflow. The event
+types captured are as follows:
+• Amazon S3 bucket deletion event:
+  {
+      "source": ["aws.s3"],
+      "detail-type":
+        ["AWS API Call via CloudTrail"],
+      "detail": {
+        "eventSource": ["s3.amazonaws.com"],
+        "eventName": ["DeleteBucket"]
+      }
+  }
+
+
+
+• AWS Elastic Beanstalk environment deletion event:
+  {
+      "source": ["aws.elasticbeanstalk"],
+      "detail-type":
+        ["AWS API Call via CloudTrail"],
+      "detail": {
+        "eventSource":
+            ["elasticbeanstalk.amazonaws.com"],
+        "eventName": ["TerminateEnvironment"]
+      }
+  }
+
+
+
+26 https://aws.amazon.com/cloudtrail
+27 https://aws.amazon.com/eventbridge
+
+
+
+ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+Examining the Subdomain Takeover Vulnerability in AWS due to Dangling Resources                                  111:11
+
+
+4.2   Delay Induction
+The dummy resource cannot be recreated immediately since the resource deallocation process can
+take time after the user has deleted the resource. As mentioned by AWS, the S3 bucket deletion
+process is queued28 , and it may take several hours to complete before the bucket can be recreated
+with the same parameters. To address this, we have incorporated a delay within the workflow by
+leveraging AWS Step Functions.
+4.2.1 AWS Step Functions. AWS Step Functions29 is a serverless workflow orchestration service
+offered by AWS. It enables us to define and automate multi-step workflows that comprise various
+AWS services and applications. It also provides a functionality termed a Wait state, which is a
+specific type of step within a workflow that intentionally pauses the execution for a predetermined
+period. This enables us to introduce a controlled delay between different stages of our workflow.
+This state introduces a predefined time delay before proceeding with the next step, that is, creating
+a dummy resource for unaffected subdomains. Determining the optimal wait period is crucial and
+can be achieved through experimentation.
+
+4.3   Framework Modelling
+We formally define several components of AWS as follows. We denote the set of all CloudTrail log
+events captured by 𝐿, whereas the set of filter rules defined in EventBridge is represented by 𝑅. The
+time variable representing the time of the logged event is indicated by 𝑡, and 𝑊 (𝑤𝑡 ) represents the
+waiting state with duration 𝑤𝑡 . The sequence of steps followed is as follows:
+   (1) Log Ingestion (𝐿 ⊆ 𝐶𝑙𝑜𝑢𝑑𝑇 𝑟𝑎𝑖𝑙): New CloudTrail log events are continuously generated,
+       and a subset of the generated events (termed as Management Events) is added to the set 𝐿.
+   (2) Event Selection (𝑒 ∈ (𝐿 ∩ 𝑅)): Only log events that match at least one EventBridge filter rule
+       proceed.
+   (3) Wait State (𝑊 (𝑤𝑡 )): The State Machine might enter a waiting state (𝑊 (𝑤𝑡 )) for a specific
+       duration 𝑤𝑡 to allow complete resource deallocation before moving to the detection and
+       mitigation state.
+   (4) Lambda Execution 𝜆(𝑒): At time (𝑡+𝑤𝑡 ), the Lambda function is executed with the processed
+       log event 𝑒.
+
+4.4   Lambda Function Modelling
+The AWS Lambda functions30 are serverless compute services offered by AWS. They allow us to
+run code without provisioning or managing servers. In our framework, the Lambda function is
+triggered after waiting for a specified value of time. It performs the subsequent steps of verifying
+whether the deleted resource is associated with a DNS entry, creating an appropriate dummy
+resource, notification, etc. The AWS Lambda executes the core logic through a custom-developed
+function written in Node.js. This function leverages the AWS SDK to interact with various other
+AWS services based on the specific type of resource being deleted and the subsequent actions
+required. Algorithm 1 defines the steps of the operation that are executed by the Lambda function.
+   In the initial step of Algorithm 1, necessary details like the bucket name or the environment ID
+are extracted from the event object 𝑒 generated by AWS EventBridge. The algorithm subsequently
+checks DNS records for any matching A or CNAME records that might point to the deleted resource
+by iterating over all hosted zones in the organization. If a matching DNS record is found, the
+framework attempts to recreate the deleted resource using the appropriate service (S3 for deleted
+28 https://repost.aws/knowledge-center/s3-conflicting-conditional-operation
+29 https://aws.amazon.com/step-functions
+30 https://aws.amazon.com/pm/lambda
+
+
+
+                                             ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+111:12                                                                        Shambhavi Shandilya and Debanjan Sadhya
+
+
+buckets and Elastic Beanstalk for a deallocated environment). If resource recreation is successful, a
+notification email is sent using the Amazon Simple Email Service (SES) client, indicating successful
+prevention from a potential subdomain takeover threat. If the recreation process fails, the framework
+deletes the matching DNS record to prevent the attacker from associating a malicious resource with
+the dangling record and sends another email notifying the deletion operation. This notification
+serves as a valuable communication channel, keeping stakeholders informed about potential security
+concerns.
+
+Algorithm 1 Detection and removal of dangling DNS
+                             Input: EventBridge event object: 𝑒
+                 Output: Logs the action taken: RECREATION or DELETION
+ 1: 𝑏𝑢𝑐𝑘𝑒𝑡 𝑁 𝑎𝑚𝑒 ← 𝑒.𝑔𝑒𝑡𝐵𝑢𝑐𝑘𝑒𝑡 𝑁 𝑎𝑚𝑒 ()
+ 2: 𝑒𝑛𝑣𝐶𝑛𝑎𝑚𝑒 ← 𝑒.𝑔𝑒𝑡𝐸𝑛𝑣𝑖𝑟𝑜𝑛𝑚𝑒𝑛𝑡𝐶𝑁 𝐴𝑀𝐸 ()
+ 3: 𝑒𝑛𝑣𝐼𝑑 ← 𝑒.𝑔𝑒𝑡𝐸𝑛𝑣𝑖𝑟𝑜𝑛𝑚𝑒𝑛𝑡𝐼𝑑 ()
+ 4: hostedZones ← listHostedZones()
+
+  5: for all ℎ𝑜𝑠𝑡𝑒𝑑𝑍𝑜𝑛𝑒 ∈ hostedZones do
+  6:   records ← ℎ𝑜𝑠𝑡𝑒𝑑𝑍𝑜𝑛𝑒.𝑙𝑖𝑠𝑡𝑅𝑒𝑐𝑜𝑟𝑑𝑠 ()
+ 7:   for all 𝑟𝑒𝑐𝑜𝑟𝑑 ∈ records do
+ 8:     if 𝑟𝑒𝑐𝑜𝑟𝑑.𝑡𝑦𝑝𝑒 ∈ {𝐴, 𝐶𝑁 𝐴𝑀𝐸} then
+ 9:        if 𝑟𝑒𝑐𝑜𝑟𝑑.𝑣𝑎𝑙𝑢𝑒 ∈ {𝑏𝑢𝑐𝑘𝑒𝑡 𝑁 𝑎𝑚𝑒, 𝑒𝑛𝑣𝐶𝑛𝑎𝑚𝑒} then
+10:           if createResource(𝑏𝑢𝑐𝑘𝑒𝑡 𝑁 𝑎𝑚𝑒, 𝑒𝑛𝑣𝐼𝑑) === success then
+11:              sendCreationEmail()
+12:              log(RECREATION)
+13:           else
+14:              deleteRecord(𝑟𝑒𝑐𝑜𝑟𝑑)
+15:              sendDeletionEmail()
+16:              log(DELETION)
+17:           end if
+18:        end if
+19:     end if
+20:   end for
+21: end for
+
+
+
+4.5      Framework Deployability
+By leveraging serverless components and optimizing resource utilization, we have achieved a
+solution that is efficient and economical. These two factors determine the deployability of a
+solution. In this regard, we perform a detailed analysis of the cost implications and performance
+characteristics of our framework.
+4.5.1 Cost Implications. The proposed solution primarily leverages serverless components such as
+AWS Lambda, EventBridge and AWS Step Functions, contributing to cost efficiency. These services
+operate on a pay-per-use model, with costs directly correlating to the number of invocations and
+the duration of function execution. The cost of the Lambda function is determined by the number of
+requests, execution time, and the amount of memory allocated. We allocated 128MB for our function,
+and each invocation averaged to 250 milliseconds. With the current pricing31 of $0.0000000021
+31 https://aws.amazon.com/lambda/pricing
+
+
+
+ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+Examining the Subdomain Takeover Vulnerability in AWS due to Dangling Resources                                 111:13
+
+
+per millisecond, around 2 million invocations will amount to $1. EventBridge filtering will not
+incur any charges32 as our framework utilizes AWS default service events. Step Function pricing
+is dependent on the number of steps executed. We utilized two steps per invocation - the wait
+state and the lambda invocation. The first 4,000 state transitions are part of the AWS free tier, and
+the latter costs footnote https://aws.amazon.com/step-functions/pricing $0.025 per 1,000 state
+transitions. Our framework is executed only when an S3 bucket or EBS environment is deleted, thus
+minimizing the number of invocations. Therefore, no hosting or execution charges are incurred
+when the framework is idle. Moreover, the solution recreates an empty instance of an S3 bucket,
+which does not incur extra charges.
+4.5.2 Performance. We reduced the average CPU time usage by up to 250 milliseconds by utilizing
+AWS services. This was possible because the internal discovery service employed by AWS is faster
+compared to external requests, thus minimizing latency and potential packet loss. The minimal
+memory usage of approximately 100MB was achieved by not utilizing an external database. This
+process simultaneously reduces both memory usage and the time taken for database calls.
+
+4.6   Comparative Analysis
+A brief overview of related academic works and some efforts by AWS is provided in Section 3. Since
+our solution enables internal enumeration of subdomains, it provides better performance in terms
+of computation time. The accuracy is increased since there are no issues with missing subdomains.
+The developed framework can also identify already taken-over subdomains not covered in the
+previous work. In addition to the mentioned works, enterprises have built certain tools to prevent
+subdomain takeover. We present a comparison analysis of some of these tools.
+4.6.1 Azure Network Security. Microsoft Azure has developed an open-source tool33 to identify
+dangling subdomains in the Azure environment. This tool can be run as a PowerShell script on
+Windows. However, it has to be run manually, unlike our approach. The time loss may lead to an
+attack, even if it is scheduled to run at a certain interval. If the frequency is very high, it will result
+in redundant checks and a waste of resources. Our solution utilizes triggers, ensuring minimal
+resource usage while simultaneously minimizing the attack window. Furthermore, this script can
+only identify vulnerable subdomains in the Azure environment. Alternatively, our framework not
+only identifies the vulnerable subdomains but also prevents any possible attack based on the AWS
+cloud environment.
+4.6.2 TrendMicro. TrendMicro has a blog post describing manual checks to identify dangling
+domains34 . Since they incorporate manual API checks, they have the same limitations as those of
+the Azure Security Tool. Moreover, the post only focuses on vulnerable A records due to dangling
+Elastic IPs, rather than on vulnerable CNAME records due to dangling resources (such as S3 buckets
+and EBS environments). Our framework prevents these attacks, as described in Section 1.
+
+4.7   Framework Limitations
+The framework’s core limitations include reliance on the assumption that the adversary lacks
+direct access to the private AWS control plane. A separate attack could grant the attacker access
+to AWS infrastructure, allowing them to disable mitigation functions and logs. The framework’s
+effectiveness also depends on thorough organizational testing to determine the ideal dynamic wait
+32 https://aws.amazon.com/eventbridge/pricing
+33 https://github.com/Azure/Azure-Network-Security/tree/master/Cross%20Product/DNS%20-
+
+%20Find%20Dangling%20DNS%20Records
+34 https://www.trendmicro.com/cloudoneconformity-staging/knowledge-base/aws/Route53/dangling-dns-records.html
+
+
+
+                                            ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+111:14                                                                        Shambhavi Shandilya and Debanjan Sadhya
+
+
+time (𝑤𝑡 ) for resource allocation (as this value is organization-specific and inherently variable).
+This framework prioritizes security, which may result in some operational disruption due to the
+removal of vulnerable DNS records. However, it ensures that service breakages are communicated
+via a notification system that alerts administrators to prompt rectification of the record. Finally, in
+the event that an intentional deletion and recreation operation is to be performed, the framework
+should be made inactive. This can be done by disabling the EventBridge rule that triggers the
+Lambda function.
+
+4.8      Adaptation for other Cloud Platforms
+The usage of serverless Lambda functions provides the flexibility to identify dangling DNS for a
+wide range of DNS providers. For example, if these vulnerable AWS resources (e.g., S3 buckets,
+EBS instances) are referenced by subdomains managed through Google Cloud DNS, the Lambda
+function can be designed to iterate over the Google Cloud DNS domain registrations (via their
+public APIs) instead of Route 53 registrations and identify any dangling entries. As described in
+Figure 3, the prevention framework can be decoupled into two phases:
+• Identification: This phase, implemented entirely within the AWS infrastructure, focuses on
+  detecting resource deletion through audit logs and awaiting proper decommissioning.
+• Execution: This phase confirms the association of a deleted resource with a dangling DNS record.
+  Depending on whether the corresponding subdomain has been compromised, the framework
+  either recreates or deletes the resource. This phase integrates information from external cloud
+  providers while leveraging AWS infrastructure.
+  Notably, the ability to decouple the prevention framework broadens its adaptability. This allows
+AWS resources to be referenced in subdomains without requiring them to be registered through
+AWS Route 53.
+
+
+
+
+Fig. 3. Extended prevention framework with Multi-Cloud Capabilities ○  1 Identification phase triggers when
+                                                                        2 Execution phase checks whether
+a resource is deleted and extracts resource details from the Audit Logs ○
+the deleted resource creates a dangling DNS entry from multiple Cloud DNS providers.
+
+
+ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+Examining the Subdomain Takeover Vulnerability in AWS due to Dangling Resources                                 111:15
+
+
+5     Experimental Design
+5.1    Simulation Setup
+To test our design, we registered the domain shambhavi.link on AWS Route 53 and created sub-
+domains that point to resources in our AWS environment. We hosted a public-hosted zone that
+is accessible online. Anyone can query DNS records within a public-hosted zone to find the IP
+addresses associated with the domain names. Since we are working with public subdomains and
+not resources that can only be accessed through a Virtual Private Cloud, we created a public-hosted
+zone for our domain. We also enabled DNSSEC key signing for our hosted domain. Route 53 creates
+a Delegation Signer (DS) record for the parent zone of the hosted zone. This record verifies the
+authenticity of DNSSEC signatures for the subdomains. Furthermore, we added four DNS records to
+the created public-hosted zone and associated them with AWS resources, as mentioned in Table 1.
+
+                      Table 1. Details of the subdomains and their associated resources.
+
+                Subdomain                                DNS   Associated Resource
+                                                               EBS environment
+                                                               Platform: Python 3.11
+                ebscnamesmall.shambhavi.link             CNAME Instance Type: t3.micro
+                                                               Availability Zones: 1
+                                                               Database: Not associated
+                                                               EBS environment
+                                                               Platform: Python 3.11
+                ebscnamelarge.shambhavi.link             CNAME Instance Type: t3.large
+                                                               Availability Zones: 4
+                                                               Database: Amazon RDS
+                s3cname.shambhavi.link                   CNAME S3 Bucket
+                s3a.shambhavi.link                       A     S3 Bucket
+
+  As described in the previous section, all framework components were enabled, created and
+deployed in our AWS environment. All components were hosted on the us-east-135 AWS region.
+Table 2 shows the additional permissions required for each framework component. The details of
+the components are described as follows.
+• AWS CloudTrail: We created a new trail that captured the Management events and the API
+  activities of Read and Write.
+• AWS EventBridge: We created two different EventBridge rules to filter out the trail log. The
+  first rule is for filtering the bucket deletion log, and the other is for filtering the environment
+  termination log. We then connected them with the two associated AWS State machines.
+• AWS Step Functions: Similar to EventBridge, we created two standard state machines. The S3
+  state machine connects the S3 EventBridge rule with the Lambda function to identify wrongly
+  deallocated S3 buckets. Alternatively, the EBS state machine connects the EBS EventBridge
+  rule with the corresponding dangling EBS detection Lambda function. Each state machine had
+  two states: a Wait state and a Lambda Invoke state. The wait state time configuration has been
+  adjusted according to the experimental results.
+• Amazon SES: To enable notifications from our framework through emails, we created a new
+  identity of type Email address. We further verified this email address.
+35 https://aws.amazon.com/about-aws/global-infrastructure/regions_az
+
+
+
+                                            ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+111:16                                                                        Shambhavi Shandilya and Debanjan Sadhya
+
+
+                 Table 2. Framework components permissions for various AWS components.
+
+                   AWS Components              Permissions
+                   AWS Step Function           lambda:InvokeFunction
+                                               route53:*
+                                               ses:*
+                                               logs:CreateLogGroup
+                                               logs:CreateLogStream
+                                               logs:PutLogEvents
+                   AWS Lambda: S3              s3:createBucket
+                                               s3:Get*
+                                               s3:List*
+                                               s3:Describe*
+                                               s3-object-lambda:Get*
+                                               s3-object-lambda:List*
+                                               route53:*
+                                               ses:*
+                                               logs:CreateLogGroup
+                   AWS Lambda: EBS
+                                               logs:CreateLogStream
+                                               logs:PutLogEvents
+                                               AdministratorAccess-AWSElasticBeanstalk
+
+
+• AWS Lambda: We created two separate Lambda functions for Amazon S3 deletion and AWS
+  Elastic Beanstalk environment termination. We chose the environment runtime as Node.js 20.x
+  and the instruction set architecture as x86_64. To collect system-level metrics, such as CPU time,
+  memory, disk, and network usage, we also enabled CloudWatch Lambda Insights36 .
+
+5.2      Threat Model
+The adversary’s primary goal is to gain control of the victim’s subdomain and use it for malicious
+purposes. Some possible examples include serving malicious content, harvesting user credentials
+and exploiting web-application side channels (such as cookie leakage, CORS abuse or SSRF) via
+compromised EBS environments. Thus, we define the threat model in terms of the attacker’s
+capabilities and limitations.
+5.2.1 Attacker Capabilities. We assume that the adversary possesses some resources that are nec-
+essary to exploit misconfigured public DNS records. Firstly, the attacker is capable of enumerating
+all potential subdomains for a targeted domain by scraping DNS data and utilizing various tools,
+such as OWASP Amass37 . The techniques include automated scan or reverse DNS lookup. The
+attacker has enough infrastructure to perform this computationally heavy task. Secondly, the
+adversary can identify dangling DNS records (A or CNAME) by observing resolution failures. These
+include ERR_NAME_NOT_RESOLVED or NS_ERROR UNKNOWN_HOST for EBS, or specific
+HTTP response status codes (e.g., 404 for S3). Finally, the adversary must have an active AWS
+account with permission to provision new instances. This is required by the adversary to seize
+control of a dangling subdomain.
+
+36 https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Lambda-Insights.html
+37 https://github.com/owasp-amass/amass
+
+
+
+ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+Examining the Subdomain Takeover Vulnerability in AWS due to Dangling Resources                               111:17
+
+
+5.2.2 Attacker Limitations. We assume some points regarding the limitations of the adversary.
+They do not have any privileged access to the victim’s AWS account, Identity Access Management
+(IAM) roles or internal metadata. Hence, they cannot directly intervene with any AWS services
+utilized by the mitigation framework, such as CloudTrails logs, Lambda functions or Route 53
+records. Furthermore, the attacker cannot interfere with the internal AWS deallocation mechanisms
+or manipulate the timing of resource deletion. Thus, the adversary operates strictly as an external
+entity that relies on publicly visible misconfigurations.
+
+5.3     Attack Procedure
+We conducted the subdomain takeover attack from the attacker’s perspective and studied the
+response to get insights into the framework’s accuracy. For our scenario, the attacker knows the
+parent target domain through the following steps.
+
+5.3.1 Discovering Subdomains. The first step in an attack is to enumerate all the subdomains of a
+targeted domain. Numerous tools are available to scrape DNS data and list subdomains, as well as
+other domain assets. For example, the list of subdomains of the target domain will be generated
+using owasp-amass. Since this list may not be exhaustive, combining multiple tools is necessary.
+
+5.3.2 Identification of Dangling EBS Application. After enumerating all the subdomains of the
+target domain from the attacker’s perspective, we identified the subdomain that utilizes the AWS
+ElasticBeanStalk (EBS) service. We used nslookup38 (a reverse DNS lookup tool that comes pre-
+installed on all major operating systems) to check the CNAME record details. We also identified
+that the EBS environment can only be taken over for CNAME records and not A records. When
+creating an alias A record, AWS ensures that only the account where the Route 53 DNS record
+resides can serve the EBS application. This process prevents the possibility of subdomain takeover.
+We used the following command,
+                              nslookup -type=CNAME <subdomain url>
+  Next, we checked for the two conditions that identify a dangling EBS application. Firstly, the
+CNAME details are in the format name.region.elasticbeanstalk.com. Secondly, the subdomain cannot
+get resolved and fails with the errors (browser dependent) ERR_NAME_NOT_RESOLVED or
+NS_ERROR_UNKNOWN_HOST, as shown in Figure 4. If both of these conditions are satisfied, the
+EBS application is dangling. It can be taken over by creating a new Elastic Beanstalk application
+with the same environment URL as previously discovered, and the attack is successful.
+
+5.3.3 Identification of Dangling Amazon S3 Bucket. After enumerating all subdomains of the target
+domain, we identified the subdomain that uses the Amazon S3 static website hosting service. We
+started by performing a curl12 GET request to the subdomain to check whether the page is hosted
+on S3. The following command was used:
+                                          curl -i <subdomain>
+   Next, we checked the response headers: if the Server value is set to ‘AmazonS3’, the website
+utilizes the Amazon S3 hosting feature. To check the DNS record type for the specified S3 bucket,
+we used the nslookup command with both CNAME and A as the type parameter. Upon identifying
+the underlying architecture, we checked if the bucket could be taken over by observing the response
+status code as described in Table 3.
+
+38 https://www.nslookup.io
+12 https://curl.se/
+
+
+
+                                          ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+111:18                                                                        Shambhavi Shandilya and Debanjan Sadhya
+
+
+
+
+Fig. 4. Identification of a dangling DNS associated with EBS environment on Google Chrome browser with
+the error ERR_NAME_NOT_RESOLVED.
+
+              Table 3. Response Status Code of an S3-hosted subdomain with attack possibility.
+
+                            Response Code                Details
+                            200: OK                      The subdomain owner has
+                                                         control over the bucket, and
+                                                         it cannot be taken over
+                            403: Forbidden               The bucket is present but has
+                                                         not yet been configured to
+                                                         host the bucket’s contents. It
+                                                         also presents errors such as:
+                                                         Access Denied and Website
+                                                         Not Configured
+                            404: Not Found               In this case, the S3 bucket is
+                                                         dangling and can be recre-
+                                                         ated.
+
+
+  If the response status code is 404 (as shown in Figure 5), the DNS record is dangling. Consequently,
+the attacker can create a new bucket with the same name as the subdomain. Thus, the attack was
+successfully executed.
+
+
+
+
+              Fig. 5. Screenshot depicting a dangling DNS associated with a deleted S3 bucket.
+
+
+
+ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+Examining the Subdomain Takeover Vulnerability in AWS due to Dangling Resources                               111:19
+
+
+6     Results and Analysis
+Subdomain takeover attacks were conducted at different intervals after the resource was deleted.
+Due to the lack of AWS-provided mechanisms for identifying the precise moment of resource
+deallocation, we performed a series of experiments to determine the optimal waiting period for
+our preventive framework. In these experiments, we simulated a subdomain takeover attack at
+5-minute intervals. We systematically varied the wait time parameter (𝑤𝑡 ) within the framework.
+We started at 5 minutes and gradually increased by 5 minutes up to a maximum of 30 minutes.
+
+6.1    Metrics Used
+We utilize several metrics to evaluate the framework’s utility. We explain them in the following
+subsections.
+
+6.1.1 Attack Success Ratio (𝛼). This metric represents the successful attempts of the attacker to
+take over the target subdomain. 𝛼 is defined as:
+                                                         𝑎
+                                                    𝛼=
+                                                         𝑎𝑡
+where 𝑎 is the number of successful attack attempts and 𝑎𝑡 is the total number of attempts for
+subdomain takeover. Since we conducted the attack at every 5-minute interval for 30 minutes,
+𝑎𝑡 = 7.
+
+6.1.2 Subdomain Control Time (𝜏). This parameter indicates the duration for which the subdomain
+was under the attacker’s control before the prevention framework deleted the vulnerable dangling
+DNS entry. It is similar to the metric abuse duration, which calculates the duration for which the
+subdomain was hijacked. It computes the difference in HTML content uploaded by the attacker
+and the organization [7]. For our experiments, 𝜏 is defined as:
+
+                                                  𝜏 = 𝑡𝑑 − 𝑡𝑎
+where 𝑡𝑎 is the time when the attack was successful and 𝑡𝑑 is the time when the dangling DNS
+record was deleted.
+
+6.1.3 Memory Usage (𝑀). The maximum memory is measured as a percentage of the memory
+allocated to the function39 . It is computed as:
+                                                      𝑚
+                                               𝑀=        × 100
+                                                      𝑚𝑡
+where 𝑚 is the memory utilized by the function and 𝑚𝑡 is the total memory allocated to the Lambda
+function. For our case, the memory allocated to our Lambda function is 128 MB; thus, 𝑚𝑡 = 128.
+
+6.1.4 CPU Time Usage (𝑡𝑐𝑝𝑢 ). This is the amount of time the CPU spent executing kernel code and
+user code of the Lambda function. We compute it as:
+
+                                               𝑡𝑐𝑝𝑢 = 𝑡𝑘𝑐 + 𝑡𝑢𝑐
+
+where 𝑡𝑘𝑐 is the time taken to execute the kernel code and 𝑡𝑢𝑐 is the time taken to execute the user
+code.
+
+39 https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Lambda-Insights-metrics.html
+
+
+
+                                          ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+111:20                                                                        Shambhavi Shandilya and Debanjan Sadhya
+
+
+6.1.5 Network Usage (𝑏𝑡 ). Network usage refers to the total sum of received bytes and sent bytes.
+Since our framework utilizes network calls to the AWS infrastructure, this value is always greater
+than zero. It is computed as:
+                                         𝑏𝑡 = 𝑏𝑡𝑥 + 𝑏𝑟𝑥
+where 𝑏𝑡𝑥 is the number of bytes sent by the Lambda function and 𝑏𝑟𝑥 denotes the bytes received
+by the Lambda function.
+
+6.2      Elastic Beanstalk with Light Workload Instance
+The first experiment was done by deleting an Elastic Beanstalk environment with a single t3.micro40
+EC2 instance with an associated CNAME DNS record added to an AWS Route 53 public hosted zone
+(ebscnamesmall.shambhavi.link). After deleting the environment, we conducted a series of attacks
+every 5-minute interval for a total of seven times. Hence, we were able to test the effectiveness of
+our preventive framework with varying 𝑤𝑡 . Table 4 describes the Attack Success Ratio (𝛼) in each
+case. Our framework also prevents the attack if the subdomain has already been compromised.
+Therefore, we also monitored the Subdomain Control Time (𝜏) for the attacker, as shown in Table 5.
+We also collected the performance metrics (𝑀, 𝑡𝑐𝑝𝑢 and 𝑏𝑡 ) provided by AWS for the Lambda
+function executed by the framework. The findings are presented the Figure 8.
+   It can be observed from the results that the environment was deallocated entirely within the first
+5 minutes. The developed mechanism restored the environment when the attack was conducted
+before the 5-minute mark. Subsequently, the DNS entry associated with the deleted record was
+removed if the subdomain had already been compromised. Any attempt to recreate the environment
+before the deallocation process will completely fail. Therefore, the attacker can permanently take
+over the subdomain, making 𝜏 = ∞ until further action is taken or the framework runs manually.
+Alternatively, increasing the time to trigger the recreation will increase the period for which the
+attacker has control over the subdomain.
+
+6.3      Elastic Beanstalk with Heavy Workload Instance
+The second experiment used a heavy workload instance of EC2. In this scenario, we delete an
+Elastic Beanstalk environment with a single t3.large EC2 instance with an associated CNAME
+DNS record added to an AWS Route 53 public hosted zone (ebscnamelarge.shambhavi.link). After
+deleting the environment, we conducted a series of attacks at a 5-minute interval for seven times,
+thus varying the 𝑤𝑡 . Table 4 and Table 5 describe the 𝛼 and the 𝜏, respectively. The findings for the
+performance metrics (𝑀, 𝑡𝑐𝑝𝑢 and 𝑏𝑡 ) are presented in Figure 8.
+  The obtained results depict that the environment was deallocated entirely between 5-10 minutes.
+The proposed mechanism restored the environment when the attack was conducted before the 10-
+minute mark. When 𝑤𝑡 was less than 10 minutes, the framework operated before the deallocation
+process could be completed. No action was consequently taken. Permanent control over the
+subdomain was achieved when the attacker conducted the attack after the resource was deallocated.
+This case resulted in 𝜏 = ∞ until further action was taken or the framework was run manually. In
+cases where 𝑤𝑡 exceeded 10 minutes, the framework removed the DNS entry associated with the
+deleted record (since the subdomain had already been compromised).
+  After conducting experiments on the two Elastic Beanstalk environments, we observed that 𝛼
+reached 0 when 𝑤𝑡 is set closely after the complete deallocation of the environment. Since the EBS
+environment with a light workload instance took less time for the deallocation process than the EBS
+environment with a heavy workload instance, we can conclude that the parameter 𝑤𝑡 should remain
+dynamic based on the type of EBS workloads in the organization. For an environment with a light
+40 https://aws.amazon.com/ec2/instance-types/t3
+
+
+
+ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+Examining the Subdomain Takeover Vulnerability in AWS due to Dangling Resources                                 111:21
+
+
+
+
+Fig. 6. Variation of Attack Success Ratio (𝛼) and Subdomain Control Time (𝜏) with Wait Time (𝑤𝑡 ) in the
+context of AWS Elastic Beanstalk environment with a light workload.
+
+
+workload, 5 minutes was the optimal 𝑤𝑡 . Alternatively, 10 minutes was the ideal 𝑤𝑡 for the heavy
+workload environment. Independent of 𝑤𝑡 , an alternative approach involves implementing retry
+mechanisms to automatically manage execution failures (such as exponential backoff). As these
+failures occur within the Lambda function execution context, retries must be performed within
+the same invocation. However, the 15-minute timeout limitation of serverless Lambda functions41
+restricts retry strategies exceeding this duration. To implement retry strategies, we must ensure
+that the resource decommissioning process is completed within 15 minutes.
+41 https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html
+
+
+
+                                            ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+111:22                                                                        Shambhavi Shandilya and Debanjan Sadhya
+
+
+
+
+Fig. 7. Variation of Attack Success Ratio (𝛼) and Subdomain Control Time (𝜏) vs Wait Time (𝑤𝑡 ) in the context
+of AWS Elastic Beanstalk environment with a heavy workload.
+
+
+6.4      Amazon S3 Bucket with CNAME Record Alias
+The next simulation study was conducted by creating an S3 bucket and hosting it as a static website.
+Subsequently, we associated the bucket URL with the DNS record entry of the (s3cname.shambhavi.link)
+as a CNAME record. After deleting the bucket, we conducted a series of attacks at 5-minute intervals,
+seven times (as in the previous cases). Table 6 describes the 𝛼 achieved by the attacks, where we
+observed a different pattern in the 𝛼 values. We found that the user who initially deleted the S3
+bucket could recreate it almost immediately. Consequently, our solution was able to recreate the S3
+bucket at every 𝑤𝑡 value. However, the attacker was unable to create a bucket with the vulnerable
+
+ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+Examining the Subdomain Takeover Vulnerability in AWS due to Dangling Resources                               111:23
+
+
+            Table 4. Variation of 𝛼 with 𝑤𝑡 for dangling DNS associated with EBS environment.
+
+                           𝑤𝑡        𝛼 for EBS with 𝛼 for EBS with
+                           (minutes) light workload heavy workload
+                               0           0.86            0.71
+                               5           0.00            0.71
+                              10           0.14            0.00
+                              15           0.29            0.14
+                              20           0.43            0.29
+                              25           0.57            0.43
+                              30           0.71            0.57
+
+
+            Table 5. Variation of 𝜏 with 𝑤𝑡 for dangling DNS associated with EBS environment
+
+                           𝑤𝑡        𝜏 for EBS with 𝜏 for EBS with
+                           (minutes) light workload heavy workload
+                               0            ∞              ∞
+                               5            0              ∞
+                              10            5               0
+                              15            10              5
+                              20            15             10
+                              25            20             15
+                              30            25             20
+
+
+parameters (name and region) in their AWS account. Therefore, every attack the adversary con-
+ducted failed with the error message shown in Figure 9. Furthermore, we found that an attacker
+could recreate the bucket after 68 minutes. Hence, we can conclude that keeping 𝑤𝑡 <1 hour can be
+a safe window to avoid the attack.
+
+6.5   Amazon S3 Bucket with A Record Alias
+The final experiment involved creating an S3 bucket and hosting it as a static website. Next, we
+associated the bucket with the DNS record entry of (s3arecord.shambhavi.link) as an alias to the
+S3 website endpoint, which ultimately resulted in an A record defined by AWS. We conducted
+a series of attacks every 5-minute interval seven times after deleting the bucket. Similar to the
+previous experiment, we found that the user who originally deleted the S3 bucket could recreate
+it almost immediately. Therefore, all invocations to recreate the S3 bucket by the framework at
+all the specified 𝑤𝑡 were successful. However, the attacker was unable to create a bucket with
+the vulnerable parameters (name and region) in their AWS account. Therefore, every attack was
+prevented by the framework, achieving 𝛼 = 0 for all 𝑤𝑡 values. We also found that an attacker could
+recreate the bucket after 61 minutes. This observation of complete deallocation of both S3 buckets
+after approximately one hour confirms the statement made by AWS that the bucket deletion process
+is queued at the backend and may take a few hours before the deletion operation is propagated.
+This queuing process for the bucket name deletion creates an ambiguity in identifying the exact
+deallocation time.
+
+                                          ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+111:24                                                                        Shambhavi Shandilya and Debanjan Sadhya
+
+
+
+
+Fig. 8. Variation of Memory Usage (𝑀), CPU Time Usage (𝑡𝑐𝑝𝑢 ) and Network Usage (𝑏𝑡 ) with Wait Time (𝑤𝑡 )
+during the working of the proposed prevention framework.
+
+
+6.6      Critical Findings
+Analyzing the results across all four experiments yielded several key insights. Firstly, we observe
+that 𝛼 is minimized when resource recreation occurs within the ideal time frame for 𝑤𝑡 . This pattern
+is evident in Figures 6 and 7, where we can observe that increasing 𝑤𝑡 beyond the ideal range leads
+to a gradual increase in the number of successful attacks. As evident from these figures, one out of
+seven attacks is successful immediately after the ideal 𝑤𝑡 of 5 minutes and 10 minutes. Deviations
+
+ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+Examining the Subdomain Takeover Vulnerability in AWS due to Dangling Resources                               111:25
+
+
+
+
+                          Fig. 9. Error on recreating the S3 bucket by the attacker.
+
+                Table 6. Variation of 𝛼 with 𝑤𝑡 for dangling DNS associated with S3 bucket.
+
+                            𝑤𝑡        𝛼 for S3 with 𝛼 for S3 with
+                            (minutes) CNAME record A record
+                                0            0            0
+                                5            0            0
+                               10            0            0
+                               15            0            0
+                               20            0            0
+                               25            0            0
+                               30            0            0
+
+
+from this ideal window negatively impact 𝛼. The trigger of recreation before 𝑤𝑡 led to the maximum
+𝛼, while delays beyond the optimal 𝑤𝑡 caused a gradual increase. For instance, dangling records
+associated with S3 buckets must be recreated within one hour to prevent exploitation. Secondly,
+recreation within the ideal 𝑤𝑡 minimizes 𝛼 by aligning with the AWS resource deallocation process
+and reducing the attacker’s exploitation window; this is observed from the 𝜏 values. However,
+the ideal 𝑤𝑡 for Elastic Beanstalk environments is dynamic due to factors such as instance type,
+count and availability zones. The deallocation process was completed within 0-5 minutes for a light
+workload. Hence, the lowest values of 𝛼 can be seen in Figure 6 when 𝑤𝑡 is 5 minutes.
+   An identical dip in Figure 7 can be seen with a wait time of 10 minutes for a heavy workload.
+Hence, it can be inferred that the complete deallocation of the EBS environment with a heavy
+workload was completed within 5-10 minutes after the deletion was triggered. This leads us to
+conclude that the more resource-intensive the EBS environment is, the higher the ideal wait time
+of the prevention framework should be. Similarly, pre-calculating the timeframe for successful
+attacks on S3 buckets is also not feasible. This happens because deleted buckets undergo complete
+deallocation based on an unpredictable deletion queue (as documented by AWS). Finally, the graphs
+in Figure 8 reveal that other computational aspects of the prevention framework, namely 𝑀, 𝑡𝑐𝑝𝑢 ,
+and 𝑏𝑡 do not exhibit any specific pattern or dependence on 𝑤𝑡 .
+
+7   Conclusion
+This study examines the subdomain takeover vulnerabilities that arise from improper resource
+deallocation within the AWS environment. We presented a novel prevention framework that
+leverages AWS log data and simulated attacker behavior to identify and mitigate these vulnerabilities.
+The framework demonstrates significant effectiveness in reducing attack success rates and the time
+
+                                          ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+111:26                                                                         Shambhavi Shandilya and Debanjan Sadhya
+
+
+required for attackers to control vulnerable subdomains. Our findings highlight the critical role
+of timing in mitigating subdomain takeover vulnerabilities. The ideal time window for resource
+recreation significantly reduces the success rates of attacks. Early recreation minimizes the attacker’s
+exploitation window, whereas delayed recreation allows for increased hijack duration. Although
+the ideal window is dynamic for Elastic Beanstalk environments, the deletion time frame associated
+with S3 buckets (recreation within one hour) underscores the importance of prompt action. These
+results emphasize the need for a prevention framework that triggers resource recreation within
+this critical time frame to effectively prevent subdomain takeovers in AWS.
+
+References
+ [1] Eihal Alowaisheq, Siyuan Tang, Zhihao Wang, Fatemah Alharbi, Xiaojing Liao, and XiaoFeng Wang. 2020. Zombie
+     Awakening: Stealthy Hijacking of Active Domains through DNS Hosting Referral. In Proceedings of the 2020 ACM SIGSAC
+     Conference on Computer and Communications Security (Virtual Event, USA) (CCS ’20). Association for Computing
+     Machinery, New York, NY, USA, 1307–1322. doi:10.1145/3372297.3417864
+ [2] Mrityunjoy Biswas, Sondip Poul Singh, and Shajib Kumar Shaha. 2023. Detecting Subdomain TakeOver Threats and
+     Real-Time Alerting for Rapid Response. In 2023 26th International Conference on Computer and Information Technology
+     (ICCIT). 1–6. doi:10.1109/ICCIT60459.2023.10441370
+ [3] European Commission, Content Directorate-General for Communications Networks, Technology, I Paulovics, A Duda,
+     and M Korczynski. 2022. Study on Domain Name System (DNS) abuse. Publications Office of the European Union.
+     doi:doi/10.2759/616244
+ [4] Andrea Continella, Mario Polino, Marcello Pogliani, and Stefano Zanero. 2018. There’s a Hole in that Bucket! A
+     Large-scale Analysis of Misconfigured S3 Buckets. In Proceedings of the 34th Annual Computer Security Applications
+     Conference (San Juan, PR, USA) (ACSAC ’18). Association for Computing Machinery, New York, NY, USA, 702–711.
+     doi:10.1145/3274694.3274736
+ [5] Torjus Kleng Dahle. 2020. Large scale vulnerability scanning. Master’s thesis.
+ [6] Luca Degani, Francesco Bergadano, Seyed Ali Mirheidari, Fabio Martinelli, and Bruno Crispo. 2022. Generative
+     adversarial networks for subdomain enumeration. In Proceedings of the 37th ACM/SIGAPP Symposium on Applied
+     Computing (Virtual Event) (SAC ’22). Association for Computing Machinery, New York, NY, USA, 1636–1645. doi:10.
+     1145/3477314.3506967
+ [7] Jens Frieß, Tobias Gattermayer, Nethanel Gelernter, Haya Schulmann, and Michael Waidner. 2024. Cloudy with a
+     Chance of Cyberattacks: Dangling Resources Abuse on Cloud Platforms. In 21st USENIX Symposium on Networked
+     Systems Design and Implementation (NSDI 24). USENIX Association, Santa Clara, CA. https://www.usenix.org/
+     conference/nsdi24/presentation/friess
+ [8] Rigved Jayaprakash and Vishnu Kalariyil Venugopal. 2022. A Novel Framework For Detecting Subdomain State Against
+     Takeover Attacks.
+ [9] Fatemeh Khoda Parast, Chandni Sindhav, Seema Nikam, Hadiseh Izadi Yekta, Kenneth B. Kent, and Saqib Hakak.
+     2022. Cloud computing security: A survey of service-based models. Computers & Security 114 (2022), 102580.
+     doi:10.1016/j.cose.2021.102580
+[10] Craig Laprade and H. Howie Huang. 2022. Domain name service trust delegation in cloud computing: exploitation,
+     risks, and defense. In Proceedings of the 37th ACM/SIGAPP Symposium on Applied Computing (Virtual Event) (SAC ’22).
+     Association for Computing Machinery, New York, NY, USA, 13–21. doi:10.1145/3477314.3507016
+[11] Daiping Liu, Shuai Hao, and Haining Wang. 2016. All Your DNS Records Point to Us: Understanding the Security
+     Threats of Dangling DNS Records. In Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications
+     Security (Vienna, Austria) (CCS ’16). Association for Computing Machinery, New York, NY, USA, 1414–1425. doi:10.
+     1145/2976749.2978387
+[12] Shilpi Mishra, Manish Kumar, Niharika Singh, and Stuti Dwivedi. 2022. A Survey on AWS Cloud Computing Security
+     Challenges & Solutions. In 2022 6th International Conference on Intelligent Computing and Control Systems (ICICCS).
+     614–617. doi:10.1109/ICICCS53718.2022.9788254
+[13] Saakshi Narula, Arushi Jain, and Prachi. 2015. Cloud Computing Security: Amazon Web Service. In 2015 Fifth
+     International Conference on Advanced Computing & Communication Technologies. 501–505. doi:10.1109/ACCT.2015.20
+[14] Baby Shamini P, Sandhiya V, Vibilleshnee U, and Yamini S. 2021. Identification of URL Fuzzing and Subdomain
+     Enumeration Using Raccoon Tool. In 2021 5th International Conference on Trends in Electronics and Informatics (ICOEI).
+     1620–1625. doi:10.1109/ICOEI51242.2021.9453002
+[15] Vraj Patel, Dr Sharma, and Jatin Patel. 2021. Subdomain Takeover : A Challenge as Web App Vulnerability or Server-
+     Side Vulnerability. International Journal of Scientific Research in Science, Engineering and Technology (05 2021), 58–64.
+
+
+ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+Examining the Subdomain Takeover Vulnerability in AWS due to Dangling Resources                                   111:27
+
+
+     doi:10.32628/IJSRSET21837
+[16] Eric Pauley, Ryan Sheatsley, Blaine Hoak, Quinn Burke, Yohan Beugin, and Patrick McDaniel. 2022. Measuring and
+     Mitigating the Risk of IP Reuse on Public Clouds. In 2022 IEEE Symposium on Security and Privacy (SP). 558–575.
+     doi:10.1109/SP46214.2022.9833784
+[17] Christian Priebe, Divya Muthukumaran, Dan O’ Keeffe, David Eyers, Brian Shand, Ruediger Kapitza, and Peter Pietzuch.
+     2014. CloudSafetyNet: Detecting Data Leakage between Cloud Tenants. In Proceedings of the 6th Edition of the ACM
+     Workshop on Cloud Computing Security (Scottsdale, Arizona, USA) (CCSW ’14). Association for Computing Machinery,
+     New York, NY, USA, 117–128. doi:10.1145/2664168.2664174
+[18] Ilia Shevrin and Oded Margalit. 2023. Detecting Multi-Step IAM Attacks in AWS Environments via Model Checking.
+     In 32nd USENIX Security Symposium (USENIX Security 23). USENIX Association, Anaheim, CA, 6025–6042. https:
+     //www.usenix.org/conference/usenixsecurity23/presentation/shevrin
+[19] Marco Squarcina, Mauro Tempesta, Lorenzo Veronese, Stefano Calzavara, and Matteo Maffei. 2021. Can I Take Your
+     Subdomain? Exploring Same-Site Attacks in the Modern Web. In 30th USENIX Security Symposium (USENIX Security
+     21). USENIX Association, 2917–2934. https://www.usenix.org/conference/usenixsecurity21/presentation/squarcina
+[20] K.A. Torkura, Muhammad I.H. Sukmana, Feng Cheng, and Christoph Meinel. 2021. Continuous auditing and threat
+     detection in multi-cloud infrastructure. Computers & Security 102 (2021), 102124. doi:10.1016/j.cose.2020.102124
+[21] Mingming Zhang, Xiang Li, Baojun Liu, Jianyu Lu, Yiming Zhang, Jianjun Chen, Haixin Duan, Shuang Hao, and
+     Xiaofeng Zheng. 2023. Detecting and Measuring Security Risks of Hosting-Based Dangling Domains. Proc. ACM Meas.
+     Anal. Comput. Syst. 7, 1, Article 9 (mar 2023), 28 pages. doi:10.1145/3579440
+
+
+
+
+                                             ACM Trans. Web, Vol. 37, No. 4, Article 111. Publication date: August 2018.
+

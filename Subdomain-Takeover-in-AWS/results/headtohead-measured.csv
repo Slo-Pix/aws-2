@@ -1,0 +1,55 @@
+profile,policy,attacker_interval_min,takeover_rate,takeover_ci95,permanent_rate,mean_tau_min,mean_defender_attempts,owner_delay_model,event_latency_min,simulation_trials
+s3_name_measured,no defense,5.0,1.0000,0.0000,1.0000,0.0000,0.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,static w_t (paper),5.0,0.3935,0.0151,0.3935,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,blind p95,5.0,0.3935,0.0151,0.3935,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,immediate owner reclaim,5.0,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,safe-delete,5.0,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,DART,5.0,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,no defense,1.0,1.0000,0.0000,1.0000,0.0000,0.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,static w_t (paper),1.0,0.9965,0.0018,0.9965,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,blind p95,1.0,0.9965,0.0018,0.9965,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,immediate owner reclaim,1.0,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,safe-delete,1.0,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,DART,1.0,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,no defense,0.25,1.0000,0.0000,1.0000,0.0000,0.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,static w_t (paper),0.25,0.9942,0.0023,0.9942,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,blind p95,0.25,1.0000,0.0000,1.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,immediate owner reclaim,0.25,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,safe-delete,0.25,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+s3_name_measured,DART,0.25,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_cname_measured,no defense,5.0,1.0000,0.0000,1.0000,0.0000,0.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,static w_t (paper),5.0,0.0022,0.0015,0.0022,0.0000,1.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,blind p95,5.0,0.0000,0.0000,0.0000,0.0000,1.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,immediate owner reclaim,5.0,1.0000,0.0000,1.0000,0.0000,1.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,safe-delete,5.0,0.0000,0.0000,0.0000,0.0000,1.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,DART,5.0,0.0000,0.0000,0.0000,0.0000,78.10,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,no defense,1.0,1.0000,0.0000,1.0000,0.0000,0.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,static w_t (paper),1.0,0.9932,0.0025,0.9932,0.0000,1.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,blind p95,1.0,0.9902,0.0030,0.9902,0.0000,1.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,immediate owner reclaim,1.0,1.0000,0.0000,1.0000,0.0000,1.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,safe-delete,1.0,0.0000,0.0000,0.0000,0.0000,1.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,DART,1.0,0.0125,0.0034,0.0125,0.0000,78.36,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,no defense,0.25,1.0000,0.0000,1.0000,0.0000,0.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,static w_t (paper),0.25,0.9925,0.0027,0.9925,0.0000,1.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,blind p95,0.25,1.0000,0.0000,1.0000,0.0000,1.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,immediate owner reclaim,0.25,1.0000,0.0000,1.0000,0.0000,1.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,safe-delete,0.25,0.0000,0.0000,0.0000,0.0000,1.00,equal_to_cross_account_assumption,1.0000,4000
+eb_cname_measured,DART,0.25,0.0430,0.0063,0.0430,0.0000,77.48,equal_to_cross_account_assumption,1.0000,4000
+eb_owner_immediate_sensitivity,no defense,5.0,1.0000,0.0000,1.0000,0.0000,0.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,static w_t (paper),5.0,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,blind p95,5.0,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,immediate owner reclaim,5.0,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,safe-delete,5.0,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,DART,5.0,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,no defense,1.0,1.0000,0.0000,1.0000,0.0000,0.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,static w_t (paper),1.0,0.9902,0.0030,0.9902,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,blind p95,1.0,0.9902,0.0030,0.9902,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,immediate owner reclaim,1.0,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,safe-delete,1.0,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,DART,1.0,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,no defense,0.25,1.0000,0.0000,1.0000,0.0000,0.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,static w_t (paper),0.25,0.9875,0.0034,0.9875,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,blind p95,0.25,1.0000,0.0000,1.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,immediate owner reclaim,0.25,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,safe-delete,0.25,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000
+eb_owner_immediate_sensitivity,DART,0.25,0.0000,0.0000,0.0000,0.0000,1.00,fixed_0.0000_min_approximation,1.0000,4000

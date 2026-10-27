@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/slopixel/aws/results/e1/run_eb.py", line 275, in <module>
+    self.save()
+^^^^^^^^^^^^
+  File "/home/slopixel/aws/results/e1/run_eb.py", line 258, in run
+    )
+      
+  File "/home/slopixel/aws/results/e1/run_eb.py", line 154, in trial
+    result = {
+               
+  File "/home/slopixel/aws/results/e1/run_eb.py", line 85, in wait
+    environments[0]["Status"] if environments else "absent"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/slopixel/aws/results/e1/run_eb.py", line 91, in verify_isolation
+    raise RuntimeError("Environment failed or disappeared before Ready")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/slopixel/aws/results/e1/run_eb.py", line 51, in call
+    def call(self, operation: str, function, **parameters):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/slopixel/aws/results/e1/run_s3.py", line 71, in call
+    response = function(**kwargs)
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/slopixel/aws/.venv/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/slopixel/aws/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/slopixel/aws/.venv/lib/python3.12/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.errorfactory.InsufficientPrivilegesException: An error occurred (InsufficientPrivilegesException) when calling the DescribeEnvironmentResources operation: User: arn:aws:sts::065247282231:assumed-role/coll-attacker/coll-attacker-cli is not authorized to perform: autoscaling:DescribeAutoScalingGroups because no identity-based policy allows the autoscaling:DescribeAutoScalingGroups action

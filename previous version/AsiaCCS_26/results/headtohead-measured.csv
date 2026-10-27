@@ -1,0 +1,31 @@
+profile,policy,attacker_interval_min,takeover_rate,takeover_ci95,permanent_rate,mean_tau_min,mean_defender_attempts
+s3_name_measured,no defense,5.0,1.0000,0.0000,1.0000,0.0000,0.00
+s3_name_measured,static w_t,5.0,0.9055,0.0091,0.5120,0.0900,1.00
+s3_name_measured,blind p95,5.0,0.4565,0.0154,0.0630,0.6291,1.00
+s3_name_measured,safe-delete,5.0,0.0000,0.0000,0.0000,0.0000,1.00
+s3_name_measured,DART,5.0,0.0103,0.0031,0.0000,0.0048,73.60
+s3_name_measured,no defense,1.0,1.0000,0.0000,1.0000,0.0000,0.00
+s3_name_measured,static w_t,1.0,0.8955,0.0095,0.4975,0.0900,1.00
+s3_name_measured,blind p95,1.0,0.4637,0.0155,0.0658,0.6291,1.00
+s3_name_measured,safe-delete,1.0,0.0000,0.0000,0.0000,0.0000,1.00
+s3_name_measured,DART,1.0,0.0103,0.0031,0.0000,0.0054,73.87
+s3_name_measured,no defense,0.25,1.0000,0.0000,1.0000,0.0000,0.00
+s3_name_measured,static w_t,0.25,0.8950,0.0095,0.4913,0.2295,1.00
+s3_name_measured,blind p95,0.25,0.9420,0.0072,0.0615,0.5010,1.00
+s3_name_measured,safe-delete,0.25,0.0000,0.0000,0.0000,0.0000,1.00
+s3_name_measured,DART,0.25,0.0370,0.0059,0.0000,0.0101,73.04
+eb_cname_measured,no defense,5.0,1.0000,0.0000,1.0000,0.0000,0.00
+eb_cname_measured,static w_t,5.0,0.5135,0.0155,0.5135,0.0000,1.00
+eb_cname_measured,blind p95,5.0,0.0630,0.0075,0.0630,0.0000,1.00
+eb_cname_measured,safe-delete,5.0,0.0000,0.0000,0.0000,0.0000,1.00
+eb_cname_measured,DART,5.0,0.0000,0.0000,0.0000,0.0000,78.10
+eb_cname_measured,no defense,1.0,1.0000,0.0000,1.0000,0.0000,0.00
+eb_cname_measured,static w_t,1.0,0.8472,0.0112,0.4993,0.1400,1.00
+eb_cname_measured,blind p95,1.0,0.4138,0.0153,0.0658,0.7148,1.00
+eb_cname_measured,safe-delete,1.0,0.0000,0.0000,0.0000,0.0000,1.00
+eb_cname_measured,DART,1.0,0.0125,0.0034,0.0000,0.0014,78.36
+eb_cname_measured,no defense,0.25,1.0000,0.0000,1.0000,0.0000,0.00
+eb_cname_measured,static w_t,0.25,0.8465,0.0112,0.4945,0.2842,1.00
+eb_cname_measured,blind p95,0.25,0.8902,0.0097,0.0615,0.5694,1.00
+eb_cname_measured,safe-delete,0.25,0.0000,0.0000,0.0000,0.0000,1.00
+eb_cname_measured,DART,0.25,0.0430,0.0063,0.0000,0.0078,77.48

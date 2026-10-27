@@ -1,0 +1,17 @@
+{
+  "bucket": "coll-s3-release-e1-7918a529e03243f8a6c1",
+  "region": "eu-west-1",
+  "label": "confirmatory",
+  "created_utc": "2026-10-27T05:41:53.381749+00:00",
+  "status": "success",
+  "cleanup": "verified_absent",
+  "attempts": 1,
+  "first_attempt_success": true,
+  "delete_api_s": 0.5103635679988656,
+  "reclaim_call_s": 0.6140663699989091,
+  "request_origin_completion_s": 1.1246324249987083,
+  "response_origin_completion_s": 0.6142688569998427,
+  "eligibility_lower_s": 0.0,
+  "eligibility_upper_s": 1.1246324249987083,
+  "censoring": "left"
+}

@@ -1,0 +1,25 @@
+{
+  "status": "retry_preparing_stack_lifecycle_permission_verified",
+  "region": "us-east-1",
+  "profile": "coll-attacker",
+  "approved_confirmatory_trials": 10,
+  "separate_canaries": 1,
+  "maximum_campaign_hours": 6,
+  "budget_ceiling_usd": 10,
+  "network": "Public IPv4 for outbound bootstrap only; no inbound rules",
+  "security_group_created": "sg-030db65f2f0678e3d",
+  "security_group_name": "coll-e1-eb-20261027-no-ingress",
+  "application_planned": "coll-e1-eb-20261027",
+  "platform": "64bit Amazon Linux 2023 v4.13.11 running Python 3.12",
+  "instance_type": "t3.micro",
+  "instance_profile": "aws-elasticbeanstalk-ec2-role",
+  "vpc": "vpc-08f4794ea95bf2e12",
+  "subnet": "subnet-0121ec86846c6cb8d",
+  "cleanup": "pending_retry",
+  "residual_storage": {
+    "bucket": "elasticbeanstalk-us-east-1-065247282231",
+    "created_by": "Elastic Beanstalk during failed canary",
+    "objects_observed": [{"key": ".elasticbeanstalk", "size_bytes": 0}],
+    "disposition": "Retained service-managed regional bucket; no application data observed"
+  }
+}

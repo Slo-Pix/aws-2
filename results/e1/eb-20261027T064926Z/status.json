@@ -1,0 +1,481 @@
+{
+  "started_utc": "2026-10-27T06:49:29.603253+00:00",
+  "application": "coll-e1-eb-20261027",
+  "security_group": "sg-030db65f2f0678e3d",
+  "target_confirmatory": 10,
+  "canaries": 1,
+  "runtime_limit_hours": 6,
+  "region": "us-east-1",
+  "status": "running",
+  "cleanup": "pending",
+  "pid": 1589946,
+  "heartbeat_utc": "2026-10-27T07:49:01.625841+00:00",
+  "environment_names": [
+    "e1-5c80043cbf6e-original",
+    "e1-5c80043cbf6e-reclaim",
+    "e1-35abca26a876-original",
+    "e1-35abca26a876-reclaim",
+    "e1-a8b3a14160f1-original",
+    "e1-a8b3a14160f1-reclaim",
+    "e1-9e7d282cab5a-original",
+    "e1-9e7d282cab5a-reclaim",
+    "e1-ca58e124f851-original",
+    "e1-ca58e124f851-reclaim",
+    "e1-4ea5228ccc34-original",
+    "e1-4ea5228ccc34-reclaim",
+    "e1-8e2a39e70f23-original"
+  ],
+  "trials": [
+    {
+      "index": 0,
+      "label": "canary",
+      "cname_prefix": "coll-e1-5c80043cbf6e",
+      "status": "verified_ready",
+      "attempts": 9,
+      "original": "e1-5c80043cbf6e-original",
+      "recreated": "e1-5c80043cbf6e-reclaim",
+      "failures": [
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-5c80043cbf6e.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 133.98983862000023,
+          "end_s": 135.21336905899807
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-5c80043cbf6e.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 150.21544667700073,
+          "end_s": 151.49341699100114
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-5c80043cbf6e.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 166.49620686900016,
+          "end_s": 167.77437373200155
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-5c80043cbf6e.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 182.77663790799852,
+          "end_s": 184.04428909999842
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-5c80043cbf6e.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 199.05234960699818,
+          "end_s": 200.33728213699942
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-5c80043cbf6e.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 215.3401243139997,
+          "end_s": 216.61780944199927
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-5c80043cbf6e.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 231.6198909529994,
+          "end_s": 232.79767662700033
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-5c80043cbf6e.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 247.79972008299956,
+          "end_s": 248.97673840100106
+        }
+      ],
+      "reclaim_environment_id": "e-winam5zhrb",
+      "first_attempt_accepted": false,
+      "termination_request_to_acceptance_s": 132.70766363200164,
+      "termination_response_to_acceptance_s": 132.19698323600096,
+      "eligibility_lower_s": 114.32703692799987,
+      "eligibility_upper_s": 132.70766363200164,
+      "censoring": "interval",
+      "ready_observed_s": 275.9645298809992,
+      "cleanup": "environments_terminated"
+    },
+    {
+      "index": 1,
+      "label": "confirmatory",
+      "cname_prefix": "coll-e1-35abca26a876",
+      "status": "verified_ready",
+      "attempts": 13,
+      "original": "e1-35abca26a876-original",
+      "recreated": "e1-35abca26a876-reclaim",
+      "failures": [
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-35abca26a876.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 728.4187433100014,
+          "end_s": 729.5379227939993
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-35abca26a876.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 744.5398560579997,
+          "end_s": 745.712501252001
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-35abca26a876.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 760.7153062920006,
+          "end_s": 761.8964615080004
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-35abca26a876.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 776.9001527869987,
+          "end_s": 778.1782285219997
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-35abca26a876.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 793.1816310639988,
+          "end_s": 794.4591020199987
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-35abca26a876.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 809.4626156090017,
+          "end_s": 810.7407436069989
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-35abca26a876.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 825.749507700999,
+          "end_s": 827.0221433379993
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-35abca26a876.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 842.024406728,
+          "end_s": 843.3043716950015
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-35abca26a876.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 858.3083603919986,
+          "end_s": 859.4834636089981
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-35abca26a876.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 874.4866729349997,
+          "end_s": 875.6612355500001
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-35abca26a876.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 890.6636963320016,
+          "end_s": 891.8415252539999
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-35abca26a876.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 906.8454296560012,
+          "end_s": 908.1231056049983
+        }
+      ],
+      "reclaim_environment_id": "e-33d8pgk5pa",
+      "first_attempt_accepted": false,
+      "termination_request_to_acceptance_s": 197.31991115799974,
+      "termination_response_to_acceptance_s": 196.7072690770001,
+      "eligibility_lower_s": 179.04580285200063,
+      "eligibility_upper_s": 197.31991115799974,
+      "censoring": "interval",
+      "ready_observed_s": 309.34956005599815,
+      "cleanup": "environments_terminated"
+    },
+    {
+      "index": 2,
+      "label": "confirmatory",
+      "cname_prefix": "coll-e1-a8b3a14160f1",
+      "status": "verified_ready",
+      "attempts": 9,
+      "original": "e1-a8b3a14160f1-original",
+      "recreated": "e1-a8b3a14160f1-reclaim",
+      "failures": [
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-a8b3a14160f1.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 1355.9214334360004,
+          "end_s": 1357.1456091779983
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-a8b3a14160f1.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 1372.1498998899988,
+          "end_s": 1373.4257472829995
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-a8b3a14160f1.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 1388.428269349999,
+          "end_s": 1389.7071651709994
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-a8b3a14160f1.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 1404.7085312039999,
+          "end_s": 1405.989182438003
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-a8b3a14160f1.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 1420.9923590870021,
+          "end_s": 1422.2714583220004
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-a8b3a14160f1.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 1437.2740282349987,
+          "end_s": 1438.4495456020013
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-a8b3a14160f1.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 1453.4527674749988,
+          "end_s": 1454.730803079001
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-a8b3a14160f1.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 1469.733537041997,
+          "end_s": 1470.9109174339974
+        }
+      ],
+      "reclaim_environment_id": "e-gyiih4qgvj",
+      "first_attempt_accepted": false,
+      "termination_request_to_acceptance_s": 132.74563829999533,
+      "termination_response_to_acceptance_s": 132.13187123499665,
+      "eligibility_lower_s": 114.43178113999602,
+      "eligibility_upper_s": 132.74563829999533,
+      "censoring": "interval",
+      "ready_observed_s": 275.8644731460008,
+      "cleanup": "environments_terminated"
+    },
+    {
+      "index": 3,
+      "label": "confirmatory",
+      "cname_prefix": "coll-e1-9e7d282cab5a",
+      "status": "verified_ready",
+      "attempts": 9,
+      "original": "e1-9e7d282cab5a-original",
+      "recreated": "e1-9e7d282cab5a-reclaim",
+      "failures": [
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-9e7d282cab5a.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 1965.7084219149983,
+          "end_s": 1966.9352146579986
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-9e7d282cab5a.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 1981.9381434009993,
+          "end_s": 1983.114238121001
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-9e7d282cab5a.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 1998.1184344450012,
+          "end_s": 1999.2921106549984
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-9e7d282cab5a.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 2014.2960744469965,
+          "end_s": 2015.5730458800026
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-9e7d282cab5a.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 2030.5757709669997,
+          "end_s": 2031.8568531690034
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-9e7d282cab5a.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 2046.8607814729985,
+          "end_s": 2048.1363462469963
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-9e7d282cab5a.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 2063.1452157520034,
+          "end_s": 2064.3164409590026
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-9e7d282cab5a.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 2079.3194219700017,
+          "end_s": 2080.4952894140006
+        }
+      ],
+      "reclaim_environment_id": "e-kqkxd2kzmm",
+      "first_attempt_accepted": false,
+      "termination_request_to_acceptance_s": 132.60666866999964,
+      "termination_response_to_acceptance_s": 132.09589555300045,
+      "eligibility_lower_s": 114.12391434999881,
+      "eligibility_upper_s": 132.60666866999964,
+      "censoring": "interval",
+      "ready_observed_s": 275.6587556960003,
+      "cleanup": "environments_terminated"
+    },
+    {
+      "index": 4,
+      "label": "confirmatory",
+      "cname_prefix": "coll-e1-ca58e124f851",
+      "status": "verified_ready",
+      "attempts": 6,
+      "original": "e1-ca58e124f851-original",
+      "recreated": "e1-ca58e124f851-reclaim",
+      "failures": [
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-ca58e124f851.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 2513.1427124179972,
+          "end_s": 2514.363802740998
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-ca58e124f851.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 2529.3686494829963,
+          "end_s": 2530.54241835
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-ca58e124f851.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 2545.5472788760017,
+          "end_s": 2546.721725042
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-ca58e124f851.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 2561.727264086003,
+          "end_s": 2562.899829568996
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-ca58e124f851.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 2577.9034540990033,
+          "end_s": 2579.1830973359974
+        }
+      ],
+      "reclaim_environment_id": "e-ubmgkrf2wy",
+      "first_attempt_accepted": false,
+      "termination_request_to_acceptance_s": 83.55653303299914,
+      "termination_response_to_acceptance_s": 83.04649699899892,
+      "eligibility_lower_s": 65.27790613200341,
+      "eligibility_upper_s": 83.55653303299914,
+      "censoring": "interval",
+      "ready_observed_s": 212.997809212,
+      "cleanup": "environments_terminated"
+    },
+    {
+      "index": 5,
+      "label": "confirmatory",
+      "cname_prefix": "coll-e1-4ea5228ccc34",
+      "status": "verified_ready",
+      "attempts": 13,
+      "original": "e1-4ea5228ccc34-original",
+      "recreated": "e1-4ea5228ccc34-reclaim",
+      "failures": [
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-4ea5228ccc34.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 3044.505371250001,
+          "end_s": 3045.7222884360017
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-4ea5228ccc34.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 3060.7250673009985,
+          "end_s": 3062.191599056001
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-4ea5228ccc34.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 3077.195721823002,
+          "end_s": 3078.388791024001
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-4ea5228ccc34.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 3093.3943624449967,
+          "end_s": 3094.609352471998
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-4ea5228ccc34.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 3109.612945697998,
+          "end_s": 3110.745904221003
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-4ea5228ccc34.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 3125.749310248997,
+          "end_s": 3126.872649830002
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-4ea5228ccc34.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 3141.877167259001,
+          "end_s": 3143.103973170997
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-4ea5228ccc34.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 3158.108707526,
+          "end_s": 3159.2845889719974
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-4ea5228ccc34.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 3174.2881587049997,
+          "end_s": 3175.5649367000005
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-4ea5228ccc34.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 3190.568541278997,
+          "end_s": 3191.744020072998
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-4ea5228ccc34.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 3206.747316656998,
+          "end_s": 3207.915888424999
+        },
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-4ea5228ccc34.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 3222.919505676997,
+          "end_s": 3224.095764124999
+        }
+      ],
+      "reclaim_environment_id": "e-jrt7tymmv8",
+      "first_attempt_accepted": false,
+      "termination_request_to_acceptance_s": 197.31761444199947,
+      "termination_response_to_acceptance_s": 196.8091604229994,
+      "eligibility_lower_s": 178.93045589499525,
+      "eligibility_upper_s": 197.31761444199947,
+      "censoring": "interval",
+      "ready_observed_s": 324.64319329499995,
+      "cleanup": "environments_terminated"
+    },
+    {
+      "index": 6,
+      "label": "confirmatory",
+      "cname_prefix": "coll-e1-8e2a39e70f23",
+      "status": "setup",
+      "attempts": 0,
+      "original": "e1-8e2a39e70f23-original",
+      "recreated": "e1-8e2a39e70f23-reclaim"
+    }
+  ],
+  "last_operation": "DescribeEnvironments",
+  "waiting_for": "readiness",
+  "observed_environment": "e1-8e2a39e70f23-original",
+  "observed_environment_status": "Launching"
+}

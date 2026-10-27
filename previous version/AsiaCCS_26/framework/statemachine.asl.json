@@ -1,0 +1,76 @@
+{
+  "Comment": "DART reclaim loop: plan -> wait start -> (reclaim -> check -> wait delta)*. The waiting lives here (Step Functions), not in Lambda, so the 15-minute limit never applies.",
+  "StartAt": "Plan",
+  "States": {
+    "Plan": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${reclaim_lambda_arn}",
+        "Payload": {
+          "action": "plan",
+          "resource_class.$": "$.resource_class",
+          "region.$": "$.region"
+        }
+      },
+      "ResultSelector": {
+        "start_offset_seconds.$": "$.Payload.start_offset_seconds",
+        "delta_seconds.$": "$.Payload.delta_seconds",
+        "max_attempts.$": "$.Payload.max_attempts"
+      },
+      "ResultPath": "$.plan",
+      "Next": "Init"
+    },
+    "Init": {
+      "Type": "Pass",
+      "Result": { "attempt": 0, "secured": false },
+      "ResultPath": "$.recl",
+      "Next": "WaitStart"
+    },
+    "WaitStart": {
+      "Type": "Wait",
+      "SecondsPath": "$.plan.start_offset_seconds",
+      "Next": "Reclaim"
+    },
+    "Reclaim": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${reclaim_lambda_arn}",
+        "Payload": {
+          "action": "reclaim",
+          "resource_class.$": "$.resource_class",
+          "name.$": "$.name",
+          "region.$": "$.region",
+          "started_at.$": "$.started_at",
+          "attempt.$": "$.recl.attempt"
+        }
+      },
+      "ResultSelector": {
+        "secured.$": "$.Payload.secured",
+        "attempt.$": "$.Payload.attempt"
+      },
+      "ResultPath": "$.recl",
+      "Next": "Secured?"
+    },
+    "Secured?": {
+      "Type": "Choice",
+      "Choices": [
+        { "Variable": "$.recl.secured", "BooleanEquals": true, "Next": "Done" },
+        { "Variable": "$.recl.attempt", "NumericGreaterThanEqualsPath": "$.plan.max_attempts", "Next": "GaveUp" }
+      ],
+      "Default": "WaitDelta"
+    },
+    "WaitDelta": {
+      "Type": "Wait",
+      "SecondsPath": "$.plan.delta_seconds",
+      "Next": "Reclaim"
+    },
+    "Done": { "Type": "Succeed" },
+    "GaveUp": {
+      "Type": "Fail",
+      "Error": "DartExhausted",
+      "Cause": "max attempts reached before securing the name"
+    }
+  }
+}

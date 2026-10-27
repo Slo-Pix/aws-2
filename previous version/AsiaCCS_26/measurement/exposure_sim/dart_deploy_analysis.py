@@ -1,0 +1,117 @@
+
+from __future__ import annotations
+
+import argparse
+import csv
+from dataclasses import fields
+from pathlib import Path
+
+from .dart import quantile
+from .experiment_records import EpisodeRecord
+from .s3_resource_pilot import DEFAULT_RESULTS_DIR
+
+EPISODE_PREFIX = "deploy-e"
+OUTPUT_DIR = DEFAULT_RESULTS_DIR.parent
+
+
+def collect_rows(results_dir: Path, prefix: str = EPISODE_PREFIX) -> list[dict[str, str]]:
+    rows: list[dict[str, str]] = []
+    for path in sorted(results_dir.glob(f"{prefix}*/episode.csv")):
+        with path.open(encoding="utf-8") as stream:
+            rows.extend(csv.DictReader(stream))
+    return rows
+
+
+def detection_latencies(rows: list[dict[str, str]]) -> list[float]:
+    values: list[float] = []
+    for row in rows:
+        raw = row.get("detection_latency_s", "")
+        if raw in ("", "None", None):
+            continue
+        try:
+            values.append(float(raw))
+        except ValueError:
+            continue
+    return values
+
+
+def summarize(rows: list[dict[str, str]]) -> dict[str, float | int | None]:
+    latencies = detection_latencies(rows)
+    return {
+        "n": len(rows),
+        "reclaim_observed": sum(1 for r in rows if r.get("status") == "reclaim_observed"),
+        "min_s": min(latencies) if latencies else None,
+        "median_s": quantile(latencies, 50.0) if latencies else None,
+        "p95_s": quantile(latencies, 95.0) if latencies else None,
+        "max_s": max(latencies) if latencies else None,
+    }
+
+
+def write_episodes_csv(path: Path, rows: list[dict[str, str]]) -> None:
+    columns = [item.name for item in fields(EpisodeRecord)]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=columns, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _fmt(value: float | int | None) -> str:
+    if value is None:
+        return "-"
+    if isinstance(value, int):
+        return str(value)
+    return f"{value:.1f}"
+
+
+def write_result_table(path: Path, rows: list[dict[str, str]],
+                           region: str = "us-east-1") -> None:
+    stats = summarize(rows)
+    n = stats["n"]
+    lines = [
+        f"Deployed event-driven DART controller -- detection-to-reclaim latency "
+        f"(seconds), {region}, n={n}:",
+        "",
+        "| Metric | Value |",
+        "| --- | ---: |",
+        f"| Episodes | {_fmt(stats['n'])} |",
+        f"| Reclaim observed | {_fmt(stats['reclaim_observed'])} / {_fmt(stats['n'])} |",
+        f"| Detection latency min (s) | {_fmt(stats['min_s'])} |",
+        f"| Detection latency median (s) | {_fmt(stats['median_s'])} |",
+        f"| Detection latency p95 (s) | {_fmt(stats['p95_s'])} |",
+        f"| Detection latency max (s) | {_fmt(stats['max_s'])} |",
+        "",
+        "Detection is dominated by CloudTrail -> EventBridge delivery; the owner "
+        "reclaim itself is sub-second (Experiments 1-3, latency decomposition). "
+        "This is the deployed responder's exposure window from delete to "
+        "automated re-secure.",
+    ]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def generate_outputs(results_dir: Path, output_dir: Path,
+                     prefix: str = EPISODE_PREFIX, region: str = "us-east-1") -> int:
+    rows = collect_rows(results_dir, prefix)
+    write_episodes_csv(output_dir / "dart-deploy-episodes.csv", rows)
+    write_result_table(output_dir / "dart-deploy-table.md", rows, region)
+    return sum(1 for r in rows if r.get("status") == "reclaim_observed")
+
+
+def parser() -> argparse.ArgumentParser:
+    argument_parser = argparse.ArgumentParser(description=__doc__)
+    argument_parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)
+    argument_parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
+    argument_parser.add_argument("--prefix", default=EPISODE_PREFIX)
+    return argument_parser
+
+
+def main() -> int:
+    arguments = parser().parse_args()
+    observed = generate_outputs(arguments.results_dir, arguments.output_dir, arguments.prefix)
+    print(f"reclaim_observed={observed}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

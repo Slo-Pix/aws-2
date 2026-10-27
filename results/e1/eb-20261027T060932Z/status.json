@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-10-27T06:09:35.419990+00:00",
+  "application": "coll-e1-eb-20261027",
+  "security_group": "sg-01e327ffada4d257c",
+  "target_confirmatory": 10,
+  "canaries": 1,
+  "runtime_limit_hours": 6,
+  "region": "us-east-1",
+  "status": "stopped",
+  "cleanup": "completed",
+  "pid": 1473248,
+  "environment_names": [
+    "e1-b6142bf35340-original"
+  ],
+  "trials": [
+    {
+      "index": 0,
+      "label": "canary",
+      "cname_prefix": "coll-e1-b6142bf35340",
+      "status": "invalid_setup",
+      "attempts": 0,
+      "original": "e1-b6142bf35340-original",
+      "recreated": "e1-b6142bf35340-reclaim",
+      "error": "An error occurred (InsufficientPrivilegesException) when calling the DescribeEnvironmentResources operation: User: arn:aws:sts::065247282231:assumed-role/coll-attacker/coll-attacker-cli is not authorized to perform: autoscaling:DescribeAutoScalingGroups because no identity-based policy allows the autoscaling:DescribeAutoScalingGroups action"
+    }
+  ],
+  "error": "An error occurred (InsufficientPrivilegesException) when calling the DescribeEnvironmentResources operation: User: arn:aws:sts::065247282231:assumed-role/coll-attacker/coll-attacker-cli is not authorized to perform: autoscaling:DescribeAutoScalingGroups because no identity-based policy allows the autoscaling:DescribeAutoScalingGroups action",
+  "cleanup_failures": []
+}

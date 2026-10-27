@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-10-27T05:55:43.870984+00:00",
+  "application": "coll-e1-eb-20261027",
+  "security_group": "sg-0f6d47baccef2bc9e",
+  "target_confirmatory": 10,
+  "canaries": 1,
+  "runtime_limit_hours": 6,
+  "region": "us-east-1",
+  "status": "stopped",
+  "cleanup": "completed",
+  "environment_names": [
+    "e1-586061531429-original"
+  ],
+  "trials": [
+    {
+      "index": 0,
+      "label": "canary",
+      "cname_prefix": "coll-e1-586061531429",
+      "status": "setup",
+      "attempts": 0,
+      "original": "e1-586061531429-original",
+      "recreated": "e1-586061531429-reclaim"
+    }
+  ],
+  "error": "Environment failed or disappeared before Ready",
+  "cleanup_failures": []
+}

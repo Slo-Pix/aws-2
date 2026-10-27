@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/slopixel/aws/results/e1/run_eb.py", line 286, in <module>
+    Campaign().run()
+  File "/home/slopixel/aws/results/e1/run_eb.py", line 269, in run
+    self.trial(index)
+  File "/home/slopixel/aws/results/e1/run_eb.py", line 181, in trial
+    response, accepted = self.create(new, prefix)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/slopixel/aws/results/e1/run_eb.py", line 133, in create
+    return self.call(
+           ^^^^^^^^^^
+  File "/home/slopixel/aws/results/e1/run_eb.py", line 56, in call
+    return self.log.call(operation, function, **parameters)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/slopixel/aws/results/e1/run_s3.py", line 71, in call
+    response = function(**kwargs)
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/slopixel/aws/.venv/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/slopixel/aws/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/slopixel/aws/.venv/lib/python3.12/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (InvalidParameterValue) when calling the CreateEnvironment operation: DNS name (coll-e1-0a47806bcd40.us-east-1.elasticbeanstalk.com) is not available.

@@ -1,0 +1,333 @@
+
+@inproceedings{b7,
+	title = {Cloudy with a Chance of Cyberattacks: Dangling Resources Abuse on Cloud Platforms},
+    author={Jens Frieß and Tobias Gattermayer and Nethanel Gelernter and Haya Schulmann and Michael Waidner},
+	booktitle = {21st USENIX Symposium on Networked Systems Design and Implementation (NSDI 24)},
+	year = {2024},
+	address = {Santa Clara, CA},
+	url = {https://www.usenix.org/conference/nsdi24/presentation/friess},
+	publisher = {USENIX Association},
+	month = apr}
+
+
+@article{b8,
+author = {Zhang, Mingming and Li, Xiang and Liu, Baojun and Lu, Jianyu and Zhang, Yiming and Chen, Jianjun and Duan, Haixin and Hao, Shuang and Zheng, Xiaofeng},
+title = {Detecting and Measuring Security Risks of Hosting-Based Dangling Domains},
+year = {2023},
+issue_date = {March 2023},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {7},
+number = {1},
+url = {https://doi.org/10.1145/3579440},
+doi = {10.1145/3579440},
+abstract = {Public hosting services provide convenience for domain owners to build web applications with better scalability and security. However, if a domain name points to released service endpoints (e.g., nameservers allocated by a provider), adversaries can take over the domain by applying the same endpoints. Such a security threat is called "hosting-based domain takeover''. In recent years, a large number of domain takeover incidents have occurred; even well-known websites like the subdomains of microsoft.com have been impacted. However, until now, there has been no effective detection system to identify these vulnerable domains on a large scale. In this paper, we fill this research gap by presenting a novel framework, HostingChecker, for detecting domain takeovers. Compared with previous work, HostingChecker expands the detection scope and improves the detection efficiency by: (i) systematically identifying vulnerable hosting services using a semi-automated method; and (ii) effectively detecting vulnerable domains through passive reconstruction of domain dependency chains. The framework enables us to detect the subdomains of Tranco sites on a daily basis. We evaluate the effectiveness of HostingChecker and eventually detect 10,351 subdomains from Tranco Top-1M apex domains vulnerable to domain takeover, which are over 8\texttimes{} more than previous findings. Furthermore, we conduct an in-depth security analysis on the affected vendors, like Amazon and Alibaba, and gain a suite of new insights, including flawed implementation of domain ownership validation. Following responsible disclosure processes, we have reported issues to the security response centers of affected vendors, and some (e.g., Baidu and Tencent) have adopted our mitigation.},
+journal = {Proc. ACM Meas. Anal. Comput. Syst.},
+month = {mar},
+articleno = {9},
+numpages = {28},
+keywords = {domain takeover, public hosting service}
+}
+
+@inproceedings {b9,
+author = {Marco Squarcina and Mauro Tempesta and Lorenzo Veronese and Stefano Calzavara and Matteo Maffei},
+title = {Can I Take Your Subdomain? Exploring {Same-Site} Attacks in the Modern Web},
+booktitle = {30th USENIX Security Symposium (USENIX Security 21)},
+year = {2021},
+isbn = {978-1-939133-24-3},
+pages = {2917--2934},
+url = {https://www.usenix.org/conference/usenixsecurity21/presentation/squarcina},
+publisher = {USENIX Association},
+month = aug
+}
+
+@inproceedings{b10,
+author = {Continella, Andrea and Polino, Mario and Pogliani, Marcello and Zanero, Stefano},
+title = {There's a Hole in that Bucket! A Large-scale Analysis of Misconfigured S3 Buckets},
+year = {2018},
+isbn = {9781450365697},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3274694.3274736},
+doi = {10.1145/3274694.3274736},
+abstract = {Cloud storage services are an efficient solution for a variety of use cases, allowing even non-skilled users to benefit from fast, reliable and easy-to-use storage. However, using public cloud services for storage comes with security and privacy concerns. In fact, managing access control at scale is often particularly hard, as the size and complexity rapidly increases, especially when the role of access policies is underestimated, resulting in dangerous misconfigurations.In this paper, we investigate the usage of Amazon S3, one of the most popular cloud storage services, focusing on automatically analyzing and discovering misconfigurations that affect security and privacy. We developed a tool that automatically performs security checks of S3 buckets, without storing nor exposing any sensitive data. This tool is intended for developers, end-users, enterprises, and any other organization that makes extensive use of S3 buckets. We validate our tool by performing the first comprehensive, large-scale analysis of 240,461 buckets, obtaining insights on the most common mistakes in access control policies. The most concerning one is certainly the (unwanted) exposure of storage buckets: These can easily leak sensitive data, such as private keys, credentials and database dumps, or allow attackers to tamper with their resources.To raise awareness on the risks and help users to secure their storage services, we show how attackers could exploit unsecured S3 buckets to deface or deliver malicious content through websites that relies on S3 buckets. In fact, we identify 191 vulnerable websites. Finally, we propose a browser extension that prevents loading resources hosted in unsecured buckets, intended either for end-users, as a mitigation against vulnerable websites, and for developers and software testers, as a way to check for misconfigurations.},
+booktitle = {Proceedings of the 34th Annual Computer Security Applications Conference},
+pages = {702--711},
+numpages = {10},
+keywords = {vulnerabilities, security, misconfigurations, Computer systems, Cloud computing},
+location = {San Juan, PR, USA},
+series = {ACSAC '18}
+}
+
+@INPROCEEDINGS{b11,
+  author={Pauley, Eric and Sheatsley, Ryan and Hoak, Blaine and Burke, Quinn and Beugin, Yohan and McDaniel, Patrick},
+  booktitle={2022 IEEE Symposium on Security and Privacy (SP)}, 
+  title={Measuring and Mitigating the Risk of IP Reuse on Public Clouds}, 
+  year={2022},
+  volume={},
+  number={},
+  pages={558-575},
+  keywords={Cloud computing;Web services;Organizations;Telescopes;Software systems;Security;IP networks;cloud-security;network-security;internet-measurement;cloud-computing},
+  doi={10.1109/SP46214.2022.9833784}}
+
+@inproceedings{b12,
+author = {Liu, Daiping and Hao, Shuai and Wang, Haining},
+title = {All Your DNS Records Point to Us: Understanding the Security Threats of Dangling DNS Records},
+year = {2016},
+isbn = {9781450341394},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/2976749.2978387},
+doi = {10.1145/2976749.2978387},
+abstract = {In a dangling DNS record (Dare), the resources pointed to by the DNS record are invalid, but the record itself has not yet been purged from DNS. In this paper, we shed light on a largely overlooked threat in DNS posed by dangling DNS records. Our work reveals that Dare can be easily manipulated by adversaries for domain hijacking. In particular, we identify three attack vectors that an adversary can harness to exploit Dares. In a large-scale measurement study, we uncover 467 exploitable Dares in 277 Alexa top 10,000 domains and 52 edu zones, showing that Dare is a real, prevalent threat. By exploiting these Dares, an adversary can take full control of the (sub)domains and can even have them signed with a Certificate Authority (CA). It is evident that the underlying cause of exploitable Dares is the lack of authenticity checking for the resources to which that DNS record points. We then propose three defense mechanisms to effectively mitigate Dares with little human effort.},
+booktitle = {Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security},
+pages = {1414--1425},
+numpages = {12},
+keywords = {DNS, dangling records, domain hijacking},
+location = {Vienna, Austria},
+series = {CCS '16}
+}
+
+@misc{b13,
+  title={A Novel Framework For Detecting Subdomain State Against Takeover Attacks},
+  author={Jayaprakash, Rigved and Kalariyil Venugopal, Vishnu},
+  year={2022}
+}
+
+@mastersthesis{b14,
+  title={Large scale vulnerability scanning},
+  author={Dahle, Torjus Kleng},
+  year={2020}
+}
+
+@article{b15,
+author = {Patel, Vraj and Sharma, Dr and Patel, Jatin},
+year = {2021},
+month = {05},
+pages = {58-64},
+title = {Subdomain Takeover : A Challenge as Web App Vulnerability or Server-Side Vulnerability},
+journal = {International Journal of Scientific Research in Science, Engineering and Technology},
+doi = {10.32628/IJSRSET21837}
+}
+
+@inproceedings{b16,
+author = {Alowaisheq, Eihal and Tang, Siyuan and Wang, Zhihao and Alharbi, Fatemah and Liao, Xiaojing and Wang, XiaoFeng},
+title = {Zombie Awakening: Stealthy Hijacking of Active Domains through DNS Hosting Referral},
+year = {2020},
+isbn = {9781450370899},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3372297.3417864},
+doi = {10.1145/3372297.3417864},
+abstract = {In recent years, the security implication of stale NS records, which point to a nameserver that no longer resolves the domain, has been unveiled. Prior research studied the stale DNS records that point to expired domains. The popularity of DNS hosting services brings in a new category of stale NS records, which reside in the domain's zone (instead of the TLD zone) for an active domain. To the best of our knowledge, the security risk of this kind of stale NS record has never been studied before. In our research, we show that this new type of stale NS record can be practically exploited, causing a stealthier hijack of domains associated with the DNS hosting service. We also performed a large-scale analysis on over 1M high-profile domains, 17 DNS hosting providers and 12 popular public resolver operators to confirm the prevalence of this security risk. Our research further discovers 628 hijackable domains (e.g., 6 government entities and 2 payment services), 14 affected DNS hosting providers (e.g., Amazon Route 53), and 10 vulnerable public resolver operators (e.g., CloudFlare). Furthermore, we conducted an in-depth measurement analysis on them, thus providing a better understanding of this new security risk. Also, we explore the mitigation techniques that can be adopted by different affected parties.},
+booktitle = {Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security},
+pages = {1307--1322},
+numpages = {16},
+keywords = {dns cash poisoning, dns hosting services, domain hijacking},
+location = {Virtual Event, USA},
+series = {CCS '20}
+}
+
+@inproceedings{b17,
+author = {Borgolte, Kevin and Fiebig, Tobias and Hao, Shuang and Kruegel, Christopher and Vigna, Giovanni},
+title = {Cloud Strife: Mitigating the Security Risks of Domain-Validated Certificates},
+year = {2018},
+isbn = {9781450355858},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3232755.3232859},
+doi = {10.1145/3232755.3232859},
+abstract = {Infrastructure-as-a-Service (IaaS), more generally the "cloud," changed the landscape of system operations on the Internet. Clouds' elasticity allow operators to rapidly allocate and use resources as needed, from virtual machines, to storage, to IP addresses, which is what made clouds popular. We show that the dynamic component paired with developments in trust-based ecosystems (e.g., TLS certificates) creates so far unknown attacks. We demonstrate that it is practical to allocate IP addresses to which stale DNS records point. Considering the ubiquity of domain validation in trust ecosystems, like TLS, an attacker can then obtain a valid and trusted certificate. The attacker can then impersonate the service, exploit residual trust for phishing, or might even distribute malicious code. Even worse, an aggressive attacker could succeed in less than 70 seconds, well below common time-to-live (TTL) for DNS. In turn, she could exploit normal service migrations to obtain a valid certificate, and, worse, she might not be bound by DNS records being (temporarily) stale. We introduce a new authentication method for trust-based domain validation, like IETF's automated certificate management environment (ACME), that mitigates staleness issues without incurring additional certificate requester effort by incorporating the existing trust of a name into the validation process.Based on previously published work [1].[1] Kevin Borgolte, Tobias Fiebig, Shuang Hao, Christopher Kruegel, Giovanni Vigna. February 2018. Cloud Strife: Mitigating the Security Risks of Domain-Validated Certificates. In Proceedings of the 25th Network and Distributed Systems Security Symposium (NDSS '18). Internet Society (ISOC). DOI: 10.14722/ndss.2018.23327. URL: https://doi.org/10.14722/nd},
+booktitle = {Proceedings of the Applied Networking Research Workshop},
+pages = {4},
+numpages = {1},
+keywords = {Use After Free (UAF), Trust-based Ecosystem, Transport Layer Security (TLS), Secure Sockets Layer (SSL), Misconfiguration, IP Address Re-Use, Domain Validation, Domain Name System (DNS), Cloud Computing, Certificate Transparency, Certificate Issuance, Certificate Authority, Automated Certificate Management Environment (ACME)},
+location = {Montreal, QC, Canada},
+series = {ANRW '18}
+}
+
+@INPROCEEDINGS{b18,
+  author={Wang, Yunjia and Li, Ziling and Wu, Tiejun and Duncan, Ishbel and Lyu, Qixin},
+  booktitle={2021 International Conference on Cyber Situational Awareness, Data Analytics and Assessment (CyberSA)}, 
+  title={An Empirical Study: Automated Subdomain Takeover Threat Detection}, 
+  year={2021},
+  volume={},
+  number={},
+  pages={1-10},
+  keywords={Industries;Dictionaries;Data analysis;Computer hacking;Phishing;Neural networks;Organizations;Phishing;Subdomain Takeover Attack;Subdomain Enumeration Tools;Subdomain Takeover Detection},
+  doi={10.1109/CyberSA52016.2021.9478220}}
+
+@INPROCEEDINGS{b19,
+  author={Biswas, Mrityunjoy and Singh, Sondip Poul and Shaha, Shajib Kumar},
+  booktitle={2023 26th International Conference on Computer and Information Technology (ICCIT)}, 
+  title={Detecting Subdomain TakeOver Threats and Real-Time Alerting for Rapid Response}, 
+  year={2023},
+  volume={},
+  number={},
+  pages={1-6},
+  keywords={Organizations;Machine learning;Real-time systems;Object recognition;Computer crime;Information technology;Monitoring;DNS;CNAME;OSINT;Active;Passive;CVSS},
+  doi={10.1109/ICCIT60459.2023.10441370}}
+
+
+@article{b20,
+  title={‘DIGITAL ROADS TO NOWHERE’: A RE-ASSESSMENT OF DANGLING DNS RECORDS, AND SUBDOMAIN TAKEOVERS},
+  author={Jensen, John and Bagnall, Ken and Howells, Gareth}
+}
+
+@INPROCEEDINGS{b21,
+  author={Mishra, Shilpi and Kumar, Manish and Singh, Niharika and Dwivedi, Stuti},
+  booktitle={2022 6th International Conference on Intelligent Computing and Control Systems (ICICCS)}, 
+  title={A Survey on AWS Cloud Computing Security Challenges \& Solutions}, 
+  year={2022},
+  volume={},
+  number={},
+  pages={614-617},
+  keywords={Cloud computing;Privacy;Data privacy;Costs;Web services;Cloud computing security;Redundancy;Amazon Web Services;Cloud Computing;Storage Security;Cloud Storage;Data Privacy;Cloud Security},
+  doi={10.1109/ICICCS53718.2022.9788254}}
+  
+  @INPROCEEDINGS{b22,
+  author={Narula, Saakshi and Jain, Arushi and Prachi},
+  booktitle={2015 Fifth International Conference on Advanced Computing \& Communication Technologies}, 
+  title={Cloud Computing Security: Amazon Web Service}, 
+  year={2015},
+  volume={},
+  number={},
+  pages={501-505},
+  keywords={Cloud computing;Computer architecture;Data security;Monitoring;Computational modeling;Cloud Computing;Trusted Computing;Information Centric Security;Amazon Web Service},
+  doi={10.1109/ACCT.2015.20}}
+
+
+@inproceedings{b23,
+author = {Laprade, Craig and Huang, H. Howie},
+title = {Domain name service trust delegation in cloud computing: exploitation, risks, and defense},
+year = {2022},
+isbn = {9781450387132},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3477314.3507016},
+doi = {10.1145/3477314.3507016},
+abstract = {The Domain Name Service (DNS) infrastructure is a global distributed database that links human readable names with the Internet Protocol (IP) addresses of the resources that power the Internet. With the explosion of cloud computing, increasing proportions of many organizations' infrastructure have moved to cloud providers. These services range from complete DNS management to singular services such as E-mail. Each of these services requires a trust delegation, that is, the owner organization needs to advertise to the world that another organization can act authoritatively on its behalf. What occurs when these trust delegations are misused? In this work, we explore the methods that can be used to exploit DNS trust delegation and examine the top 1\% of the most popular domains in the world for the presence of these exploitable vulnerabilities. The results reveal surprisingly high numbers of vulnerable domains within almost all Top Level Domains (TLDs), where especially significant vulnerabilities are discovered in education, media, and government organizations. We present several methods of defense against such attacks and the publishing of a tool to detect these vulnerabilities.},
+booktitle = {Proceedings of the 37th ACM/SIGAPP Symposium on Applied Computing},
+pages = {13--21},
+numpages = {9},
+location = {Virtual Event},
+series = {SAC '22}
+}
+
+@INPROCEEDINGS{b24,
+  author={P, Baby Shamini and V, Sandhiya and U, Vibilleshnee and S, Yamini},
+  booktitle={2021 5th International Conference on Trends in Electronics and Informatics (ICOEI)}, 
+  title={Identification of URL Fuzzing and Subdomain Enumeration Using Raccoon Tool}, 
+  year={2021},
+  volume={},
+  number={},
+  pages={1620-1625},
+  keywords={Uniform resource locators;Ports (computers);Instruction sets;Tools;Fuzzing;Reconnaissance;Routing;DNS records;WHOIS information;TLS data;WAF presence;Subdomain Enumeration;Wordlist;URL Fuzzing;Subdomain Discovery},
+  doi={10.1109/ICOEI51242.2021.9453002}}
+  
+  @inproceedings{b25,
+author = {Degani, Luca and Bergadano, Francesco and Mirheidari, Seyed Ali and Martinelli, Fabio and Crispo, Bruno},
+title = {Generative adversarial networks for subdomain enumeration},
+year = {2022},
+isbn = {9781450387132},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3477314.3506967},
+doi = {10.1145/3477314.3506967},
+abstract = {Subdomain enumeration is a fundamental step of many security processes (i.e., vulnerability discovery, OSINT, host enumeration, etc.). Up to now, this has been achieved with deterministic procedures that have shown some limitations. For instance, the process typically requires the generation of a candidate, which is subsequently checked for validity. While the validation is a straightforward procedure, the definition of an optimal candidate generation strategy is still an open problem. This paper presents a novel subdomain enumeration tool that allows the generation of high-quality sub-domain candidates. We employ a Generative Adversarial Network (GAN) to sample unseen candidates from the distribution of valid subdomain names. The model learns this distribution from publicly available datasets. Moreover, by sampling from the trained model, we address the limitations of traditional algorithms. Our experiments were carried out against 15 domains and a ground truth of 1164 other targets. The 15 domains were carefully selected from bug bounty platforms to avoid terms of use violations. Several factors influenced the choices, including the popularity, the expected number of subdomains, and the available services. Our experiments aim to validate our approach by testing the performance increase in subdomain enumeration processes against the state-of-the-art. We benchmark our proposal in terms of candidates' validity and sample uniqueness. The results showed that, with our GAN, the performance of a traditional subdomain enumeration workflow increased by up to 61\%. In addition, according to our ground truth experiments, the GAN was able to guess, on average, 32\% of subdomains.},
+booktitle = {Proceedings of the 37th ACM/SIGAPP Symposium on Applied Computing},
+pages = {1636--1645},
+numpages = {10},
+keywords = {generative adversarial networks, subdomain enumeration, subdomain takeover},
+location = {Virtual Event},
+series = {SAC '22}
+}
+
+@book{b26,
+author = {European Commission and Directorate-General for Communications Networks, Content and Technology and Paulovics, I and Duda, A and Korczynski, M},
+title = {Study on Domain Name System (DNS) abuse},
+publisher = {Publications Office of the European Union},
+year = {2022},
+doi = {10.2759/616244}}
+
+@inproceedings {b27,
+author = {Ilia Shevrin and Oded Margalit},
+title = {Detecting {Multi-Step} {IAM} Attacks in {AWS} Environments via Model Checking},
+booktitle = {32nd USENIX Security Symposium (USENIX Security 23)},
+year = {2023},
+isbn = {978-1-939133-37-3},
+address = {Anaheim, CA},
+pages = {6025--6042},
+url = {https://www.usenix.org/conference/usenixsecurity23/presentation/shevrin},
+publisher = {USENIX Association},
+month = aug
+}
+
+@inproceedings{b28,
+author = {Priebe, Christian and Muthukumaran, Divya and O' Keeffe, Dan and Eyers, David and Shand, Brian and Kapitza, Ruediger and Pietzuch, Peter},
+title = {CloudSafetyNet: Detecting Data Leakage between Cloud Tenants},
+year = {2014},
+isbn = {9781450332392},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/2664168.2664174},
+doi = {10.1145/2664168.2664174},
+abstract = {When tenants deploy applications under the control of third-party cloud providers, they must trust the provider's security mechanisms for inter-tenant isolation, resource sharing and access control. Despite a provider's best efforts, accidental data leakage may occur due to misconfigurations or bugs in the cloud platform. Especially in Platform-as-a-Service (PaaS) clouds, which rely on weaker forms of isolation, the potential for unnoticed data leakage is high. Prior work to raise tenants' trust in clouds relies on attestation, which limits the management flexibility of providers, or fine-grained data tracking, which has high overheads.We describe CloudSafetyNet (CSN), a lightweight monitoring framework that gives tenants visibility into the propagation of their application data in a cloud environment with low performance overhead. It exploits the incentive of tenants to co-operate with each other to detect accidental data leakage. CSN transparently adds opaque security tags to a subset of form fields in HTTP requests, using a client-side JavaScript library. Socket-level monitors maintain a log of observed tags flowing between application components. Tenants retrieve their logs and identify foreign tags that indicate data leakage. To check the correct operation of CSN, tenants send probe requests with known tags and verify that monitors are logging correctly. Using an implementation of CSN deployed on the OpenShift and AppScale PaaS platforms, we show that it can discover misconfigurations and bugs with a negligible performance impact.},
+booktitle = {Proceedings of the 6th Edition of the ACM Workshop on Cloud Computing Security},
+pages = {117--128},
+numpages = {12},
+keywords = {cloud, data leakage detection, inter-tenant isolation, socket-level monitoring},
+location = {Scottsdale, Arizona, USA},
+series = {CCSW '14}
+}
+
+@article{b29,
+title = {Continuous auditing and threat detection in multi-cloud infrastructure},
+journal = {Computers \& Security},
+volume = {102},
+pages = {102124},
+year = {2021},
+issn = {0167-4048},
+doi = {10.1016/j.cose.2020.102124},
+url = {https://www.sciencedirect.com/science/article/pii/S0167404820303977},
+author = {K.A. Torkura and Muhammad I.H. Sukmana and Feng Cheng and Christoph Meinel},
+keywords = {Cloud-security, Cloud audit, Security metrics, Security risk assessment, Secure configuration, Cloud security posture management, Threat detection},
+abstract = {Efficient change control and configuration management is imperative for addressing the emerging security threats in cloud infrastructure. These threats majorly exploit misconfiguration vulnerabilities e.g. excessive permissions, disabled logging features and publicly accessible cloud storage buckets. Traditional security tools and mechanisms are unable to effectively and continuously track changes in cloud infrastructure owing to transience and unpredictability of cloud events. Therefore, novel tools that are proactive, agile and continuous are imperative. This article proposes CSBAuditor, a novel cloud security system that continuously monitors cloud infrastructure, to detect malicious activities and unauthorized changes. CSBAuditor leverages two concepts: state transition analysis and reconciler pattern to overcome the aforementioned security issues. Furthermore, security metrics are used to compute severity scores for detected vulnerabilities using a novel scoring system: Cloud Security Scoring System. CSBAuditor has been evaluated using various strategies including security chaos engineering (fault injection) strategies on Amazon Web Services and Google Cloud Platform. CSBAuditor effectively detects misconfigurations in real-time with a detection rate of over 98%. Also, the performance overhead is within acceptable limits.}
+}
+
+@article{b31,
+author = {Roumani, Yaman},
+title = {Detection time of data breaches},
+journal = {Computers \& Security},
+volume = {112},
+pages = {102508},
+year = {2022},
+issn = {0167-4048}
+}
+
+@inproceedings{b32,
+author = {Borgolte, Kevin and Fiebig, Tobias and Hao, Shuang and Kruegel, Christopher and Vigna, Giovanni},
+title = {Cloud Strife: Mitigating the Security Risks of Domain-Validated Certificates},
+booktitle = {Proceedings of the 25th Network and Distributed System Security Symposium (NDSS)},
+publisher = {Internet Society},
+year = {2018},
+doi = {10.14722/ndss.2018.23327}
+}
+
+@article{b30,
+title = {Cloud computing security: A survey of service-based models},
+journal = {Computers \& Security},
+volume = {114},
+pages = {102580},
+year = {2022},
+issn = {0167-4048},
+doi = {10.1016/j.cose.2021.102580},
+url = {https://www.sciencedirect.com/science/article/pii/S0167404821003977},
+author = {Fatemeh {Khoda Parast} and Chandni Sindhav and Seema Nikam and Hadiseh {Izadi Yekta} and Kenneth B. Kent and Saqib Hakak},
+keywords = {Security, Cloud computing, Service-based cloud computing, IaaS, PaaS, SaaS},
+abstract = {Cloud computing has recently attracted significant attention due to its economical and high-quality services. In the last decade, cloud services have inevitably entangled with businesses’ and individuals’ daily lives through products and services. On-demand, pay-per-use characteristics encourage corporations to outsource part of their businesses to accelerate their services and multiply value. The latest market tendency toward migration to cloud environments, started in 2019, indicates a flourishing trend in the next few years. Despite the numerous benefits of the cloud computing model for businesses or individuals, security issues still have been stated as the top cloud challenge in 2020. Although various factors affect security, technologies enabling cloud computing such as virtualization and multitenancy, in addition to on-demand characteristics, initiate new security entrances for malevolent activities. In this study, we surveyed service-based cloud computing security issues to establish the current state of the field. The main contribution of this paper is to analyze the state of cloud security in the last decade and provide a unified taxonomy of security issues over the three-layer model, i.e., IaaS, PaaS, and SaaS.}
+}
+
+
+
+
