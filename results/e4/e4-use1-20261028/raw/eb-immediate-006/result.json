@@ -1,0 +1,25 @@
+{
+  "attacker_acquired_offset_s": 82.51436269999977,
+  "attacker_attempts": 6,
+  "attacker_control_lower_s": 517.4856373000002,
+  "attacker_control_upper_s": null,
+  "censored": true,
+  "cleanup_status": "complete",
+  "defender_secured_offset_s": null,
+  "deletion_api_latency_s": 0.4870518000025186,
+  "error_count": 0,
+  "event_ingestion_latency_s": 22.24100923538208,
+  "permanent_takeover": true,
+  "policy": "immediate",
+  "schedule": {
+    "delta_seconds": "15",
+    "max_attempts": "40",
+    "policy": "immediate",
+    "start_offset_seconds": "0"
+  },
+  "service": "eb",
+  "status": "permanent_takeover",
+  "takeover": true,
+  "trial_id": "eb-immediate-006",
+  "winning_actor": "attacker"
+}

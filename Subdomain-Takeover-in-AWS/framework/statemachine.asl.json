@@ -19,7 +19,8 @@
         "Payload": {
           "action": "plan",
           "resource_class.$": "$.resource_class",
-          "region.$": "$.region"
+          "region.$": "$.region",
+          "name.$": "$.name"
         }
       },
       "ResultSelector": {
@@ -34,7 +35,19 @@
       "Type": "Pass",
       "Result": { "attempt": 0, "secured": false, "outcome": "NOT_YET", "last_fail_offset_seconds": 0, "acquired_at": "", "acquired_offset_seconds": 0 },
       "ResultPath": "$.recl",
-      "Next": "WaitStart"
+      "Next": "Engaged?"
+    },
+    "Engaged?": {
+      "Type": "Choice",
+      "Comment": "max_attempts <= 0 is the no-defence policy: observe the deletion but take no protective action.",
+      "Choices": [
+        { "Variable": "$.plan.max_attempts", "NumericLessThanEquals": 0, "Next": "NoAction" }
+      ],
+      "Default": "WaitStart"
+    },
+    "NoAction": {
+      "Type": "Succeed",
+      "Comment": "No-defence policy: the responder deliberately makes no reclaim attempt."
     },
     "WaitStart": {
       "Type": "Wait",

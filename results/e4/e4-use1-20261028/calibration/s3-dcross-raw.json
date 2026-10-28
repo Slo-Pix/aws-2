@@ -1,0 +1,402 @@
+[
+  {
+    "trial": 1,
+    "name": "e4cal-1-518a61fb54ae",
+    "acquired": false,
+    "acquired_offset_s": null,
+    "last_fail_offset_s": 887.8225575000033,
+    "midpoint_s": null,
+    "attempts": [
+      {
+        "offset_s": 0.503799700003583,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 11.775013500002387,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 23.10427609999897,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 34.349601100002474,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 45.58348169999954,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 56.859477199999674,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 68.13751469999988,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 79.40975659999822,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 91.7742320000034,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 103.08514970000397,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 114.36042810000072,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 125.60640570000396,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 136.90543089999846,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 148.16532729999744,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 159.4731208000012,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 171.04287119999935,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 182.2966613000026,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 193.58686680000392,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 204.9095720999976,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 216.21577239999897,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 227.4802961000023,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 238.73528639999859,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 250.0347929999989,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 261.270242999999,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 272.54061950000323,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 283.8116061999972,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 295.1036518999972,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 306.43515240000124,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 317.70322699999815,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 328.9832879000023,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 340.3050891000021,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 351.5537922000003,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 362.85913920000166,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 374.1526742999995,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 385.40186079999694,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 396.6420779999971,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 407.842095400003,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 419.3894786000019,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 430.9756153999988,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 442.7565734000018,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 455.20587800000067,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 472.04308760000276,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 483.82192300000315,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 495.5176384000006,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 507.16762780000136,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 518.8253000999975,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 530.458808000003,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 542.0694579999981,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 553.750140600001,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 565.3237978000034,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 577.8363449000026,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 589.7393655999986,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 601.9757669000028,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 613.6081304000036,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 625.6382808999988,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 637.2230970000019,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 648.8356163999997,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 660.5645684999981,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 672.2300288999977,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 684.658623299998,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 695.904910899997,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 707.1845956999969,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 718.5786010000011,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 729.8390599999984,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 741.129382500003,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 752.4013154999993,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 763.6538717000003,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 774.9006363000008,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 786.3189371999979,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 797.6432993999988,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 808.9215765999979,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 820.2145319999981,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 831.5197534000035,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 842.7604397000032,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 853.9777806999991,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 865.2440668999989,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 876.5318668000036,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      },
+      {
+        "offset_s": 887.8225575000033,
+        "outcome": "NOT_YET",
+        "error": "OperationAborted"
+      }
+    ]
+  }
+]

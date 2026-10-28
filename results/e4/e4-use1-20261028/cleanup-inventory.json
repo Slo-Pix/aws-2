@@ -1,0 +1,23 @@
+{
+  "attacker_account": {
+    "residual_applications": [],
+    "residual_buckets": [],
+    "residual_environments": [],
+    "residual_instances": []
+  },
+  "fully_clean": true,
+  "generated_at_utc": "2026-10-28T05:40:00Z",
+  "history_table_residuals": {
+    "inventory_records": 0,
+    "policy_records": 0,
+    "note": "team-e4-d-history table destroyed with the owner stack (terraform destroy)"
+  },
+  "note": "Final post-teardown state. Both Terraform stacks destroyed (owner: 23 resources; attacker: 3). The two team-e4-s3-*-canary buckets were re-reclaimed by the still-live responder when first swept, then deleted permanently after the framework was torn down; re-list confirms zero team-e4 buckets/EB apps/EB envs/DynamoDB tables/state machines in both accounts.",
+  "owner_account": {
+    "residual_applications": [],
+    "residual_buckets": [],
+    "residual_environments": [],
+    "residual_instances": []
+  },
+  "region": "us-east-1"
+}

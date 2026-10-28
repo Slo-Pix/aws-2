@@ -142,10 +142,46 @@ def route_eb_deletion(event: dict[str, Any]) -> dict[str, Any]:
 
 # ---- planning -------------------------------------------------------------
 
+def _load_policy(
+    resource_class: str, region: str, name: str | None
+) -> dict[str, Any] | None:
+    """Return a per-name frozen policy schedule, or None for the adaptive default.
+
+    E4's live policy race registers exactly one policy record per episode, keyed
+    by the resource name, so the single deployed responder runs whichever of the
+    five policies that episode was assigned. When no such record exists (E2 and
+    ordinary adaptive deployments) this returns None and plan_schedule falls back
+    to the online-history schedule below, so existing behaviour is unchanged.
+
+    A record with max_attempts <= 0 encodes the "no defence" policy; the state
+    machine routes that to its NoAction branch without making a reclaim attempt.
+    """
+    if not name:
+        return None
+    item = _dynamodb.Table(HISTORY_TABLE).get_item(
+        Key={"class_region": f"policy#{resource_class}#{region}", "ts": name},
+        ConsistentRead=True,
+    ).get("Item")
+    if not item:
+        return None
+    return {
+        "start_offset_seconds": int(round(float(item["start_offset_seconds"]))),
+        "delta_seconds": max(1, int(round(float(item["delta_seconds"])))),
+        "max_attempts": int(float(item["max_attempts"])),
+    }
+
+
 def plan_schedule(event: dict[str, Any]) -> dict[str, Any]:
-    """Compute start offset, spacing, and max attempts from the D history."""
+    """Compute start offset, spacing, and max attempts from the D history.
+
+    If this episode has a registered E4 policy (looked up by name), return its
+    frozen schedule instead of the adaptive one.
+    """
     resource_class = event["resource_class"]
     region = event["region"]
+    policy = _load_policy(resource_class, region, event.get("name"))
+    if policy is not None:
+        return policy
     samples = _load_history(resource_class, region)
 
     # Start at a low quantile of D (newsvendor fractile; p1 default = start early

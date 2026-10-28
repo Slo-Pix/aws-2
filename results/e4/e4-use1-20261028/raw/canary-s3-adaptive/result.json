@@ -1,0 +1,25 @@
+{
+  "attacker_acquired_offset_s": null,
+  "attacker_attempts": 2,
+  "attacker_control_lower_s": null,
+  "attacker_control_upper_s": null,
+  "censored": false,
+  "cleanup_status": "incomplete",
+  "defender_secured_offset_s": 12.412097454071045,
+  "deletion_api_latency_s": 0.5061217000038596,
+  "error_count": 1,
+  "event_ingestion_latency_s": 10.146097421646118,
+  "permanent_takeover": false,
+  "policy": "adaptive",
+  "schedule": {
+    "delta_seconds": "3",
+    "max_attempts": "2",
+    "policy": "adaptive",
+    "start_offset_seconds": "0"
+  },
+  "service": "s3",
+  "status": "defender_secured",
+  "takeover": false,
+  "trial_id": "canary-s3-adaptive",
+  "winning_actor": "defender"
+}

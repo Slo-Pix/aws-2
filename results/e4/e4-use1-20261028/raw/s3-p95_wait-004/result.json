@@ -1,0 +1,25 @@
+{
+  "attacker_acquired_offset_s": null,
+  "attacker_attempts": 37,
+  "attacker_control_lower_s": null,
+  "attacker_control_upper_s": null,
+  "censored": true,
+  "cleanup_status": "complete",
+  "defender_secured_offset_s": null,
+  "deletion_api_latency_s": 0.47566010000446113,
+  "error_count": 0,
+  "event_ingestion_latency_s": 9.760398864746094,
+  "permanent_takeover": false,
+  "policy": "p95_wait",
+  "schedule": {
+    "delta_seconds": "1",
+    "max_attempts": "1",
+    "policy": "p95_wait",
+    "start_offset_seconds": "3600"
+  },
+  "service": "s3",
+  "status": "no_release",
+  "takeover": false,
+  "trial_id": "s3-p95_wait-004",
+  "winning_actor": "none"
+}
