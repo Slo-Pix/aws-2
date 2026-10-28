@@ -1,0 +1,9 @@
+{
+  "ceiling": 3960,
+  "e6_added_estimate_from_observed_reclaims": 358,
+  "e6_added_true_all_executions": 572,
+  "free_tier_limit": 4000,
+  "total": 4007,
+  "used_at_start": 3435,
+  "within_free_tier": false
+}

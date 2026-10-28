@@ -1,0 +1,25 @@
+{
+  "caller_identity": {
+    "Account": "063693212554",
+    "Arn": "arn:aws:iam::063693212554:user/Defender"
+  },
+  "cloudwatch_log_groups": [],
+  "dynamodb_tables": [],
+  "eb_applications": [],
+  "eb_environments": [],
+  "ec2_instances": [],
+  "ec2_security_groups": [],
+  "eventbridge_rules": [],
+  "iam_roles": {
+    "note": "non-team-e6 entries redacted; inventory scope is the team-e6 namespace only",
+    "redacted_non_e6_entries": 21,
+    "team_e6_matches": []
+  },
+  "lambda_functions": [],
+  "s3_buckets": {
+    "note": "non-team-e6 entries redacted; inventory scope is the team-e6 namespace only",
+    "redacted_non_e6_entries": 5,
+    "team_e6_matches": []
+  },
+  "stepfunctions_state_machines": []
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "timestamp": "2026-10-28 23:13:19.386000+05:30",
+    "type": "ExecutionStarted",
+    "id": 1,
+    "previousEventId": 0,
+    "executionStartedEventDetails": {
+      "roleArn": "arn:aws:iam::063693212554:role/team-e6-sfn"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:13:19.406000+05:30",
+    "type": "TaskStateEntered",
+    "id": 2,
+    "previousEventId": 0,
+    "stateEnteredEventDetails": {
+      "name": "Plan"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:13:19.406000+05:30",
+    "type": "TaskScheduled",
+    "id": 3,
+    "previousEventId": 2,
+    "taskScheduledEventDetails": {
+      "resourceType": "lambda",
+      "resource": "invoke",
+      "region": "us-east-1",
+      "parameters": "{\"FunctionName\":\"arn:aws:lambda:us-east-1:063693212554:function:team-e6-reclaim\",\"Payload\":{\"action\":\"plan\",\"resource_class\":\"s3\",\"name\":\"team-e6-s3-s3-canary\",\"region\":\"us-east-1\"}}"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:13:19.439000+05:30",
+    "type": "TaskStarted",
+    "id": 4,
+    "previousEventId": 3,
+    "taskStartedEventDetails": {
+      "resourceType": "lambda",
+      "resource": "invoke"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:13:19.535000+05:30",
+    "type": "TaskSucceeded",
+    "id": 5,
+    "previousEventId": 4,
+    "taskSucceededEventDetails": {
+      "resourceType": "lambda",
+      "resource": "invoke"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:13:19.549000+05:30",
+    "type": "TaskStateExited",
+    "id": 6,
+    "previousEventId": 5,
+    "stateExitedEventDetails": {
+      "name": "Plan"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:13:19.549000+05:30",
+    "type": "PassStateEntered",
+    "id": 7,
+    "previousEventId": 6,
+    "stateEnteredEventDetails": {
+      "name": "Init"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:13:19.549000+05:30",
+    "type": "PassStateExited",
+    "id": 8,
+    "previousEventId": 7,
+    "stateExitedEventDetails": {
+      "name": "Init"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:13:19.549000+05:30",
+    "type": "ChoiceStateEntered",
+    "id": 9,
+    "previousEventId": 8,
+    "stateEnteredEventDetails": {
+      "name": "Engaged?"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:13:19.549000+05:30",
+    "type": "ChoiceStateExited",
+    "id": 10,
+    "previousEventId": 9,
+    "stateExitedEventDetails": {
+      "name": "Engaged?"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:13:19.549000+05:30",
+    "type": "SucceedStateEntered",
+    "id": 11,
+    "previousEventId": 10,
+    "stateEnteredEventDetails": {
+      "name": "NoAction"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:13:19.549000+05:30",
+    "type": "SucceedStateExited",
+    "id": 12,
+    "previousEventId": 11,
+    "stateExitedEventDetails": {
+      "name": "NoAction"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:13:19.582000+05:30",
+    "type": "ExecutionSucceeded",
+    "id": 13,
+    "previousEventId": 12,
+    "executionSucceededEventDetails": {}
+  }
+]

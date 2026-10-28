@@ -33,6 +33,19 @@ variable "workflow_timeout_seconds" {
   description = "Bound on one workflow; E2 uses 1800 seconds."
 }
 
+variable "statemachine_definition_file" {
+  type        = string
+  default     = "statemachine.asl.json"
+  description = <<-EOT
+    Which ASL definition in this module to deploy. Default is the production DART
+    loop. E6 (latency breakdown) sets this to statemachine-e6.asl.json, a variant
+    that stops the EB path once a reclaim is ACCEPTED (create accepted) instead of
+    looping until Ready, so the measurement stays within the Step Functions
+    free-tier state-transition allowance; E6's runner measures verified-Ready
+    externally. S3 behaviour is identical in both files.
+  EOT
+}
+
 variable "enable_s3_events" {
   type    = bool
   default = true
@@ -252,7 +265,7 @@ resource "aws_iam_role_policy" "sfn" {
 resource "aws_sfn_state_machine" "dart" {
   name     = "${var.name_prefix}-reclaim"
   role_arn = aws_iam_role.sfn.arn
-  definition = templatefile("${path.module}/statemachine.asl.json", {
+  definition = templatefile("${path.module}/${var.statemachine_definition_file}", {
     reclaim_lambda_arn       = aws_lambda_function.reclaim.arn
     workflow_timeout_seconds = var.workflow_timeout_seconds
   })

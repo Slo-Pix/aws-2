@@ -1,0 +1,294 @@
+[
+  {
+    "timestamp": "2026-10-28 23:49:20.053000+05:30",
+    "type": "ExecutionStarted",
+    "id": 1,
+    "previousEventId": 0,
+    "executionStartedEventDetails": {
+      "roleArn": "arn:aws:iam::063693212554:role/team-e6-sfn"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:20.077000+05:30",
+    "type": "TaskStateEntered",
+    "id": 2,
+    "previousEventId": 0,
+    "stateEnteredEventDetails": {
+      "name": "Plan"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:20.077000+05:30",
+    "type": "TaskScheduled",
+    "id": 3,
+    "previousEventId": 2,
+    "taskScheduledEventDetails": {
+      "resourceType": "lambda",
+      "resource": "invoke",
+      "region": "us-east-1",
+      "parameters": "{\"FunctionName\":\"arn:aws:lambda:us-east-1:063693212554:function:team-e6-reclaim\",\"Payload\":{\"action\":\"plan\",\"resource_class\":\"ebs\",\"name\":\"team-e6-eb-eb-004\",\"region\":\"us-east-1\"}}"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:20.127000+05:30",
+    "type": "TaskStarted",
+    "id": 4,
+    "previousEventId": 3,
+    "taskStartedEventDetails": {
+      "resourceType": "lambda",
+      "resource": "invoke"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:20.216000+05:30",
+    "type": "TaskSucceeded",
+    "id": 5,
+    "previousEventId": 4,
+    "taskSucceededEventDetails": {
+      "resourceType": "lambda",
+      "resource": "invoke"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:20.228000+05:30",
+    "type": "TaskStateExited",
+    "id": 6,
+    "previousEventId": 5,
+    "stateExitedEventDetails": {
+      "name": "Plan"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:20.228000+05:30",
+    "type": "PassStateEntered",
+    "id": 7,
+    "previousEventId": 6,
+    "stateEnteredEventDetails": {
+      "name": "Init"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:20.228000+05:30",
+    "type": "PassStateExited",
+    "id": 8,
+    "previousEventId": 7,
+    "stateExitedEventDetails": {
+      "name": "Init"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:20.228000+05:30",
+    "type": "ChoiceStateEntered",
+    "id": 9,
+    "previousEventId": 8,
+    "stateEnteredEventDetails": {
+      "name": "Engaged?"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:20.228000+05:30",
+    "type": "ChoiceStateExited",
+    "id": 10,
+    "previousEventId": 9,
+    "stateExitedEventDetails": {
+      "name": "Engaged?"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:20.228000+05:30",
+    "type": "WaitStateEntered",
+    "id": 11,
+    "previousEventId": 10,
+    "stateEnteredEventDetails": {
+      "name": "WaitStart"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:20.228000+05:30",
+    "type": "WaitStateExited",
+    "id": 12,
+    "previousEventId": 11,
+    "stateExitedEventDetails": {
+      "name": "WaitStart"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:20.228000+05:30",
+    "type": "TaskStateEntered",
+    "id": 13,
+    "previousEventId": 12,
+    "stateEnteredEventDetails": {
+      "name": "Reclaim"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:20.228000+05:30",
+    "type": "TaskScheduled",
+    "id": 14,
+    "previousEventId": 13,
+    "taskScheduledEventDetails": {
+      "resourceType": "lambda",
+      "resource": "invoke",
+      "region": "us-east-1",
+      "parameters": "{\"FunctionName\":\"arn:aws:lambda:us-east-1:063693212554:function:team-e6-reclaim\",\"Payload\":{\"action\":\"reclaim\",\"last_fail_offset_seconds\":0,\"resource_class\":\"ebs\",\"acquired_at\":\"\",\"name\":\"team-e6-eb-eb-004\",\"started_at\":\"2026-10-28T18:18:58Z\",\"acquired_offset_seconds\":0,\"region\":\"us-east-1\",\"attempt\":0}}"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:20.269000+05:30",
+    "type": "TaskStarted",
+    "id": 15,
+    "previousEventId": 14,
+    "taskStartedEventDetails": {
+      "resourceType": "lambda",
+      "resource": "invoke"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:21.556000+05:30",
+    "type": "TaskSucceeded",
+    "id": 16,
+    "previousEventId": 15,
+    "taskSucceededEventDetails": {
+      "resourceType": "lambda",
+      "resource": "invoke"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:21.570000+05:30",
+    "type": "TaskStateExited",
+    "id": 17,
+    "previousEventId": 16,
+    "stateExitedEventDetails": {
+      "name": "Reclaim"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:21.570000+05:30",
+    "type": "ChoiceStateEntered",
+    "id": 18,
+    "previousEventId": 17,
+    "stateEnteredEventDetails": {
+      "name": "Secured?"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:21.570000+05:30",
+    "type": "ChoiceStateExited",
+    "id": 19,
+    "previousEventId": 18,
+    "stateExitedEventDetails": {
+      "name": "Secured?"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:49:21.570000+05:30",
+    "type": "WaitStateEntered",
+    "id": 20,
+    "previousEventId": 19,
+    "stateEnteredEventDetails": {
+      "name": "WaitDelta"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:53:21.614000+05:30",
+    "type": "WaitStateExited",
+    "id": 21,
+    "previousEventId": 20,
+    "stateExitedEventDetails": {
+      "name": "WaitDelta"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:53:21.614000+05:30",
+    "type": "TaskStateEntered",
+    "id": 22,
+    "previousEventId": 21,
+    "stateEnteredEventDetails": {
+      "name": "Reclaim"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:53:21.614000+05:30",
+    "type": "TaskScheduled",
+    "id": 23,
+    "previousEventId": 22,
+    "taskScheduledEventDetails": {
+      "resourceType": "lambda",
+      "resource": "invoke",
+      "region": "us-east-1",
+      "parameters": "{\"FunctionName\":\"arn:aws:lambda:us-east-1:063693212554:function:team-e6-reclaim\",\"Payload\":{\"action\":\"reclaim\",\"last_fail_offset_seconds\":22.313347,\"resource_class\":\"ebs\",\"acquired_at\":\"\",\"name\":\"team-e6-eb-eb-004\",\"started_at\":\"2026-10-28T18:18:58Z\",\"acquired_offset_seconds\":0.0,\"region\":\"us-east-1\",\"attempt\":1}}"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:53:21.656000+05:30",
+    "type": "TaskStarted",
+    "id": 24,
+    "previousEventId": 23,
+    "taskStartedEventDetails": {
+      "resourceType": "lambda",
+      "resource": "invoke"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:53:23.617000+05:30",
+    "type": "TaskSucceeded",
+    "id": 25,
+    "previousEventId": 24,
+    "taskSucceededEventDetails": {
+      "resourceType": "lambda",
+      "resource": "invoke"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:53:23.628000+05:30",
+    "type": "TaskStateExited",
+    "id": 26,
+    "previousEventId": 25,
+    "stateExitedEventDetails": {
+      "name": "Reclaim"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:53:23.628000+05:30",
+    "type": "ChoiceStateEntered",
+    "id": 27,
+    "previousEventId": 26,
+    "stateEnteredEventDetails": {
+      "name": "Secured?"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:53:23.628000+05:30",
+    "type": "ChoiceStateExited",
+    "id": 28,
+    "previousEventId": 27,
+    "stateExitedEventDetails": {
+      "name": "Secured?"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:53:23.628000+05:30",
+    "type": "SucceedStateEntered",
+    "id": 29,
+    "previousEventId": 28,
+    "stateEnteredEventDetails": {
+      "name": "AcceptedForE6"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:53:23.628000+05:30",
+    "type": "SucceedStateExited",
+    "id": 30,
+    "previousEventId": 29,
+    "stateExitedEventDetails": {
+      "name": "AcceptedForE6"
+    }
+  },
+  {
+    "timestamp": "2026-10-28 23:53:23.655000+05:30",
+    "type": "ExecutionSucceeded",
+    "id": 31,
+    "previousEventId": 30,
+    "executionSucceededEventDetails": {}
+  }
+]

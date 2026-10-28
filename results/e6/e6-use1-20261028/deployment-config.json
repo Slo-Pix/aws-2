@@ -1,0 +1,17 @@
+{
+  "eb_rule_name": "team-e6-on-eb-delete",
+  "history_table": "team-e6-d-history",
+  "name_prefix": "team-e6",
+  "owner": {
+    "eb_application": "team-e6-app",
+    "eb_security_group_id": "sg-030b6074212d97c7d",
+    "eb_template": "team-e6-no-ingress"
+  },
+  "owner_account": "063693212554",
+  "reclaim_function": "team-e6-reclaim",
+  "reclaim_log_group": "/aws/lambda/team-e6-reclaim",
+  "region": "us-east-1",
+  "s3_rule_name": "team-e6-on-delete",
+  "state_machine_arn": "arn:aws:states:us-east-1:063693212554:stateMachine:team-e6-reclaim",
+  "trail_name": "team-e6-trail"
+}

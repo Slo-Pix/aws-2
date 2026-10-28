@@ -1,0 +1,67 @@
+{
+  "cleanup": {
+    "verified_absent": true
+  },
+  "cloudtrail_event_id": "bb60ac50-a28a-4749-8f59-b3ac88e80c34",
+  "cloudtrail_source": "lookup_events (authoritative)",
+  "delete": {
+    "latency_s": 0.5411722999997437,
+    "operation": "DeleteBucket"
+  },
+  "duplicate_execution_started": false,
+  "durations_s": {
+    "accepted_to_verified_ready_s": 22.708338022232056,
+    "cloudtrail_to_workflow_start_s": 8.891999959945679,
+    "delete_api_s": 0.5411958694458008,
+    "delete_to_cloudtrail_s": -0.36403703689575195,
+    "deletion_to_acquisition_s": 9.802963018417358,
+    "deletion_to_first_action_s": 9.229963064193726,
+    "deletion_to_verified_ready_s": 32.511301040649414,
+    "first_action_to_accepted_s": 0.5729999542236328,
+    "handler_entry_to_first_action_s": 14.29800009727478,
+    "negative_or_unordered": [
+      "delete_to_cloudtrail_s",
+      "workflow_start_to_handler_entry_s"
+    ],
+    "workflow_start_to_handler_entry_s": -13.595999956130981
+  },
+  "error_count": 0,
+  "estimated_cost_usd": 0.002,
+  "execution_arn": "arn:aws:states:us-east-1:063693212554:execution:team-e6-reclaim:4d55d1de-fd7e-485e-bb31-8469ca700470_1e019175-f362-c4fe-2610-a8e359b9ef9a",
+  "is_canary": false,
+  "lambda_request_id": "e6e3d755-3975-4ef0-8f4d-338d346aee23",
+  "notes": [],
+  "provision": {
+    "elapsed_s": 3.759823000000324,
+    "operation": "CreateBucket",
+    "resource": "team-e6-s3-s3-004"
+  },
+  "reclaim_attempts": 1,
+  "region": "us-east-1",
+  "resource_name": "team-e6-s3-s3-004",
+  "route53_note": "The preventive reclaim recreates the resource under the same name and makes no Route 53 change, so there is no DNS-propagation stage on this remediation path.",
+  "route53_stage": "not_applicable",
+  "schedule": {
+    "delta_seconds": 20,
+    "max_attempts": 5,
+    "start_offset_seconds": 0
+  },
+  "service": "s3",
+  "sfn_status": "SUCCEEDED",
+  "stages_utc": {
+    "cloudtrail_event_time_utc": 1793210724.0,
+    "create_accepted_utc": 1793210734.167,
+    "delete_request_start_utc": 1793210724.364037,
+    "delete_response_utc": 1793210724.905233,
+    "eventbridge_started_at_utc": 1793210724.0,
+    "execution_started_utc": 1793210732.892,
+    "first_reclaim_entered_utc": 1793210733.465,
+    "first_reclaim_task_started_utc": 1793210733.594,
+    "lambda_handler_entry_utc": 1793210719.296,
+    "verified_ready_utc": 1793210756.875338
+  },
+  "state_transitions": 8,
+  "status": "valid",
+  "terminal_state": "Done",
+  "trial_id": "s3-004"
+}

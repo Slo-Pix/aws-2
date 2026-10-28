@@ -1,0 +1,262 @@
+{
+  "account": "063693212554",
+  "accounting": {
+    "by_service": {
+      "eb": {
+        "attempted": 18,
+        "censored": 0,
+        "invalid": 0,
+        "valid": 18
+      },
+      "s3": {
+        "attempted": 18,
+        "censored": 0,
+        "invalid": 0,
+        "valid": 18
+      }
+    },
+    "canaries_excluded": 2,
+    "confirmatory": 36,
+    "note": "Sample is below the 30/service target by operator-imposed free-tier constraint (Step Functions state-transition allowance); see findings.md and protocol.md.",
+    "total_rows": 38
+  },
+  "campaign": "e6-use1-20261028",
+  "free_tier": {
+    "limit_transitions": 4000,
+    "note": "The confirmatory sample was free-tier-sized, but the live guard undercounted per-trial cleanup NoAction executions, so the true total crossed 4000 by a few transitions. The overage is a fraction of a cent; the allowance resets at month start.",
+    "observed_reclaim_transitions_in_csv": 358,
+    "overage_transitions": 7,
+    "overage_usd_estimate": 0.000175,
+    "total_transitions": 4007,
+    "true_added_all_executions": 572,
+    "within_free_tier": false
+  },
+  "measurement": "deployed responder latency breakdown (B7 / RQ2)",
+  "per_service": {
+    "eb": {
+      "attempted": 18,
+      "canaries_excluded": 1,
+      "censored": 0,
+      "d_cross_reference": {
+        "is_lower_bound": false,
+        "mean_or_lower_s": 162.54,
+        "p95_s": 195.734,
+        "source": "E3 campaign e3-use1-20261028: cross-account dangling-CNAME release-bound midpoints"
+      },
+      "invalid": 0,
+      "safety_margin": {
+        "deletion_to_first_action_p50_vs_d_cross": {
+          "censored_upper": false,
+          "margin_vs_lower_s": 141.3793623828888,
+          "margin_vs_upper_s": 174.5733623828888
+        },
+        "deletion_to_first_action_p95_vs_d_cross": {
+          "censored_upper": false,
+          "margin_vs_lower_s": 132.5541194820404,
+          "margin_vs_upper_s": 165.7481194820404
+        },
+        "deletion_to_verified_ready_p50_vs_d_cross": {
+          "censored_upper": false,
+          "margin_vs_lower_s": -227.32879348754884,
+          "margin_vs_upper_s": -194.13479348754882
+        },
+        "note": "Cross-campaign comparison vs E4 D_cross. Positive margin means the responder acted before the cross-account window; for S3 D_cross is a right-censored lower bound, so margins are lower bounds, never an exact delay or a population guarantee."
+      },
+      "stage_summary_s": {
+        "accepted_to_verified_ready_s": {
+          "max": 394.640496969223,
+          "min": 36.6128990650177,
+          "n": 18,
+          "p50": 156.45986890792847,
+          "p95": 377.1821556329727
+        },
+        "cloudtrail_to_workflow_start_s": {
+          "max": 31.1489999294281,
+          "min": 3.4619998931884766,
+          "n": 18,
+          "p50": 21.544999957084656,
+          "p95": 30.221650063991547
+        },
+        "delete_api_s": {
+          "max": 0.5049550533294678,
+          "min": 0.42400193214416504,
+          "n": 18,
+          "p50": 0.47389841079711914,
+          "p95": 0.4961227059364319
+        },
+        "delete_to_cloudtrail_s": {
+          "max": -0.09802699089050293,
+          "min": -0.9943079948425293,
+          "n": 18,
+          "p50": -0.5047769546508789,
+          "p95": -0.16740478277206433
+        },
+        "deletion_to_acquisition_s": {
+          "max": 274.80364298820496,
+          "min": 4.7540411949157715,
+          "n": 18,
+          "p50": 250.32203102111816,
+          "p95": 274.04533500671386
+        },
+        "deletion_to_first_action_s": {
+          "max": 31.178761959075928,
+          "min": 3.551352024078369,
+          "n": 18,
+          "p50": 21.160637617111206,
+          "p95": 29.985880517959593
+        },
+        "deletion_to_verified_ready_s": {
+          "max": 428.5088860988617,
+          "min": 306.23400115966797,
+          "n": 18,
+          "p50": 389.8687934875488,
+          "p95": 417.8551448464393
+        },
+        "first_action_to_accepted_s": {
+          "max": 244.1361439228058,
+          "min": 1.199204921722412,
+          "n": 18,
+          "p50": 243.28385639190674,
+          "p95": 243.78407487869262
+        },
+        "handler_entry_to_first_action_s": {
+          "max": 30.11899995803833,
+          "min": 0.556999921798706,
+          "n": 18,
+          "p50": 20.78749990463257,
+          "p95": 29.95919998884201
+        },
+        "workflow_start_to_handler_entry_s": {
+          "max": -0.33699989318847656,
+          "min": -29.84999990463257,
+          "n": 18,
+          "p50": -20.57200002670288,
+          "p95": -0.619199907779694
+        }
+      },
+      "stage_summary_trials": 18,
+      "stale_correlation_excluded": 0,
+      "state_transitions_total": 198,
+      "valid": 18
+    },
+    "s3": {
+      "attempted": 18,
+      "canaries_excluded": 1,
+      "censored": 0,
+      "d_cross_reference": {
+        "is_lower_bound": true,
+        "mean_or_lower_s": 3600.0,
+        "p95_s": 3600.0,
+        "source": "E4 S3 calibration 2026-10-28: 310/310 OperationAborted over 3600s (1h), never acquired cross-account"
+      },
+      "invalid": 0,
+      "safety_margin": {
+        "deletion_to_first_action_p50_vs_d_cross": {
+          "censored_upper": true,
+          "margin_vs_lower_s": 3592.4546130895615,
+          "margin_vs_upper_s": null
+        },
+        "deletion_to_first_action_p95_vs_d_cross": {
+          "censored_upper": true,
+          "margin_vs_lower_s": 3590.2052316784857,
+          "margin_vs_upper_s": null
+        },
+        "deletion_to_verified_ready_p50_vs_d_cross": {
+          "censored_upper": true,
+          "margin_vs_lower_s": 3566.9229044914246,
+          "margin_vs_upper_s": null
+        },
+        "note": "Cross-campaign comparison vs E4 D_cross. Positive margin means the responder acted before the cross-account window; for S3 D_cross is a right-censored lower bound, so margins are lower bounds, never an exact delay or a population guarantee."
+      },
+      "stage_summary_s": {
+        "accepted_to_verified_ready_s": {
+          "max": 37.516571044921875,
+          "min": 19.085113048553467,
+          "n": 18,
+          "p50": 24.279622077941895,
+          "p95": 35.90168566703796
+        },
+        "cloudtrail_to_workflow_start_s": {
+          "max": 11.747999906539917,
+          "min": 4.921000003814697,
+          "n": 18,
+          "p50": 8.108000040054321,
+          "p95": 10.168700075149534
+        },
+        "delete_api_s": {
+          "max": 0.593425989151001,
+          "min": 0.5062739849090576,
+          "n": 18,
+          "p50": 0.5356994867324829,
+          "p95": 0.5920039534568786
+        },
+        "delete_to_cloudtrail_s": {
+          "max": -0.09760403633117676,
+          "min": -1.0827770233154297,
+          "n": 18,
+          "p50": -0.6958580017089844,
+          "p95": -0.16043766736984263
+        },
+        "deletion_to_acquisition_s": {
+          "max": 11.677947998046875,
+          "min": 5.380721092224121,
+          "n": 18,
+          "p50": 8.201812386512756,
+          "p95": 10.345168399810788
+        },
+        "deletion_to_first_action_s": {
+          "max": 11.09694790840149,
+          "min": 4.80872106552124,
+          "n": 18,
+          "p50": 7.545386910438538,
+          "p95": 9.794768321514127
+        },
+        "deletion_to_verified_ready_s": {
+          "max": 46.71604514122009,
+          "min": 27.602016925811768,
+          "n": 18,
+          "p50": 33.07709550857544,
+          "p95": 45.11510815620422
+        },
+        "first_action_to_accepted_s": {
+          "max": 1.1549999713897705,
+          "min": 0.5419998168945312,
+          "n": 18,
+          "p50": 0.5749999284744263,
+          "p95": 1.1269499778747558
+        },
+        "handler_entry_to_first_action_s": {
+          "max": 26.718000173568726,
+          "min": 3.639000177383423,
+          "n": 18,
+          "p50": 9.073000073432922,
+          "p95": 16.957450139522535
+        },
+        "workflow_start_to_handler_entry_s": {
+          "max": -3.4539999961853027,
+          "min": -26.549000024795532,
+          "n": 18,
+          "p50": -8.86900007724762,
+          "p95": -4.6983999848365805
+        }
+      },
+      "stage_summary_trials": 18,
+      "stale_correlation_excluded": 0,
+      "state_transitions_total": 144,
+      "valid": 18
+    }
+  },
+  "provenance": {
+    "analysis_command": "python results/e6/e6-use1-20261028/analyze.py",
+    "git_head_at_analysis": "b9919f2aec33f553d65d31cc88c85c563fe5b4fa",
+    "input_sha256": {
+      "configuration.json": "7b98115b77ba0d7d3062657d5db065814b7637a33cb96894557db13efa77dd80",
+      "protocol.md": "c917c64851dbab2aa1d786209eb53956d6086696eb6a4938d71c596d42311b9c",
+      "timing-inputs-e4-reference.json": "df9242c2cd0818b3fbbde13d9a0d474a903d1b8a9574c09f855308bd7e4ab038",
+      "trials.csv": "6a6fc786a6ed68b46e6b5999f4f517aa8988b07251bd1982206f865ddaa87447"
+    },
+    "source_revision": "b9919f2aec33f553d65d31cc88c85c563fe5b4fa"
+  },
+  "region": "us-east-1",
+  "route53_stage": "not_applicable: the preventive reclaim makes no DNS change, so there is no Route 53 / INSYNC stage on this remediation path"
+}

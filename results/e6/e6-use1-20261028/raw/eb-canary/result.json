@@ -1,0 +1,76 @@
+{
+  "cleanup": {
+    "note": "async EB termination; final absence confirmed by inventory sweep",
+    "terminated_environment_ids": [
+      "e-5hmr68a6qi"
+    ],
+    "verified_absent": true
+  },
+  "cloudtrail_event_id": "e68d93f4-f769-4d60-9c9a-a7172dbe1b9b",
+  "cloudtrail_source": "lookup_events (authoritative)",
+  "delete": {
+    "environment_id": "e-ezkm2wmgyp",
+    "latency_s": 0.49385549999988143,
+    "operation": "TerminateEnvironment"
+  },
+  "duplicate_execution_started": false,
+  "durations_s": {
+    "accepted_to_verified_ready_s": 918.3292851448059,
+    "cloudtrail_to_workflow_start_s": -765.0030000209808,
+    "delete_api_s": 0.4938681125640869,
+    "delete_to_cloudtrail_s": -0.6366579532623291,
+    "deletion_to_acquisition_s": -521.7311270236969,
+    "deletion_to_first_action_s": -765.4316580295563,
+    "deletion_to_verified_ready_s": 396.598158121109,
+    "first_action_to_accepted_s": 243.70053100585938,
+    "handler_entry_to_first_action_s": 0.8359999656677246,
+    "negative_or_unordered": [
+      "delete_to_cloudtrail_s",
+      "cloudtrail_to_workflow_start_s",
+      "workflow_start_to_handler_entry_s",
+      "deletion_to_first_action_s",
+      "deletion_to_acquisition_s"
+    ],
+    "workflow_start_to_handler_entry_s": -0.628000020980835
+  },
+  "error_count": 0,
+  "estimated_cost_usd": 0.03,
+  "execution_arn": "arn:aws:states:us-east-1:063693212554:execution:team-e6-reclaim:eb-511979972adabf1a6659b6546a1168e57ba5bbb0",
+  "is_canary": true,
+  "lambda_request_id": "e6cb4c1e-e59c-44b3-a44d-9d975a6c2473",
+  "notes": [],
+  "provision": {
+    "cname": "team-e6-eb-eb-canary.us-east-1.elasticbeanstalk.com",
+    "elapsed_s": 115.42333820000022,
+    "environment_id": "e-ezkm2wmgyp",
+    "operation": "CreateEnvironment"
+  },
+  "reclaim_attempts": 2,
+  "region": "us-east-1",
+  "resource_name": "team-e6-eb-eb-canary",
+  "route53_note": "The preventive reclaim recreates the resource under the same name and makes no Route 53 change, so there is no DNS-propagation stage on this remediation path.",
+  "route53_stage": "not_applicable",
+  "schedule": {
+    "delta_seconds": 240,
+    "max_attempts": 5,
+    "start_offset_seconds": 0
+  },
+  "service": "eb",
+  "sfn_status": "SUCCEEDED",
+  "stages_utc": {
+    "cloudtrail_event_time_utc": 1793210314.0,
+    "create_accepted_utc": 1793209792.905531,
+    "delete_request_start_utc": 1793210314.636658,
+    "delete_response_utc": 1793210315.130526,
+    "eventbridge_started_at_utc": 1793209519.0,
+    "execution_started_utc": 1793209548.997,
+    "first_reclaim_entered_utc": 1793209549.165,
+    "first_reclaim_task_started_utc": 1793209549.205,
+    "lambda_handler_entry_utc": 1793209548.369,
+    "verified_ready_utc": 1793210711.234816
+  },
+  "state_transitions": 11,
+  "status": "valid",
+  "terminal_state": "AcceptedForE6",
+  "trial_id": "eb-canary"
+}
