@@ -109,7 +109,7 @@ def analyze(path: Path) -> dict:
         }
         if trial["index"]:
             rows.append(row)
-    with (path / "trials.csv").open("w") as handle:
+    with (path / "trials.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
