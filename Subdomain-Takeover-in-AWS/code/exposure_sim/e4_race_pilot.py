@@ -329,19 +329,41 @@ def run_episode(
         json.dumps(responder, indent=2, sort_keys=True), encoding="utf-8"
     )
 
-    # 6. Authenticated ownership at the end of the episode.
-    owner_holds = driver.owner_holds()
-    attacker_holds = driver.attacker_holds()
-    event(
-        "ownership",
-        "both",
-        "",
-        "describe",
-        "success",
-        0.0,
-        owner_holds=owner_holds,
-        attacker_holds=attacker_holds,
-    )
+    # 6. Authenticated ownership at the end of the episode. Prefer the driver's
+    # authoritative ownership_report (records env/IP/DNS evidence and flags an
+    # unresolved dual-ownership as ambiguous); fall back to the plain holds
+    # checks only if a driver does not provide it.
+    ambiguous = False
+    if hasattr(driver, "ownership_report"):
+        report = driver.ownership_report()
+        owner_holds = report["owner_holds"]
+        attacker_holds = report["attacker_holds"]
+        ambiguous = report["ambiguous"]
+        event(
+            "ownership",
+            "both",
+            "",
+            "describe",
+            "success",
+            0.0,
+            owner_holds=owner_holds,
+            attacker_holds=attacker_holds,
+            ambiguous=ambiguous,
+            evidence=report.get("evidence", {}),
+        )
+    else:
+        owner_holds = driver.owner_holds()
+        attacker_holds = driver.attacker_holds()
+        event(
+            "ownership",
+            "both",
+            "",
+            "describe",
+            "success",
+            0.0,
+            owner_holds=owner_holds,
+            attacker_holds=attacker_holds,
+        )
 
     # 7. Classify against the frozen definitions.
     classification = e4_classify.classify(
@@ -354,6 +376,7 @@ def run_episode(
         owner_holds_at_end=owner_holds,
         attacker_holds_at_end=attacker_holds,
         schedule_exhausted=responder["schedule_exhausted"],
+        ambiguous=ambiguous,
     )
 
     # 8. Stop any responder execution still waiting past the horizon (e.g. a

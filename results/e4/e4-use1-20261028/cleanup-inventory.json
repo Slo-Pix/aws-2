@@ -6,13 +6,13 @@
     "residual_instances": []
   },
   "fully_clean": true,
-  "generated_at_utc": "2026-10-28T08:40:00Z",
+  "generated_at_utc": "2026-10-28T09:35:00Z",
   "history_table_residuals": {
     "inventory_records": 0,
     "policy_records": 0,
     "note": "team-e4-d-history table destroyed with the owner stack (terraform destroy)"
   },
-  "note": "Final post-teardown state after the S3 active-defence re-run. Both Terraform stacks were redeployed to run the two S3 active cells, then destroyed again (owner: 23 resources; attacker: 3). All 18 re-run episodes completed with cleanup_status=complete and error_count=0. Final cross-account re-list confirms zero team-e4 buckets/EB apps/EB envs/DynamoDB tables/state machines in both 063693212554 and 138067046804.",
+  "note": "Final post-teardown state after the adaptive-EB re-verification run. Both Terraform stacks were redeployed to re-run the adaptive EB cell (1 canary + 8 confirmatory, eb-adaptive-rerun-*) under the strengthened DNS+instance-IP ownership check, then destroyed again (owner: 23 resources; attacker: 3). All 9 re-run episodes completed with cleanup_status=complete and error_count=0. Final cross-account re-list confirms zero team-e4 buckets/EB apps/EB envs/DynamoDB tables/state machines in both 063693212554 and 138067046804. (Earlier phases: original 10-cell campaign and the S3 active-defence re-run, also verified clean.)",
   "owner_account": {
     "residual_applications": [],
     "residual_buckets": [],

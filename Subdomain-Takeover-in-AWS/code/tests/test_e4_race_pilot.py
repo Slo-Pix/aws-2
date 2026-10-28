@@ -258,6 +258,40 @@ def test_policy_record_registered(tmp_path):
     assert puts[0]["policy"] == "p95_wait"
 
 
+class AmbiguousDriver(FakeDriver):
+    """Driver whose authoritative ownership_report cannot resolve a single
+    controller (both accounts appear to hold the EB CNAME)."""
+
+    def ownership_report(self):
+        return {
+            "owner_holds": True,
+            "attacker_holds": True,
+            "ambiguous": True,
+            "evidence": {"method": "ready-presence-fallback", "resolved_ips": []},
+        }
+
+
+def test_ambiguous_ownership_classified_ambiguous(tmp_path):
+    driver = AmbiguousDriver(
+        attempts=[(NOT_YET, "", ""), (ACQUIRED, "", "")],
+        owner_holds=True,
+        attacker_holds=True,
+    )
+    summary = _run(_config(policy="adaptive"), driver, FakeSfn(secured=True), tmp_path)
+    assert summary.status == "ambiguous"
+    assert not summary.takeover and not summary.permanent_takeover
+    # the ownership event records the ambiguity flag and the evidence
+    import json as _json
+
+    events = [
+        _json.loads(ln)
+        for ln in (tmp_path / "e001" / "api-events.jsonl").read_text().splitlines()
+    ]
+    own = next(e for e in events if e["event_type"] == "ownership")
+    assert own["details"]["ambiguous"] is True
+    assert "evidence" in own["details"]
+
+
 def test_disarm_policy_before_teardown(tmp_path):
     """Before cleanup deletes the resource, the policy record is overwritten with
     max_attempts=0 so the teardown deletion event is routed to NoAction (the

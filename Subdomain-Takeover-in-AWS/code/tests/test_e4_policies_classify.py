@@ -146,3 +146,25 @@ def test_attacker_hold_is_permanent_even_if_schedule_still_running():
 def test_invalid_is_never_a_success():
     r = _c(invalid=True, defender_secured=True, owner_holds_at_end=True)
     assert r.status == clf.INVALID and not r.takeover and r.censored
+
+
+def test_ambiguous_dual_ownership_is_not_a_contained_takeover():
+    # The eb-adaptive-002 shape: defender_secured AND owner_holds AND
+    # attacker_holds all true. The old code called this a contained takeover
+    # (defender recovery); with the ownership evidence unresolved it must be
+    # ambiguous -- no takeover/permanent/secured claim.
+    r = _c(
+        attacker_acquired=True,
+        attacker_acquired_offset_s=82.0,
+        defender_secured=True,
+        defender_secured_offset_s=229.0,
+        owner_holds_at_end=True,
+        attacker_holds_at_end=True,
+        ambiguous=True,
+    )
+    assert r.status == clf.AMBIGUOUS
+    assert not r.takeover and not r.permanent_takeover
+    assert r.winning_actor == "unresolved" and r.censored
+    # control is open-ended from acquisition, never zeroed
+    assert r.attacker_control_lower_s == pytest.approx(HORIZON - 82.0)
+    assert r.attacker_control_upper_s is None

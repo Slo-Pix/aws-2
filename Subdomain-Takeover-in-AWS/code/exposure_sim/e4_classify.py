@@ -21,6 +21,13 @@ Definitions are frozen before collection:
                      original was not deallocated within the horizon).
 - invalid          : a setup/permission/throttle/config failure; never counted
                      as a defence success.
+- ambiguous        : the end-of-episode ownership evidence does not establish a
+                     single exclusive endpoint controller (e.g. after an EB CNAME
+                     handover both accounts still appear to hold the name and the
+                     authoritative DNS/instance check cannot break the tie). Never
+                     counted as takeover, permanent-takeover, or defence success;
+                     retained and reported explicitly so no unsupported "recovery"
+                     or "permanent takeover" claim is made.
 
 Attacker control time is interval-censored and never set to zero when
 unobserved: if the defender reclaimed after the attacker, control spans
@@ -37,6 +44,7 @@ TAKEOVER = "takeover"
 PERMANENT_TAKEOVER = "permanent_takeover"
 NO_RELEASE = "no_release"
 INVALID = "invalid"
+AMBIGUOUS = "ambiguous"
 
 
 @dataclass
@@ -62,10 +70,20 @@ def classify(
     attacker_holds_at_end: bool,
     schedule_exhausted: bool,
     invalid: bool = False,
+    ambiguous: bool = False,
 ) -> Classification:
     """Classify one episode. See module docstring for the frozen definitions."""
     if invalid:
         return Classification(INVALID, "none", False, False, None, None, True)
+
+    # The end-state ownership evidence is contradictory / not authoritative
+    # (e.g. both accounts appear to hold the EB CNAME and the DNS/instance check
+    # could not resolve a single controller). We cannot claim recovery or
+    # permanent takeover, so record it as ambiguous with an open control bound.
+    if ambiguous:
+        acquired = attacker_acquired_offset_s
+        lower = None if acquired is None else max(0.0, horizon_s - acquired)
+        return Classification(AMBIGUOUS, "unresolved", False, False, lower, None, True)
 
     if not attacker_acquired:
         if defender_secured and owner_holds_at_end:

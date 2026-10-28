@@ -1,28 +1,72 @@
 {
+  "adaptive_eb_reverification": {
+    "ambiguous_trials": [
+      "eb-adaptive-002"
+    ],
+    "note": "Original adaptive trials retained in trials.csv for transparency; raw records preserved unchanged.",
+    "reason": "Original eb-adaptive-002 reported owner_holds AND attacker_holds with no authoritative endpoint evidence; the classifier mislabeled it a contained takeover. Re-run under a DNS+instance-IP ownership check.",
+    "reported_cell_trials": "eb-adaptive-rerun-001..008 (authoritative)",
+    "superseded_original_trials": [
+      {
+        "status": "ambiguous",
+        "trial_id": "eb-adaptive-002"
+      },
+      {
+        "status": "defender_secured",
+        "trial_id": "eb-adaptive-001"
+      },
+      {
+        "status": "defender_secured",
+        "trial_id": "eb-adaptive-003"
+      },
+      {
+        "status": "no_release",
+        "trial_id": "eb-adaptive-004"
+      },
+      {
+        "status": "no_release",
+        "trial_id": "eb-adaptive-005"
+      },
+      {
+        "status": "defender_secured",
+        "trial_id": "eb-adaptive-006"
+      },
+      {
+        "status": "defender_secured",
+        "trial_id": "eb-adaptive-007"
+      },
+      {
+        "status": "defender_secured",
+        "trial_id": "eb-adaptive-008"
+      }
+    ]
+  },
   "campaign": "e4-use1-20261028",
   "cells": {
     "e4-eb-adaptive-us-east-1": {
-      "attacker_control_lower_max_s": 146.56131100733182,
-      "attacker_control_lower_min_s": 146.56131100733182,
+      "ambiguous": 0,
+      "attacker_control_lower_max_s": null,
+      "attacker_control_lower_min_s": null,
       "attempted": 8,
-      "defender_secured": 5,
+      "defender_secured": 7,
       "invalid": 0,
-      "no_release": 2,
+      "no_release": 1,
       "permanent_takeover": 0,
       "permanent_takeover_rate": 0.0,
       "permanent_wilson95": [
         0.0,
         0.3244156195108769
       ],
-      "takeover": 1,
-      "takeover_rate": 0.125,
+      "takeover": 0,
+      "takeover_rate": 0.0,
       "takeover_wilson95": [
-        0.02241690886329617,
-        0.4708948057698615
+        0.0,
+        0.3244156195108769
       ],
       "valid": 8
     },
     "e4-eb-immediate-us-east-1": {
+      "ambiguous": 0,
       "attacker_control_lower_max_s": 517.4856373000002,
       "attacker_control_lower_min_s": 405.0465697999971,
       "attempted": 8,
@@ -44,6 +88,7 @@
       "valid": 8
     },
     "e4-eb-no_defence-us-east-1": {
+      "ambiguous": 0,
       "attacker_control_lower_max_s": 517.6686413999996,
       "attacker_control_lower_min_s": 404.985282200003,
       "attempted": 8,
@@ -65,6 +110,7 @@
       "valid": 8
     },
     "e4-eb-p95_wait-us-east-1": {
+      "ambiguous": 0,
       "attacker_control_lower_max_s": 469.24735710000095,
       "attacker_control_lower_min_s": 339.95292500000505,
       "attempted": 8,
@@ -86,6 +132,7 @@
       "valid": 8
     },
     "e4-eb-static_wait-us-east-1": {
+      "ambiguous": 0,
       "attacker_control_lower_max_s": 469.2272832000017,
       "attacker_control_lower_min_s": 388.3017514999956,
       "attempted": 8,
@@ -107,6 +154,7 @@
       "valid": 8
     },
     "e4-s3-adaptive-us-east-1": {
+      "ambiguous": 0,
       "attacker_control_lower_max_s": null,
       "attacker_control_lower_min_s": null,
       "attempted": 8,
@@ -128,6 +176,7 @@
       "valid": 8
     },
     "e4-s3-immediate-us-east-1": {
+      "ambiguous": 0,
       "attacker_control_lower_max_s": null,
       "attacker_control_lower_min_s": null,
       "attempted": 8,
@@ -149,6 +198,7 @@
       "valid": 8
     },
     "e4-s3-no_defence-us-east-1": {
+      "ambiguous": 0,
       "attacker_control_lower_max_s": null,
       "attacker_control_lower_min_s": null,
       "attempted": 8,
@@ -170,6 +220,7 @@
       "valid": 8
     },
     "e4-s3-p95_wait-us-east-1": {
+      "ambiguous": 0,
       "attacker_control_lower_max_s": null,
       "attacker_control_lower_min_s": null,
       "attempted": 8,
@@ -191,6 +242,7 @@
       "valid": 8
     },
     "e4-s3-static_wait-us-east-1": {
+      "ambiguous": 0,
       "attacker_control_lower_max_s": null,
       "attacker_control_lower_min_s": null,
       "attempted": 8,
@@ -213,7 +265,7 @@
     }
   },
   "episodes_per_cell": 8,
-  "generated_at_utc": "2026-10-28T08:32:36.770825Z",
+  "generated_at_utc": "2026-10-28T09:30:00Z",
   "region": "us-east-1",
-  "total_attempted": 90
+  "total_attempted": 99
 }

@@ -210,6 +210,31 @@ class FakeEb:
                 e["Status"] = "Terminating"
         return {}
 
+    def describe_environment_resources(self, EnvironmentId=None, **_kw):
+        for e in self._envs:
+            if e["EnvironmentId"] == EnvironmentId and e.get("instance_id"):
+                return {
+                    "EnvironmentResources": {"Instances": [{"Id": e["instance_id"]}]}
+                }
+        return {"EnvironmentResources": {"Instances": []}}
+
+
+class FakeEc2:
+    def __init__(self, ip_by_instance=None):
+        self._ip = dict(ip_by_instance or {})
+
+    def describe_instances(self, InstanceIds=None, **_kw):
+        return {
+            "Reservations": [
+                {
+                    "Instances": [
+                        {"PublicIpAddress": self._ip.get(i)}
+                        for i in (InstanceIds or [])
+                    ]
+                }
+            ]
+        }
+
 
 def _eb_driver(owner_eb, attacker_eb, puts):
     return EbDriver(
@@ -272,6 +297,194 @@ def test_eb_ownership_and_cleanup():
     result = d.cleanup()
     assert "e-own" in owner.terminated and "e-atk" in atk.terminated
     assert result["verified_absent"] is True  # both now Terminating
+
+
+CNAME_1 = "team-e4-eb-1.us-east-1.elasticbeanstalk.com"
+
+
+def _eb_driver_with_ec2(owner_eb, attacker_eb, owner_ec2, attacker_ec2, resolver):
+    return EbDriver(
+        cname_prefix="team-e4-eb-1",
+        region="us-east-1",
+        owner_env_name="team-e4-eb-env-1",
+        application="team-e4-app",
+        template="team-e4-tmpl",
+        owner_eb=owner_eb,
+        attacker_eb=attacker_eb,
+        attacker_application="atk-app",
+        attacker_template="atk-tmpl",
+        attacker_env_name="atk-env",
+        dynamodb_put=lambda _i: None,
+        history_table_class_region="inventory#ebs#us-east-1",
+        victim_account="owner",
+        monotonic=Clock().mono,
+        sleeper=lambda _s: None,
+        owner_ec2=owner_ec2,
+        attacker_ec2=attacker_ec2,
+        resolver=resolver,
+    )
+
+
+def test_eb_ownership_report_owner_controls_via_dns():
+    """Both accounts have a Ready env on the CNAME, but DNS routes to the owner's
+    instance IP -> owner controls, not ambiguous."""
+    owner = FakeEb(
+        envs=[
+            {
+                "EnvironmentId": "e-own",
+                "EnvironmentName": "o",
+                "CNAME": CNAME_1,
+                "Status": "Ready",
+                "instance_id": "i-own",
+            }
+        ]
+    )
+    atk = FakeEb(
+        envs=[
+            {
+                "EnvironmentId": "e-atk",
+                "EnvironmentName": "a",
+                "CNAME": CNAME_1,
+                "Status": "Ready",
+                "instance_id": "i-atk",
+            }
+        ]
+    )
+    d = _eb_driver_with_ec2(
+        owner,
+        atk,
+        FakeEc2({"i-own": "10.0.0.1"}),
+        FakeEc2({"i-atk": "10.0.0.2"}),
+        resolver=lambda _c: {"10.0.0.1"},
+    )
+    r = d.ownership_report()
+    assert r["owner_holds"] and not r["attacker_holds"] and not r["ambiguous"]
+    assert r["evidence"]["method"] == "dns+instance-ip"
+
+
+def test_eb_ownership_report_attacker_controls_via_dns():
+    owner = FakeEb(
+        envs=[
+            {
+                "EnvironmentId": "e-own",
+                "EnvironmentName": "o",
+                "CNAME": CNAME_1,
+                "Status": "Ready",
+                "instance_id": "i-own",
+            }
+        ]
+    )
+    atk = FakeEb(
+        envs=[
+            {
+                "EnvironmentId": "e-atk",
+                "EnvironmentName": "a",
+                "CNAME": CNAME_1,
+                "Status": "Ready",
+                "instance_id": "i-atk",
+            }
+        ]
+    )
+    d = _eb_driver_with_ec2(
+        owner,
+        atk,
+        FakeEc2({"i-own": "10.0.0.1"}),
+        FakeEc2({"i-atk": "10.0.0.2"}),
+        resolver=lambda _c: {"10.0.0.2"},
+    )
+    r = d.ownership_report()
+    assert r["attacker_holds"] and not r["owner_holds"] and not r["ambiguous"]
+
+
+def test_eb_ownership_report_dual_ready_dns_lag_is_ambiguous():
+    """Both accounts have a Ready env on the CNAME and DNS resolves to neither
+    instance (TTL lag) -> AMBIGUOUS, never a silent defender recovery.
+
+    This is exactly the eb-adaptive-002 situation: the old describe-only check
+    reported both holding and the classifier called it a contained takeover."""
+    owner = FakeEb(
+        envs=[
+            {
+                "EnvironmentId": "e-own",
+                "EnvironmentName": "o",
+                "CNAME": CNAME_1,
+                "Status": "Ready",
+                "instance_id": "i-own",
+            }
+        ]
+    )
+    atk = FakeEb(
+        envs=[
+            {
+                "EnvironmentId": "e-atk",
+                "EnvironmentName": "a",
+                "CNAME": CNAME_1,
+                "Status": "Ready",
+                "instance_id": "i-atk",
+            }
+        ]
+    )
+    d = _eb_driver_with_ec2(
+        owner,
+        atk,
+        FakeEc2({"i-own": "10.0.0.1"}),
+        FakeEc2({"i-atk": "10.0.0.2"}),
+        resolver=lambda _c: {"203.0.113.9"},  # stale/third IP
+    )
+    r = d.ownership_report()
+    assert r["ambiguous"] and r["owner_holds"] and r["attacker_holds"]
+    assert r["evidence"]["method"] == "ready-presence-fallback"
+
+
+def test_eb_ownership_report_launching_attacker_not_counted():
+    """A non-Ready (Launching) attacker env reporting the CNAME does NOT count as
+    holding; only the Ready owner env does."""
+    owner = FakeEb(
+        envs=[
+            {
+                "EnvironmentId": "e-own",
+                "EnvironmentName": "o",
+                "CNAME": CNAME_1,
+                "Status": "Ready",
+                "instance_id": "i-own",
+            }
+        ]
+    )
+    atk = FakeEb(
+        envs=[
+            {
+                "EnvironmentId": "e-atk",
+                "EnvironmentName": "a",
+                "CNAME": CNAME_1,
+                "Status": "Launching",
+            }
+        ]
+    )
+    d = _eb_driver_with_ec2(
+        owner,
+        atk,
+        FakeEc2({"i-own": "10.0.0.1"}),
+        FakeEc2({}),
+        resolver=lambda _c: {"10.0.0.1"},
+    )
+    r = d.ownership_report()
+    assert r["owner_holds"] and not r["attacker_holds"] and not r["ambiguous"]
+
+
+def test_s3_ownership_report_exclusive():
+    owner = FakeS3(owned_by="owner")
+    atk = FakeS3(owned_by=None)
+    d = S3Driver(
+        name="b",
+        region="us-east-1",
+        owner_s3=owner,
+        attacker_s3=atk,
+        victim_account="owner",
+        attacker_account="atk",
+        monotonic=Clock().mono,
+    )
+    r = d.ownership_report()
+    assert r["owner_holds"] and not r["attacker_holds"] and not r["ambiguous"]
 
 
 def test_eb_attacker_attempt_not_available_is_not_yet():

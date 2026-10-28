@@ -119,6 +119,10 @@ def build_and_run_episode(
             victim_account=dep["owner_account"],
             monotonic=time.monotonic,
             sleeper=time.sleep,
+            # ec2 clients let the end-state ownership check resolve EB CNAME
+            # control authoritatively (DNS -> instance public IP) per account.
+            owner_ec2=owner.client("ec2", region_name=region),
+            attacker_ec2=attacker.client("ec2", region_name=region),
         )
         cost = EB_EPISODE_COST_USD
 

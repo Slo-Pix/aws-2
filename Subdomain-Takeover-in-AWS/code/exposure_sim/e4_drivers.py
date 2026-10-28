@@ -14,6 +14,7 @@ single-instance with the operator's no-ingress configuration template.
 from __future__ import annotations
 
 import datetime as dt
+import socket
 from collections.abc import Callable
 from typing import Any
 
@@ -105,6 +106,28 @@ class S3Driver:
     def attacker_holds(self) -> bool:
         return _bucket_owned(self._attacker, self.resource_name, self._attacker_account)
 
+    def ownership_report(self) -> dict[str, Any]:
+        """Authoritative S3 end-state ownership.
+
+        head_bucket with ExpectedBucketOwner resolves the exact owning account,
+        and an S3 bucket has exactly one owner, so both-hold is impossible and
+        there is no ambiguity to resolve (unlike EB's shared CNAME namespace).
+        """
+        owner = _bucket_owned(self._owner, self.resource_name, self._victim)
+        attacker = _bucket_owned(
+            self._attacker, self.resource_name, self._attacker_account
+        )
+        return {
+            "owner_holds": owner,
+            "attacker_holds": attacker,
+            "ambiguous": owner and attacker,
+            "evidence": {
+                "method": "s3-head-bucket-expected-owner",
+                "owner_owns": owner,
+                "attacker_owns": attacker,
+            },
+        }
+
     def cleanup(self) -> dict[str, Any]:
         _delete_bucket_quietly(self._attacker, self.resource_name)
         _delete_bucket_quietly(self._owner, self.resource_name)
@@ -164,6 +187,9 @@ class EbDriver:
         victim_account: str,
         monotonic: Callable[[], float],
         sleeper: Callable[[float], None],
+        owner_ec2: Any = None,
+        attacker_ec2: Any = None,
+        resolver: Callable[[str], set[str]] | None = None,
         provision_timeout_s: float = 900.0,
         inventory_ttl_s: float = 7200.0,
     ) -> None:
@@ -182,6 +208,9 @@ class EbDriver:
         self._victim = victim_account
         self._monotonic = monotonic
         self._sleeper = sleeper
+        self._owner_ec2 = owner_ec2
+        self._attacker_ec2 = attacker_ec2
+        self._resolver = resolver or _resolve_cname_ips
         self._provision_timeout_s = provision_timeout_s
         self._inventory_ttl_s = inventory_ttl_s
         self._environment_id = ""
@@ -270,6 +299,77 @@ class EbDriver:
     def attacker_holds(self) -> bool:
         return _eb_holds_cname(self._attacker, self.expected_cname)
 
+    def ownership_report(self) -> dict[str, Any]:
+        """Authoritative end-state EB endpoint control.
+
+        A describe_environments CNAME match is NOT proof of control: an EB
+        environment keeps reporting its old CNAME through handovers, so a losing
+        or transitioning environment can still look like it "holds" the name, and
+        two accounts can both appear to hold it. This resolves control properly:
+
+        1. Only Status=="Ready" environments can serve the endpoint.
+        2. Resolve the CNAME in DNS and compare against each account's Ready
+           environment's instance public IP; the account the CNAME actually
+           routes to is the controller.
+        3. If DNS cannot break the tie (lag, or no Ready instance IP), fall back
+           to Ready-presence; if both accounts have a Ready environment with the
+           CNAME, the result is AMBIGUOUS, not a defender recovery.
+
+        Full evidence (environment ids, statuses, instance IPs, resolved IPs,
+        method) is returned so the outcome is auditable after the fact.
+        """
+        owner_envs = _match_envs(self._owner, self.expected_cname)
+        attacker_envs = _match_envs(self._attacker, self.expected_cname)
+        _attach_instance_ips(self._owner, self._owner_ec2, owner_envs)
+        _attach_instance_ips(self._attacker, self._attacker_ec2, attacker_envs)
+        resolved = sorted(self._resolver(self.expected_cname))
+        rset = set(resolved)
+
+        owner_ready_ips = {
+            e["instance_ip"]
+            for e in owner_envs
+            if e["status"] == "Ready" and e["instance_ip"]
+        }
+        attacker_ready_ips = {
+            e["instance_ip"]
+            for e in attacker_envs
+            if e["status"] == "Ready" and e["instance_ip"]
+        }
+        owner_dns = bool(rset & owner_ready_ips)
+        attacker_dns = bool(rset & attacker_ready_ips)
+
+        method = "dns+instance-ip"
+        if owner_dns != attacker_dns:
+            owner_holds, attacker_holds, ambiguous = owner_dns, attacker_dns, False
+        elif owner_dns and attacker_dns:
+            owner_holds, attacker_holds, ambiguous = True, True, True
+        else:
+            # DNS did not resolve to either account's Ready instance (TTL lag or
+            # no running instance IP): fall back to Ready presence.
+            method = "ready-presence-fallback"
+            owner_ready = any(e["status"] == "Ready" for e in owner_envs)
+            attacker_ready = any(e["status"] == "Ready" for e in attacker_envs)
+            if owner_ready and not attacker_ready:
+                owner_holds, attacker_holds, ambiguous = True, False, False
+            elif attacker_ready and not owner_ready:
+                owner_holds, attacker_holds, ambiguous = False, True, False
+            elif owner_ready and attacker_ready:
+                owner_holds, attacker_holds, ambiguous = True, True, True
+            else:
+                owner_holds = attacker_holds = ambiguous = False
+        return {
+            "owner_holds": owner_holds,
+            "attacker_holds": attacker_holds,
+            "ambiguous": ambiguous,
+            "evidence": {
+                "expected_cname": self.expected_cname,
+                "resolved_ips": resolved,
+                "owner_envs": owner_envs,
+                "attacker_envs": attacker_envs,
+                "method": method,
+            },
+        }
+
     def cleanup(self) -> dict[str, Any]:
         # Issue termination for every environment serving this CNAME in either
         # account (owner original + responder placeholder + attacker env). EB
@@ -291,6 +391,60 @@ class EbDriver:
 
 
 _LIVE_EB = {"Launching", "Updating", "Ready"}
+
+
+def _resolve_cname_ips(cname: str) -> set[str]:
+    """Resolve an EB CNAME to the set of IPs it currently routes to (empty on
+    failure). Injected in tests; used to break EB endpoint-control ties."""
+    try:
+        infos = socket.getaddrinfo(cname, 443, proto=socket.IPPROTO_TCP)
+        return {info[4][0] for info in infos}
+    except OSError:
+        return set()
+
+
+def _match_envs(eb: Any, expected_cname: str) -> list[dict[str, Any]]:
+    """Environments in this account whose CNAME equals expected_cname."""
+    environments = eb.describe_environments(IncludeDeleted=False)["Environments"]
+    return [
+        {
+            "env_id": env.get("EnvironmentId"),
+            "status": env.get("Status"),
+            "cname": env.get("CNAME"),
+            "instance_ip": None,
+        }
+        for env in environments
+        if env.get("CNAME") == expected_cname
+    ]
+
+
+def _attach_instance_ips(eb: Any, ec2: Any, envs: list[dict[str, Any]]) -> None:
+    """Fill instance_ip for Ready environments (needs an ec2 client; no-op without
+    one, in which case the ownership report falls back to Ready presence)."""
+    if ec2 is None:
+        return
+    for env in envs:
+        if env["status"] != "Ready":
+            continue
+        try:
+            resources = eb.describe_environment_resources(EnvironmentId=env["env_id"])[
+                "EnvironmentResources"
+            ]
+            instance_ids = [item["Id"] for item in resources.get("Instances", [])]
+            if not instance_ids:
+                continue
+            reservations = ec2.describe_instances(InstanceIds=instance_ids)[
+                "Reservations"
+            ]
+            ips = [
+                inst.get("PublicIpAddress")
+                for res in reservations
+                for inst in res["Instances"]
+                if inst.get("PublicIpAddress")
+            ]
+            env["instance_ip"] = ips[0] if ips else None
+        except ClientError:
+            env["instance_ip"] = None
 
 
 def _eb_holds_cname(eb: Any, expected_cname: str) -> bool:
