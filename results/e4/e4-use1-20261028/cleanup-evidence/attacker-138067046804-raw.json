@@ -1,0 +1,25 @@
+{
+  "caller_identity": {
+    "Account": "138067046804",
+    "Arn": "arn:aws:iam::138067046804:user/attacker"
+  },
+  "cloudwatch_log_groups": [],
+  "dynamodb_tables": [],
+  "eb_applications": [],
+  "eb_environments": [],
+  "ec2_instances": [],
+  "ec2_security_groups": [],
+  "eventbridge_rules": [],
+  "iam_roles": {
+    "note": "non-team-e4 entries redacted; inventory scope is the team-e4 namespace only",
+    "redacted_non_e4_entries": 6,
+    "team_e4_matches": []
+  },
+  "lambda_functions": [],
+  "s3_buckets": {
+    "note": "non-team-e4 entries redacted; inventory scope is the team-e4 namespace only",
+    "redacted_non_e4_entries": 1,
+    "team_e4_matches": []
+  },
+  "stepfunctions_state_machines": []
+}

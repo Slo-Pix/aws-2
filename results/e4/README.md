@@ -1,10 +1,36 @@
 # E4: Live policy race
 
-Status: not started in this results collection. See [the proposal](../../proposal.md).
-Setup and execution requirements: [teammate E3/E4 handoff](../e3/TEAMMATE-HANDOFF.md).
-Covers A2 and RQ2/RQ3. Retain five-policy configurations, two-account trial logs,
-takeover and permanent-takeover definitions, control durations, Wilson intervals,
-and cleanup. Simulation results cannot replace live race observations.
+Status: **complete** (campaign `e4-use1-20261028`, 2026-10-28). Covers A2 and
+RQ2/RQ3. See [the proposal](../../proposal.md) and the
+[teammate E3/E4 handoff](../e3/TEAMMATE-HANDOFF.md) for setup requirements.
+Five policies x {EB, S3}, two authorized accounts, us-east-1, n=8 confirmatory
+per cell, 600 s horizon, raced against the deployed responder.
+
+## Campaign artifacts (`e4-use1-20261028/`)
+
+| File | Contents |
+| --- | --- |
+| [findings.md](e4-use1-20261028/findings.md) | 10-cell results, ownership re-verification, cross-cell ownership analysis, cleanup, scope/limitations |
+| [summary.json](e4-use1-20261028/summary.json) | Per-cell counts + Wilson 95% intervals, trial accounting, provenance (source rev + input hashes) |
+| [trials.csv](e4-use1-20261028/trials.csv) | All 99 rows: 80 reported confirmatory + 11 canaries + 8 superseded original adaptive-EB (incl. 1 ambiguous) |
+| [analyze.py](e4-use1-20261028/analyze.py) | Deterministic regenerator of summary.json from trials.csv (selection rules + hashes) |
+| [protocol.md](e4-use1-20261028/protocol.md) | Frozen protocol + refinements + post-collection deviations/corrections |
+| [timing-inputs.json](e4-use1-20261028/timing-inputs.json) | Frozen calibration inputs (EB D_cross/D_owner; S3 one-sided) |
+| [cleanup-inventory-final.json](e4-use1-20261028/cleanup-inventory-final.json) + [cleanup-evidence/](e4-use1-20261028/cleanup-evidence/) | Authoritative post-final-trial read-only cross-account cleanup (both accounts clean) |
+| [raw/](e4-use1-20261028/raw/) | Per-trial api-events.jsonl, attacker-attempts.jsonl, responder-observation.json, result.json |
+
+Headline: for EB, only the adaptive (DART) policy prevents permanent takeover
+(0/8) and shows no verified takeover under the authoritative DNS+instance-IP
+ownership check; fixed-wait and no-defence are taken over 8/8; immediate is
+unreliable (5/8 permanent). For S3, cross-account takeover is infeasible
+in-horizon under every policy; the two active policies also return the name to
+the owner (8/8 secured). E5 (simulator agreement), E6 (action-ready latency) and
+E7 (containment) are separate and not part of E4.
+
+Retained per the handoff: five-policy configurations, two-account trial logs,
+takeover and permanent-takeover definitions, control durations, Wilson
+intervals, and verified cleanup. Simulation results cannot replace live race
+observations.
 
 ## Start here: completed E2 inputs for E4
 

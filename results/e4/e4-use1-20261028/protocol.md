@@ -141,3 +141,38 @@ had run). These supersede the matching clauses above; the rest stands.
   infeasible in-horizon. S3 cells are expected to show ~0 takeover across all
   policies; we report the measured D_cross lower bound and the conclusion that
   immediate reclaim suffices for S3 (RQ3), with no adaptive advantage claimed.
+
+## Protocol deviations and corrections (2026-10-28, after collection)
+
+Recorded after confirmatory collection; each preserves the original raw records.
+
+- **`ambiguous` outcome added.** The original EB ownership check counted any
+  environment reporting the CNAME in Launching/Updating/Ready as holding it, and
+  the classifier ignored a simultaneous attacker-holds signal. One trial,
+  eb-adaptive-002, recorded both and was mislabeled a contained takeover. The
+  classifier now has an `ambiguous` outcome (never counted as takeover,
+  permanent-takeover, or defence success); eb-adaptive-002 is re-classified
+  ambiguous with no asserted attacker-control duration (accepted creation did not
+  establish endpoint control). Its raw record is unchanged.
+- **Adaptive EB cell re-run under an authoritative ownership check.** EB ownership
+  is now resolved by requiring Status==Ready and matching the DNS resolution of
+  the CNAME to each account's instance public IP; evidence (env ids, statuses,
+  instance IPs, resolved IPs, method) is recorded per trial. The adaptive EB cell
+  was re-run (eb-adaptive-rerun-001..008, 1 canary); the reported cell is the
+  re-run. The superseded originals are retained and excluded. A scan of all EB
+  trials found the dual-ownership handover signature only in eb-adaptive-002, so
+  the other four EB cells are not re-run; they retain the original method, whose
+  limitation (control inferred from acquisition + CNAME prefix uniqueness rather
+  than a retrospective DNS probe) is stated in findings.md.
+- **Cleanup chronology corrected.** The first `cleanup-inventory.json` carried a
+  hardcoded placeholder timestamp (09:35:00Z) that predated the final trial
+  (09:47:20Z) and covered only episode-resource categories. It is retained
+  unchanged with a SUPERSEDED note; the authoritative evidence is a fresh,
+  read-only, post-final-trial cross-account sweep in `cleanup-inventory-final.json`
+  (+ raw responses in `cleanup-evidence/`) that also verifies the responder
+  framework. Both accounts: zero team-e4 residuals.
+- **Deterministic re-analysis.** `analyze.py` regenerates `summary.json` from
+  `trials.csv` with recorded source revision, input hashes, and selection rules.
+
+These corrections concern E4 evidence only. E6 (action-ready latency) and E7
+(containment of already-held names) remain separate and are not implied complete.

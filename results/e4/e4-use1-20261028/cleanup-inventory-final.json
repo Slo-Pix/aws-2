@@ -1,0 +1,122 @@
+{
+  "accounts": [
+    {
+      "account_id": "063693212554",
+      "caller_arn": "arn:aws:iam::063693212554:user/Defender",
+      "clean": true,
+      "profile": "e3-owner",
+      "read_only_calls": [
+        "elasticbeanstalk:DescribeEnvironments(IncludeDeleted=False)",
+        "elasticbeanstalk:DescribeApplications",
+        "s3:ListBuckets",
+        "lambda:ListFunctions",
+        "dynamodb:ListTables",
+        "states:ListStateMachines",
+        "events:ListRules(NamePrefix=team-e4)",
+        "ec2:DescribeInstances(tag:elasticbeanstalk:environment-name=team-e4*)",
+        "ec2:DescribeSecurityGroups(group-name=team-e4*)",
+        "iam:ListRoles",
+        "logs:DescribeLogGroups(prefix=/aws/lambda/team-e4,/aws/vendedlogs/states/team-e4)"
+      ],
+      "region": "us-east-1",
+      "residual_counts": {
+        "cloudwatch_log_groups": 0,
+        "dynamodb_tables": 0,
+        "eb_applications": 0,
+        "eb_environments": 0,
+        "ec2_instances": 0,
+        "ec2_security_groups": 0,
+        "eventbridge_rules": 0,
+        "iam_roles": 0,
+        "lambda_functions": 0,
+        "s3_buckets": 0,
+        "stepfunctions_state_machines": 0
+      },
+      "residuals": {
+        "cloudwatch_log_groups": [],
+        "dynamodb_tables": [],
+        "eb_applications": [],
+        "eb_environments": [],
+        "ec2_instances": [],
+        "ec2_security_groups": [],
+        "eventbridge_rules": [],
+        "iam_roles": [],
+        "lambda_functions": [],
+        "s3_buckets": [],
+        "stepfunctions_state_machines": []
+      },
+      "role": "owner"
+    },
+    {
+      "account_id": "138067046804",
+      "caller_arn": "arn:aws:iam::138067046804:user/attacker",
+      "clean": true,
+      "profile": "e3-second",
+      "read_only_calls": [
+        "elasticbeanstalk:DescribeEnvironments(IncludeDeleted=False)",
+        "elasticbeanstalk:DescribeApplications",
+        "s3:ListBuckets",
+        "lambda:ListFunctions",
+        "dynamodb:ListTables",
+        "states:ListStateMachines",
+        "events:ListRules(NamePrefix=team-e4)",
+        "ec2:DescribeInstances(tag:elasticbeanstalk:environment-name=team-e4*)",
+        "ec2:DescribeSecurityGroups(group-name=team-e4*)",
+        "iam:ListRoles",
+        "logs:DescribeLogGroups(prefix=/aws/lambda/team-e4,/aws/vendedlogs/states/team-e4)"
+      ],
+      "region": "us-east-1",
+      "residual_counts": {
+        "cloudwatch_log_groups": 0,
+        "dynamodb_tables": 0,
+        "eb_applications": 0,
+        "eb_environments": 0,
+        "ec2_instances": 0,
+        "ec2_security_groups": 0,
+        "eventbridge_rules": 0,
+        "iam_roles": 0,
+        "lambda_functions": 0,
+        "s3_buckets": 0,
+        "stepfunctions_state_machines": 0
+      },
+      "residuals": {
+        "cloudwatch_log_groups": [],
+        "dynamodb_tables": [],
+        "eb_applications": [],
+        "eb_environments": [],
+        "ec2_instances": [],
+        "ec2_security_groups": [],
+        "eventbridge_rules": [],
+        "iam_roles": [],
+        "lambda_functions": [],
+        "s3_buckets": [],
+        "stepfunctions_state_machines": []
+      },
+      "role": "attacker"
+    }
+  ],
+  "evidence_files": [
+    "cleanup-evidence/owner-063693212554-raw.json",
+    "cleanup-evidence/attacker-138067046804-raw.json"
+  ],
+  "fully_clean": true,
+  "inventory_kind": "post-final-trial read-only cleanup verification",
+  "known_framework_ids": {
+    "history_table": "team-e4-d-history",
+    "owner_eb_security_group": "sg-01d7cd522eb83d38a",
+    "state_machine": "team-e4-reclaim"
+  },
+  "read_only": true,
+  "region": "us-east-1",
+  "run_ended_utc": "2026-10-28T11:16:53.753757Z",
+  "run_started_utc": "2026-10-28T11:16:14.372415Z",
+  "scope": "team-e4* namespace + known framework ids, us-east-1, both E4 accounts",
+  "supersedes": "cleanup-inventory.json (stamped 2026-10-28T09:35:00Z, which predated the final trial eb-adaptive-rerun-005 ending 2026-10-28T09:47:20.819904Z)",
+  "tool": {
+    "aws_cli_note": "boto3 read-only API calls; no CLI mutation",
+    "boto3": "1.34.69",
+    "botocore": "1.34.162",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.7"
+  }
+}

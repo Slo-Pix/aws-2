@@ -1,44 +1,136 @@
 {
-  "adaptive_eb_reverification": {
+  "accounting": {
     "ambiguous_trials": [
       "eb-adaptive-002"
     ],
-    "note": "Original adaptive trials retained in trials.csv for transparency; raw records preserved unchanged.",
-    "reason": "Original eb-adaptive-002 reported owner_holds AND attacker_holds with no authoritative endpoint evidence; the classifier mislabeled it a contained takeover. Re-run under a DNS+instance-IP ownership check.",
+    "canaries_excluded": [
+      "canary-eb-adaptive",
+      "canary-eb-immediate",
+      "canary-eb-no_defence",
+      "canary-eb-p95_wait",
+      "canary-eb-static_wait",
+      "canary-s3-adaptive",
+      "canary-s3-immediate",
+      "canary-s3-no_defence",
+      "canary-s3-p95_wait",
+      "canary-s3-static_wait",
+      "eb-adaptive-rerun-canary"
+    ],
+    "canaries_excluded_count": 11,
+    "cells_reported": 10,
+    "invalid_trials": [],
+    "reported_confirmatory_count": 80,
+    "reported_confirmatory_trials": [
+      "eb-adaptive-rerun-001",
+      "eb-adaptive-rerun-002",
+      "eb-adaptive-rerun-003",
+      "eb-adaptive-rerun-004",
+      "eb-adaptive-rerun-005",
+      "eb-adaptive-rerun-006",
+      "eb-adaptive-rerun-007",
+      "eb-adaptive-rerun-008",
+      "eb-immediate-001",
+      "eb-immediate-002",
+      "eb-immediate-003",
+      "eb-immediate-004",
+      "eb-immediate-005",
+      "eb-immediate-006",
+      "eb-immediate-007",
+      "eb-immediate-008",
+      "eb-no_defence-001",
+      "eb-no_defence-002",
+      "eb-no_defence-003",
+      "eb-no_defence-004",
+      "eb-no_defence-005",
+      "eb-no_defence-006",
+      "eb-no_defence-007",
+      "eb-no_defence-008",
+      "eb-p95_wait-001",
+      "eb-p95_wait-002",
+      "eb-p95_wait-003",
+      "eb-p95_wait-004",
+      "eb-p95_wait-005",
+      "eb-p95_wait-006",
+      "eb-p95_wait-007",
+      "eb-p95_wait-008",
+      "eb-static_wait-001",
+      "eb-static_wait-002",
+      "eb-static_wait-003",
+      "eb-static_wait-004",
+      "eb-static_wait-005",
+      "eb-static_wait-006",
+      "eb-static_wait-007",
+      "eb-static_wait-008",
+      "s3-adaptive-001",
+      "s3-adaptive-002",
+      "s3-adaptive-003",
+      "s3-adaptive-004",
+      "s3-adaptive-005",
+      "s3-adaptive-006",
+      "s3-adaptive-007",
+      "s3-adaptive-008",
+      "s3-immediate-001",
+      "s3-immediate-002",
+      "s3-immediate-003",
+      "s3-immediate-004",
+      "s3-immediate-005",
+      "s3-immediate-006",
+      "s3-immediate-007",
+      "s3-immediate-008",
+      "s3-no_defence-001",
+      "s3-no_defence-002",
+      "s3-no_defence-003",
+      "s3-no_defence-004",
+      "s3-no_defence-005",
+      "s3-no_defence-006",
+      "s3-no_defence-007",
+      "s3-no_defence-008",
+      "s3-p95_wait-001",
+      "s3-p95_wait-002",
+      "s3-p95_wait-003",
+      "s3-p95_wait-004",
+      "s3-p95_wait-005",
+      "s3-p95_wait-006",
+      "s3-p95_wait-007",
+      "s3-p95_wait-008",
+      "s3-static_wait-001",
+      "s3-static_wait-002",
+      "s3-static_wait-003",
+      "s3-static_wait-004",
+      "s3-static_wait-005",
+      "s3-static_wait-006",
+      "s3-static_wait-007",
+      "s3-static_wait-008"
+    ],
+    "superseded_original_adaptive_eb": [
+      "eb-adaptive-001",
+      "eb-adaptive-002",
+      "eb-adaptive-003",
+      "eb-adaptive-004",
+      "eb-adaptive-005",
+      "eb-adaptive-006",
+      "eb-adaptive-007",
+      "eb-adaptive-008"
+    ],
+    "unaccounted_trials": []
+  },
+  "adaptive_eb_reverification": {
+    "ambiguous_disposition": "eb-adaptive-002 retained in trials.csv as ambiguous (raw record preserved unchanged); no measured attacker-control duration asserted (accepted creation did not establish endpoint control).",
+    "ambiguous_trials": [
+      "eb-adaptive-002"
+    ],
+    "other_eb_cells_ownership_method": "no_defence/static_wait/p95_wait/immediate were classified with the responder-confirmed secure signal and the attacker's confirmed acquisition. A scan of all 40 original EB confirmatory trials found the dual-ownership handover signature (both a defender-secured offset and an attacker-acquired offset in one episode) in exactly one trial, eb-adaptive-002. Every other EB trial is single-sided (exactly one actor transacted the globally unique CNAME prefix), so its outcome does not depend on the faulty dual-ownership branch and is not re-run. These cells retain the original method; its limitation is that control is inferred from responder/attacker acquisition plus CNAME prefix uniqueness rather than a retrospective DNS probe.",
+    "reason": "Original eb-adaptive-002 reported owner_holds AND attacker_holds with no authoritative endpoint evidence; the classifier mislabeled it a contained takeover. The adaptive EB cell was re-run under a DNS+instance-IP ownership check (raw ownership events in each raw/eb-adaptive-rerun-*/api-events.jsonl).",
     "reported_cell_trials": "eb-adaptive-rerun-001..008 (authoritative)",
     "superseded_original_trials": [
-      {
-        "status": "ambiguous",
-        "trial_id": "eb-adaptive-002"
-      },
-      {
-        "status": "defender_secured",
-        "trial_id": "eb-adaptive-001"
-      },
-      {
-        "status": "defender_secured",
-        "trial_id": "eb-adaptive-003"
-      },
-      {
-        "status": "no_release",
-        "trial_id": "eb-adaptive-004"
-      },
-      {
-        "status": "no_release",
-        "trial_id": "eb-adaptive-005"
-      },
-      {
-        "status": "defender_secured",
-        "trial_id": "eb-adaptive-006"
-      },
-      {
-        "status": "defender_secured",
-        "trial_id": "eb-adaptive-007"
-      },
-      {
-        "status": "defender_secured",
-        "trial_id": "eb-adaptive-008"
-      }
+      "eb-adaptive-001",
+      "eb-adaptive-002",
+      "eb-adaptive-003",
+      "eb-adaptive-004",
+      "eb-adaptive-005",
+      "eb-adaptive-006",
+      "eb-adaptive-007",
+      "eb-adaptive-008"
     ]
   },
   "campaign": "e4-use1-20261028",
@@ -265,7 +357,20 @@
     }
   },
   "episodes_per_cell": 8,
-  "generated_at_utc": "2026-10-28T09:30:00Z",
+  "provenance": {
+    "analysis_command": "python results/e4/e4-use1-20261028/analyze.py",
+    "git_head_at_analysis": "804e780699d04e0bc5e3d8f7e2007f2a0cc11989",
+    "input_sha256": {
+      "configuration.json": "265ee9f1edd7f80d7ede27d79e2baf3020ff08fe92e7306c8833cc8489c5551e",
+      "protocol.md": "2b78fa3c5aab64fd13a663ec5d8d4dc8e462ed119ebe3a0a9ec460c3a5fa2926",
+      "timing-inputs.json": "df9242c2cd0818b3fbbde13d9a0d474a903d1b8a9574c09f855308bd7e4ab038",
+      "trials.csv": "2679a51242c4b13ee53984ceffe96b4a96140731f957bc44e9cf352ca694ef75"
+    },
+    "selection_rules": "(declared, final):\n  * A cell's reported confirmatory trials are the 8 trials whose trial_id starts\n    with \"<service>-<policy>-\" (zero-padded 001..008), excluding canaries.\n  * For the adaptive EB cell the reported trials are the re-run confirmatory\n    eb-adaptive-rerun-001..008 (authoritative DNS+instance-IP ownership check).\n    The superseded originals eb-adaptive-001..008 are retained in trials.csv but\n    excluded from the reported cell.\n  * Canaries (trial_id starts with \"canary-\" or ends with \"-canary\") are the\n    per-cell gate only and are never in the reported statistics.\n  * VALID outcomes for rate denominators: defender_secured, takeover,\n    permanent_takeover, no_release. `ambiguous` and `invalid` are excluded from\n    the denominator and never counted as takeover/permanent/secured.",
+    "source_revision": "b60782207ce9ded81d1f742cc01594bfc0e65bd5",
+    "source_revision_file": "source-version.txt"
+  },
   "region": "us-east-1",
-  "total_attempted": 99
+  "total_attempted": 99,
+  "total_rows_in_csv": 99
 }
