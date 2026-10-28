@@ -106,6 +106,48 @@
       ],
       "valid": 8
     },
+    "e4-s3-adaptive-us-east-1": {
+      "attacker_control_lower_max_s": null,
+      "attacker_control_lower_min_s": null,
+      "attempted": 8,
+      "defender_secured": 8,
+      "invalid": 0,
+      "no_release": 0,
+      "permanent_takeover": 0,
+      "permanent_takeover_rate": 0.0,
+      "permanent_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "takeover": 0,
+      "takeover_rate": 0.0,
+      "takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "valid": 8
+    },
+    "e4-s3-immediate-us-east-1": {
+      "attacker_control_lower_max_s": null,
+      "attacker_control_lower_min_s": null,
+      "attempted": 8,
+      "defender_secured": 8,
+      "invalid": 0,
+      "no_release": 0,
+      "permanent_takeover": 0,
+      "permanent_takeover_rate": 0.0,
+      "permanent_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "takeover": 0,
+      "takeover_rate": 0.0,
+      "takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "valid": 8
+    },
     "e4-s3-no_defence-us-east-1": {
       "attacker_control_lower_max_s": null,
       "attacker_control_lower_min_s": null,
@@ -171,7 +213,7 @@
     }
   },
   "episodes_per_cell": 8,
-  "generated_at_utc": "2026-10-28T05:25:51.571049Z",
+  "generated_at_utc": "2026-10-28T08:32:36.770825Z",
   "region": "us-east-1",
-  "total_attempted": 74
+  "total_attempted": 90
 }

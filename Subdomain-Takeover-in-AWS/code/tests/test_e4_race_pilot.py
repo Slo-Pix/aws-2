@@ -258,6 +258,28 @@ def test_policy_record_registered(tmp_path):
     assert puts[0]["policy"] == "p95_wait"
 
 
+def test_disarm_policy_before_teardown(tmp_path):
+    """Before cleanup deletes the resource, the policy record is overwritten with
+    max_attempts=0 so the teardown deletion event is routed to NoAction (the
+    responder does not re-reclaim the name we are deleting)."""
+    puts = []
+    driver = FakeDriver(service="s3", name="team-e4-s3-0009")
+    _run(
+        _config(service="s3", policy="immediate", resource_name="team-e4-s3-0009"),
+        driver,
+        FakeSfn(secured=True, name="team-e4-s3-0009"),
+        tmp_path,
+        puts=puts,
+    )
+    # First put arms the real policy; the last put disarms it for teardown.
+    assert puts[0]["class_region"] == "policy#s3#us-east-1"
+    assert int(puts[0]["max_attempts"]) > 0
+    disarm = puts[-1]
+    assert disarm["class_region"] == "policy#s3#us-east-1"
+    assert disarm["ts"] == "team-e4-s3-0009"
+    assert disarm["max_attempts"] == "0"
+
+
 def test_episode_record_maps_fields(tmp_path):
     driver = FakeDriver(
         attempts=[(NOT_YET, "", ""), (ACQUIRED, "", "")],

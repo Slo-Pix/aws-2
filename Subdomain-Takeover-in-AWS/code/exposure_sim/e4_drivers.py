@@ -23,7 +23,18 @@ from . import e4_attacker
 from .eb_content_pilot import wait_for_environment_ready
 from .s3_resource_pilot import client_error_details
 
-_NOT_OWNED_CODES = {"404", "403", "NoSuchBucket", "NoSuchBucketPolicy", "Forbidden"}
+_NOT_OWNED_CODES = {
+    "404",
+    "403",
+    "NoSuchBucket",
+    "NoSuchBucketPolicy",
+    "Forbidden",
+    # When the defender (owner) holds the reclaimed bucket, the attacker's
+    # best-effort delete during cleanup is denied because it is not the owner;
+    # that is not our failure to clean (the owner's delete, which runs next,
+    # removes it, and the head_bucket ownership check below is authoritative).
+    "AccessDenied",
+}
 
 
 # --------------------------------------------------------------------------

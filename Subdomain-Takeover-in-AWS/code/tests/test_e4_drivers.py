@@ -138,6 +138,33 @@ def test_s3_cleanup_verifies_absent():
     assert owner.deleted and result["verified_absent"] is True
 
 
+def test_s3_cleanup_defender_holds_attacker_delete_denied():
+    """When the defender (owner) holds the reclaimed bucket, the attacker's
+    best-effort delete is AccessDenied; cleanup must swallow it, proceed to the
+    owner's delete, and verify the bucket is absent."""
+
+    class DenyingS3(FakeS3):
+        def delete_bucket(self, **_kw):
+            if self.owned_by not in (None, "atk"):
+                raise _err("AccessDenied", "not the bucket owner")
+            self.deleted = True
+            self.owned_by = None
+
+    owner = FakeS3(owned_by="owner")
+    atk = DenyingS3(owned_by="owner")  # bucket exists, owned by the owner account
+    d = S3Driver(
+        name="b",
+        region="us-east-1",
+        owner_s3=owner,
+        attacker_s3=atk,
+        victim_account="owner",
+        attacker_account="atk",
+        monotonic=Clock().mono,
+    )
+    result = d.cleanup()
+    assert owner.deleted and result["verified_absent"] is True
+
+
 # --- EB ------------------------------------------------------------------
 
 

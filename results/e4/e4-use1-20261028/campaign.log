@@ -138,3 +138,41 @@
 2026-10-28T05:21:37.702068Z s3-p95_wait-006: status=no_release winner=none cleanup=complete
 2026-10-28T05:21:46.624736Z s3-p95_wait-007: status=no_release winner=none cleanup=complete
 2026-10-28T05:25:51.548175Z s3-p95_wait-008: status=no_release winner=none cleanup=complete
+2026-10-28T08:24:30.144493Z canary canary-s3-immediate (policy=immediate service=s3)
+2026-10-28T08:24:59.150007Z canary FAILED for s3/immediate; skipping cell
+2026-10-28T08:25:03.960042Z canary canary-s3-adaptive (policy=adaptive service=s3)
+2026-10-28T08:25:32.139916Z canary FAILED for s3/adaptive; skipping cell
+2026-10-28T08:29:00.465859Z canary canary-s3-immediate (policy=immediate service=s3)
+2026-10-28T08:29:34.564563Z canary canary-s3-adaptive (policy=adaptive service=s3)
+2026-10-28T08:30:09.158458Z starting s3-immediate-001
+2026-10-28T08:30:09.191025Z starting s3-immediate-002
+2026-10-28T08:30:09.555871Z starting s3-immediate-003
+2026-10-28T08:30:09.557188Z starting s3-immediate-004
+2026-10-28T08:30:40.562789Z s3-immediate-001: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:30:41.805145Z s3-immediate-003: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:30:41.852798Z s3-immediate-002: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:30:42.649131Z s3-immediate-004: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:30:45.248715Z starting s3-immediate-005
+2026-10-28T08:30:46.248943Z starting s3-immediate-006
+2026-10-28T08:30:46.860369Z starting s3-immediate-007
+2026-10-28T08:30:47.349470Z starting s3-immediate-008
+2026-10-28T08:31:16.168183Z s3-immediate-006: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:31:16.492169Z s3-immediate-005: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:31:17.727835Z s3-immediate-007: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:31:17.893338Z s3-immediate-008: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:31:20.952573Z starting s3-adaptive-001
+2026-10-28T08:31:20.984895Z starting s3-adaptive-002
+2026-10-28T08:31:22.813258Z starting s3-adaptive-003
+2026-10-28T08:31:22.858174Z starting s3-adaptive-004
+2026-10-28T08:31:55.414863Z s3-adaptive-001: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:31:57.156168Z s3-adaptive-002: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:31:57.754259Z s3-adaptive-004: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:31:58.064827Z s3-adaptive-003: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:31:58.814392Z starting s3-adaptive-005
+2026-10-28T08:32:00.155599Z starting s3-adaptive-006
+2026-10-28T08:32:01.466586Z starting s3-adaptive-007
+2026-10-28T08:32:03.102065Z starting s3-adaptive-008
+2026-10-28T08:32:30.471605Z s3-adaptive-005: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:32:32.889253Z s3-adaptive-007: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:32:33.368579Z s3-adaptive-006: status=defender_secured winner=defender cleanup=complete
+2026-10-28T08:32:34.590655Z s3-adaptive-008: status=defender_secured winner=defender cleanup=complete

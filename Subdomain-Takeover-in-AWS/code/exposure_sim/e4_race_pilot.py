@@ -378,6 +378,33 @@ def run_episode(
                 error_code=code,
             )
 
+    # 8b. Disarm the responder for the upcoming teardown deletion. driver.cleanup
+    # deletes this episode's resource, which emits the same deletion event the
+    # responder defends on. For S3 the Plan step would otherwise find no policy
+    # record (if we simply deleted it) and fall back to the adaptive online-history
+    # schedule, re-reclaiming the name right after we delete it; observed directly
+    # in the first S3 active-defence canaries. Overwriting this episode's policy
+    # record with max_attempts=0 routes the teardown event to the state machine's
+    # NoAction branch, so the delete stays deleted. (EB teardown is already safe:
+    # the responder's placeholder has an unregistered environmentId the CloudTrail
+    # router refuses, so no workflow starts for it.)
+    disarm_item = {
+        "class_region": f"policy#{_class_for(config.service)}#{config.region}",
+        "ts": config.resource_name,
+        **schedule.as_record(),
+        "max_attempts": "0",
+    }
+    dynamodb_put(disarm_item)
+    event(
+        "disarm_policy",
+        "owner",
+        config.victim_account_id,
+        "PutItem",
+        "success",
+        0.0,
+        note="max_attempts=0 so the teardown deletion is not re-reclaimed",
+    )
+
     # 9. Protective cleanup of BOTH accounts; verified absence.
     cleanup_status = "complete"
     try:
