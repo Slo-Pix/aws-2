@@ -1,0 +1,17 @@
+{
+  "attacker_account_id": "138067046804",
+  "attempt_interval_s": 20.0,
+  "bundle_sha256": "155317f5c0bafdc5630d4d433a494da8ec7515d6309db60a2ce8d71aab5dd269",
+  "cname_prefix": "e3-e015",
+  "created_at_utc": "2026-10-27T22:05:36.385307Z",
+  "domain": "ishan-gupta.dev",
+  "experiment": "e3",
+  "hosted_zone_id": "Z07762652U5SXI7ZJLIJ7",
+  "hostname": "e015.e3-lab.ishan-gupta.dev",
+  "instance_type": "t3.micro",
+  "observation_horizon_s": 1800.0,
+  "probe_cidr": "103.15.252.35/32",
+  "region": "us-east-1",
+  "trial_id": "e015",
+  "victim_account_id": "063693212554"
+}

@@ -1,0 +1,20 @@
+{
+  "attacker_account_id": "138067046804",
+  "attacker_marker_path": "e3-78f89a9c7e3bcea02bd4a224086165c6",
+  "bundle_sha256": "155317f5c0bafdc5630d4d433a494da8ec7515d6309db60a2ce8d71aab5dd269",
+  "cleanup_errors": 0,
+  "cleanup_status": "complete",
+  "cname_prefix": "e3-e014",
+  "eb_cname": "e3-e014.us-east-1.elasticbeanstalk.com",
+  "ended_at_utc": "2026-10-27T22:05:28.941651Z",
+  "hostname": "e014.e3-lab.ishan-gupta.dev",
+  "marker_verified": true,
+  "owner_marker_path": "e3-a73d1ba45e8e90c0928cb8a3b1025688",
+  "region": "us-east-1",
+  "release_lower_bound_s": 123.42681230000017,
+  "release_upper_bound_s": 143.78652040000088,
+  "started_at_utc": "2026-10-27T21:57:07.825735Z",
+  "status": "content_control_verified",
+  "trial_id": "e014",
+  "victim_account_id": "063693212554"
+}
