@@ -9,10 +9,10 @@ These identifiers are not the legacy artifact's "experiment-1" through
 | --- | --- | --- |
 | [e1](e1/README.md) | Owner release window | Complete at reduced scope: 45 S3 + 10 EB; analyzed and independently cleanup-audited |
 | [e2](e2/README.md) | EB reclaim path | Complete: 15/15 deployed reclaims, analyzed and independently cleanup-audited; one successful canary excluded and two earlier invalid canaries preserved |
-| [e3](e3/README.md) | Full EB content takeover | Not started in this results collection |
-| [e4](e4/README.md) | Live policy race | Not started in this results collection |
-| [e5](e5/README.md) | Simulator validation | Not started in this results collection |
-| [e6](e6/README.md) | Latency breakdown | Not started in this results collection |
+| [e3](e3/README.md) | Full EB content takeover | Complete in us-east-1: 15/15 verified content-control trials; see [findings](e3/e3-use1-20261028/findings.md) |
+| [e4](e4/README.md) | Live policy race | Closed within scope: 10 cells at n=8, corrected adaptive EB rerun and explicit trial accounting; timestamped post-final-trial cleanup evidence for both accounts |
+| [e5](e5/README.md) | Simulator validation | Offline comparison complete against final E4 selection: 10/10 cells, 20/20 rate predictions inside live CIs; documented model/timing assumptions and ownership-method limitations |
+| [e6](e6/README.md) | Latency breakdown | Campaign complete at reduced scope: 18 valid trials/service; original 30/service target unmet, first-action timing is a task-start proxy and handler correlation is limited; cleanup recorded complete |
 | [e7](e7/README.md) | Post-takeover containment | Not started in this results collection |
 | [e8](e8/README.md) | S3 account regional namespace | Not started in this results collection |
 | [e9](e9/README.md) | Existing-tool comparison | Sourced comparison drafted; quantitative evaluation pending |

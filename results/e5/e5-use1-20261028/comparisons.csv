@@ -1,0 +1,11 @@
+service,policy,confirmatory_attempted,valid,invalid,ambiguous,excluded_canaries,coverage,simulated_takeover_rate,simulated_permanent_takeover_rate,input_bootstrap95,live_takeover,live_takeover_rate,live_takeover_wilson95,takeover_agrees,live_permanent_takeover,live_permanent_takeover_rate,live_permanent_takeover_wilson95,permanent_takeover_agrees,excluded_superseded
+eb,no_defence,8,8,0,0,1,complete,1.0,1.0,"[1.0, 1.0]",8,1.0,"[0.6755843804891231, 1.0]",True,8,1.0,"[0.6755843804891231, 1.0]",True,0
+eb,static_wait,8,8,0,0,1,complete,0.716,0.716,"[0.5110777777777777, 0.8986999999999999]",8,1.0,"[0.6755843804891231, 1.0]",True,8,1.0,"[0.6755843804891231, 1.0]",True,0
+eb,p95_wait,8,8,0,0,1,complete,0.9333333333333333,0.9333333333333333,"[0.8222222222222222, 1.0]",8,1.0,"[0.6755843804891231, 1.0]",True,8,1.0,"[0.6755843804891231, 1.0]",True,0
+eb,immediate,8,8,0,0,1,complete,0.32622222222222225,0.32622222222222225,"[0.1306111111111111, 0.5769222222222222]",5,0.625,"[0.30573785458380187, 0.863158240538479]",True,5,0.625,"[0.30573785458380187, 0.863158240538479]",True,0
+eb,adaptive,8,8,0,0,2,complete,0.21333333333333335,0.21333333333333335,"[0.05333333333333334, 0.44]",0,0.0,"[0.0, 0.3244156195108769]",True,0,0.0,"[0.0, 0.3244156195108769]",True,8
+s3,no_defence,8,8,0,0,1,complete,0.0,0.0,"[0.0, 0.0]",0,0.0,"[0.0, 0.3244156195108769]",True,0,0.0,"[0.0, 0.3244156195108769]",True,0
+s3,static_wait,8,8,0,0,1,complete,0.0,0.0,"[0.0, 0.0]",0,0.0,"[0.0, 0.3244156195108769]",True,0,0.0,"[0.0, 0.3244156195108769]",True,0
+s3,p95_wait,8,8,0,0,1,complete,0.0,0.0,"[0.0, 0.0]",0,0.0,"[0.0, 0.3244156195108769]",True,0,0.0,"[0.0, 0.3244156195108769]",True,0
+s3,immediate,8,8,0,0,1,complete,0.0,0.0,"[0.0, 0.0]",0,0.0,"[0.0, 0.3244156195108769]",True,0,0.0,"[0.0, 0.3244156195108769]",True,0
+s3,adaptive,8,8,0,0,1,complete,0.0,0.0,"[0.0, 0.0]",0,0.0,"[0.0, 0.3244156195108769]",True,0,0.0,"[0.0, 0.3244156195108769]",True,0
