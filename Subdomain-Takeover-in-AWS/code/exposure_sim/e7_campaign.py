@@ -206,6 +206,13 @@ def run_campaign(
     started = monotonic()
 
     def run_one(spec: TrialConfig) -> TrialSummary | None:
+        done = config.raw_dir / spec.trial_id / "summary.json"
+        if done.exists():  # resume: a completed trial is never rerun
+            _log(config, f"{spec.trial_id}: already completed, reusing")
+            summary = TrialSummary(**json.loads(done.read_text(encoding="utf-8")))
+            with lock:
+                results.append(summary)
+            return summary
         with lock:
             if monotonic() - started > config.runtime_cap_s:
                 _log(config, f"runtime cap reached before {spec.trial_id}; skipping")
@@ -266,6 +273,15 @@ def run_campaign(
     results.sort(key=lambda r: r.trial_id)
     write_trials_csv(config.campaign_dir / "trials.csv", results)
     return results
+
+
+def load_summaries(raw_dir: Path) -> list[TrialSummary]:
+    """Rebuild every trial summary from its per-trial summary.json (source of truth)."""
+    summaries: list[TrialSummary] = []
+    for path in sorted(raw_dir.glob("*/summary.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        summaries.append(TrialSummary(**data))
+    return summaries
 
 
 def write_trials_csv(path: Path, summaries: list[TrialSummary]) -> None:

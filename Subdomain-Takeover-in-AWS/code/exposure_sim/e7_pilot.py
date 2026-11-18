@@ -274,13 +274,20 @@ def arm_registration(deps: dict[str, Any], config: TrialConfig) -> None:
 
 
 def await_marker(deps: dict[str, Any], config: TrialConfig, expected: bytes) -> bool:
-    """Poll the hostname until it serves ``expected`` or the timeout elapses."""
+    """Poll the hostname until it serves ``expected`` or the timeout elapses.
+
+    The last observation is kept in ``deps['marker_diag']`` so a failure is
+    diagnosable (DNS error, HTTP status, or a different body).
+    """
     deadline = deps["monotonic"]() + config.marker_timeout_s
+    diag = deps.setdefault("marker_diag", {})
     while True:
         try:
             body = deps["http_fetch"](config.hostname, "e7-marker")
-        except Exception:  # noqa: BLE001 - DNS/network not ready yet
+            diag[config.hostname] = f"body {len(body)}B"
+        except Exception as error:  # noqa: BLE001 - DNS/network not ready yet
             body = b""
+            diag[config.hostname] = f"{type(error).__name__}: {error}"
         if body == expected:
             return True
         if deps["monotonic"]() >= deadline:
@@ -423,9 +430,13 @@ def run_trial(
             config.victim_account_id,
             "GetMarker",
             "success" if verified_owner else "mismatch",
+            {"last_observation": deps["marker_diag"].get(config.hostname, "")},
         )
         if not verified_owner:
-            raise RuntimeError("owner marker not retrievable before deletion")
+            raise RuntimeError(
+                "owner marker not retrievable before deletion: "
+                + deps["marker_diag"].get(config.hostname, "")
+            )
 
         deletion = driver.owner_delete()
         record(

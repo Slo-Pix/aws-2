@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
-import re
+import secrets
 import time
 import urllib.request
 from pathlib import Path
@@ -27,7 +27,6 @@ from .eb_content_pilot import (
     MarkerSpec,
     ensure_application,
     instance_security_groups,
-    lock_instance_ingress,
     pick_python_stack,
     upload_bundle_and_version,
     wait_for_environment_ready,
@@ -102,8 +101,9 @@ class E7EbDriver:
             probe_cidr=probe_cidr,
             region=config.region,
         )
-        self._owner_app = f"e7-own-{config.trial_id}"[:100]
-        self._attacker_app = f"e7-atk-{config.trial_id}"[:100]
+        nonce = secrets.token_hex(2)  # app names stay reserved while pending deletion
+        self._owner_app = f"e7-own-{config.trial_id}-{nonce}"[:100]
+        self._attacker_app = f"e7-atk-{config.trial_id}-{nonce}"[:100]
 
     @property
     def expected_cname(self) -> str:
@@ -149,8 +149,7 @@ class E7EbDriver:
             self._owner_eb, env_id, 1200.0, self._monotonic, self._sleeper
         )
         groups = instance_security_groups(self._owner_ec2, env_id, self._owner_eb)
-        if lock_instance_ingress(self._owner_ec2, groups, self._probe_cidr):
-            raise RuntimeError("owner environment left world-open HTTP")
+        _assert_http_only(self._owner_ec2, groups)
         return {
             "operation": "CreateEnvironment",
             "environment_id": env_id,
@@ -207,8 +206,7 @@ class E7EbDriver:
         groups = instance_security_groups(
             self._attacker_ec2, self._attacker_env_id, self._attacker_eb
         )
-        if lock_instance_ingress(self._attacker_ec2, groups, self._probe_cidr):
-            raise RuntimeError("attacker environment left world-open HTTP")
+        _assert_http_only(self._attacker_ec2, groups)
 
     def cleanup(self) -> dict[str, Any]:
         errors = 0
@@ -234,21 +232,37 @@ class E7EbDriver:
         return {"verified_absent": errors == 0, "terminated": terminated}
 
 
-def _is_s3_host(hostname: str) -> bool:
-    return re.match(r"^e7-(canary-)?s3-", hostname) is not None
+def _assert_http_only(ec2: Any, groups: list[str]) -> None:
+    """Fail closed unless the instance groups expose tcp/80 and nothing else.
+
+    The inert marker must be fetchable from the in-AWS prober (the operator
+    network filter blocks all plain HTTP for the test domain), so port 80 is
+    open to the internet for the few minutes each environment lives; any other
+    inbound exposure aborts the trial.
+    """
+    if not groups:
+        raise RuntimeError("no instance security groups found")
+    for group in ec2.describe_security_groups(GroupIds=groups)["SecurityGroups"]:
+        for perm in group.get("IpPermissions", []):
+            if (
+                perm.get("IpProtocol") != "tcp"
+                or perm.get("FromPort") != 80
+                or perm.get("ToPort") != 80
+            ):
+                raise RuntimeError(
+                    f"unexpected inbound rule on {group['GroupId']}: {perm}"
+                )
 
 
 def make_fetchers(lambda_client: Any, prober_name: str) -> tuple[Any, Any]:
-    """HTTP GET helpers: S3 hosts go through the in-AWS prober, EB hosts direct.
+    """HTTP GET helpers: every request goes through the in-AWS prober.
 
-    The operator network's web filter redirects plain HTTP aimed at S3 website
-    addresses to a block page, so S3 marker content is fetched from inside AWS.
-    EB instances only admit the approved probe /32, so they are fetched directly.
+    The operator network's web filter redirects all plain HTTP whose Host header
+    is in the test domain to a block page, so marker content is fetched from
+    inside AWS, against the address the harness resolved over DoH.
     """
 
     def get(ip: str, host: str, path: str) -> tuple[int, bytes]:
-        if not _is_s3_host(host):
-            return e7_probe.http_get(ip, host, path)
         response = lambda_client.invoke(
             FunctionName=prober_name,
             Payload=json.dumps({"ip": ip, "host": host, "path": path}).encode(),
@@ -391,7 +405,9 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--region", default="us-east-1")
     p.add_argument("--table", default="team-e7-state")
     p.add_argument("--sweep-rule", default="team-e7-sweep")
-    p.add_argument("--stage", choices=["plan", "canary", "all"], default="plan")
+    p.add_argument(
+        "--stage", choices=["plan", "canary", "all", "report"], default="plan"
+    )
     p.add_argument("--service", choices=["s3", "eb"], default=None)
     p.add_argument(
         "--cell",
@@ -423,6 +439,11 @@ def main(argv: list[str] | None = None) -> int:
         runtime_cap_s=args.runtime_cap_hours * 3600,
     )
     plan = e7_campaign.build_plan(config)
+    if args.stage == "report":
+        results = e7_campaign.load_summaries(config.raw_dir)
+        summary = e7_campaign.write_campaign_artifacts(config, results)
+        print(json.dumps({"trials": len(results), "cells": list(summary["cells"])}))
+        return 0
     print(json.dumps({"planned_trials": len(plan), "stage": args.stage}, indent=2))
     if args.stage == "plan" or not args.execute:
         print("Dry run only. Re-run with --stage canary|all --execute.")
@@ -440,20 +461,22 @@ def main(argv: list[str] | None = None) -> int:
         monotonic=time.monotonic,
         sleeper=time.sleep,
     )
-    events = deps["events"]
-    events.enable_rule(Name=args.sweep_rule)
-    try:
-        results = e7_campaign.run_campaign(
-            config,
-            runner=lambda spec, raw: run_trial(spec, deps, raw),
-            identity_check=lambda _c: verify_identities(boto3, args),
-            canary_only=args.stage == "canary",
-            only_service=args.service,
-            only_cells=set(args.cell) if args.cell else None,
-        )
-    finally:
-        events.disable_rule(Name=args.sweep_rule)
-    e7_campaign.write_campaign_artifacts(config, results)
+    # The sweep schedule is held enabled by Terraform for the whole campaign (several
+    # concurrent processes share it; only armed registrations are ever evaluated).
+    results = e7_campaign.run_campaign(
+        config,
+        runner=lambda spec, raw: run_trial(spec, deps, raw),
+        identity_check=lambda _c: verify_identities(boto3, args),
+        canary_only=args.stage == "canary",
+        only_service=args.service,
+        only_cells=set(args.cell) if args.cell else None,
+        s3_takeover_parallelism=20,
+    )
+    # Rebuild from per-trial summaries so concurrent invocations never overwrite
+    # each other's rows.
+    e7_campaign.write_campaign_artifacts(
+        config, e7_campaign.load_summaries(config.raw_dir)
+    )
     print(json.dumps({"completed": len(results)}, indent=2))
     return 0
 

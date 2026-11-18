@@ -204,6 +204,65 @@ both accounts (including the E7 controller stack itself), and a reviewer-
 facing `findings.md` distinguishing deployed, measured, and out-of-scope
 behavior.
 
+## Protocol deviations (recorded 2026-11-18, before confirmatory collection)
+
+These supersede the matching clauses above; the rest stands. Each was forced by
+an observed operating constraint, not chosen to favor a result.
+
+1. **DNS zone reuse (operator-approved).** The dedicated `e7-lab` subtree was
+   never delegated at the registrar (public resolvers returned NXDOMAIN), so the
+   operator approved reusing the completed E3 zone (`Z07762652U5SXI7ZJLIJ7`,
+   `e3-lab.ishan-gupta.dev`) with `e7-`-prefixed labels. The unused `e7-lab` zone
+   was created and deleted the same day (never delegated, no records). Scope is
+   still confined: the defender's IAM allows `ChangeResourceRecordSets` only for
+   CNAME DELETE/CREATE of `e7-*.e3-lab.ishan-gupta.dev`, and the controller
+   additionally refuses any hostname without the `e7-` prefix. The zone held no
+   other records at campaign start (only NS/SOA).
+2. **S3 bucket name = hostname.** S3 website hosting selects the bucket by the
+   Host header, so S3 trials use the hostname as the bucket name; EB trials use a
+   `team-e7-eb-*` CNAME prefix.
+3. **Content probes run from inside AWS.** The operator network's web filter
+   redirects every plain-HTTP request whose Host is in `ishan-gupta.dev` to a
+   block page (HTTP 307), including previously used E3 names, so no marker can be
+   fetched from the operator machine. All DNS observations still use public
+   resolvers (Google and Cloudflare DNS-over-HTTPS, because UDP/53 to public
+   resolvers is also blocked); each round pairs a resolver's answer with a fetch
+   of that returned address with `Host` set to the test hostname, made by a
+   logs-only Lambda (`team-e7-prober`, scoped to `e7-*` names). The probe vantage
+   point is therefore a single AWS us-east-1 egress, not diverse public vantage
+   points; DoH front-ends to Google/Cloudflare share resolver caches with their
+   UDP service but are not the same observation path as a stub resolver.
+4. **EB marker ingress.** Because the prober is not at a fixed address, the
+   single-instance EB test environments expose tcp/80 (only) to the internet
+   while they serve an inert, unique marker string (each trial's environments
+   live a few minutes). The harness fails the trial if any other inbound rule is
+   present. The earlier per-/32 restriction (E3/E4) is not used.
+5. **S3 takeover trials run concurrently with a long horizon.** Measured
+   cross-account S3 name release exceeded one hour (E4 calibration: 310/310
+   `OperationAborted` over 3600 s), so S3 takeover trials start together (event
+   and sweep, canaries included, no canary gate), poll every 60 s, and have a
+   4 h acquisition horizon. A trial whose name is not released in that horizon is
+   **censored on acquisition** (reported, excluded from the containment
+   denominator, never counted as a defender failure). S3 control cells and EB
+   cells keep the sequential per-cell canary gate.
+6. **Containment success definition.** A takeover trial counts as contained only
+   if the defender submitted a DNS mutation for the exact authorized record AND
+   sustained cessation of attacker-marker access was observed. A decision that
+   only notifies, or a mutation without sustained cessation, is a valid
+   `not_contained` trial (it stays in the denominator as a failure). No decision
+   within the wait window is `no_containment_decision` (also a valid failure).
+   Setup failures, unverified attacker markers and aborts are `invalid` and
+   excluded (all are retained in `trials.csv`).
+7. **Sweep schedule.** The `rate(1 minute)` rule stays enabled for the whole
+   campaign (Terraform `sweep_enabled=true`); registrations are inert
+   (`paths=""`) until the harness arms exactly one trigger path at activation, so
+   the sweep can only ever act on an armed registration.
+8. **Canary history.** Superseded/failed canary attempts (marker unfetchable
+   from the operator network; EB application names still pending deletion;
+   EB marker fetch blocked by the filter) are preserved under `superseded/` and
+   are not counted. The passing S3 control canaries (event, sweep) and EB
+   takeover/event canary are the gating canaries.
+
 ## Reviewer scope
 
 E7 supports the A4 post-takeover containment and reconciliation-sweep claims.

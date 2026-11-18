@@ -274,6 +274,37 @@ def test_pooled_summary_combines_triggers(tmp_path: Path) -> None:
     assert pooled["attempted"] == 2 and pooled["contained"] == 2
 
 
+def test_completed_trials_are_reused_not_rerun(tmp_path: Path) -> None:
+    config = make_config(tmp_path, budget_ceiling_usd=1000.0)
+    ran: list[str] = []
+
+    def runner(spec, raw_dir) -> TrialSummary:
+        ran.append(spec.trial_id)
+        status = (
+            STATUS_CONTAINED if spec.scenario == TAKEOVER else STATUS_CONTROL_UNTOUCHED
+        )
+        summary = _summary(
+            spec.trial_id,
+            spec.service,
+            spec.scenario,
+            spec.trigger,
+            status,
+            censored=False,
+        )
+        out = raw_dir / spec.trial_id
+        out.mkdir(parents=True)
+        (out / "summary.json").write_text(
+            __import__("json").dumps(summary.__dict__, default=str), encoding="utf-8"
+        )
+        return summary
+
+    camp.run_campaign(config, runner=runner, only_cells={"eb-takeover-event"})
+    first = list(ran)
+    ran.clear()
+    camp.run_campaign(config, runner=runner, only_cells={"eb-takeover-event"})
+    assert first and ran == []
+
+
 def test_canary_passed_rules() -> None:
     contained = _summary(
         "c", "eb", TAKEOVER, EVENT_TRIGGER, STATUS_CONTAINED, censored=False
