@@ -5,6 +5,9 @@ E11 is excluded by user decision; no cross-provider experiment is planned.
 These identifiers are not the legacy artifact's "experiment-1" through
 "experiment-5" identifiers; do not treat those datasets as interchangeable.
 
+For manuscript destinations, figure/table plans, and evidence boundaries for
+every experiment, see the [E1-E10 placement map](../paper-extension/README.md).
+
 | Folder | Experiment | Revision campaign status |
 | --- | --- | --- |
 | [e1](e1/README.md) | Owner release window | Complete at reduced scope: 45 S3 + 10 EB; analyzed and independently cleanup-audited |
