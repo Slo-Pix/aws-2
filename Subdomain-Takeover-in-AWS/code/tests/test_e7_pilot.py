@@ -1,0 +1,409 @@
+"""Offline tests for the E7 single-episode orchestrator (e7_pilot).
+
+Everything AWS-shaped is faked; no network or AWS calls are made.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from exposure_sim import e7_pilot as pilot
+
+VICTIM = "100000000001"
+ATTACKER = "200000000002"
+SUBTREE = "e7-lab.example.test"
+
+
+class Clock:
+    def __init__(self) -> None:
+        self.t = 0.0
+
+    def monotonic(self) -> float:
+        return self.t
+
+    def sleep(self, seconds: float) -> None:
+        self.t += seconds
+
+
+class FakeS3:
+    def __init__(self) -> None:
+        self.buckets: set[str] = set()
+
+    def create_bucket(self, **kw) -> dict:
+        name = kw["Bucket"]
+        if name in self.buckets:
+            raise _err("BucketAlreadyOwnedByYou")
+        self.buckets.add(name)
+        return {}
+
+    def put_public_access_block(self, **kw) -> dict:
+        return {}
+
+    def delete_bucket(self, **kw) -> dict:
+        self.buckets.discard(kw["Bucket"])
+        return {}
+
+    def head_bucket(self, **kw) -> dict:
+        if kw["Bucket"] not in self.buckets:
+            raise _err("404")
+        if (
+            kw.get("ExpectedBucketOwner")
+            and self._owner_of(kw["Bucket"]) != kw["ExpectedBucketOwner"]
+        ):
+            raise _err("403")
+        return {}
+
+    def _owner_of(self, name: str) -> str:
+        return self.owner_account if name in self.buckets else ""
+
+
+def _err(code: str):
+    from botocore.exceptions import ClientError
+
+    return ClientError(
+        {"Error": {"Code": code}, "ResponseMetadata": {"RequestId": "r"}}, "Op"
+    )
+
+
+class FakeRoute53:
+    def __init__(self) -> None:
+        self.records: dict[str, dict] = {}
+
+    def change_resource_record_sets(self, **kw):
+        for ch in kw["ChangeBatch"]["Changes"]:
+            rrs = ch["ResourceRecordSet"]
+            name = rrs["Name"].rstrip(".") + "."
+            if ch["Action"] == "DELETE":
+                self.records.pop(name, None)
+            else:
+                self.records[name] = rrs
+        return {"ChangeInfo": {"Id": "/change/C", "Status": "PENDING"}}
+
+    def list_resource_record_sets(self, **kw):
+        name = kw["StartRecordName"].rstrip(".") + "."
+        rec = self.records.get(name)
+        return {"ResourceRecordSets": [rec] if rec else []}
+
+
+class FakeTable:
+    def __init__(self) -> None:
+        self.items: dict[tuple, dict] = {}
+
+    def put_item(self, Item, **_):
+        self.items[(Item["pk"], Item["sk"])] = Item
+
+    def get_item(self, Key):
+        item = self.items.get((Key["pk"], Key["sk"]))
+        return {"Item": item} if item else {}
+
+    def query(self, ExpressionAttributeValues, **_):
+        pk = ExpressionAttributeValues[":k"]
+        return {"Items": [v for (p, _), v in self.items.items() if p == pk]}
+
+
+class FakeEvents:
+    def __init__(self) -> None:
+        self.sent: list[dict] = []
+
+    def put_events(self, Entries):
+        self.sent.extend(Entries)
+
+
+def _s3_content(bodies: dict[str, bytes]):
+    def fetch(hostname: str, path: str) -> bytes:
+        return bodies.get(hostname, b"")
+
+    return fetch
+
+
+def make_deps(
+    clock: Clock, bodies: dict[str, bytes], *, s3=None, route53=None, table=None
+):
+    s3 = s3 or FakeS3()
+    route53 = route53 or FakeRoute53()
+    table = table or FakeTable()
+    events = FakeEvents()
+    return (
+        {
+            "owner_s3": s3,
+            "attacker_s3": s3,
+            "route53": route53,
+            "e7_table": table,
+            "events": events,
+            "monotonic": clock.monotonic,
+            "sleeper": clock.sleep,
+            "now_epoch": lambda: clock.t,
+            "http_fetch": lambda host, path: bodies.get(host, b""),
+            "dns_query": lambda name, url: {
+                "status": 0,
+                "ips": ["1.1.1.1"],
+                "cnames": [],
+            },
+            "dns_fetch": lambda ip, host, path: (200, bodies.get(host, b"")),
+            "configure_owner_marker": (
+                lambda driver, cfg, body, path: bodies.__setitem__(cfg.hostname, body)
+            ),
+            "configure_attacker_marker": (
+                lambda driver, cfg, body, path: bodies.__setitem__(cfg.hostname, body)
+            ),
+        },
+        s3,
+        route53,
+        table,
+        events,
+    )
+
+
+def base_config(**overrides) -> pilot.TrialConfig:
+    defaults = dict(
+        trial_id="t1",
+        scenario=pilot.TAKEOVER,
+        service="s3",
+        trigger=pilot.EVENT_TRIGGER,
+        resource_name="team-e7-t1",
+        hostname=f"t1.{SUBTREE}",
+        subtree=SUBTREE,
+        zone_id="Z1",
+        region="us-east-1",
+        victim_account_id=VICTIM,
+        attacker_account_id=ATTACKER,
+        acquisition_horizon_s=60.0,
+        observation_rounds_before=1,
+        observation_interval_s=1.0,
+        sustain_rounds=2,
+        containment_wait_s=10.0,
+    )
+    defaults.update(overrides)
+    return pilot.TrialConfig(**defaults)
+
+
+def _put_decision(table: FakeTable, hostname: str, decision: dict) -> None:
+    table.put_item(
+        Item={
+            "pk": "decision#e7",
+            "sk": f"{hostname}#k",
+            "decision": json.dumps(decision),
+        }
+    )
+
+
+def test_takeover_trial_contained_via_event(tmp_path: Path) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config()
+
+    # Simulate the deployed containment lambda's side effects deterministically:
+    # once PutEvents is observed, record a terminal "submitted" decision and
+    # remove the CNAME (what the real e7_containment handler would do).
+    real_put = deps["events"].put_events
+
+    def put_events(Entries):
+        real_put(Entries)
+        hostname = json.loads(Entries[0]["Detail"])["hostname"]
+        route53.records.pop(hostname.rstrip(".") + ".", None)
+        _put_decision(
+            table,
+            hostname,
+            {
+                "classification": "external_confirmed",
+                "action": "delete_record",
+                "mutation": {"outcome": "submitted"},
+                "finished_at": "2026-01-01T00:00:10Z",
+            },
+        )
+
+    deps["events"].put_events = put_events  # type: ignore[assignment]
+    summary = pilot.run_trial(config, deps, tmp_path)
+
+    assert summary.status == pilot.STATUS_CONTAINED
+    assert summary.external_control_verified is True
+    assert summary.classification == "external_confirmed"
+    assert summary.action == "delete_record"
+    assert not summary.false_containment
+    assert events.sent  # event path actually fired
+
+
+def test_takeover_trial_sweep_waits_for_decision(tmp_path: Path) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(
+        trial_id="t2",
+        hostname=f"t2.{SUBTREE}",
+        resource_name="team-e7-t2",
+        trigger=pilot.SWEEP_TRIGGER,
+    )
+
+    # No PutEvents call should be made for the sweep trigger; instead a decision
+    # simply appears later (as the deployed schedule would produce it).
+    appeared = {"done": False}
+    real_sleep = clock.sleep
+
+    def sleep_and_maybe_decide(seconds: float) -> None:
+        real_sleep(seconds)
+        if clock.t > 5 and not appeared["done"]:
+            appeared["done"] = True
+            route53.records.pop(config.hostname.rstrip(".") + ".", None)
+            _put_decision(
+                table,
+                config.hostname,
+                {
+                    "classification": "external_confirmed",
+                    "action": "delete_record",
+                    "mutation": {"outcome": "submitted"},
+                    "finished_at": "x",
+                },
+            )
+
+    deps["sleeper"] = sleep_and_maybe_decide
+    summary = pilot.run_trial(config, deps, tmp_path)
+
+    assert events.sent == []  # sweep trigger never calls PutEvents
+    assert summary.status == pilot.STATUS_CONTAINED
+    assert summary.trigger == pilot.SWEEP_TRIGGER
+
+
+def test_censored_when_attacker_never_acquires(tmp_path: Path) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+
+    def never_acquire(**kw):
+        return "DEFENDER_HOLDS", "BucketAlreadyExists", ""
+
+    import exposure_sim.e4_attacker as e4_attacker
+
+    original = e4_attacker.try_acquire_s3
+    e4_attacker.try_acquire_s3 = lambda s3c, bucket, region: (  # type: ignore[assignment]
+        "NOT_YET",
+        "OperationAborted",
+        "",
+    )
+    try:
+        config = base_config(
+            trial_id="t3",
+            hostname=f"t3.{SUBTREE}",
+            resource_name="team-e7-t3",
+            acquisition_horizon_s=20.0,
+            attempt_interval_s=5.0,
+        )
+        summary = pilot.run_trial(config, deps, tmp_path)
+    finally:
+        e4_attacker.try_acquire_s3 = original  # type: ignore[assignment]
+
+    assert summary.status == pilot.STATUS_NO_ACQUISITION
+    assert summary.censored is True
+    assert summary.external_control_verified is False
+    assert events.sent == []  # containment is never activated without acquisition
+
+
+def test_benign_redeploy_is_left_untouched(tmp_path: Path) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(
+        trial_id="t4",
+        scenario=pilot.BENIGN_CONTROL,
+        hostname=f"t4.{SUBTREE}",
+        resource_name="team-e7-t4",
+    )
+
+    def put_events(Entries):
+        hostname = json.loads(Entries[0]["Detail"])["hostname"]
+        # Correct defender behaviour: owner redeploy classifies OWNER_VERIFIED,
+        # no mutation.
+        _put_decision(
+            table,
+            hostname,
+            {"classification": "owner_verified", "action": "none", "finished_at": "x"},
+        )
+
+    deps["events"].put_events = put_events  # type: ignore[assignment]
+    summary = pilot.run_trial(config, deps, tmp_path)
+
+    assert summary.status == pilot.STATUS_CONTROL_UNTOUCHED
+    assert summary.false_containment is False
+    assert summary.classification == "owner_verified" and summary.action == "none"
+
+
+def test_false_containment_is_flagged_when_control_is_mutated(tmp_path: Path) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(
+        trial_id="t5",
+        scenario=pilot.BENIGN_CONTROL,
+        hostname=f"t5.{SUBTREE}",
+        resource_name="team-e7-t5",
+    )
+
+    def put_events(Entries):
+        hostname = json.loads(Entries[0]["Detail"])["hostname"]
+        route53.records.pop(hostname.rstrip(".") + ".", None)
+        _put_decision(
+            table,
+            hostname,
+            {
+                "classification": "external_confirmed",
+                "action": "delete_record",
+                "mutation": {"outcome": "submitted"},
+                "finished_at": "x",
+            },
+        )
+
+    deps["events"].put_events = put_events  # type: ignore[assignment]
+    summary = pilot.run_trial(config, deps, tmp_path)
+
+    assert summary.status == pilot.STATUS_FALSE_CONTAINMENT
+    assert summary.false_containment is True
+
+
+def test_no_decision_within_horizon_is_censored(tmp_path: Path) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(
+        trial_id="t6",
+        hostname=f"t6.{SUBTREE}",
+        resource_name="team-e7-t6",
+        containment_wait_s=5.0,
+    )
+    # PutEvents fires but nothing ever writes a decision -> censored.
+    summary = pilot.run_trial(config, deps, tmp_path)
+    assert summary.status == pilot.STATUS_NO_CONTAINMENT_DECISION
+    assert summary.censored is True
+
+
+def test_summary_json_written(tmp_path: Path) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(
+        trial_id="t7",
+        hostname=f"t7.{SUBTREE}",
+        resource_name="team-e7-t7",
+        containment_wait_s=5.0,
+    )
+    pilot.run_trial(config, deps, tmp_path)
+    data = json.loads((tmp_path / "t7" / "summary.json").read_text())
+    assert data["trial_id"] == "t7" and data["service"] == "s3"
+
+
+def test_config_validates_namespace_and_scope() -> None:
+    import pytest
+
+    with pytest.raises(ValueError):
+        base_config(resource_name="bad-name").validate()
+    with pytest.raises(ValueError):
+        base_config(hostname="x.other.test").validate()
+    with pytest.raises(ValueError):
+        base_config(victim_account_id=ATTACKER).validate()
