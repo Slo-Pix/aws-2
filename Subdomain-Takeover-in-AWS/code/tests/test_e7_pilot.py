@@ -80,6 +80,11 @@ class FakeRoute53:
                 self.records[name] = rrs
         return {"ChangeInfo": {"Id": "/change/C", "Status": "PENDING"}}
 
+    def get_change(self, **kw):
+        self.get_change_calls = getattr(self, "get_change_calls", 0) + 1
+        status = "INSYNC" if self.get_change_calls > 1 else "PENDING"
+        return {"ChangeInfo": {"Status": status}}
+
     def list_resource_record_sets(self, **kw):
         name = kw["StartRecordName"].rstrip(".") + "."
         rec = self.records.get(name)
@@ -135,11 +140,11 @@ def make_deps(
             "sleeper": clock.sleep,
             "now_epoch": lambda: clock.t,
             "http_fetch": lambda host, path: bodies.get(host, b""),
-            "dns_query": lambda name, url: {
-                "status": 0,
-                "ips": ["1.1.1.1"],
-                "cnames": [],
-            },
+            "dns_query": lambda name, url: (
+                {"status": 0, "ips": ["1.1.1.1"], "cnames": []}
+                if name.rstrip(".") + "." in route53.records
+                else {"status": 3, "ips": [], "cnames": []}
+            ),
             "dns_fetch": lambda ip, host, path: (200, bodies.get(host, b"")),
             "configure_owner_marker": (
                 lambda driver, cfg, body, path: bodies.__setitem__(cfg.hostname, body)
@@ -156,13 +161,22 @@ def make_deps(
 
 
 def base_config(**overrides) -> pilot.TrialConfig:
+    trial_id = overrides.get("trial_id", "t1")
+    service = overrides.get("service", "s3")
+    hostname = f"e7-{trial_id}.{SUBTREE}"
+    # Tests pass legacy hostname/resource_name only to name their trial; the real
+    # rules (S3 bucket == hostname, e7- prefix) are derived here unless a test
+    # sets validate_* to exercise a bad value.
+    bad = overrides.pop("bad", {})
+    for legacy in ("hostname", "resource_name"):
+        overrides.pop(legacy, None)
     defaults = dict(
-        trial_id="t1",
+        trial_id=trial_id,
         scenario=pilot.TAKEOVER,
-        service="s3",
+        service=service,
         trigger=pilot.EVENT_TRIGGER,
-        resource_name="team-e7-t1",
-        hostname=f"t1.{SUBTREE}",
+        resource_name=hostname if service == "s3" else f"team-e7-eb-{trial_id}",
+        hostname=hostname,
         subtree=SUBTREE,
         zone_id="Z1",
         region="us-east-1",
@@ -175,6 +189,7 @@ def base_config(**overrides) -> pilot.TrialConfig:
         containment_wait_s=10.0,
     )
     defaults.update(overrides)
+    defaults.update(bad)
     return pilot.TrialConfig(**defaults)
 
 
@@ -382,6 +397,65 @@ def test_no_decision_within_horizon_is_censored(tmp_path: Path) -> None:
     assert summary.censored is True
 
 
+def test_registration_is_inert_until_armed_at_activation(tmp_path: Path) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(trial_id="t8", containment_wait_s=5.0)
+    paths_seen: list[str] = []
+    real_put = table.put_item
+
+    def spy(Item, **kw):
+        if Item.get("pk") == "registry#e7":
+            paths_seen.append(Item["paths"])
+        real_put(Item, **kw)
+
+    table.put_item = spy  # type: ignore[method-assign]
+    pilot.run_trial(config, deps, tmp_path)
+    assert paths_seen == ["", pilot.EVENT_TRIGGER]
+
+
+def test_unverified_takeover_is_invalid_and_never_activated(tmp_path: Path) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    # The second account acquires the name but its marker never becomes visible.
+    deps["configure_attacker_marker"] = lambda driver, cfg, body, path: None
+    config = base_config(trial_id="t9", marker_timeout_s=10.0)
+    summary = pilot.run_trial(config, deps, tmp_path)
+    assert summary.status == pilot.STATUS_UNVERIFIED_TAKEOVER
+    assert summary.status not in pilot.VALID_STATUSES
+    assert events.sent == []
+
+
+def test_notify_only_decision_is_not_counted_as_contained(tmp_path: Path) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(trial_id="t10", containment_wait_s=10.0)
+
+    def put_events(Entries):
+        hostname = json.loads(Entries[0]["Detail"])["hostname"]
+        _put_decision(
+            table,
+            hostname,
+            {
+                "classification": "unknown",
+                "action": "notify",
+                "finished_at": "x",
+            },
+        )
+
+    deps["events"].put_events = put_events  # type: ignore[assignment]
+    summary = pilot.run_trial(config, deps, tmp_path)
+    assert summary.status == pilot.STATUS_NOT_CONTAINED
+    assert summary.status in pilot.VALID_STATUSES
+    assert "action=notify" in summary.failure_reason
+
+
 def test_summary_json_written(tmp_path: Path) -> None:
     clock = Clock()
     bodies: dict[str, bytes] = {}
@@ -402,8 +476,12 @@ def test_config_validates_namespace_and_scope() -> None:
     import pytest
 
     with pytest.raises(ValueError):
-        base_config(resource_name="bad-name").validate()
+        base_config(bad={"resource_name": "bad-name"}).validate()
     with pytest.raises(ValueError):
-        base_config(hostname="x.other.test").validate()
+        base_config(bad={"hostname": "x.other.test"}).validate()
+    with pytest.raises(ValueError):
+        base_config(bad={"hostname": f"no-prefix.{SUBTREE}"}).validate()
+    with pytest.raises(ValueError):
+        base_config(service="eb", bad={"resource_name": "bad-name"}).validate()
     with pytest.raises(ValueError):
         base_config(victim_account_id=ATTACKER).validate()

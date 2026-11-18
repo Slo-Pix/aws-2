@@ -5,10 +5,11 @@ scheduled-sweep trigger paths.
 Frozen matrix (see protocol.md): 15 valid takeover trials per service, split
 8 event + 7 sweep; 15 legitimate-redeployment controls total, split EB 8 / S3 7
 (by trigger: EB 4+4, S3 4+3); one excluded canary per (service, scenario,
-trigger) combination (8 canaries total). Episodes run strictly sequentially --
-EB quota and cross-account coordination make concurrent trials unsafe here,
-unlike E4's frozen-schedule race. A budget ceiling and wall-clock cap stop new
-work early; every episode cleans up both accounts regardless.
+trigger) combination (8 canaries total). Cells run sequentially with a canary
+gate each; the S3 takeover trials are the exception (see ``run_campaign``)
+because cross-account S3 name release takes over an hour. A budget ceiling and
+wall-clock cap stop new work early; every episode cleans up both accounts
+regardless.
 """
 
 from __future__ import annotations
@@ -16,8 +17,10 @@ from __future__ import annotations
 import csv
 import json
 import subprocess
+import threading
 import time
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -28,8 +31,10 @@ from .e7_pilot import (
     STATUS_CONTAINED,
     STATUS_CONTROL_UNTOUCHED,
     STATUS_FALSE_CONTAINMENT,
+    STATUS_NO_ACQUISITION,
     SWEEP_TRIGGER,
     TAKEOVER,
+    VALID_STATUSES,
     TrialConfig,
     TrialSummary,
 )
@@ -66,6 +71,9 @@ class CampaignConfig:
     per_trial_cost_usd: float = 0.10
     acquisition_horizon_s: float = 600.0
     attempt_interval_s: float = 15.0
+    # S3 cross-account release exceeded 1 h in E4 calibration: long horizon, slow poll.
+    s3_acquisition_horizon_s: float = 4 * 3600.0
+    s3_attempt_interval_s: float = 60.0
     observation_interval_s: float = 10.0
     observation_rounds_before: int = 2
     sustain_rounds: int = 3
@@ -80,8 +88,11 @@ class CampaignConfig:
         return self.campaign_dir / "raw"
 
 
-def _resource_name(service: str, tag: str) -> str:
-    return f"team-e7-{service}-{tag}".replace("_", "-")[:62]
+def _resource_name(service: str, trial_id: str, hostname: str) -> str:
+    """S3 website hosting needs bucket == hostname; EB uses a team-e7 CNAME prefix."""
+    if service == "s3":
+        return hostname
+    return f"team-e7-eb-{trial_id}".replace("_", "-")[:62]
 
 
 def build_plan(config: CampaignConfig) -> list[TrialConfig]:
@@ -114,20 +125,29 @@ def _spec(
     *,
     is_canary: bool = False,
 ) -> TrialConfig:
+    hostname = f"e7-{trial_id}.{config.subtree}"
     return TrialConfig(
         trial_id=trial_id,
         scenario=scenario,
         service=service,
         trigger=trigger,
-        resource_name=_resource_name(service, trial_id),
-        hostname=f"{trial_id}.{config.subtree}",
+        resource_name=_resource_name(service, trial_id, hostname),
+        hostname=hostname,
         subtree=config.subtree,
         zone_id=config.zone_id,
         region=config.region,
         victim_account_id=config.victim_account_id,
         attacker_account_id=config.attacker_account_id,
-        acquisition_horizon_s=config.acquisition_horizon_s,
-        attempt_interval_s=config.attempt_interval_s,
+        acquisition_horizon_s=(
+            config.s3_acquisition_horizon_s
+            if service == "s3"
+            else config.acquisition_horizon_s
+        ),
+        attempt_interval_s=(
+            config.s3_attempt_interval_s
+            if service == "s3"
+            else config.attempt_interval_s
+        ),
         observation_rounds_before=config.observation_rounds_before,
         observation_interval_s=config.observation_interval_s,
         sustain_rounds=config.sustain_rounds,
@@ -149,46 +169,101 @@ def _log(config: CampaignConfig, message: str) -> None:
         stream.write(f"{utc_now()} {message}\n")
 
 
+def _cell_tag(spec: TrialConfig) -> str:
+    return f"{spec.service}-{spec.scenario}-{spec.trigger}".replace("_", "-")
+
+
 def run_campaign(
     config: CampaignConfig,
     *,
     runner: Callable[[TrialConfig, Path], TrialSummary],
     identity_check: Callable[[CampaignConfig], None] = lambda _c: None,
     monotonic: Callable[[], float] = time.monotonic,
+    canary_only: bool = False,
+    only_service: str | None = None,
+    only_cells: set[str] | None = None,
+    s3_takeover_parallelism: int = 8,
 ) -> list[TrialSummary]:
-    """Canary gate per (service, scenario, trigger), then its confirmatory run."""
-    config.campaign_dir.mkdir(parents=True, exist_ok=True)
-    plan = build_plan(config)
-    results: list[TrialSummary] = []
-    spent = 0.0
-    started = monotonic()
-    skip_prefixes: set[str] = set()
+    """Run the frozen matrix.
 
-    for spec in plan:
-        if monotonic() - started > config.runtime_cap_s:
-            _log(config, f"runtime cap reached before {spec.trial_id}; stopping")
-            break
-        if spent >= config.budget_ceiling_usd:
-            _log(config, f"budget ceiling reached before {spec.trial_id}; stopping")
-            break
-        tag = f"{spec.service}-{spec.scenario}-{spec.trigger}"
-        if tag in skip_prefixes:
-            continue
+    Cells run sequentially with a canary gate each (a failed canary skips only
+    that cell). The one exception is S3 *takeover*: cross-account S3 name release
+    is measured to exceed one hour, so those trials run as one concurrent batch
+    (canaries included, no gate) alongside the sequential Elastic Beanstalk
+    cells; the S3 control canaries run first and validate the shared S3 code path.
+    """
+    config.campaign_dir.mkdir(parents=True, exist_ok=True)
+    plan = [
+        s
+        for s in build_plan(config)
+        if (only_service is None or s.service == only_service)
+        and (only_cells is None or _cell_tag(s) in only_cells)
+        and (not canary_only or s.trial_id.startswith("canary-"))
+    ]
+    results: list[TrialSummary] = []
+    lock = threading.Lock()
+    state = {"spent": 0.0}
+    started = monotonic()
+
+    def run_one(spec: TrialConfig) -> TrialSummary | None:
+        with lock:
+            if monotonic() - started > config.runtime_cap_s:
+                _log(config, f"runtime cap reached before {spec.trial_id}; skipping")
+                return None
+            if state["spent"] >= config.budget_ceiling_usd:
+                _log(config, f"budget ceiling reached before {spec.trial_id}; skipping")
+                return None
+            state["spent"] += config.per_trial_cost_usd
         identity_check(config)
-        is_canary = spec.trial_id.startswith("canary-")
         _log(config, f"starting {spec.trial_id}")
         summary = runner(spec, config.raw_dir)
-        results.append(summary)
-        spent += config.per_trial_cost_usd
+        with lock:
+            results.append(summary)
         _log(
             config,
             f"{spec.trial_id}: status={summary.status} "
             f"classification={summary.classification} cleanup={summary.cleanup_status}",
         )
-        if is_canary and not canary_passed(spec.scenario, summary):
-            _log(config, f"canary FAILED for {tag}; skipping remaining trials")
-            skip_prefixes.add(tag)
+        return summary
 
+    def run_cell(cell: list[TrialConfig]) -> None:
+        for spec in cell:
+            summary = run_one(spec)
+            if summary is None:
+                return
+            if spec.trial_id.startswith("canary-") and not canary_passed(
+                spec.scenario, summary
+            ):
+                _log(config, f"canary FAILED for {_cell_tag(spec)}; skipping cell")
+                return
+
+    cells: dict[str, list[TrialConfig]] = {}
+    for spec in plan:
+        cells.setdefault(_cell_tag(spec), []).append(spec)
+    s3_takeover = [
+        s for tag, c in cells.items() if tag.startswith("s3-takeover") for s in c
+    ]
+    sequential = [c for tag, c in cells.items() if not tag.startswith("s3-takeover")]
+    # Fast S3 control cells first: they validate the shared S3 path cheaply.
+    sequential.sort(
+        key=lambda c: (c[0].service != "s3", c[0].scenario != BENIGN_CONTROL)
+    )
+
+    with ThreadPoolExecutor(max_workers=max(1, s3_takeover_parallelism) + 1) as pool:
+        batch_started = False
+        futures = []
+        for cell in sequential:
+            if not batch_started and s3_takeover and cell[0].service == "eb":
+                # Start the long S3 batch once the S3 control canaries have passed.
+                futures = [pool.submit(run_one, s) for s in s3_takeover]
+                batch_started = True
+            run_cell(cell)
+        if s3_takeover and not batch_started:
+            futures = [pool.submit(run_one, s) for s in s3_takeover]
+        for future in futures:
+            future.result()
+
+    results.sort(key=lambda r: r.trial_id)
     write_trials_csv(config.campaign_dir / "trials.csv", results)
     return results
 
@@ -207,6 +282,12 @@ def write_trials_csv(path: Path, summaries: list[TrialSummary]) -> None:
         "acquisition_offset_s",
         "attacker_attempts",
         "activation_submitted_at_s",
+        "activation_utc",
+        "decision_started_utc",
+        "decision_made_utc",
+        "mutation_submitted_utc",
+        "route53_insync_observed_utc",
+        "failure_reason",
         "classification",
         "action",
         "false_containment",
@@ -281,8 +362,11 @@ def summarize(config: CampaignConfig, results: list[TrialSummary]) -> dict:
 
 def _summarize_cell(scenario: str, records: list[TrialSummary]) -> dict:
     n = len(records)
-    valid = [r for r in records if not r.censored]
-    censored = n - len(valid)
+    valid = [r for r in records if r.status in VALID_STATUSES]
+    # Censored = the scenario never reached a verified takeover within the horizon;
+    # invalid = setup failures, unverified markers or aborts (kept, not counted).
+    censored = sum(1 for r in records if r.status == STATUS_NO_ACQUISITION)
+    invalid = n - len(valid) - censored
     if scenario == TAKEOVER:
         contained = sum(1 for r in valid if r.status == STATUS_CONTAINED)
         lo, hi = e7_probe.wilson_interval(contained, len(valid))
@@ -296,6 +380,7 @@ def _summarize_cell(scenario: str, records: list[TrialSummary]) -> dict:
             "attempted": n,
             "valid": len(valid),
             "censored": censored,
+            "invalid": invalid,
             "contained": contained,
             "containment_rate": (contained / len(valid)) if valid else None,
             "containment_wilson95": [lo, hi],
@@ -309,6 +394,7 @@ def _summarize_cell(scenario: str, records: list[TrialSummary]) -> dict:
         "attempted": n,
         "valid": len(valid),
         "censored": censored,
+        "invalid": invalid,
         "false_contained": false_contained,
         "false_containment_rate": (false_contained / len(valid)) if valid else None,
         "false_containment_wilson95": [lo, hi],

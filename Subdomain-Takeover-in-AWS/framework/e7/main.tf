@@ -66,6 +66,12 @@ variable "sweep_enabled" {
   description = "The harness enables the schedule only when a sweep trial is active."
 }
 
+variable "host_prefix" {
+  type        = string
+  default     = "e7-"
+  description = "Only hostnames starting with this label prefix inside the subtree are in scope."
+}
+
 locals {
   tags = { Project = "e7", ManagedBy = "terraform" }
 }
@@ -142,14 +148,14 @@ resource "aws_iam_role_policy" "lambda" {
             "route53:ChangeResourceRecordSetsRecordTypes" = ["CNAME"]
           }
           "ForAllValues:StringLike" = {
-            "route53:ChangeResourceRecordSetsNormalizedRecordNames" = ["*.${var.subtree}"]
+            "route53:ChangeResourceRecordSetsNormalizedRecordNames" = ["${var.host_prefix}*.${var.subtree}"]
           }
         }
       },
       {
         Effect   = "Allow"
         Action   = ["s3:ListBucket"]
-        Resource = "arn:aws:s3:::*.${var.subtree}"
+        Resource = "arn:aws:s3:::${var.host_prefix}*.${var.subtree}"
       },
       {
         Effect   = "Allow"
@@ -187,6 +193,7 @@ resource "aws_lambda_function" "containment" {
       E7_SUBTREE       = var.subtree
       E7_OWNER_ACCOUNT = var.owner_account
       E7_REGION        = var.region
+      E7_HOST_PREFIX   = var.host_prefix
       E7_POLICY        = var.policy
       E7_SINK_TARGET   = var.sink_target
       E7_SNS_TOPIC_ARN = aws_sns_topic.alerts.arn
@@ -237,6 +244,68 @@ resource "aws_lambda_permission" "sweep" {
   function_name = aws_lambda_function.containment.function_name
   principal     = "events.amazonaws.com"
   source_arn    = aws_cloudwatch_event_rule.sweep.arn
+}
+
+# Content prober: fetches markers from inside AWS (the operator network's web
+# filter redirects plain HTTP to S3 website addresses). Logs-only permissions.
+data "archive_file" "prober" {
+  type        = "zip"
+  source_file = "${path.module}/../e7_prober.py"
+  output_path = "${path.module}/build/e7_prober.zip"
+}
+
+resource "aws_cloudwatch_log_group" "prober" {
+  name              = "/aws/lambda/${var.name_prefix}-prober"
+  retention_in_days = 3
+  tags              = local.tags
+}
+
+resource "aws_iam_role" "prober" {
+  name = "${var.name_prefix}-prober"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Principal = { Service = "lambda.amazonaws.com" }
+      Action    = "sts:AssumeRole"
+    }]
+  })
+  tags = local.tags
+}
+
+resource "aws_iam_role_policy" "prober" {
+  name = "e7-prober-logs"
+  role = aws_iam_role.prober.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["logs:CreateLogStream", "logs:PutLogEvents"]
+      Resource = "${aws_cloudwatch_log_group.prober.arn}:*"
+    }]
+  })
+}
+
+resource "aws_lambda_function" "prober" {
+  function_name    = "${var.name_prefix}-prober"
+  role             = aws_iam_role.prober.arn
+  runtime          = "python3.12"
+  handler          = "e7_prober.handler"
+  filename         = data.archive_file.prober.output_path
+  source_code_hash = data.archive_file.prober.output_base64sha256
+  timeout          = 15
+  depends_on       = [aws_cloudwatch_log_group.prober]
+  environment {
+    variables = {
+      E7_PROBE_SUFFIX = var.subtree
+      E7_PROBE_PREFIX = var.host_prefix
+    }
+  }
+  tags = local.tags
+}
+
+output "prober" {
+  value = aws_lambda_function.prober.function_name
 }
 
 output "table" {

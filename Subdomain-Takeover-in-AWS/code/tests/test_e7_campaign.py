@@ -65,7 +65,11 @@ def test_plan_resource_names_are_e7_namespaced_and_in_scope(tmp_path: Path) -> N
     config = make_config(tmp_path)
     for spec in camp.build_plan(config):
         spec.validate()  # raises if namespace/scope is wrong
-        assert spec.resource_name.startswith("team-e7-")
+        assert spec.hostname.startswith("e7-")
+        assert spec.resource_name == (
+            spec.hostname if spec.service == "s3" else spec.resource_name
+        )
+        assert spec.service == "s3" or spec.resource_name.startswith("team-e7-")
 
 
 def _summary(trial_id, service, scenario, trigger, status, **overrides) -> TrialSummary:

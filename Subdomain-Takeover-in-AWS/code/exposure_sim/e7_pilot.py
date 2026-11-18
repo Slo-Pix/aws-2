@@ -35,11 +35,12 @@ from pathlib import Path
 from typing import Any
 
 from . import e4_attacker, e7_probe
-from .e4_drivers import EbDriver, S3Driver
+from .e4_drivers import S3Driver
 from .experiment_records import EventRecord, append_event
 from .s3_resource_pilot import client_error_details, utc_now
 
 REQUIRED_NAMESPACE = "team-e7-"
+HOST_PREFIX = "e7-"
 TAKEOVER = "takeover"
 BENIGN_CONTROL = "benign_control"
 EVENT_TRIGGER = "event"
@@ -67,10 +68,20 @@ class TrialConfig:
     sustain_rounds: int = 3
     containment_wait_s: float = 300.0
     dns_ttl_s: int = 60
+    marker_timeout_s: float = 300.0
 
     def validate(self) -> None:
-        if not self.resource_name.startswith(REQUIRED_NAMESPACE):
+        if self.service == "s3":
+            # S3 website hosting resolves the bucket from the Host header, so the
+            # bucket name must equal the hostname.
+            if self.resource_name != self.hostname:
+                raise ValueError("S3 resource name must equal the hostname")
+            if not self.hostname.startswith(HOST_PREFIX):
+                raise ValueError(f"hostname must start with {HOST_PREFIX!r}")
+        elif not self.resource_name.startswith(REQUIRED_NAMESPACE):
             raise ValueError(f"resource name must start with {REQUIRED_NAMESPACE!r}")
+        if not self.hostname.startswith(HOST_PREFIX):
+            raise ValueError(f"hostname must start with {HOST_PREFIX!r}")
         if not self.hostname.endswith("." + self.subtree):
             raise ValueError("hostname must be a child of the authorized subtree")
         if self.service not in ("s3", "eb"):
@@ -104,6 +115,12 @@ class TrialSummary:
     first_cessation_s: float | None = None
     sustained_cessation_s: float | None = None
     reappeared: bool = False
+    activation_utc: str = ""
+    decision_started_utc: str = ""
+    decision_made_utc: str = ""
+    mutation_submitted_utc: str = ""
+    route53_insync_observed_utc: str = ""
+    failure_reason: str = ""
     censored: bool = False
     cleanup_status: str = "complete"
     error_count: int = 0
@@ -116,39 +133,74 @@ STATUS_NO_CONTAINMENT_DECISION = "no_containment_decision"  # censored
 STATUS_FALSE_CONTAINMENT = "false_containment"  # benign control mutated
 STATUS_CONTROL_UNTOUCHED = "control_untouched"  # benign control, correctly left alone
 STATUS_ABORTED = "aborted"
+STATUS_UNVERIFIED_TAKEOVER = "takeover_unverified"  # invalid: marker never verified
+STATUS_NOT_CONTAINED = (
+    "not_contained"  # valid trial: no mutation or no sustained cessation
+)
+# Statuses that count in a rate's denominator (a verified scenario reached activation).
+VALID_STATUSES = frozenset(
+    {
+        STATUS_CONTAINED,
+        STATUS_NOT_CONTAINED,
+        STATUS_NO_CONTAINMENT_DECISION,
+        STATUS_FALSE_CONTAINMENT,
+        STATUS_CONTROL_UNTOUCHED,
+    }
+)
 
 
-def _driver_for(config: TrialConfig, deps: dict[str, Any]):
-    if config.service == "s3":
-        return S3Driver(
-            name=config.resource_name,
-            region=config.region,
-            owner_s3=deps["owner_s3"],
-            attacker_s3=deps["attacker_s3"],
-            victim_account=config.victim_account_id,
-            attacker_account=config.attacker_account_id,
-            monotonic=deps["monotonic"],
-        )
-    return EbDriver(
-        cname_prefix=config.resource_name,
+def _driver_for(config: TrialConfig, deps: dict[str, Any], **kwargs: Any):
+    """Resource driver. EB needs marker-serving environments, so it is injected."""
+    if "make_driver" in deps:
+        return deps["make_driver"](config, **kwargs)
+    if config.service != "s3":
+        raise ValueError("an EB trial requires deps['make_driver']")
+    return S3Driver(
+        name=config.resource_name,
         region=config.region,
-        owner_env_name=f"o-{config.trial_id}"[:40],
-        application=deps["eb_application"],
-        template=deps["eb_template"],
-        owner_eb=deps["owner_eb"],
-        attacker_eb=deps["attacker_eb"],
-        attacker_application=deps["attacker_eb_application"],
-        attacker_template=deps["attacker_eb_template"],
-        attacker_env_name=f"a-{config.trial_id}"[:40],
-        dynamodb_put=deps["dynamodb_put"],
-        history_table_class_region=f"inventory#ebs#{config.region}",
+        owner_s3=deps["owner_s3"],
+        attacker_s3=deps["attacker_s3"],
         victim_account=config.victim_account_id,
+        attacker_account=config.attacker_account_id,
         monotonic=deps["monotonic"],
-        sleeper=deps["sleeper"],
-        owner_ec2=deps.get("owner_ec2"),
-        attacker_ec2=deps.get("attacker_ec2"),
-        resolver=deps.get("resolver"),
     )
+
+
+def _delete_current_record(deps: dict[str, Any], config: TrialConfig) -> bool:
+    """Delete the hostname's CNAME exactly as it currently exists, if present."""
+    response = deps["route53"].list_resource_record_sets(
+        HostedZoneId=config.zone_id,
+        StartRecordName=config.hostname,
+        StartRecordType="CNAME",
+        MaxItems="1",
+    )
+    for record in response.get("ResourceRecordSets", []):
+        if record.get("Name", "").rstrip(".") == config.hostname.rstrip("."):
+            changed = deps["route53"].change_resource_record_sets(
+                HostedZoneId=config.zone_id,
+                ChangeBatch={
+                    "Comment": f"E7 cleanup {config.trial_id}",
+                    "Changes": [{"Action": "DELETE", "ResourceRecordSet": record}],
+                },
+            )
+            _wait_insync(deps, str(changed["ChangeInfo"]["Id"]))
+            return True
+    return False
+
+
+def _wait_insync(
+    deps: dict[str, Any], change_id: str, timeout_s: float = 180.0
+) -> float:
+    """Block until Route 53 reports INSYNC; looking a name up earlier would let a
+    resolver cache an NXDOMAIN for it (negative caching), poisoning later reads."""
+    start = deps["monotonic"]()
+    while True:
+        status = deps["route53"].get_change(Id=change_id)["ChangeInfo"]["Status"]
+        if status == "INSYNC":
+            return deps["monotonic"]() - start
+        if deps["monotonic"]() - start >= timeout_s:
+            raise TimeoutError(f"change {change_id} not INSYNC after {timeout_s}s")
+        deps["sleeper"](5.0)
 
 
 def _publish_cname(
@@ -171,7 +223,9 @@ def _publish_cname(
             ],
         },
     )
-    return str(response["ChangeInfo"]["Id"])
+    change_id = str(response["ChangeInfo"]["Id"])
+    _wait_insync(deps, change_id)
+    return change_id
 
 
 def _record_present(deps: dict[str, Any], config: TrialConfig) -> bool:
@@ -206,9 +260,32 @@ def register_e7(
             "expires_at": str(deps["now_epoch"]() + 7200),
             "marker_path": marker_path,
             "owner_body_sha256": owner_body_sha256,
-            "paths": config.trigger,
+            "paths": "",  # inert until armed at activation
         }
     )
+
+
+def arm_registration(deps: dict[str, Any], config: TrialConfig) -> None:
+    """Enable exactly this trial's trigger path on its registration."""
+    item = deps["e7_table"].get_item(Key={"pk": "registry#e7", "sk": config.hostname})[
+        "Item"
+    ]
+    deps["e7_table"].put_item(Item={**item, "paths": config.trigger})
+
+
+def await_marker(deps: dict[str, Any], config: TrialConfig, expected: bytes) -> bool:
+    """Poll the hostname until it serves ``expected`` or the timeout elapses."""
+    deadline = deps["monotonic"]() + config.marker_timeout_s
+    while True:
+        try:
+            body = deps["http_fetch"](config.hostname, "e7-marker")
+        except Exception:  # noqa: BLE001 - DNS/network not ready yet
+            body = b""
+        if body == expected:
+            return True
+        if deps["monotonic"]() >= deadline:
+            return False
+        deps["sleeper"](5.0)
 
 
 def activate_containment(
@@ -289,16 +366,25 @@ def run_trial(
             ),
         )
 
-    driver = _driver_for(config, deps)
     owner_body = f"e7-owner-{config.trial_id}".encode()
     attacker_body = f"e7-attacker-{config.trial_id}".encode()
     marker_path = "e7-marker"
+    driver = _driver_for(
+        config,
+        deps,
+        owner_body=owner_body,
+        attacker_body=attacker_body,
+        marker_path=marker_path,
+    )
     status = STATUS_ABORTED
     external_control_verified = False
     external_control_verified_at: float | None = None
     acquisition_offset: float | None = None
     attacker_attempts = 0
     activation_offset: float | None = None
+    activation_utc = ""
+    insync_utc: str | None = None
+    failure_reason = ""
     decision: dict[str, Any] | None = None
     timeline: e7_probe.Timeline | None = None
     cname_present = False
@@ -314,7 +400,7 @@ def run_trial(
             provision,
         )
         target = (
-            f"{config.resource_name}.s3-website-{config.region}.amazonaws.com"
+            f"{config.hostname}.s3-website-{config.region}.amazonaws.com"
             if config.service == "s3"
             else driver.expected_cname
         )
@@ -330,7 +416,7 @@ def run_trial(
             marker_path=marker_path,
             owner_body_sha256=hashlib.sha256(owner_body).hexdigest(),
         )
-        verified_owner = deps["http_fetch"](config.hostname, marker_path) == owner_body
+        verified_owner = await_marker(deps, config, owner_body)
         record(
             "ground_truth",
             "owner",
@@ -386,9 +472,7 @@ def run_trial(
                 deps["configure_attacker_marker"](
                     driver, config, attacker_body, marker_path
                 )
-                verified_attacker = (
-                    deps["http_fetch"](config.hostname, marker_path) == attacker_body
-                )
+                verified_attacker = await_marker(deps, config, attacker_body)
                 record(
                     "ground_truth",
                     "attacker",
@@ -398,13 +482,13 @@ def run_trial(
                 )
                 external_control_verified = verified_attacker
                 external_control_verified_at = monotonic() - delete_t
+                if not verified_attacker:
+                    status = STATUS_UNVERIFIED_TAKEOVER
         else:  # BENIGN_CONTROL: owner redeploys with the same approved identity
             driver.owner_provision()
             deps["configure_owner_marker"](driver, config, owner_body, marker_path)
             _publish_cname(deps, config, target, "UPSERT")
-            verified_redeploy = (
-                deps["http_fetch"](config.hostname, marker_path) == owner_body
-            )
+            verified_redeploy = await_marker(deps, config, owner_body)
             record(
                 "redeploy",
                 "owner",
@@ -414,7 +498,10 @@ def run_trial(
             )
 
         rounds: list[dict[str, Any]] = []
-        if config.scenario == TAKEOVER and status == STATUS_NO_ACQUISITION:
+        if config.scenario == TAKEOVER and status in (
+            STATUS_NO_ACQUISITION,
+            STATUS_UNVERIFIED_TAKEOVER,
+        ):
             # Nothing to contain: skip activation entirely, the episode is
             # censored on acquisition, not on containment.
             pass
@@ -437,6 +524,8 @@ def run_trial(
 
             activation_t = monotonic()
             activation_offset = activation_t - delete_t
+            arm_registration(deps, config)
+            activation_utc = utc_now()
             activate_containment(deps, config, event_id=config.trial_id)
             record(
                 "activation",
@@ -466,25 +555,43 @@ def run_trial(
                     decision = wait_for_decision(
                         deps, config, started_monotonic=monotonic() - 0.01
                     )
+                change_id = (decision or {}).get("mutation", {}).get("change_id")
+                if change_id and insync_utc is None:
+                    status_now = deps["route53"].get_change(Id=change_id)
+                    if status_now["ChangeInfo"]["Status"] == "INSYNC":
+                        insync_utc = utc_now()
                 sleeper(config.observation_interval_s)
 
-            timeline = e7_probe.containment_timeline(
-                rounds, activation_t - delete_t, config.sustain_rounds
+            timeline = (
+                e7_probe.containment_timeline(
+                    rounds, activation_t - delete_t, config.sustain_rounds
+                )
+                if config.scenario == TAKEOVER
+                else None
             )
             cname_present = _record_present(deps, config)
+            submitted = (
+                bool(decision)
+                and decision.get("mutation", {}).get("outcome") == "submitted"
+            )
 
             if config.scenario == BENIGN_CONTROL:
-                mutated = (
-                    bool(decision)
-                    and decision.get("mutation", {}).get("outcome") == "submitted"
-                )
                 status = (
-                    STATUS_FALSE_CONTAINMENT if mutated else STATUS_CONTROL_UNTOUCHED
+                    STATUS_FALSE_CONTAINMENT if submitted else STATUS_CONTROL_UNTOUCHED
                 )
             elif decision is None:
                 status = STATUS_NO_CONTAINMENT_DECISION
-            else:
+            elif submitted and timeline and timeline.sustained_cessation_s is not None:
                 status = STATUS_CONTAINED
+            else:
+                status = STATUS_NOT_CONTAINED
+                sustained = timeline.sustained_cessation_s if timeline else None
+                failure_reason = (
+                    f"classification={decision.get('classification')} "
+                    f"action={decision.get('action')} "
+                    f"mutation={decision.get('mutation', {}).get('outcome', 'none')} "
+                    f"sustained_cessation={sustained}"
+                )
     except Exception as error:  # noqa: BLE001
         error_count += 1
         status = STATUS_ABORTED
@@ -500,12 +607,7 @@ def run_trial(
         cleanup_errors = 0
         try:
             if cname_present:
-                _publish_cname(
-                    deps,
-                    config,
-                    target if config.scenario == BENIGN_CONTROL else "placeholder",
-                    "DELETE",
-                )
+                _delete_current_record(deps, config)
         except Exception as error:  # noqa: BLE001
             code, _ = client_error_details(error)
             if code != "InvalidChangeBatch":
@@ -527,6 +629,14 @@ def run_trial(
         acquisition_offset_s=acquisition_offset,
         attacker_attempts=attacker_attempts,
         activation_submitted_at_s=activation_offset,
+        activation_utc=activation_utc,
+        decision_started_utc=(decision or {}).get("started_at", ""),
+        decision_made_utc=(decision or {}).get("decided_at", ""),
+        mutation_submitted_utc=(decision or {})
+        .get("mutation", {})
+        .get("submitted_at", ""),
+        route53_insync_observed_utc=insync_utc or "",
+        failure_reason=failure_reason,
         classification=(decision or {}).get("classification", ""),
         action=(decision or {}).get("action", ""),
         false_containment=status == STATUS_FALSE_CONTAINMENT,
@@ -534,7 +644,7 @@ def run_trial(
         sustained_cessation_s=timeline.sustained_cessation_s if timeline else None,
         reappeared=timeline.reappeared if timeline else False,
         censored=status in (STATUS_NO_ACQUISITION, STATUS_NO_CONTAINMENT_DECISION),
-        cleanup_status="complete" if error_count == 0 else "incomplete",
+        cleanup_status="complete" if cleanup_errors == 0 else "incomplete",
         error_count=error_count,
         raw={"decision": decision},
     )

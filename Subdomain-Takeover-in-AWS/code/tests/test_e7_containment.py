@@ -483,6 +483,15 @@ def test_contained_registration_is_terminal_for_later_sweeps() -> None:
     assert table.items[(e7.REGISTRY_PK, host)]["terminal"] == "1"
 
 
+def test_host_prefix_confines_scope_within_a_shared_subtree() -> None:
+    config, deps, r53, table, _ = make(e7.DELETE_RECORD, host_prefix="e7-")
+    inside = register(table, r53, host=f"e7-a.{SUBTREE}")
+    outside = register(table, r53, host=f"legacy.{SUBTREE}")
+    assert run(config, deps, inside)["mutation"]["outcome"] == "submitted"
+    assert run(config, deps, outside)["classification"] == e7.OUT_OF_SCOPE
+    assert outside + "." in r53.records
+
+
 def test_root_marker_path_is_checked_for_content() -> None:
     config, deps, r53, table, _ = make(e7.NOTIFY_ONLY)
     host = register(table, r53, marker_path="")

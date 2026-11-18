@@ -83,6 +83,7 @@ class Config:
     policy: str = NOTIFY_ONLY
     sink_target: str = ""
     sns_topic_arn: str = ""
+    host_prefix: str = ""  # only labels starting with this prefix are in scope
 
     def validate(self) -> None:
         if self.policy not in POLICIES:
@@ -102,6 +103,7 @@ class Config:
             policy=os.environ.get("E7_POLICY", NOTIFY_ONLY),
             sink_target=os.environ.get("E7_SINK_TARGET", ""),
             sns_topic_arn=os.environ.get("E7_SNS_TOPIC_ARN", ""),
+            host_prefix=os.environ.get("E7_HOST_PREFIX", ""),
         )
 
 
@@ -326,7 +328,9 @@ def _paths(item: dict[str, Any]) -> set[str]:
 
 def _in_scope(config: Config, hostname: str) -> bool:
     host = hostname.rstrip(".").lower()
-    return host.endswith("." + config.subtree.lower())
+    return host.endswith("." + config.subtree.lower()) and host.startswith(
+        config.host_prefix.lower()
+    )
 
 
 def apply_mutation(
