@@ -1,0 +1,41 @@
+{
+  "after_destroy": true,
+  "attacker_account": {
+    "applications": [],
+    "buckets": [],
+    "environments": [],
+    "instances": [],
+    "public_addresses": [],
+    "security_groups": [],
+    "volumes": []
+  },
+  "campaign_resources_clean": true,
+  "controller_stack_present": {
+    "dynamodb_table": false,
+    "lambda_containment": false,
+    "lambda_prober": false,
+    "log_group_containment": false,
+    "log_group_prober": false,
+    "role_containment": false,
+    "role_prober": false,
+    "rule_evaluate": false,
+    "rule_sweep": false,
+    "sns_topic": false
+  },
+  "controller_stack_removed": true,
+  "finished_at_utc": "2026-11-18T23:32:47.358382Z",
+  "fully_clean": true,
+  "note": "Read-only. EB termination is asynchronous (Terminating is reported as residual). Without --after-destroy the controller stack is the intentionally standing infrastructure.",
+  "owner_account": {
+    "applications": [],
+    "buckets": [],
+    "environments": [],
+    "instances": [],
+    "public_addresses": [],
+    "security_groups": [],
+    "volumes": []
+  },
+  "region": "us-east-1",
+  "started_at_utc": "2026-11-18T23:32:25.271811Z",
+  "zone_cname_residuals": []
+}

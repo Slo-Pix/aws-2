@@ -62,7 +62,7 @@ abstract/contributions accordingly.
 | **E4: live policy race.** Closed within scope: 10 cells, n=8 each; 80 reported trials. | Replace original **5.7 Adaptive vs Static Timing** policy argument with proposed **5.8 Live policy races**. Keep design in **4.4**. | Main 10-row policy/service table, Wilson intervals, takeover and horizon-relative permanent takeover, secured/no-release counts, exclusions, ownership-method correction. This is the primary policy comparison. | RQ2/RQ3; A2 |
 | **E5: simulator validation.** Offline comparison complete for the final 10 E4 cells. | Move original **5.7** simulation material and simulation Tables **9-10** to proposed **5.9 Simulator consistency and extrapolation**; revise rather than blindly reuse old model outputs. | Place live-versus-predicted plot directly after E4, plus input provenance and sensitivity results. Label all simulations; separate consistency checks from extrapolation. | RQ3; A2/A3 |
 | **E6: latency breakdown.** Complete at reduced scope: 18 valid trials/service, below the 30/service target. | Correct original **5.6** historical 18.7 s wording; new results in proposed **5.7.2 Latency decomposition**, before the live race. | Per-stage min/p50/p95/max with n and timing origin; separate first-action proxy, acquisition and verified Ready. Include correlation/clock limits and configuration-dependent EB polling. | RQ2; B7 |
-| **E7: post-takeover containment.** Not started. | Describe the proposed containment/reconciliation branch in Section 3; reserve proposed **5.10 Post-takeover containment**. | Only after collection: verified initial control, detection/action/resolver timing, containment success and legitimate-redeployment false-containment table. Until then, a limitation, not a result. | RQ4; A4 |
+| **E7: post-takeover containment.** Complete in us-east-1 (15/15 takeover trials per service contained; 0/15 false containment on controls). | Describe the containment/reconciliation branch in Section 3; results in proposed **5.10 Post-takeover containment**. | Verified initial external control, event vs sweep detection/action timing, containment success with Wilson intervals, and the false-containment table. State the limits: only `delete_record` measured, controls are the easy same-account redeploy class, one AWS probe vantage via Google/Cloudflare DoH, reused zone with `e7-` prefix. | RQ4; A4 |
 | **E8: S3 account regional namespace.** Not started. | New **2.x Provider-side and open-source mitigations**, with E9; reserve proposed **5.11.1 Namespace evaluation**. | Source-backed background now; later add namespace reuse outcomes and custom-hostname website feasibility. Keep a configuration scenario matrix with unmeasured cells explicitly pending. | RQ5; A1/B9 |
 | **E9: existing-tool comparison.** Sourced feature comparison drafted; no live competing-tool measurements. | Move/extend original **3.6 Comparative Analysis** into new **2.x**. Reserve proposed **5.11.2 Quantitative tool comparison**. | Feature matrix with pinned sources now. Distinguish documented capabilities, analytical timing assumptions and future measured detection/protection/cost comparisons. | RQ5; B1/B6, supports A1 |
 | **E10: passive prevalence.** Not started. | Add read-only classification/ethics methodology under Section 4 if undertaken; reserve proposed **5.12 Passive prevalence**. | After collection: dataset denominator, dangling counts by service, weekly persistence, censoring and classifier limitations. No prevalence number or population claim now. | RQ6; B3 |
@@ -77,7 +77,7 @@ abstract/contributions accordingly.
 | E4 | [Final findings and accounting](../results/e4/e4-use1-20261028/findings.md), [summary](../results/e4/e4-use1-20261028/summary.json), [protocol](../results/e4/e4-use1-20261028/protocol.md) |
 | E5 | [Findings](../results/e5/e5-use1-20261028/findings.md), [comparison CSV](../results/e5/e5-use1-20261028/comparisons.csv), [protocol](../results/e5/e5-use1-20261028/protocol.md) |
 | E6 | [Stage tables and limitations](../results/e6/e6-use1-20261028/findings.md), [summary](../results/e6/e6-use1-20261028/summary.json) |
-| E7 | [Pending scope](../results/e7/README.md), [planned design](../proposal.md#5-experimental-plan) |
+| E7 | [Findings and limits](../results/e7/e7-use1-20261119/findings.md), [trial CSV](../results/e7/e7-use1-20261119/trials.csv), [stage latencies](../results/e7/e7-use1-20261119/stage-latencies.json), [protocol and deviations](../results/e7/e7-use1-20261119/protocol.md) |
 | E8 | [Pending scope](../results/e8/README.md), [planned design](../proposal.md#5-experimental-plan) |
 | E9 | [Pinned-source comparison and evaluation plan](../results/e9/comparison.md). Its historical local-framework cells predate completed E2; update those cells using E2 evidence before insertion. |
 | E10 | [Pending scope and ethics boundary](../results/e10/README.md), [planned design](../proposal.md#5-experimental-plan) |
@@ -177,8 +177,12 @@ result with uncertainty -> interpretation -> limitation**.
   limited handler correlation, CloudTrail time granularity and the 240 s EB
   polling configuration. Acting before a separately measured release bound
   does not prove acquisition before a live attacker.
-- **E7/E8/E10:** describe questions and planned outputs only while pending.
-  No containment rate, namespace outcome, or prevalence estimate exists here.
+- **E7:** 15/15 verified takeover trials per service were contained (95% Wilson
+  79.6%-100%) and 0/15 legitimate-redeployment controls were falsely contained
+  (upper bound 20.4%, not a zero-risk claim). Report event and sweep latencies
+  separately, S3's ~3600 s release as setup (not containment) time, and the limits
+  in the E7 findings. **E8/E10:** describe questions and planned outputs only while
+  pending. No namespace outcome or prevalence estimate exists here.
 - **E9:** sourced feature comparison only. Domain Protect has optional automated
   resource acquisition; do not call it notify-only. Analytical scanner waiting
   time is not a measured benchmark; the AWS sample's identity as the reviewer's

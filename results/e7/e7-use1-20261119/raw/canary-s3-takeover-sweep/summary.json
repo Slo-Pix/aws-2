@@ -1,0 +1,75 @@
+{
+  "acquisition_offset_s": 3601.397897199997,
+  "action": "delete_record",
+  "activation_submitted_at_s": 3629.728104199996,
+  "activation_utc": "2026-11-18T20:48:33.018647Z",
+  "attacker_attempts": 58,
+  "censored": false,
+  "classification": "external_confirmed",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-18T20:49:22.833547+00:00",
+  "decision_started_utc": "2026-11-18T20:49:22.243141+00:00",
+  "error_count": 0,
+  "external_control_verified": true,
+  "external_control_verified_at_s": 3607.7423989000017,
+  "failure_reason": "",
+  "false_containment": false,
+  "first_cessation_s": 66.31807030000346,
+  "hostname": "e7-canary-s3-takeover-sweep.e3-lab.ishan-gupta.dev",
+  "mutation_submitted_utc": "2026-11-18T20:49:22.877661+00:00",
+  "raw": {
+    "decision": {
+      "action": "delete_record",
+      "basis": "bucket exists and is not owned by registered account",
+      "classification": "external_confirmed",
+      "decided_at": "2026-11-18T20:49:22.833547+00:00",
+      "dedupe_key": "3c1f4fda-887b-119f-2e02-b89121c43e93",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "body_sha256": "f5752f450683c69847f0be0e81724f6ba43cf4c5eca090bf0fc91878ab41e1f9",
+          "checked": true,
+          "http_status": 200,
+          "matches_registered_owner_body": false
+        },
+        "record": {
+          "Name": "e7-canary-s3-takeover-sweep.e3-lab.ishan-gupta.dev.",
+          "ResourceRecords": [
+            {
+              "Value": "e7-canary-s3-takeover-sweep.e3-lab.ishan-gupta.dev.s3-website-us-east-1.amazonaws.com"
+            }
+          ],
+          "TTL": 60,
+          "Type": "CNAME"
+        },
+        "resource": {
+          "head": "foreign",
+          "method": "s3-head-bucket-expected-owner"
+        }
+      },
+      "finished_at": "2026-11-18T20:49:23.160463+00:00",
+      "hostname": "e7-canary-s3-takeover-sweep.e3-lab.ishan-gupta.dev",
+      "mutation": {
+        "change_id": "/change/C0861175GGQMF940043N",
+        "outcome": "submitted",
+        "submitted_at": "2026-11-18T20:49:22.877661+00:00"
+      },
+      "notification": {
+        "message_id": "ffab57e9-5ce3-5c83-ae2e-34914d700fc1",
+        "status": "sent"
+      },
+      "policy": "delete_record",
+      "retries": [],
+      "started_at": "2026-11-18T20:49:22.243141+00:00",
+      "trigger": "sweep"
+    }
+  },
+  "reappeared": false,
+  "route53_insync_observed_utc": "2026-11-18T20:49:59.547291Z",
+  "scenario": "takeover",
+  "service": "s3",
+  "status": "contained",
+  "sustained_cessation_s": 108.57993480000005,
+  "trial_id": "canary-s3-takeover-sweep",
+  "trigger": "sweep"
+}

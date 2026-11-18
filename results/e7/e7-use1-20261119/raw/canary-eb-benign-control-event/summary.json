@@ -1,0 +1,80 @@
+{
+  "acquisition_offset_s": null,
+  "action": "none",
+  "activation_submitted_at_s": 381.7066707999984,
+  "activation_utc": "2026-11-18T20:48:40.428777Z",
+  "attacker_attempts": 0,
+  "censored": false,
+  "classification": "owner_verified",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-18T20:48:43.984436+00:00",
+  "decision_started_utc": "2026-11-18T20:48:42.660986+00:00",
+  "error_count": 0,
+  "external_control_verified": false,
+  "external_control_verified_at_s": null,
+  "failure_reason": "",
+  "false_containment": false,
+  "first_cessation_s": null,
+  "hostname": "e7-canary-eb-benign-control-event.e3-lab.ishan-gupta.dev",
+  "mutation_submitted_utc": "",
+  "raw": {
+    "decision": {
+      "action": "none",
+      "basis": "registered account has a Ready environment on the CNAME",
+      "classification": "owner_verified",
+      "decided_at": "2026-11-18T20:48:43.984436+00:00",
+      "dedupe_key": "4e932e93-c318-c55f-9d2a-4dc1241eaaec",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "body_sha256": "2b8028d59831b0ecabbfee67c42f17d5e36803b6eb9425754a4977ce76fe3d14",
+          "checked": true,
+          "http_status": 200,
+          "matches_registered_owner_body": true
+        },
+        "record": {
+          "Name": "e7-canary-eb-benign-control-event.e3-lab.ishan-gupta.dev.",
+          "ResourceRecords": [
+            {
+              "Value": "team-e7-eb-canary-eb-benign-control-event.us-east-1.elasticbeanstalk.com"
+            }
+          ],
+          "TTL": 60,
+          "Type": "CNAME"
+        },
+        "resource": {
+          "expected_cname": "team-e7-eb-canary-eb-benign-control-event.us-east-1.elasticbeanstalk.com",
+          "method": "eb-own-env+dns-vs-own-ips",
+          "own_any_live": true,
+          "own_envs": [
+            {
+              "id": "e-qqpfv2ewpr",
+              "status": "Ready"
+            }
+          ],
+          "own_ips": [
+            "54.82.115.142"
+          ],
+          "own_ready": true,
+          "resolved_ips": [
+            "54.82.115.142"
+          ]
+        }
+      },
+      "finished_at": "2026-11-18T20:48:43.984459+00:00",
+      "hostname": "e7-canary-eb-benign-control-event.e3-lab.ishan-gupta.dev",
+      "policy": "delete_record",
+      "retries": [],
+      "started_at": "2026-11-18T20:48:42.660986+00:00",
+      "trigger": "event"
+    }
+  },
+  "reappeared": false,
+  "route53_insync_observed_utc": "",
+  "scenario": "benign_control",
+  "service": "eb",
+  "status": "control_untouched",
+  "sustained_cessation_s": null,
+  "trial_id": "canary-eb-benign-control-event",
+  "trigger": "event"
+}
