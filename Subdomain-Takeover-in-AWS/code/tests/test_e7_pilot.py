@@ -328,7 +328,7 @@ def test_takeover_trial_sweep_waits_for_decision(tmp_path: Path) -> None:
                     "classification": "external_confirmed",
                     "action": "delete_record",
                     "mutation": {"outcome": "submitted"},
-                    "finished_at": "x",
+                    "finished_at": "2099-01-01T00:00:10Z",
                 },
             )
 
@@ -394,7 +394,11 @@ def test_benign_redeploy_is_left_untouched(tmp_path: Path) -> None:
         _put_decision(
             table,
             hostname,
-            {"classification": "owner_verified", "action": "none", "finished_at": "x"},
+            {
+                "classification": "owner_verified",
+                "action": "none",
+                "finished_at": "2099-01-01T00:00:10Z",
+            },
         )
 
     deps["events"].put_events = put_events  # type: ignore[assignment]
@@ -427,7 +431,7 @@ def test_false_containment_is_flagged_when_control_is_mutated(tmp_path: Path) ->
                 "classification": "external_confirmed",
                 "action": "delete_record",
                 "mutation": {"outcome": "submitted"},
-                "finished_at": "x",
+                "finished_at": "2099-01-01T00:00:10Z",
             },
         )
 
@@ -503,7 +507,7 @@ def test_notify_only_decision_is_not_counted_as_contained(tmp_path: Path) -> Non
             {
                 "classification": "unknown",
                 "action": "notify",
-                "finished_at": "x",
+                "finished_at": "2099-01-01T00:00:10Z",
             },
         )
 
@@ -531,7 +535,7 @@ def test_observations_are_persisted_with_full_fields(tmp_path: Path) -> None:
                 "classification": "external_confirmed",
                 "action": "delete_record",
                 "mutation": {"outcome": "submitted"},
-                "finished_at": "x",
+                "finished_at": "2099-01-01T00:00:10Z",
             },
         )
 
@@ -576,7 +580,7 @@ def test_reload_observations_round_trips_for_recompute(tmp_path: Path) -> None:
                 "classification": "external_confirmed",
                 "action": "delete_record",
                 "mutation": {"outcome": "submitted"},
-                "finished_at": "x",
+                "finished_at": "2099-01-01T00:00:10Z",
             },
         )
 
@@ -647,7 +651,7 @@ def test_unavailable_resolver_observations_propagate_to_summary(
                 "classification": "external_confirmed",
                 "action": "delete_record",
                 "mutation": {"outcome": "submitted"},
-                "finished_at": "x",
+                "finished_at": "2099-01-01T00:00:10Z",
             },
         )
 
@@ -685,7 +689,11 @@ def test_control_with_silently_tampered_record_is_false_containment(
         _put_decision(
             table,
             hostname,
-            {"classification": "owner_verified", "action": "none", "finished_at": "x"},
+            {
+                "classification": "owner_verified",
+                "action": "none",
+                "finished_at": "2099-01-01T00:00:10Z",
+            },
         )
 
     deps["events"].put_events = put_events  # type: ignore[assignment]
@@ -708,7 +716,11 @@ def test_record_check_event_persists_snapshot_for_audit(tmp_path: Path) -> None:
         _put_decision(
             table,
             hostname,
-            {"classification": "owner_verified", "action": "none", "finished_at": "x"},
+            {
+                "classification": "owner_verified",
+                "action": "none",
+                "finished_at": "2099-01-01T00:00:10Z",
+            },
         )
 
     deps["events"].put_events = put_events  # type: ignore[assignment]
@@ -758,3 +770,116 @@ def test_config_validates_namespace_and_scope() -> None:
         base_config(service="eb", bad={"resource_name": "bad-name"}).validate()
     with pytest.raises(ValueError):
         base_config(victim_account_id=ATTACKER).validate()
+
+
+# ---- control/canary acceptance (no silent pass without a decision) ----------
+
+
+def test_control_with_no_decision_is_censored_never_untouched(tmp_path: Path) -> None:
+    clock = Clock()
+    deps, s3, route53, table, events = make_deps(clock, {})
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(
+        trial_id="t7",
+        scenario=pilot.BENIGN_CONTROL,
+        containment_wait_s=5.0,
+    )
+    # The defender never writes a decision (e.g. sweep disabled / stale stack):
+    # the record is untouched, but that is NOT evidence of correct non-action.
+    summary = pilot.run_trial(config, deps, tmp_path)
+    assert summary.status == pilot.STATUS_CONTROL_NO_DECISION
+    assert summary.status != pilot.STATUS_CONTROL_UNTOUCHED
+    assert summary.censored is True and summary.false_containment is False
+    assert summary.record_unchanged is True
+    assert "no fresh defender decision" in summary.failure_reason
+    assert summary.redeploy_verified is True
+    assert summary.status not in pilot.VALID_STATUSES
+
+
+def test_control_with_only_a_stale_decision_is_not_untouched(tmp_path: Path) -> None:
+    clock = Clock()
+    deps, s3, route53, table, events = make_deps(clock, {})
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(
+        trial_id="t8", scenario=pilot.BENIGN_CONTROL, containment_wait_s=5.0
+    )
+    _put_decision(
+        table,
+        config.hostname,
+        {
+            "classification": "owner_verified",
+            "action": "none",
+            "policy": "notify_only",
+            "finished_at": "2000-01-01T00:00:00+00:00",
+        },
+    )
+    summary = pilot.run_trial(config, deps, tmp_path)
+    assert summary.status == pilot.STATUS_CONTROL_NO_DECISION
+
+
+def test_control_aborts_when_redeploy_is_not_verified(tmp_path: Path) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    calls = {"n": 0}
+
+    def configure(driver, cfg, body, path):
+        calls["n"] += 1
+        # first call (initial deploy) serves the owner marker; the redeploy
+        # never serves it.
+        bodies[cfg.hostname] = body if calls["n"] == 1 else b"not-the-owner"
+
+    deps["configure_owner_marker"] = configure
+    config = base_config(
+        trial_id="t9", scenario=pilot.BENIGN_CONTROL, marker_timeout_s=3.0
+    )
+    summary = pilot.run_trial(config, deps, tmp_path)
+    assert summary.status == pilot.STATUS_ABORTED
+    assert summary.redeploy_verified is False
+    assert summary.error_count == 1
+    assert events.sent == []  # never activated against an unverified control
+
+
+def test_fresh_decision_comparison_uses_instants_not_strings() -> None:
+    cutoff = pilot.parse_utc("2026-11-19T15:35:08.567453Z")
+    # Same instant as the cutoff but with the Lambda's "+00:00" suffix.
+    same = {"finished_at": "2026-11-19T15:35:08.567453+00:00"}
+    earlier = {"finished_at": "2026-11-19T15:35:08.567452+00:00"}
+    assert pilot.is_fresh(same, cutoff)
+    assert not pilot.is_fresh(earlier, cutoff)
+    assert not pilot.is_fresh({"finished_at": "x"}, cutoff)
+    assert not pilot.is_fresh({}, cutoff)
+    assert not pilot.is_fresh(same, None)
+
+
+def test_takeover_summary_records_per_resolver_reappearance_fields(
+    tmp_path: Path,
+) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(trial_id="t10")
+
+    def put_events(Entries):
+        hostname = json.loads(Entries[0]["Detail"])["hostname"]
+        route53.records.pop(hostname.rstrip(".") + ".", None)
+        _put_decision(
+            table,
+            hostname,
+            {
+                "classification": "external_confirmed",
+                "action": "delete_record",
+                "mutation": {"outcome": "submitted"},
+                "finished_at": "2099-01-01T00:00:10Z",
+            },
+        )
+
+    deps["events"].put_events = put_events  # type: ignore[assignment]
+    summary = pilot.run_trial(config, deps, tmp_path)
+    assert summary.status == pilot.STATUS_CONTAINED
+    assert summary.resolver_reappeared is False
+    assert summary.resolver_reappearance_events == 0
+    saved = json.loads((tmp_path / "t10" / "summary.json").read_text())
+    assert saved["resolver_reappeared"] is False

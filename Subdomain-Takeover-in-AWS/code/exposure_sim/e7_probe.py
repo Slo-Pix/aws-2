@@ -8,14 +8,26 @@ marker content are always observed together.
 
 Definitions (frozen in protocol.md):
   * clear - a resolver round that positively establishes the attacker marker is
-    NOT being served: either a successful DNS response with no A record
-    (NXDOMAIN/NODATA), or a successful HTTP fetch whose body is not the attacker
-    marker. A transport failure (DNS query exception, or HTTP fetch exception)
-    is UNAVAILABLE and is never treated as clear.
+    NOT being served: either a VALID DNS response with no A record (RCODE
+    NOERROR/NODATA or NXDOMAIN only), or a successful HTTP fetch whose body is
+    not the attacker marker. Anything else is UNAVAILABLE and is never clear:
+    a transport failure (DNS query exception, or HTTP fetch exception), an error
+    RCODE (SERVFAIL, REFUSED, FORMERR, NOTIMP, ...) or a malformed DNS response.
   * first cessation  - first round in which at least one resolver is clear;
   * sustained cessation - the first round that begins ``sustain_n`` consecutive
     rounds in which EVERY resolver is clear;
   * censored - sustained cessation not reached within the horizon.
+
+Two DISTINCT recurrence metrics are reported (they answer different questions):
+  * ``Timeline.reappeared`` (frozen; the value reported for the confirmatory
+    campaign) is a *total-relapse* flag: after the first round in which at least
+    one resolver was clear, some later round had NO clear resolver at all. It
+    does not say that any individual resolver went clear -> attacker.
+  * ``Timeline.resolver_reappeared`` / ``resolver_reappearance_events`` (added
+    afterwards; recomputable from persisted observations) are PER-RESOLVER:
+    a resolver counts an event each time its own observation goes from clear
+    to attacker content. UNAVAILABLE observations are skipped (they neither
+    establish clear nor attacker content).
 """
 
 from __future__ import annotations
@@ -41,36 +53,71 @@ UNAVAILABLE = "unavailable"  # transport failure (DNS or fetch) -- never clear
 # Content states that positively establish "not serving the attacker marker".
 _CLEAR_STATES = frozenset({OWNER, OTHER, NONE})
 
+# DNS RCODEs that constitute a valid answer about the name's existence: NOERROR
+# (0, including NODATA) and NXDOMAIN (3). Every other RCODE (SERVFAIL=2,
+# REFUSED=5, FORMERR=1, NOTIMP=4, ...) says nothing about whether the name is
+# absent and must never be treated as DNS absence / clear.
+VALID_DNS_RCODES = frozenset({0, 3})
+
+
+def dns_response_is_valid(answer: dict[str, Any]) -> tuple[bool, str]:
+    """(valid, error). Valid only for an available, well-formed response whose
+    RCODE is NOERROR or NXDOMAIN. ``error`` explains an invalid one."""
+    if not answer.get("available", answer.get("status") is not None):
+        return False, str(answer.get("error") or "DnsUnavailable")
+    status = answer.get("status")
+    if isinstance(status, bool) or not isinstance(status, int):
+        return False, "MalformedDnsResponse"
+    if status not in VALID_DNS_RCODES:
+        return False, f"RCODE_{status}"
+    return True, ""
+
 
 def doh_query(name: str, resolver_url: str, timeout_s: float = 8.0) -> dict[str, Any]:
     """One A query (the answer includes the CNAME chain).
 
-    ``available`` is False only on a transport-level failure (the DoH endpoint
-    itself could not be reached or returned invalid JSON); it is True for any
-    real DNS response, including NXDOMAIN/SERVFAIL, since those are successful
-    DNS responses that happen to carry a non-zero RCODE.
+    ``available`` is False for a transport-level failure (the DoH endpoint could
+    not be reached, or returned invalid/ill-shaped JSON). It is True for any
+    well-formed DNS response, including SERVFAIL/REFUSED/NXDOMAIN; whether the
+    RCODE is usable as evidence is decided by ``dns_response_is_valid``
+    (only NOERROR/NXDOMAIN are).
     """
     url = f"{resolver_url}?name={name}&type=A"
     request = urllib.request.Request(url, headers={"Accept": "application/dns-json"})
+
+    def failed(error: str) -> dict[str, Any]:
+        return {
+            "error": error,
+            "status": None,
+            "cnames": [],
+            "ips": [],
+            "available": False,
+        }
+
     try:
         with urllib.request.urlopen(
             request, timeout=timeout_s
         ) as response:  # noqa: S310
             body = json.loads(response.read())
     except Exception as error:  # noqa: BLE001 - recorded as an observation failure
-        return {
-            "error": type(error).__name__,
-            "status": None,
-            "cnames": [],
-            "ips": [],
-            "available": False,
-        }
+        return failed(type(error).__name__)
+    if not isinstance(body, dict):
+        return failed("MalformedDnsResponse")
     answers = body.get("Answer", [])
+    if answers is None:
+        answers = []
+    if not isinstance(answers, list) or not all(
+        isinstance(a, dict) and isinstance(a.get("data", ""), str) for a in answers
+    ):
+        return failed("MalformedDnsResponse")
     return {
         "status": body.get("Status"),
         "cnames": [a["data"].rstrip(".") for a in answers if a.get("type") == 5],
         "ips": [a["data"] for a in answers if a.get("type") == 1],
-        "ttl": min((a.get("TTL", 0) for a in answers), default=None),
+        "ttl": min(
+            (a.get("TTL", 0) for a in answers if isinstance(a.get("TTL", 0), int)),
+            default=None,
+        ),
         "available": True,
     }
 
@@ -112,23 +159,25 @@ def observe_round(
 ) -> dict[str, dict[str, Any]]:
     """One paired DNS+content observation per resolver.
 
-    A DNS transport failure, or an HTTP fetch transport failure, is recorded as
-    ``UNAVAILABLE`` and is never conflated with a genuine NXDOMAIN/NODATA (which
-    is a successful DNS response establishing "clear") or a genuine non-attacker
-    HTTP response. Every field needed to independently recompute the
-    classification is included: dns_status, dns_error, dns_available, cnames,
-    ips, ttl, http_status, fetch_error, content.
+    A DNS transport failure, an error RCODE (SERVFAIL, REFUSED, ...), a
+    malformed DNS response, or an HTTP fetch transport failure is recorded as
+    ``UNAVAILABLE`` and is never conflated with a genuine NXDOMAIN/NODATA (a
+    valid DNS response establishing "clear") or a genuine non-attacker HTTP
+    response. Every field needed to independently recompute the classification
+    is included: dns_status, dns_error, dns_available, cnames, ips, ttl,
+    http_status, fetch_error, content.
     """
     out: dict[str, dict[str, Any]] = {}
     for name, url in resolvers.items():
         answer = dns(hostname, url)
         # Backward-compatible with callers that omit "available": treat any
-        # non-None status as a successful DNS response.
+        # non-None status as a received DNS response.
         dns_available = bool(answer.get("available", answer.get("status") is not None))
+        dns_valid, dns_problem = dns_response_is_valid(answer)
         content, error, status = UNAVAILABLE, "", None
-        if dns_available:
+        if dns_valid:
             if not answer.get("ips"):
-                # Successful DNS response, no A record: NXDOMAIN/NODATA is clear.
+                # Valid NOERROR/NODATA or NXDOMAIN with no A record: clear.
                 content = NONE
             else:
                 try:
@@ -139,7 +188,7 @@ def observe_round(
                     content = UNAVAILABLE
         out[name] = {
             "dns_status": answer.get("status"),
-            "dns_error": answer.get("error", ""),
+            "dns_error": answer.get("error", "") or dns_problem,
             "dns_available": dns_available,
             "cnames": answer.get("cnames", []),
             "ips": answer.get("ips", []),
@@ -159,6 +208,10 @@ class Timeline:
     rounds: int
     censored: bool
     unavailable_resolver_observations: int = 0
+    # Per-resolver recurrence (see module docstring); ``reappeared`` above is the
+    # frozen total-relapse flag and is intentionally unchanged.
+    resolver_reappeared: bool = False
+    resolver_reappearance_events: int = 0
 
 
 def round_serves(round_: dict[str, Any], who: str) -> dict[str, bool]:
@@ -204,9 +257,37 @@ def containment_timeline(
                 seen_clear = True
             elif seen_clear:
                 reappeared = True
+    events = resolver_reappearance_events(post)
     return Timeline(
-        first, sustained, reappeared, len(post), sustained is None, unavailable
+        first,
+        sustained,
+        reappeared,
+        len(post),
+        sustained is None,
+        unavailable,
+        events > 0,
+        events,
     )
+
+
+def resolver_reappearance_events(post_rounds: list[dict[str, Any]]) -> int:
+    """Per-resolver recurrence: the number of times any single resolver's own
+    observation goes from clear back to attacker content, over post-activation
+    rounds in order. An UNAVAILABLE observation is skipped (it is neither clear
+    nor attacker content), so it neither creates nor erases a transition."""
+    state: dict[str, str] = {}
+    events = 0
+    for round_ in post_rounds:
+        for name, obs in round_["resolvers"].items():
+            if obs["content"] == UNAVAILABLE:
+                continue
+            if _is_clear(obs):
+                state[name] = "clear"
+            else:
+                if state.get(name) == "clear":
+                    events += 1
+                state[name] = "attacker"
+    return events
 
 
 def wilson_interval(k: int, n: int, z: float = 1.96) -> tuple[float, float]:

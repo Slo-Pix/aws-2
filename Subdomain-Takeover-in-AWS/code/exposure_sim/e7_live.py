@@ -466,7 +466,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     plan = e7_campaign.build_plan(config)
     if args.stage == "report":
-        results = e7_campaign.load_summaries(config.raw_dir)
+        results = e7_campaign.load_summaries(config.raw_dir, config.sustain_rounds)
         summary = e7_campaign.write_campaign_artifacts(config, results)
         print(json.dumps({"trials": len(results), "cells": list(summary["cells"])}))
         return 0
@@ -501,7 +501,7 @@ def main(argv: list[str] | None = None) -> int:
     # Rebuild from per-trial summaries so concurrent invocations never overwrite
     # each other's rows.
     e7_campaign.write_campaign_artifacts(
-        config, e7_campaign.load_summaries(config.raw_dir)
+        config, e7_campaign.load_summaries(config.raw_dir, config.sustain_rounds)
     )
     print(json.dumps({"completed": len(results)}, indent=2))
     return 0

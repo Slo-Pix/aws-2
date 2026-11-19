@@ -2,7 +2,8 @@
   "campaign": "e7-use1-20261119-rerun-20261119T062528Z",
   "canaries": [
     {
-      "passed": true,
+      "gate_failures": [],
+      "passed_final_policy_gate": true,
       "scenario": "benign_control",
       "service": "eb",
       "status": "control_untouched",
@@ -10,7 +11,8 @@
       "trigger": "event"
     },
     {
-      "passed": true,
+      "gate_failures": [],
+      "passed_final_policy_gate": true,
       "scenario": "benign_control",
       "service": "eb",
       "status": "control_untouched",
@@ -18,7 +20,8 @@
       "trigger": "sweep"
     },
     {
-      "passed": true,
+      "gate_failures": [],
+      "passed_final_policy_gate": true,
       "scenario": "takeover",
       "service": "eb",
       "status": "contained",
@@ -26,7 +29,8 @@
       "trigger": "event"
     },
     {
-      "passed": true,
+      "gate_failures": [],
+      "passed_final_policy_gate": true,
       "scenario": "takeover",
       "service": "eb",
       "status": "contained",
@@ -34,7 +38,10 @@
       "trigger": "sweep"
     },
     {
-      "passed": true,
+      "gate_failures": [
+        "decision policy='notify_only' (expected 'delete_record')"
+      ],
+      "passed_final_policy_gate": false,
       "scenario": "benign_control",
       "service": "s3",
       "status": "control_untouched",
@@ -42,7 +49,10 @@
       "trigger": "event"
     },
     {
-      "passed": true,
+      "gate_failures": [
+        "no defender decision recorded"
+      ],
+      "passed_final_policy_gate": false,
       "scenario": "benign_control",
       "service": "s3",
       "status": "control_untouched",
@@ -50,7 +60,8 @@
       "trigger": "sweep"
     },
     {
-      "passed": true,
+      "gate_failures": [],
+      "passed_final_policy_gate": true,
       "scenario": "takeover",
       "service": "s3",
       "status": "contained",
@@ -58,75 +69,12 @@
       "trigger": "event"
     },
     {
-      "passed": false,
-      "scenario": "takeover",
-      "service": "s3",
-      "status": "aborted",
-      "trial_id": "canary-s3-takeover-event-aborted-bucket-conflict",
-      "trigger": "event"
-    },
-    {
-      "passed": false,
-      "scenario": "takeover",
-      "service": "s3",
-      "status": "aborted",
-      "trial_id": "canary-s3-takeover-event-aborted-bucket-conflict-2",
-      "trigger": "event"
-    },
-    {
-      "passed": false,
-      "scenario": "takeover",
-      "service": "s3",
-      "status": "not_contained",
-      "trial_id": "canary-s3-takeover-event-harness-stale-decision-bug",
-      "trigger": "event"
-    },
-    {
-      "passed": false,
-      "scenario": "takeover",
-      "service": "s3",
-      "status": "not_contained",
-      "trial_id": "canary-s3-takeover-event-notifyonly-validation",
-      "trigger": "event"
-    },
-    {
-      "passed": true,
+      "gate_failures": [],
+      "passed_final_policy_gate": true,
       "scenario": "takeover",
       "service": "s3",
       "status": "contained",
       "trial_id": "canary-s3-takeover-sweep",
-      "trigger": "sweep"
-    },
-    {
-      "passed": false,
-      "scenario": "takeover",
-      "service": "s3",
-      "status": "aborted",
-      "trial_id": "canary-s3-takeover-sweep-aborted-bucket-conflict",
-      "trigger": "sweep"
-    },
-    {
-      "passed": false,
-      "scenario": "takeover",
-      "service": "s3",
-      "status": "aborted",
-      "trial_id": "canary-s3-takeover-sweep-aborted-bucket-conflict-2",
-      "trigger": "sweep"
-    },
-    {
-      "passed": false,
-      "scenario": "takeover",
-      "service": "s3",
-      "status": "not_contained",
-      "trial_id": "canary-s3-takeover-sweep-harness-stale-decision-bug",
-      "trigger": "sweep"
-    },
-    {
-      "passed": false,
-      "scenario": "takeover",
-      "service": "s3",
-      "status": "no_containment_decision",
-      "trial_id": "canary-s3-takeover-sweep-notifyonly-validation",
       "trigger": "sweep"
     }
   ],
@@ -177,6 +125,8 @@
       },
       "invalid": 0,
       "reappeared": 2,
+      "resolver_reappearance_events": 7,
+      "resolver_reappeared": 5,
       "sustained_cessation_s": {
         "max": 47.996939399999974,
         "min": 23.123448400001507,
@@ -205,6 +155,8 @@
       },
       "invalid": 0,
       "reappeared": 2,
+      "resolver_reappearance_events": 10,
+      "resolver_reappeared": 5,
       "sustained_cessation_s": {
         "max": 117.18021959999896,
         "min": 63.95370999999432,
@@ -261,6 +213,8 @@
       },
       "invalid": 0,
       "reappeared": 0,
+      "resolver_reappearance_events": 4,
+      "resolver_reappeared": 3,
       "sustained_cessation_s": {
         "max": 79.7436732999995,
         "min": 20.76613499999803,
@@ -289,6 +243,8 @@
       },
       "invalid": 0,
       "reappeared": 1,
+      "resolver_reappearance_events": 8,
+      "resolver_reappeared": 6,
       "sustained_cessation_s": {
         "max": 124.61616380000123,
         "min": 72.49899880000157,
@@ -300,7 +256,6 @@
       "valid": 7
     }
   },
-  "generated_at_utc": "2026-11-19T18:35:50.960204Z",
   "pooled_by_service": {
     "eb-benign_control-pooled": {
       "attempted": 8,
@@ -334,6 +289,8 @@
       },
       "invalid": 0,
       "reappeared": 4,
+      "resolver_reappearance_events": 17,
+      "resolver_reappeared": 10,
       "sustained_cessation_s": {
         "max": 117.18021959999896,
         "min": 23.123448400001507,
@@ -376,6 +333,8 @@
       },
       "invalid": 0,
       "reappeared": 1,
+      "resolver_reappearance_events": 12,
+      "resolver_reappeared": 9,
       "sustained_cessation_s": {
         "max": 124.61616380000123,
         "min": 20.76613499999803,
@@ -387,11 +346,31 @@
       "valid": 15
     }
   },
+  "reappearance_metrics": {
+    "reappeared": "frozen total-relapse flag: after the first round with a clear resolver, a later round had NO clear resolver",
+    "resolver_reappeared": "per-resolver: a single resolver went clear -> attacker content after having been clear; recomputed offline from raw observations.jsonl for this campaign (not frozen in-trial)"
+  },
+  "record_accounting": {
+    "confirmatory": 45,
+    "retained_canaries": 8,
+    "superseded_preserved_attempts": 8,
+    "total_records": 61
+  },
   "region": "us-east-1",
   "reproducibility_audit": {
     "all_observations_reproduced": true,
     "mismatched_trials": [],
     "takeover_trials_checked": 30
   },
+  "superseded_attempts": [
+    "canary-s3-takeover-event-aborted-bucket-conflict",
+    "canary-s3-takeover-event-aborted-bucket-conflict-2",
+    "canary-s3-takeover-event-harness-stale-decision-bug",
+    "canary-s3-takeover-event-notifyonly-validation",
+    "canary-s3-takeover-sweep-aborted-bucket-conflict",
+    "canary-s3-takeover-sweep-aborted-bucket-conflict-2",
+    "canary-s3-takeover-sweep-harness-stale-decision-bug",
+    "canary-s3-takeover-sweep-notifyonly-validation"
+  ],
   "total_attempted": 61
 }

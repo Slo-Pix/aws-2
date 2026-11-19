@@ -31,6 +31,7 @@ import json
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -128,6 +129,12 @@ class TrialSummary:
     unavailable_resolver_observations: int = 0
     observations_recomputed_match: bool | None = None
     raw: dict[str, Any] = field(default_factory=dict)
+    # Added after the confirmatory campaign was collected, so they default to
+    # None ("not recorded in-trial"); the report stage fills them from persisted
+    # raw evidence (see e7_campaign.load_summaries) and says so.
+    redeploy_verified: bool | None = None  # control: owner marker re-served
+    resolver_reappeared: bool | None = None  # per-resolver clear -> attacker
+    resolver_reappearance_events: int | None = None
 
 
 STATUS_CONTAINED = "contained"
@@ -135,6 +142,10 @@ STATUS_NO_ACQUISITION = "no_acquisition"  # censored: attacker never acquired
 STATUS_NO_CONTAINMENT_DECISION = "no_containment_decision"  # censored
 STATUS_FALSE_CONTAINMENT = "false_containment"  # benign control mutated
 STATUS_CONTROL_UNTOUCHED = "control_untouched"  # benign control, correctly left alone
+# Benign control for which NO fresh defender decision was recorded. This is not
+# evidence of "left alone" (the defender may never have evaluated it), so it is
+# censored and never passes, distinct from a genuine owner_verified decision.
+STATUS_CONTROL_NO_DECISION = "control_no_decision"
 STATUS_ABORTED = "aborted"
 STATUS_UNVERIFIED_TAKEOVER = "takeover_unverified"  # invalid: marker never verified
 STATUS_NOT_CONTAINED = (
@@ -438,6 +449,27 @@ def activate_containment(
         )
 
 
+def parse_utc(value: str) -> datetime | None:
+    """Parse the ISO8601 stamps both clocks use (``...Z`` from the harness,
+    ``...+00:00`` from the Lambda). None if empty or unparseable."""
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
+
+
+def is_fresh(decision: dict[str, Any], cutoff: datetime | None) -> bool:
+    """True iff the decision finished at/after ``cutoff`` (the trial's own
+    activation). Compared as instants, not strings: ``Z`` vs ``+00:00`` suffixes
+    sort inconsistently when the instants are within the same second. An
+    unparseable stamp or missing cutoff is never fresh."""
+    finished = parse_utc(str(decision.get("finished_at", "")))
+    return finished is not None and cutoff is not None and finished >= cutoff
+
+
 def wait_for_decision(
     deps: dict[str, Any],
     config: TrialConfig,
@@ -457,6 +489,7 @@ def wait_for_decision(
     format, so this comparison is a safe lexicographic one.
     """
     deadline = started_monotonic + config.containment_wait_s
+    cutoff = parse_utc(not_before_utc)
     while deps["monotonic"]() < deadline:
         response = deps["e7_table"].query(
             KeyConditionExpression="pk = :k",
@@ -467,7 +500,7 @@ def wait_for_decision(
             for item in response.get("Items", [])
             if item["sk"].startswith(config.hostname + "#") and "decision" in item
         ]
-        matches = [d for d in matches if d.get("finished_at", "") >= not_before_utc]
+        matches = [d for d in matches if is_fresh(d, cutoff)]
         if matches:
             return max(matches, key=lambda d: d["finished_at"])
         deps["sleeper"](min(5.0, deadline - deps["monotonic"]()))
@@ -552,6 +585,7 @@ def run_trial(
     cname_present = False
     record_unchanged: bool | None = None
     observations_recomputed_match: bool | None = None
+    redeploy_verified: bool | None = None
 
     try:
         provision = driver.owner_provision()
@@ -657,6 +691,7 @@ def run_trial(
             deps["configure_owner_marker"](driver, config, owner_body, marker_path)
             _publish_cname(deps, config, target, "UPSERT")
             verified_redeploy = await_marker(deps, config, owner_body)
+            redeploy_verified = verified_redeploy
             record(
                 "redeploy",
                 "owner",
@@ -664,6 +699,13 @@ def run_trial(
                 "Redeploy",
                 "success" if verified_redeploy else "mismatch",
             )
+            if not verified_redeploy:
+                # A control is only meaningful once the owner's redeployment is
+                # verified live; otherwise "no mutation" proves nothing.
+                raise RuntimeError(
+                    "owner marker not retrievable after redeploy: "
+                    + deps["marker_diag"].get(config.hostname, "")
+                )
 
         rounds: list[dict[str, Any]] = []
         if config.scenario == TAKEOVER and status in (
@@ -780,7 +822,16 @@ def run_trial(
                 and decision.get("mutation", {}).get("outcome") == "submitted"
             )
 
-            if config.scenario == BENIGN_CONTROL:
+            if config.scenario == BENIGN_CONTROL and decision is None:
+                # No fresh decision is not "left alone": the defender may never
+                # have evaluated the control at all (e.g. sweep disabled, stale
+                # deployment). Censor explicitly; never a pass.
+                status = STATUS_CONTROL_NO_DECISION
+                failure_reason = (
+                    "no fresh defender decision recorded for control "
+                    f"(record_unchanged={record_unchanged})"
+                )
+            elif config.scenario == BENIGN_CONTROL:
                 status = (
                     STATUS_CONTROL_UNTOUCHED
                     if (not submitted and record_unchanged)
@@ -860,7 +911,12 @@ def run_trial(
         first_cessation_s=timeline.first_cessation_s if timeline else None,
         sustained_cessation_s=timeline.sustained_cessation_s if timeline else None,
         reappeared=timeline.reappeared if timeline else False,
-        censored=status in (STATUS_NO_ACQUISITION, STATUS_NO_CONTAINMENT_DECISION),
+        censored=status
+        in (
+            STATUS_NO_ACQUISITION,
+            STATUS_NO_CONTAINMENT_DECISION,
+            STATUS_CONTROL_NO_DECISION,
+        ),
         cleanup_status="complete" if cleanup_errors == 0 else "incomplete",
         error_count=error_count,
         record_unchanged=record_unchanged,
@@ -868,6 +924,11 @@ def run_trial(
             timeline.unavailable_resolver_observations if timeline else 0
         ),
         observations_recomputed_match=observations_recomputed_match,
+        redeploy_verified=redeploy_verified,
+        resolver_reappeared=timeline.resolver_reappeared if timeline else None,
+        resolver_reappearance_events=(
+            timeline.resolver_reappearance_events if timeline else None
+        ),
         raw={"decision": decision},
     )
     (episode_dir / "summary.json").write_text(
