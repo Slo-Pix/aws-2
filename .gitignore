@@ -33,6 +33,7 @@ id_ed25519*
 *.tfvars
 *.tfvars.json
 *.plan
+*.tfplan
 tfplan
 crash.log
 crash.*.log

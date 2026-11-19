@@ -246,10 +246,12 @@ def _record_present(deps: dict[str, Any], config: TrialConfig) -> bool:
 
 def _record_matches_expected(
     deps: dict[str, Any], config: TrialConfig, expected_target: str
-) -> bool:
+) -> tuple[bool, dict[str, Any] | None]:
     """Exact comparison: Type, TTL and Value must all match the originally
     published record. Used to prove a control trial's DNS record was left
-    completely unchanged, not merely "still present"."""
+    completely unchanged, not merely "still present". Returns the raw observed
+    record alongside the verdict, so the verdict can be independently
+    recomputed later from persisted evidence without a live AWS call."""
     response = deps["route53"].list_resource_record_sets(
         HostedZoneId=config.zone_id,
         StartRecordName=config.hostname,
@@ -261,17 +263,44 @@ def _record_matches_expected(
         if record.get("Name", "").rstrip(".") != config.hostname.rstrip("."):
             continue
         if record.get("Type") != "CNAME":
-            return False
+            return False, record
         try:
-            if int(record.get("TTL", -1)) != config.dns_ttl_s:
-                return False
+            ttl_matches = int(record.get("TTL", -1)) == config.dns_ttl_s
         except (TypeError, ValueError):
-            return False
+            return False, record
         values = [
             rr.get("Value", "").rstrip(".") for rr in record.get("ResourceRecords", [])
         ]
-        return values == [target]
-    return False  # record absent is also "not unchanged"
+        return (ttl_matches and values == [target]), record
+    return False, None  # record absent is also "not unchanged"
+
+
+def record_matches_expected_from_snapshot(
+    observed_record: dict[str, Any] | None,
+    hostname: str,
+    expected_target: str,
+    expected_ttl: int,
+) -> bool:
+    """Pure re-derivation of the exact-match verdict from a persisted record
+    snapshot (e.g. read back from events.jsonl), with no AWS call. Used by the
+    post-campaign audit to confirm a trial's recorded ``record_unchanged``
+    verdict is reproducible from raw evidence alone."""
+    if observed_record is None:
+        return False
+    if observed_record.get("Name", "").rstrip(".") != hostname.rstrip("."):
+        return False
+    if observed_record.get("Type") != "CNAME":
+        return False
+    try:
+        if int(observed_record.get("TTL", -1)) != expected_ttl:
+            return False
+    except (TypeError, ValueError):
+        return False
+    values = [
+        rr.get("Value", "").rstrip(".")
+        for rr in observed_record.get("ResourceRecords", [])
+    ]
+    return values == [expected_target.rstrip(".")]
 
 
 def _append_round(
@@ -410,9 +439,23 @@ def activate_containment(
 
 
 def wait_for_decision(
-    deps: dict[str, Any], config: TrialConfig, *, started_monotonic: float
+    deps: dict[str, Any],
+    config: TrialConfig,
+    *,
+    started_monotonic: float,
+    not_before_utc: str,
 ) -> dict[str, Any] | None:
-    """Poll the E7 DynamoDB table for a terminal decision on this hostname."""
+    """Poll the E7 DynamoDB table for a terminal decision on this hostname.
+
+    ``not_before_utc`` must be this trial's own activation timestamp (from the
+    same ``utc_now()`` clock the Lambda stamps ``finished_at`` with). Decision
+    items are never deleted and a hostname can be reused across trials (e.g.
+    repeated canary attempts), so without this cutoff a stale decision left
+    over from an earlier evaluation of the same hostname would be mistaken for
+    this trial's own result -- including its ``action``/``classification``
+    from a different policy or run. Both clocks share the same string ISO8601
+    format, so this comparison is a safe lexicographic one.
+    """
     deadline = started_monotonic + config.containment_wait_s
     while deps["monotonic"]() < deadline:
         response = deps["e7_table"].query(
@@ -424,6 +467,7 @@ def wait_for_decision(
             for item in response.get("Items", [])
             if item["sk"].startswith(config.hostname + "#") and "decision" in item
         ]
+        matches = [d for d in matches if d.get("finished_at", "") >= not_before_utc]
         if matches:
             return max(matches, key=lambda d: d["finished_at"])
         deps["sleeper"](min(5.0, deadline - deps["monotonic"]()))
@@ -657,7 +701,12 @@ def run_trial(
                 {"trigger": config.trigger},
             )
 
-            decision = wait_for_decision(deps, config, started_monotonic=activation_t)
+            decision = wait_for_decision(
+                deps,
+                config,
+                started_monotonic=activation_t,
+                not_before_utc=activation_utc,
+            )
             while monotonic() - activation_t <= config.containment_wait_s:
                 t_offset = monotonic() - delete_t
                 resolvers = e7_probe.observe_round(
@@ -671,7 +720,10 @@ def run_trial(
                 rounds.append(record_round("post_activation", t_offset, resolvers))
                 if decision is None:
                     decision = wait_for_decision(
-                        deps, config, started_monotonic=monotonic() - 0.01
+                        deps,
+                        config,
+                        started_monotonic=monotonic() - 0.01,
+                        not_before_utc=activation_utc,
                     )
                 change_id = (decision or {}).get("mutation", {}).get("change_id")
                 if change_id and insync_utc is None:
@@ -707,7 +759,22 @@ def run_trial(
                         f"memory={timeline!r} disk={disk_timeline!r}"
                     )
             cname_present = _record_present(deps, config)
-            record_unchanged = _record_matches_expected(deps, config, target)
+            record_unchanged, observed_record = _record_matches_expected(
+                deps, config, target
+            )
+            record(
+                "record_check",
+                "controller",
+                config.victim_account_id,
+                "ExactRecordComparison",
+                "unchanged" if record_unchanged else "changed",
+                {
+                    "expected_target": target,
+                    "expected_ttl": config.dns_ttl_s,
+                    "observed_record": observed_record,
+                    "record_unchanged": record_unchanged,
+                },
+            )
             submitted = (
                 bool(decision)
                 and decision.get("mutation", {}).get("outcome") == "submitted"

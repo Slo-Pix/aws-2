@@ -48,6 +48,32 @@ class E7S3Driver(S3Driver):
             except ClientError:
                 pass  # absent, or held by the other account
 
+    def owner_provision(self) -> dict[str, Any]:
+        """Retry ``CreateBucket`` on a transient same-name conflict.
+
+        S3 keeps a name-state lock after a bucket is deleted and immediately
+        re-created/deleted again (as repeated canary attempts reusing the
+        campaign's fixed canary names do); AWS reports this as
+        ``OperationAborted: A conflicting conditional operation is currently
+        in progress``. E6/E7 calibration already found cross-account S3 name
+        release can take on the order of an hour, so this polls at the same
+        60 s cadence used for the attacker's own acquisition attempts, up to
+        a matching ~65-minute bound -- not a short backoff. This is not a
+        name-ownership conflict (that is
+        ``BucketAlreadyExists``/``BucketAlreadyOwnedByYou``), so retrying only
+        this specific error code is safe and does not weaken the ownership
+        probe.
+        """
+        deadline = self._monotonic() + 3900.0
+        while True:
+            try:
+                return super().owner_provision()
+            except ClientError as error:
+                code = error.response.get("Error", {}).get("Code", "")
+                if code != "OperationAborted" or self._monotonic() >= deadline:
+                    raise
+                time.sleep(60.0)
+
     def owner_delete(self) -> dict[str, Any]:
         self._empty(self._owner)
         return super().owner_delete()

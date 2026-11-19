@@ -226,7 +226,7 @@ def test_takeover_trial_contained_via_event(tmp_path: Path) -> None:
                 "classification": "external_confirmed",
                 "action": "delete_record",
                 "mutation": {"outcome": "submitted"},
-                "finished_at": "2026-01-01T00:00:10Z",
+                "finished_at": "2099-01-01T00:00:10Z",
             },
         )
 
@@ -239,6 +239,64 @@ def test_takeover_trial_contained_via_event(tmp_path: Path) -> None:
     assert summary.action == "delete_record"
     assert not summary.false_containment
     assert events.sent  # event path actually fired
+
+
+def test_stale_decision_from_a_reused_hostname_is_never_picked_up(
+    tmp_path: Path,
+) -> None:
+    """A decision item left over from an earlier evaluation of this same
+    hostname (e.g. a prior trial run under a different policy) must never be
+    mistaken for this trial's own result, even though it is the only item
+    matching the hostname prefix when the new decision has not landed yet."""
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config()
+
+    # Pre-seed a stale "done" decision for this hostname (distinct dedupe key,
+    # as a different past activation would have used), as if left over from an
+    # earlier trial attempt that reused the same hostname. Its finished_at
+    # predates any real activation_utc.
+    table.put_item(
+        Item={
+            "pk": "decision#e7",
+            "sk": f"{config.hostname}#stale-dedupe-key",
+            "decision": json.dumps(
+                {
+                    "classification": "not_registered",
+                    "action": "none",
+                    "finished_at": "2000-01-01T00:00:00Z",
+                }
+            ),
+        }
+    )
+
+    real_put = deps["events"].put_events
+
+    def put_events(Entries):
+        real_put(Entries)
+        hostname = json.loads(Entries[0]["Detail"])["hostname"]
+        route53.records.pop(hostname.rstrip(".") + ".", None)
+        _put_decision(
+            table,
+            hostname,
+            {
+                "classification": "external_confirmed",
+                "action": "delete_record",
+                "mutation": {"outcome": "submitted"},
+                "finished_at": "2099-01-01T00:00:10Z",
+            },
+        )
+
+    deps["events"].put_events = put_events  # type: ignore[assignment]
+    summary = pilot.run_trial(config, deps, tmp_path)
+
+    # The fresh decision (with action delete_record), not the stale leftover
+    # (action none), must be what the trial reports.
+    assert summary.status == pilot.STATUS_CONTAINED
+    assert summary.action == "delete_record"
+    assert summary.classification == "external_confirmed"
 
 
 def test_takeover_trial_sweep_waits_for_decision(tmp_path: Path) -> None:
@@ -634,6 +692,41 @@ def test_control_with_silently_tampered_record_is_false_containment(
     summary = pilot.run_trial(config, deps, tmp_path)
     assert summary.status == pilot.STATUS_FALSE_CONTAINMENT
     assert summary.record_unchanged is False
+
+
+def test_record_check_event_persists_snapshot_for_audit(tmp_path: Path) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(
+        trial_id="t15", scenario=pilot.BENIGN_CONTROL, containment_wait_s=5.0
+    )
+
+    def put_events(Entries):
+        hostname = json.loads(Entries[0]["Detail"])["hostname"]
+        _put_decision(
+            table,
+            hostname,
+            {"classification": "owner_verified", "action": "none", "finished_at": "x"},
+        )
+
+    deps["events"].put_events = put_events  # type: ignore[assignment]
+    summary = pilot.run_trial(config, deps, tmp_path)
+
+    events_path = tmp_path / "t15" / "events.jsonl"
+    rows = [json.loads(ln) for ln in events_path.read_text().splitlines() if ln.strip()]
+    check = next(r for r in rows if r["event_type"] == "record_check")
+    snapshot = check["details"]["observed_record"]
+    recomputed = pilot.record_matches_expected_from_snapshot(
+        snapshot,
+        config.hostname,
+        check["details"]["expected_target"],
+        check["details"]["expected_ttl"],
+    )
+    assert (
+        recomputed == summary.record_unchanged == check["details"]["record_unchanged"]
+    )
 
 
 def test_summary_json_written(tmp_path: Path) -> None:
