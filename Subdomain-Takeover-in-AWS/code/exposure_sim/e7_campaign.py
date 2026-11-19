@@ -313,6 +313,9 @@ def write_trials_csv(path: Path, summaries: list[TrialSummary]) -> None:
         "censored",
         "cleanup_status",
         "error_count",
+        "record_unchanged",
+        "unavailable_resolver_observations",
+        "observations_recomputed_match",
     ]
     with path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=columns)
@@ -355,6 +358,12 @@ def summarize(config: CampaignConfig, results: list[TrialSummary]) -> dict:
                     scenario, confirmatory
                 )
     canaries = [r for r in results if r.trial_id.startswith("canary-")]
+    confirmatory_all = [r for r in results if not r.trial_id.startswith("canary-")]
+    takeover_with_timeline = [
+        r
+        for r in confirmatory_all
+        if r.scenario == TAKEOVER and r.observations_recomputed_match is not None
+    ]
     return {
         "campaign": config.campaign,
         "region": config.region,
@@ -372,6 +381,17 @@ def summarize(config: CampaignConfig, results: list[TrialSummary]) -> dict:
             for r in canaries
         ],
         "total_attempted": len(results),
+        "reproducibility_audit": {
+            "takeover_trials_checked": len(takeover_with_timeline),
+            "all_observations_reproduced": all(
+                r.observations_recomputed_match for r in takeover_with_timeline
+            ),
+            "mismatched_trials": [
+                r.trial_id
+                for r in takeover_with_timeline
+                if not r.observations_recomputed_match
+            ],
+        },
         "generated_at_utc": utc_now(),
     }
 
@@ -403,6 +423,9 @@ def _summarize_cell(scenario: str, records: list[TrialSummary]) -> dict:
             "first_cessation_s": e7_probe.distribution(first),
             "sustained_cessation_s": e7_probe.distribution(sustained),
             "reappeared": sum(1 for r in valid if r.reappeared),
+            "unavailable_resolver_observations": sum(
+                r.unavailable_resolver_observations for r in valid
+            ),
         }
     false_contained = sum(1 for r in valid if r.status == STATUS_FALSE_CONTAINMENT)
     lo, hi = e7_probe.wilson_interval(false_contained, len(valid))
@@ -415,6 +438,9 @@ def _summarize_cell(scenario: str, records: list[TrialSummary]) -> dict:
         "false_containment_rate": (false_contained / len(valid)) if valid else None,
         "false_containment_wilson95": [lo, hi],
         "untouched": sum(1 for r in valid if r.status == STATUS_CONTROL_UNTOUCHED),
+        "unavailable_resolver_observations": sum(
+            r.unavailable_resolver_observations for r in valid
+        ),
     }
 
 

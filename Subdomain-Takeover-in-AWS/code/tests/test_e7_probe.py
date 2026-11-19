@@ -40,7 +40,7 @@ def test_observe_round_pairs_dns_with_content() -> None:
     assert got["cf"]["content"] == p.NONE and got["cf"]["dns_status"] == 3
 
 
-def test_fetch_exception_is_recorded_not_raised() -> None:
+def test_fetch_exception_is_unavailable_not_clear() -> None:
     def boom(ip: str, host: str, path: str):
         raise TimeoutError
 
@@ -53,7 +53,47 @@ def test_fetch_exception_is_recorded_not_raised() -> None:
         dns=lambda n, u: {"status": 0, "ips": ["1.1.1.1"], "cnames": []},
         fetch=boom,
     )
-    assert got["g"]["fetch_error"] == "TimeoutError" and got["g"]["content"] == p.NONE
+    assert got["g"]["fetch_error"] == "TimeoutError"
+    assert got["g"]["content"] == p.UNAVAILABLE
+
+
+def test_dns_transport_failure_is_unavailable_not_clear() -> None:
+    got = p.observe_round(
+        "h",
+        "",
+        ATK,
+        OWN,
+        resolvers={"g": "u"},
+        dns=lambda n, u: {
+            "error": "URLError",
+            "status": None,
+            "cnames": [],
+            "ips": [],
+            "available": False,
+        },
+        fetch=lambda ip, host, path: (200, OWN),
+    )
+    assert got["g"]["content"] == p.UNAVAILABLE
+    assert got["g"]["dns_available"] is False
+
+
+def test_nxdomain_with_successful_dns_response_is_clear() -> None:
+    got = p.observe_round(
+        "h",
+        "",
+        ATK,
+        OWN,
+        resolvers={"g": "u"},
+        dns=lambda n, u: {
+            "status": 3,
+            "cnames": [],
+            "ips": [],
+            "available": True,
+        },
+        fetch=lambda ip, host, path: (200, ATK),  # must not be called
+    )
+    assert got["g"]["content"] == p.NONE
+    assert got["g"]["dns_available"] is True
 
 
 def test_timeline_first_vs_sustained_and_reappearance() -> None:
@@ -89,6 +129,48 @@ def test_timeline_ignores_pre_activation_rounds() -> None:
     ]
     tl = p.containment_timeline(rounds, 0, sustain_n=2)
     assert tl.first_cessation_s == 15 and tl.sustained_cessation_s == 15
+
+
+def test_unavailable_round_is_never_counted_as_clear() -> None:
+    # Both resolvers unavailable for every round: never a cessation signal, even
+    # though neither resolver is actively serving the attacker marker.
+    rounds = [
+        rnd(0, g=p.UNAVAILABLE, c=p.UNAVAILABLE),
+        rnd(10, g=p.UNAVAILABLE, c=p.UNAVAILABLE),
+        rnd(20, g=p.UNAVAILABLE, c=p.UNAVAILABLE),
+        rnd(30, g=p.UNAVAILABLE, c=p.UNAVAILABLE),
+    ]
+    tl = p.containment_timeline(rounds, 0, sustain_n=3)
+    assert tl.first_cessation_s is None
+    assert tl.sustained_cessation_s is None
+    assert tl.censored is True
+    assert tl.unavailable_resolver_observations == 8
+
+
+def test_unavailable_resolver_blocks_sustained_cessation_streak() -> None:
+    # One resolver goes unavailable mid-streak: the sustain count must restart,
+    # not silently treat "unavailable" as equivalent to "clear".
+    rounds = [
+        rnd(0, g=p.NONE, c=p.NONE),
+        rnd(10, g=p.NONE, c=p.NONE),
+        rnd(20, g=p.UNAVAILABLE, c=p.NONE),  # breaks the streak
+        rnd(30, g=p.NONE, c=p.NONE),
+        rnd(40, g=p.NONE, c=p.NONE),
+        rnd(50, g=p.NONE, c=p.NONE),
+    ]
+    tl = p.containment_timeline(rounds, 0, sustain_n=3)
+    assert tl.sustained_cessation_s == 30  # first *clean* run of 3, not rounds 0-20
+    assert tl.unavailable_resolver_observations == 1
+
+
+def test_unavailable_does_not_count_as_first_cessation() -> None:
+    rounds = [
+        rnd(0, g=p.ATTACKER, c=p.ATTACKER),
+        rnd(10, g=p.UNAVAILABLE, c=p.ATTACKER),  # unavailable, not clear
+        rnd(20, g=p.NONE, c=p.ATTACKER),  # genuine first cessation
+    ]
+    tl = p.containment_timeline(rounds, 0, sustain_n=1)
+    assert tl.first_cessation_s == 20
 
 
 def test_wilson_and_distribution() -> None:

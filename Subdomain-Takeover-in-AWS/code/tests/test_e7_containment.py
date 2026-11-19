@@ -29,11 +29,31 @@ class FakeTable:
         self.items: dict[tuple[str, str], dict[str, Any]] = {}
 
     def put_item(
-        self, Item: dict[str, Any], ConditionExpression: str = ""
+        self,
+        Item: dict[str, Any],
+        ConditionExpression: str = "",
+        ExpressionAttributeNames: dict[str, str] | None = None,
+        ExpressionAttributeValues: dict[str, Any] | None = None,
     ) -> None:  # noqa: N803
         key = (Item["pk"], Item["sk"])
-        if ConditionExpression and key in self.items:
-            raise Err("ConditionalCheckFailedException")
+        if ConditionExpression:
+            existing = self.items.get(key)
+            if "started_epoch_key" in ConditionExpression:
+                # attribute_not_exists(sk) OR (state=started AND stale)
+                values = ExpressionAttributeValues or {}
+                names = ExpressionAttributeNames or {}
+                state_attr = names.get("#st", "state")
+                if existing is not None:
+                    is_started = existing.get(state_attr) == values.get(
+                        ":started_state"
+                    )
+                    is_stale = is_started and existing.get(
+                        "started_epoch_key", ""
+                    ) < values.get(":stale", "")
+                    if not is_stale:
+                        raise Err("ConditionalCheckFailedException")
+            elif key in self.items:
+                raise Err("ConditionalCheckFailedException")
         self.items[key] = Item
 
     def get_item(self, Key: dict[str, str]) -> dict[str, Any]:  # noqa: N803
@@ -86,14 +106,25 @@ class FakeRoute53:
 
 class FakeS3:
     def __init__(self, mode: str) -> None:
-        self.mode = mode  # owned | foreign | absent | error
+        self.mode = mode  # owned | foreign | absent | error | ambiguous
+        self.create_bucket_calls = 0
 
     def head_bucket(self, **_: Any) -> dict[str, Any]:
         if self.mode == "owned":
             return {}
+        if self.mode == "ambiguous":
+            raise Err("403")  # 403 that the create_bucket probe cannot resolve
         raise Err(
             {"foreign": "403", "absent": "404", "error": "InternalError"}[self.mode]
         )
+
+    def create_bucket(self, **_: Any) -> dict[str, Any]:
+        self.create_bucket_calls += 1
+        if self.mode == "foreign":
+            raise Err("BucketAlreadyExists")
+        if self.mode == "ambiguous":
+            raise Err("AccessDenied")
+        return {}
 
 
 class FakeEB:
@@ -132,6 +163,7 @@ def make(
     ec2: FakeEC2 | None = None,
     resolved: set[str] | None = None,
     body: bytes = b"attacker",
+    now_epoch: Any = None,
     **cfg: Any,
 ):
     config = e7.Config(
@@ -145,7 +177,7 @@ def make(
     route53 = FakeRoute53()
     table = FakeTable()
     published: list[str] = []
-    deps = e7.Deps(
+    deps_kwargs: dict[str, Any] = dict(
         route53=route53,
         s3=FakeS3(s3),
         eb=eb or FakeEB(),
@@ -156,6 +188,9 @@ def make(
         publish=lambda s, m: published.append(s) or "mid",
         sleeper=lambda _s: None,
     )
+    if now_epoch is not None:
+        deps_kwargs["now_epoch"] = now_epoch
+    deps = e7.Deps(**deps_kwargs)
     return config, deps, route53, table, published
 
 
@@ -262,6 +297,131 @@ def test_eb_resolving_to_foreign_ip_is_confirmed() -> None:
     )
     host = register(table, r53, service="eb")
     assert run(config, deps, host)["classification"] == e7.EXTERNAL_CONFIRMED
+
+
+# ---- S3 HeadBucket-403 ambiguity: CreateBucket positive-signal probe --------
+def test_s3_403_resolved_foreign_by_create_bucket_probe_is_confirmed() -> None:
+    config, deps, r53, table, _ = make(e7.DELETE_RECORD, s3="foreign")
+    host = register(table, r53)
+    d = run(config, deps, host)
+    assert d["classification"] == e7.EXTERNAL_CONFIRMED
+    assert deps.s3.create_bucket_calls == 1
+    assert d["evidence"]["resource"]["probe"] == "BucketAlreadyExists"
+
+
+def test_s3_403_unresolved_by_probe_stays_unknown_never_confirmed() -> None:
+    """HeadBucket 403 where the CreateBucket probe is ALSO denied must never be
+    reported as EXTERNAL_CONFIRMED -- this is the exact ambiguity (lost
+    permission vs. foreign ownership) that 403 alone cannot resolve."""
+    config, deps, r53, table, _ = make(e7.DELETE_RECORD, s3="ambiguous")
+    host = register(table, r53)
+    d = run(config, deps, host)
+    assert d["classification"] == e7.UNKNOWN
+    assert d["action"] == e7.ACT_NOTIFY
+    assert r53.batches == []
+
+
+def test_s3_403_where_probe_reveals_still_owned_is_owner_verified() -> None:
+    """IAM can deny HeadBucket but allow CreateBucket; BucketAlreadyOwnedByYou
+    proves the registered account still owns the name despite the 403."""
+
+    class StillOwnedS3(FakeS3):
+        def create_bucket(self, **_: Any) -> dict[str, Any]:
+            self.create_bucket_calls += 1
+            raise Err("BucketAlreadyOwnedByYou")
+
+    config, deps, r53, table, _ = make(e7.DELETE_RECORD, s3="foreign")
+    deps.s3 = StillOwnedS3("foreign")
+    host = register(table, r53)
+    d = run(config, deps, host)
+    assert d["classification"] == e7.OWNER_VERIFIED
+    assert d["action"] == e7.ACT_NONE
+    assert r53.batches == []
+
+
+def test_s3_probe_unexpected_success_is_not_reported_as_foreign() -> None:
+    """If CreateBucket unexpectedly succeeds (contradicting the 403), that is
+    not proof of foreign ownership -- the probe itself just created the
+    bucket -- so it must stay OWNER_VERIFIED/flagged, never EXTERNAL_CONFIRMED."""
+
+    class SurprisingS3(FakeS3):
+        def create_bucket(self, **_: Any) -> dict[str, Any]:
+            self.create_bucket_calls += 1
+            return {}
+
+    config, deps, r53, table, _ = make(e7.DELETE_RECORD, s3="foreign")
+    deps.s3 = SurprisingS3("foreign")
+    host = register(table, r53)
+    d = run(config, deps, host)
+    assert d["classification"] != e7.EXTERNAL_CONFIRMED
+    assert r53.batches == []
+    assert d["evidence"]["resource"]["probe"] == (
+        "unexpected_success_bucket_created_by_probe"
+    )
+
+
+# ---- stale decision lease / reclaim -----------------------------------------
+def test_stale_started_decision_is_reclaimed_after_lease_expiry() -> None:
+    clock = {"t": 1_000_000.0}
+    config, deps, r53, table, _ = make(
+        e7.DELETE_RECORD, lease_seconds=60.0, now_epoch=lambda: clock["t"]
+    )
+    host = register(table, r53)
+    # Simulate a crashed process: it claimed the decision but never finished.
+    table.put_item(
+        Item={
+            "pk": e7.DECISION_PK,
+            "sk": f"{host}#evt-1",
+            "state": "started",
+            "started_at": "stale",
+            "started_epoch_key": e7._epoch_key(clock["t"]),
+        }
+    )
+    clock["t"] += 120.0  # past the 60s lease
+    d = run(config, deps, host, key="evt-1")
+    assert d.get("duplicate") is not True
+    assert d["classification"] == e7.EXTERNAL_CONFIRMED
+    assert table.items[(e7.DECISION_PK, f"{host}#evt-1")]["state"] == "done"
+
+
+def test_fresh_started_decision_within_lease_is_duplicate() -> None:
+    clock = {"t": 1_000_000.0}
+    config, deps, r53, table, _ = make(
+        e7.DELETE_RECORD, lease_seconds=300.0, now_epoch=lambda: clock["t"]
+    )
+    host = register(table, r53)
+    table.put_item(
+        Item={
+            "pk": e7.DECISION_PK,
+            "sk": f"{host}#evt-1",
+            "state": "started",
+            "started_at": "fresh",
+            "started_epoch_key": e7._epoch_key(clock["t"]),
+        }
+    )
+    clock["t"] += 5.0  # well within the 300s lease
+    d = run(config, deps, host, key="evt-1")
+    assert d.get("duplicate") is True
+    assert r53.batches == []
+
+
+def test_completed_decision_is_never_reclaimed_regardless_of_age() -> None:
+    clock = {"t": 1_000_000.0}
+    config, deps, r53, table, _ = make(
+        e7.DELETE_RECORD, lease_seconds=60.0, now_epoch=lambda: clock["t"]
+    )
+    host = register(table, r53)
+    first = run(config, deps, host, key="evt-1")
+    assert first["mutation"]["outcome"] == "submitted"
+    clock["t"] += 10_000.0  # long past any lease
+    again = run(config, deps, host, key="evt-1")
+    assert again.get("duplicate") is True
+    assert len(r53.batches) == 1  # the "done" decision was never reprocessed
+
+
+def test_lease_seconds_must_be_positive() -> None:
+    with pytest.raises(ValueError):
+        e7.Config(ZONE, SUBTREE, OWNER, "us-east-1", lease_seconds=0.0).validate()
 
 
 # ---- legitimate redeployment ------------------------------------------------

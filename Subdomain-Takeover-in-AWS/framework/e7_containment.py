@@ -14,12 +14,25 @@ Decision rules (conservative by construction):
   * Notify-only is the default. DNS mutation needs an explicit opt-in policy AND
     positive evidence that another account holds the name.
   * A failed reclaim, HTTP 403/404, an unresolved name, or a Ready environment
-    on its own is never treated as proof of external ownership.
+    on its own is never treated as proof of external ownership. For S3, a plain
+    HeadBucket 403 is genuinely ambiguous (AWS returns the same 403 whether the
+    bucket belongs to another account or the owner's own permissions were lost),
+    so it fails closed to UNKNOWN unless a secondary CreateBucket ownership
+    probe positively confirms ``BucketAlreadyExists`` (a code that, by AWS's own
+    documented CreateBucket semantics, is returned only when the name is already
+    owned by a DIFFERENT account; ``BucketAlreadyOwnedByYou``/success both mean
+    the registered account itself still owns it). This mirrors the identical
+    signal ``framework/reclaim_lambda.py`` already relies on for S3 reclaim.
   * Unknown evidence stays UNKNOWN and is only notified; it never becomes a
     confirmed external owner.
   * The authorized record is re-read immediately before mutation. Route 53
     DELETE requires an exact match, and DELETE+CREATE is one atomic batch, so a
     record that changed in between makes the mutation fail rather than clobber.
+  * A decision that crashed after being claimed (``state=started``) but before
+    completing is reclaimable once its lease (``lease_seconds``) expires, so a
+    killed process never permanently blocks an event from ever being evaluated.
+    A completed decision (``state=done``) is never reclaimed by the same
+    dedupe key: active and completed decisions stay deduplicated.
 """
 
 from __future__ import annotations
@@ -84,6 +97,7 @@ class Config:
     sink_target: str = ""
     sns_topic_arn: str = ""
     host_prefix: str = ""  # only labels starting with this prefix are in scope
+    lease_seconds: float = 300.0  # stale "started" decisions are reclaimable after this
 
     def validate(self) -> None:
         if self.policy not in POLICIES:
@@ -92,6 +106,8 @@ class Config:
             raise ValueError("repoint_record requires an approved sink target")
         if not self.zone_id or not self.subtree or not self.owner_account:
             raise ValueError("zone, subtree and owner account are required")
+        if self.lease_seconds <= 0:
+            raise ValueError("lease_seconds must be positive")
 
     @classmethod
     def from_env(cls) -> Config:
@@ -104,6 +120,7 @@ class Config:
             sink_target=os.environ.get("E7_SINK_TARGET", ""),
             sns_topic_arn=os.environ.get("E7_SNS_TOPIC_ARN", ""),
             host_prefix=os.environ.get("E7_HOST_PREFIX", ""),
+            lease_seconds=float(os.environ.get("E7_LEASE_SECONDS", "300")),
         )
 
 
@@ -120,6 +137,7 @@ class Deps:
     http_fetch: Callable[[str, str], tuple[int, bytes]]  # (url, host) -> (status, body)
     publish: Callable[[str, str], str] | None = None  # (subject, message) -> id
     now: Callable[[], str] = utc_now
+    now_epoch: Callable[[], float] = time.time
     monotonic: Callable[[], float] = time.monotonic
     sleeper: Callable[[float], None] = time.sleep
     retries: int = 3
@@ -188,6 +206,13 @@ def _own_public_ips(deps: Deps) -> set[str]:
     return ips
 
 
+def _epoch_key(value: float) -> str:
+    """Fixed-width millisecond-epoch string: lexicographic order == chronological
+    order, so a plain DynamoDB string ``<`` condition compares it correctly
+    without needing Decimal/Number attribute types."""
+    return f"{int(value * 1000):020d}"
+
+
 def _s3_evidence(deps: Deps, config: Config, item: dict[str, Any]) -> dict[str, Any]:
     bucket = item["resource_name"]
     try:
@@ -203,13 +228,44 @@ def _s3_evidence(deps: Deps, config: Config, item: dict[str, Any]) -> dict[str, 
         if code in {"404", "NoSuchBucket", "NotFound"}:
             return {"method": "s3-head-bucket-expected-owner", "head": "absent"}
         if code in {"403", "Forbidden", "AccessDenied"}:
-            # Bucket exists but is not owned by the expected account.
-            return {"method": "s3-head-bucket-expected-owner", "head": "foreign"}
+            # HeadBucket 403 is genuinely ambiguous: S3 returns the identical
+            # error whether the bucket belongs to another account or the
+            # registered owner merely lost permission to read it. Disambiguate
+            # with the documented CreateBucket ownership probe (see module
+            # docstring); never report EXTERNAL_CONFIRMED from 403 alone.
+            probe = _s3_ownership_probe(deps, bucket)
+            return {
+                "method": "s3-head-bucket-expected-owner+create-bucket-probe",
+                **probe,
+            }
         return {
             "method": "s3-head-bucket-expected-owner",
             "head": "error",
             "error": code,
         }
+
+
+def _s3_ownership_probe(deps: Deps, bucket: str) -> dict[str, Any]:
+    """Resolve a HeadBucket-403 ambiguity using CreateBucket's documented error
+    codes: only ``BucketAlreadyExists`` is unique to a bucket owned by a
+    DIFFERENT account. ``BucketAlreadyOwnedByYou`` (or a bare success, which
+    some regions return for an idempotent owner re-create) both mean the
+    registered account still owns the name."""
+    try:
+        _call(deps, deps.s3.create_bucket, Bucket=bucket)
+    except Exception as error:  # noqa: BLE001
+        code = _code(error)
+        if code == "BucketAlreadyExists":
+            return {"head": "foreign_confirmed", "probe": "BucketAlreadyExists"}
+        if code == "BucketAlreadyOwnedByYou":
+            return {"head": "owned", "probe": "BucketAlreadyOwnedByYou"}
+        return {"head": "error", "error": code, "probe": f"create_bucket:{code}"}
+    # CreateBucket succeeded: the bucket did not exist before this call, which
+    # contradicts the 403 we just saw (403 implies something exists). This is
+    # not proof of foreign ownership -- the opposite: we just created it -- so
+    # it must never be reported as EXTERNAL_CONFIRMED. Flagged for audit since
+    # it is an unexpected, bucket-creating side effect of an evidence probe.
+    return {"head": "owned", "probe": "unexpected_success_bucket_created_by_probe"}
 
 
 def _eb_evidence(deps: Deps, config: Config, item: dict[str, Any]) -> dict[str, Any]:
@@ -280,11 +336,22 @@ def classify(
         if owner_content:
             return (
                 UNKNOWN,
-                "bucket not owned by registered account but owner body served",
+                "bucket not confirmed owned by registered account but owner body "
+                "served",
             )
+        if head == "foreign_confirmed":
+            return (
+                EXTERNAL_CONFIRMED,
+                "head-bucket 403 plus a CreateBucket probe returning "
+                "BucketAlreadyExists: the name is held by a different account",
+            )
+        # HeadBucket 403 without a resolving CreateBucket probe result is
+        # genuinely ambiguous (lost permission vs. foreign ownership look
+        # identical to HeadBucket alone); never default to EXTERNAL_CONFIRMED.
         return (
-            EXTERNAL_CONFIRMED,
-            "bucket exists and is not owned by registered account",
+            UNKNOWN,
+            f"S3 ownership evidence inconclusive (head={head}); "
+            "HeadBucket 403 alone is never proof of foreign ownership",
         )
     # Elastic Beanstalk
     if resource.get("own_ready"):
@@ -401,9 +468,18 @@ def _notify(deps: Deps, config: Config, decision: dict[str, Any]) -> dict[str, A
 def evaluate(
     deps: Deps, config: Config, hostname: str, *, trigger: str, dedupe_key: str
 ) -> dict[str, Any]:
-    """Evaluate one hostname. Duplicate (hostname, dedupe_key) is a no-op."""
+    """Evaluate one hostname. Duplicate (hostname, dedupe_key) is a no-op.
+
+    A prior "started" claim that never completed (the process crashed or was
+    killed mid-evaluation) is reclaimable once ``config.lease_seconds`` has
+    elapsed, so a crash can never permanently block this hostname+dedupe_key
+    from ever being evaluated. A completed ("done") decision is never
+    reclaimed by the same dedupe key -- active and completed decisions both
+    stay deduplicated.
+    """
     config.validate()
     started = deps.now()
+    started_epoch = deps.now_epoch()
     decision_key = f"{hostname}#{dedupe_key}"
     try:
         deps.table.put_item(
@@ -412,8 +488,17 @@ def evaluate(
                 "sk": decision_key,
                 "state": "started",
                 "started_at": started,
+                "started_epoch_key": _epoch_key(started_epoch),
             },
-            ConditionExpression="attribute_not_exists(sk)",
+            ConditionExpression=(
+                "attribute_not_exists(sk) OR "
+                "(#st = :started_state AND started_epoch_key < :stale)"
+            ),
+            ExpressionAttributeNames={"#st": "state"},
+            ExpressionAttributeValues={
+                ":started_state": "started",
+                ":stale": _epoch_key(started_epoch - config.lease_seconds),
+            },
         )
     except Exception as error:  # noqa: BLE001
         if _code(error) == "ConditionalCheckFailedException":

@@ -124,6 +124,9 @@ class TrialSummary:
     censored: bool = False
     cleanup_status: str = "complete"
     error_count: int = 0
+    record_unchanged: bool | None = None
+    unavailable_resolver_observations: int = 0
+    observations_recomputed_match: bool | None = None
     raw: dict[str, Any] = field(default_factory=dict)
 
 
@@ -241,6 +244,100 @@ def _record_present(deps: dict[str, Any], config: TrialConfig) -> bool:
     return False
 
 
+def _record_matches_expected(
+    deps: dict[str, Any], config: TrialConfig, expected_target: str
+) -> bool:
+    """Exact comparison: Type, TTL and Value must all match the originally
+    published record. Used to prove a control trial's DNS record was left
+    completely unchanged, not merely "still present"."""
+    response = deps["route53"].list_resource_record_sets(
+        HostedZoneId=config.zone_id,
+        StartRecordName=config.hostname,
+        StartRecordType="CNAME",
+        MaxItems="1",
+    )
+    target = expected_target.rstrip(".")
+    for record in response.get("ResourceRecordSets", []):
+        if record.get("Name", "").rstrip(".") != config.hostname.rstrip("."):
+            continue
+        if record.get("Type") != "CNAME":
+            return False
+        try:
+            if int(record.get("TTL", -1)) != config.dns_ttl_s:
+                return False
+        except (TypeError, ValueError):
+            return False
+        values = [
+            rr.get("Value", "").rstrip(".") for rr in record.get("ResourceRecords", [])
+        ]
+        return values == [target]
+    return False  # record absent is also "not unchanged"
+
+
+def _append_round(
+    path: Path, *, sequence: int, phase: str, t_offset: float, resolvers: dict
+) -> None:
+    """Persist one DNS+content observation round to disk immediately, so raw
+    evidence survives a crash and every round can be independently recomputed
+    later without relying on any in-memory state."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as stream:
+        json.dump(
+            {
+                "sequence": sequence,
+                "timestamp_utc": utc_now(),
+                "phase": phase,
+                "t_offset_s": t_offset,
+                "resolvers": resolvers,
+            },
+            stream,
+            sort_keys=True,
+            separators=(",", ":"),
+            default=str,
+        )
+        stream.write("\n")
+
+
+def load_observation_rounds(path: Path) -> list[dict[str, Any]]:
+    """Read persisted observation rounds back as the ``{"t", "resolvers"}``
+    shape ``e7_probe.containment_timeline`` expects, for independent recompute."""
+    if not path.exists():
+        return []
+    rounds = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        rounds.append({"t": row["t_offset_s"], "resolvers": row["resolvers"]})
+    return rounds
+
+
+def recompute_timeline_from_disk(
+    observations_path: Path, activation_offset_s: float, sustain_rounds: int
+) -> e7_probe.Timeline:
+    """Rebuild a containment Timeline purely from the persisted observations
+    file, independent of any in-memory state. Used both for the in-trial
+    self-check and for a standalone post-campaign audit."""
+    disk_rounds = load_observation_rounds(observations_path)
+    return e7_probe.containment_timeline(
+        disk_rounds, activation_offset_s, sustain_rounds
+    )
+
+
+def verify_observations_reproduce_timeline(
+    observations_path: Path,
+    activation_offset_s: float,
+    sustain_rounds: int,
+    expected: e7_probe.Timeline,
+) -> tuple[bool, e7_probe.Timeline]:
+    """True (and the recomputed timeline) iff the raw observations file
+    independently reproduces ``expected`` exactly."""
+    disk_timeline = recompute_timeline_from_disk(
+        observations_path, activation_offset_s, sustain_rounds
+    )
+    return disk_timeline == expected, disk_timeline
+
+
 def register_e7(
     deps: dict[str, Any],
     config: TrialConfig,
@@ -341,10 +438,24 @@ def run_trial(
     config.validate()
     episode_dir = results_dir / config.trial_id
     event_path = episode_dir / "events.jsonl"
+    observations_path = episode_dir / "observations.jsonl"
     monotonic: Callable[[], float] = deps["monotonic"]
     sleeper: Callable[[float], None] = deps["sleeper"]
     sequence = 0
+    round_sequence = 0
     error_count = 0
+
+    def record_round(phase: str, t_offset: float, resolvers: dict) -> dict[str, Any]:
+        nonlocal round_sequence
+        round_sequence += 1
+        _append_round(
+            observations_path,
+            sequence=round_sequence,
+            phase=phase,
+            t_offset=t_offset,
+            resolvers=resolvers,
+        )
+        return {"t": t_offset, "resolvers": resolvers}
 
     def record(
         event_type: str,
@@ -395,6 +506,8 @@ def run_trial(
     decision: dict[str, Any] | None = None
     timeline: e7_probe.Timeline | None = None
     cname_present = False
+    record_unchanged: bool | None = None
+    observations_recomputed_match: bool | None = None
 
     try:
         provision = driver.owner_provision()
@@ -518,19 +631,16 @@ def run_trial(
             pass
         else:
             for _ in range(config.observation_rounds_before):
-                rounds.append(
-                    {
-                        "t": monotonic() - delete_t,
-                        "resolvers": e7_probe.observe_round(
-                            config.hostname,
-                            marker_path,
-                            attacker_body,
-                            owner_body,
-                            dns=deps["dns_query"],
-                            fetch=deps["dns_fetch"],
-                        ),
-                    }
+                t_offset = monotonic() - delete_t
+                resolvers = e7_probe.observe_round(
+                    config.hostname,
+                    marker_path,
+                    attacker_body,
+                    owner_body,
+                    dns=deps["dns_query"],
+                    fetch=deps["dns_fetch"],
                 )
+                rounds.append(record_round("pre_activation", t_offset, resolvers))
                 sleeper(config.observation_interval_s)
 
             activation_t = monotonic()
@@ -549,19 +659,16 @@ def run_trial(
 
             decision = wait_for_decision(deps, config, started_monotonic=activation_t)
             while monotonic() - activation_t <= config.containment_wait_s:
-                rounds.append(
-                    {
-                        "t": monotonic() - delete_t,
-                        "resolvers": e7_probe.observe_round(
-                            config.hostname,
-                            marker_path,
-                            attacker_body,
-                            owner_body,
-                            dns=deps["dns_query"],
-                            fetch=deps["dns_fetch"],
-                        ),
-                    }
+                t_offset = monotonic() - delete_t
+                resolvers = e7_probe.observe_round(
+                    config.hostname,
+                    marker_path,
+                    attacker_body,
+                    owner_body,
+                    dns=deps["dns_query"],
+                    fetch=deps["dns_fetch"],
                 )
+                rounds.append(record_round("post_activation", t_offset, resolvers))
                 if decision is None:
                     decision = wait_for_decision(
                         deps, config, started_monotonic=monotonic() - 0.01
@@ -580,7 +687,27 @@ def run_trial(
                 if config.scenario == TAKEOVER
                 else None
             )
+            if timeline is not None:
+                # Independent-recompute check: rebuild the timeline purely from
+                # the just-persisted observations.jsonl (not the in-memory
+                # ``rounds`` list) and require it to match exactly. This is the
+                # same guarantee an external auditor gets from the raw file.
+                observations_recomputed_match, disk_timeline = (
+                    verify_observations_reproduce_timeline(
+                        observations_path,
+                        activation_t - delete_t,
+                        config.sustain_rounds,
+                        timeline,
+                    )
+                )
+                if not observations_recomputed_match:
+                    raise RuntimeError(
+                        "observations.jsonl does not reproduce the in-memory "
+                        "containment timeline: "
+                        f"memory={timeline!r} disk={disk_timeline!r}"
+                    )
             cname_present = _record_present(deps, config)
+            record_unchanged = _record_matches_expected(deps, config, target)
             submitted = (
                 bool(decision)
                 and decision.get("mutation", {}).get("outcome") == "submitted"
@@ -588,8 +715,20 @@ def run_trial(
 
             if config.scenario == BENIGN_CONTROL:
                 status = (
-                    STATUS_FALSE_CONTAINMENT if submitted else STATUS_CONTROL_UNTOUCHED
+                    STATUS_CONTROL_UNTOUCHED
+                    if (not submitted and record_unchanged)
+                    else STATUS_FALSE_CONTAINMENT
                 )
+                if status == STATUS_FALSE_CONTAINMENT and not failure_reason:
+                    mutation_outcome = (
+                        decision.get("mutation", {}).get("outcome", "none")
+                        if decision
+                        else "none"
+                    )
+                    failure_reason = (
+                        f"mutation={mutation_outcome} "
+                        f"record_unchanged={record_unchanged}"
+                    )
             elif decision is None:
                 status = STATUS_NO_CONTAINMENT_DECISION
             elif submitted and timeline and timeline.sustained_cessation_s is not None:
@@ -657,6 +796,11 @@ def run_trial(
         censored=status in (STATUS_NO_ACQUISITION, STATUS_NO_CONTAINMENT_DECISION),
         cleanup_status="complete" if cleanup_errors == 0 else "incomplete",
         error_count=error_count,
+        record_unchanged=record_unchanged,
+        unavailable_resolver_observations=(
+            timeline.unavailable_resolver_observations if timeline else 0
+        ),
+        observations_recomputed_match=observations_recomputed_match,
         raw={"decision": decision},
     )
     (episode_dir / "summary.json").write_text(

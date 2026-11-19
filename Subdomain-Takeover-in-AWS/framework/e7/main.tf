@@ -72,6 +72,12 @@ variable "host_prefix" {
   description = "Only hostnames starting with this label prefix inside the subtree are in scope."
 }
 
+variable "lease_seconds" {
+  type        = number
+  default     = 300
+  description = "Stale 'started' decisions become reclaimable after this many seconds."
+}
+
 locals {
   tags = { Project = "e7", ManagedBy = "terraform" }
 }
@@ -154,7 +160,7 @@ resource "aws_iam_role_policy" "lambda" {
       },
       {
         Effect   = "Allow"
-        Action   = ["s3:ListBucket"]
+        Action   = ["s3:ListBucket", "s3:CreateBucket"]
         Resource = "arn:aws:s3:::${var.host_prefix}*.${var.subtree}"
       },
       {
@@ -194,6 +200,7 @@ resource "aws_lambda_function" "containment" {
       E7_OWNER_ACCOUNT = var.owner_account
       E7_REGION        = var.region
       E7_HOST_PREFIX   = var.host_prefix
+      E7_LEASE_SECONDS = tostring(var.lease_seconds)
       E7_POLICY        = var.policy
       E7_SINK_TARGET   = var.sink_target
       E7_SNS_TOPIC_ARN = aws_sns_topic.alerts.arn

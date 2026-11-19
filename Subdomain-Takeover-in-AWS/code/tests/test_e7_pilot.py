@@ -456,6 +456,186 @@ def test_notify_only_decision_is_not_counted_as_contained(tmp_path: Path) -> Non
     assert "action=notify" in summary.failure_reason
 
 
+def test_observations_are_persisted_with_full_fields(tmp_path: Path) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(trial_id="t11", containment_wait_s=5.0)
+
+    def put_events(Entries):
+        hostname = json.loads(Entries[0]["Detail"])["hostname"]
+        route53.records.pop(hostname.rstrip(".") + ".", None)
+        _put_decision(
+            table,
+            hostname,
+            {
+                "classification": "external_confirmed",
+                "action": "delete_record",
+                "mutation": {"outcome": "submitted"},
+                "finished_at": "x",
+            },
+        )
+
+    deps["events"].put_events = put_events  # type: ignore[assignment]
+    pilot.run_trial(config, deps, tmp_path)
+
+    obs_path = tmp_path / "t11" / "observations.jsonl"
+    assert obs_path.exists()
+    lines = [json.loads(ln) for ln in obs_path.read_text().splitlines() if ln.strip()]
+    assert len(lines) >= 1
+    for row in lines:
+        assert row["phase"] in ("pre_activation", "post_activation")
+        assert "t_offset_s" in row and "timestamp_utc" in row and "sequence" in row
+        for resolver_obs in row["resolvers"].values():
+            for field_name in (
+                "dns_status",
+                "dns_error",
+                "cnames",
+                "ips",
+                "ttl",
+                "http_status",
+                "fetch_error",
+                "content",
+            ):
+                assert field_name in resolver_obs
+
+
+def test_reload_observations_round_trips_for_recompute(tmp_path: Path) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(trial_id="t12", containment_wait_s=5.0)
+
+    def put_events(Entries):
+        hostname = json.loads(Entries[0]["Detail"])["hostname"]
+        route53.records.pop(hostname.rstrip(".") + ".", None)
+        _put_decision(
+            table,
+            hostname,
+            {
+                "classification": "external_confirmed",
+                "action": "delete_record",
+                "mutation": {"outcome": "submitted"},
+                "finished_at": "x",
+            },
+        )
+
+    deps["events"].put_events = put_events  # type: ignore[assignment]
+    summary = pilot.run_trial(config, deps, tmp_path)
+    assert summary.observations_recomputed_match is True
+
+
+def test_mismatched_observations_file_aborts_the_trial(tmp_path: Path) -> None:
+    """A genuinely corrupted/incomplete observations.jsonl must be detected,
+    not silently trusted -- this is the audit guarantee requirement #16 needs."""
+    expected = pilot.e7_probe.Timeline(
+        first_cessation_s=5.0,
+        sustained_cessation_s=10.0,
+        reappeared=False,
+        rounds=3,
+        censored=False,
+        unavailable_resolver_observations=0,
+    )
+    obs_path = tmp_path / "observations.jsonl"
+    # Write rounds that do NOT reproduce `expected` (always-attacker content).
+    pilot._append_round(
+        obs_path,
+        sequence=1,
+        phase="post_activation",
+        t_offset=0.0,
+        resolvers={"g": {"content": "attacker"}},
+    )
+    ok, disk_timeline = pilot.verify_observations_reproduce_timeline(
+        obs_path, 0.0, 3, expected
+    )
+    assert ok is False
+    assert disk_timeline.first_cessation_s is None
+
+
+def test_unavailable_resolver_observations_propagate_to_summary(
+    tmp_path: Path,
+) -> None:
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(
+        trial_id="t13", containment_wait_s=10.0, observation_interval_s=1.0
+    )
+
+    def flaky_dns(name: str, url: str):
+        flaky_dns.calls += 1  # type: ignore[attr-defined]
+        if flaky_dns.calls % 2 == 0:  # type: ignore[attr-defined]
+            return {"status": None, "ips": [], "cnames": [], "available": False}
+        return {
+            "status": 0,
+            "ips": ["1.1.1.1"],
+            "cnames": [],
+            "available": True,
+        }
+
+    flaky_dns.calls = 0  # type: ignore[attr-defined]
+    deps["dns_query"] = flaky_dns
+
+    def put_events(Entries):
+        hostname = json.loads(Entries[0]["Detail"])["hostname"]
+        route53.records.pop(hostname.rstrip(".") + ".", None)
+        _put_decision(
+            table,
+            hostname,
+            {
+                "classification": "external_confirmed",
+                "action": "delete_record",
+                "mutation": {"outcome": "submitted"},
+                "finished_at": "x",
+            },
+        )
+
+    deps["events"].put_events = put_events  # type: ignore[assignment]
+    summary = pilot.run_trial(config, deps, tmp_path)
+    assert summary.unavailable_resolver_observations >= 1
+
+
+def test_control_with_silently_tampered_record_is_false_containment(
+    tmp_path: Path,
+) -> None:
+    """Even if the decision never recorded a 'submitted' mutation, a control
+    whose Route 53 record no longer matches exactly must not be reported as
+    untouched -- requirement: exact pre/post record comparison."""
+    clock = Clock()
+    bodies: dict[str, bytes] = {}
+    deps, s3, route53, table, events = make_deps(clock, bodies)
+    s3.owner_account = VICTIM  # type: ignore[attr-defined]
+    config = base_config(
+        trial_id="t14",
+        scenario=pilot.BENIGN_CONTROL,
+        containment_wait_s=5.0,
+    )
+
+    def put_events(Entries):
+        hostname = json.loads(Entries[0]["Detail"])["hostname"]
+        # Decision reports no mutation outcome at all (e.g. an out-of-band or
+        # partially-applied change), but the record's TTL is altered directly.
+        key = hostname.rstrip(".") + "."
+        if key in route53.records:
+            route53.records[key] = {
+                **route53.records[key],
+                "TTL": route53.records[key]["TTL"] + 1,
+            }
+        _put_decision(
+            table,
+            hostname,
+            {"classification": "owner_verified", "action": "none", "finished_at": "x"},
+        )
+
+    deps["events"].put_events = put_events  # type: ignore[assignment]
+    summary = pilot.run_trial(config, deps, tmp_path)
+    assert summary.status == pilot.STATUS_FALSE_CONTAINMENT
+    assert summary.record_unchanged is False
+
+
 def test_summary_json_written(tmp_path: Path) -> None:
     clock = Clock()
     bodies: dict[str, bytes] = {}
