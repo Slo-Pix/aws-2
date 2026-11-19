@@ -1,0 +1,85 @@
+{
+  "acquisition_offset_s": 215.53537749999668,
+  "action": "delete_record",
+  "activation_submitted_at_s": 371.0464695999981,
+  "activation_utc": "2026-11-19T17:53:29.966981Z",
+  "attacker_attempts": 15,
+  "censored": false,
+  "classification": "external_confirmed",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-19T17:54:23.559896+00:00",
+  "decision_started_utc": "2026-11-19T17:54:22.596490+00:00",
+  "error_count": 0,
+  "external_control_verified": true,
+  "external_control_verified_at_s": 348.8951353999946,
+  "failure_reason": "",
+  "false_containment": false,
+  "first_cessation_s": 72.40513049999572,
+  "hostname": "e7-eb-takeover-sweep-005.e3-lab.ishan-gupta.dev",
+  "mutation_submitted_utc": "2026-11-19T17:54:23.596234+00:00",
+  "observations_recomputed_match": true,
+  "raw": {
+    "decision": {
+      "action": "delete_record",
+      "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+      "classification": "external_confirmed",
+      "decided_at": "2026-11-19T17:54:23.559896+00:00",
+      "dedupe_key": "632cb1f0-4f9f-5518-9d4e-39576bed5602",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "body_sha256": "af7d102fadbe903ffeed805554956548459916252f2a7942d734f1153c73ae7b",
+          "checked": true,
+          "http_status": 200,
+          "matches_registered_owner_body": false
+        },
+        "record": {
+          "Name": "e7-eb-takeover-sweep-005.e3-lab.ishan-gupta.dev.",
+          "ResourceRecords": [
+            {
+              "Value": "team-e7-eb-eb-takeover-sweep-005.us-east-1.elasticbeanstalk.com"
+            }
+          ],
+          "TTL": 60,
+          "Type": "CNAME"
+        },
+        "resource": {
+          "expected_cname": "team-e7-eb-eb-takeover-sweep-005.us-east-1.elasticbeanstalk.com",
+          "method": "eb-own-env+dns-vs-own-ips",
+          "own_any_live": false,
+          "own_envs": [],
+          "own_ips": [],
+          "own_ready": false,
+          "resolved_ips": [
+            "34.207.25.35"
+          ]
+        }
+      },
+      "finished_at": "2026-11-19T17:54:23.880931+00:00",
+      "hostname": "e7-eb-takeover-sweep-005.e3-lab.ishan-gupta.dev",
+      "mutation": {
+        "change_id": "/change/C104150721201DY7ONXY2",
+        "outcome": "submitted",
+        "submitted_at": "2026-11-19T17:54:23.596234+00:00"
+      },
+      "notification": {
+        "message_id": "3cd98399-fe61-5467-b009-e0e0c46e73d8",
+        "status": "sent"
+      },
+      "policy": "delete_record",
+      "retries": [],
+      "started_at": "2026-11-19T17:54:22.596490+00:00",
+      "trigger": "sweep"
+    }
+  },
+  "reappeared": false,
+  "record_unchanged": false,
+  "route53_insync_observed_utc": "2026-11-19T17:54:51.247773Z",
+  "scenario": "takeover",
+  "service": "eb",
+  "status": "contained",
+  "sustained_cessation_s": 72.40513049999572,
+  "trial_id": "eb-takeover-sweep-005",
+  "trigger": "sweep",
+  "unavailable_resolver_observations": 0
+}

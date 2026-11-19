@@ -1,0 +1,53 @@
+{
+  "after_destroy": false,
+  "attacker_account": {
+    "applications": [
+      "e7-atk-eb-takeover-sweep-007-01d2"
+    ],
+    "buckets": [],
+    "environments": [
+      {
+        "cname": "team-e7-eb-eb-takeover-sweep-007.us-east-1.elasticbeanstalk.com",
+        "name": "a-eb-takeover-sweep-007",
+        "status": "Terminating"
+      }
+    ],
+    "instances": [],
+    "public_addresses": [
+      "34.231.251.131"
+    ],
+    "security_groups": [
+      "sg-02957e58a3085c92c"
+    ],
+    "volumes": []
+  },
+  "campaign_resources_clean": false,
+  "controller_stack_present": {
+    "dynamodb_table": true,
+    "lambda_containment": true,
+    "lambda_prober": true,
+    "log_group_containment": true,
+    "log_group_prober": true,
+    "role_containment": true,
+    "role_prober": true,
+    "rule_evaluate": true,
+    "rule_sweep": true,
+    "sns_topic": true
+  },
+  "controller_stack_removed": false,
+  "finished_at_utc": "2026-11-19T18:28:42.335501Z",
+  "fully_clean": false,
+  "note": "Read-only. EB termination is asynchronous (Terminating is reported as residual). Without --after-destroy the controller stack is the intentionally standing infrastructure.",
+  "owner_account": {
+    "applications": [],
+    "buckets": [],
+    "environments": [],
+    "instances": [],
+    "public_addresses": [],
+    "security_groups": [],
+    "volumes": []
+  },
+  "region": "us-east-1",
+  "started_at_utc": "2026-11-19T18:28:19.687925Z",
+  "zone_cname_residuals": []
+}

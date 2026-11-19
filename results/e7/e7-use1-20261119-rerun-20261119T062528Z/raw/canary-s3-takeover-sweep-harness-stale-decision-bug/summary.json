@@ -1,0 +1,58 @@
+{
+  "acquisition_offset_s": 3619.7336318,
+  "action": "none",
+  "activation_submitted_at_s": 3648.4342509999997,
+  "activation_utc": "2026-11-19T09:56:41.000659Z",
+  "attacker_attempts": 60,
+  "censored": false,
+  "classification": "record_absent",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-19T08:17:32.517352+00:00",
+  "decision_started_utc": "2026-11-19T08:17:32.257726+00:00",
+  "error_count": 0,
+  "external_control_verified": true,
+  "external_control_verified_at_s": 3625.7557446,
+  "failure_reason": "classification=record_absent action=none mutation=none sustained_cessation=99.94577920000029",
+  "false_containment": false,
+  "first_cessation_s": 58.11157660000026,
+  "hostname": "e7-canary-s3-takeover-sweep.e3-lab.ishan-gupta.dev",
+  "mutation_submitted_utc": "",
+  "observations_recomputed_match": true,
+  "raw": {
+    "decision": {
+      "action": "none",
+      "basis": "authorized record no longer present",
+      "classification": "record_absent",
+      "decided_at": "2026-11-19T08:17:32.517352+00:00",
+      "dedupe_key": "5f45506e-e004-542b-50d3-c3be4265a584",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "checked": true,
+          "error": "URLError"
+        },
+        "record": null,
+        "resource": {
+          "head": "absent",
+          "method": "s3-head-bucket-expected-owner"
+        }
+      },
+      "finished_at": "2026-11-19T08:17:32.557644+00:00",
+      "hostname": "e7-canary-s3-takeover-sweep.e3-lab.ishan-gupta.dev",
+      "policy": "delete_record",
+      "retries": [],
+      "started_at": "2026-11-19T08:17:32.257726+00:00",
+      "trigger": "sweep"
+    }
+  },
+  "reappeared": false,
+  "record_unchanged": false,
+  "route53_insync_observed_utc": "",
+  "scenario": "takeover",
+  "service": "s3",
+  "status": "not_contained",
+  "sustained_cessation_s": 99.94577920000029,
+  "trial_id": "canary-s3-takeover-sweep-harness-stale-decision-bug",
+  "trigger": "sweep",
+  "unavailable_resolver_observations": 0
+}

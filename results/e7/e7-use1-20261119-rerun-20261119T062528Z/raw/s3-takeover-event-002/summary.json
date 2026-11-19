@@ -1,0 +1,79 @@
+{
+  "acquisition_offset_s": 3645.1180284999973,
+  "action": "delete_record",
+  "activation_submitted_at_s": 3671.156096399998,
+  "activation_utc": "2026-11-19T14:03:28.342926Z",
+  "attacker_attempts": 60,
+  "censored": false,
+  "classification": "external_confirmed",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-19T14:03:40.981304+00:00",
+  "decision_started_utc": "2026-11-19T14:03:39.873650+00:00",
+  "error_count": 0,
+  "external_control_verified": true,
+  "external_control_verified_at_s": 3649.1673612999984,
+  "failure_reason": "",
+  "false_containment": false,
+  "first_cessation_s": 24.707403899999917,
+  "hostname": "e7-s3-takeover-event-002.e3-lab.ishan-gupta.dev",
+  "mutation_submitted_utc": "2026-11-19T14:03:41.015293+00:00",
+  "observations_recomputed_match": true,
+  "raw": {
+    "decision": {
+      "action": "delete_record",
+      "basis": "head-bucket 403 plus a CreateBucket probe returning BucketAlreadyExists: the name is held by a different account",
+      "classification": "external_confirmed",
+      "decided_at": "2026-11-19T14:03:40.981304+00:00",
+      "dedupe_key": "2aadfdb9-7e07-0a20-aa5f-0265f57de9b7",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "body_sha256": "c9f938142fe87b3c53e26a06d3f75ce62881c557aa56f7c83f06dbd70104016d",
+          "checked": true,
+          "http_status": 200,
+          "matches_registered_owner_body": false
+        },
+        "record": {
+          "Name": "e7-s3-takeover-event-002.e3-lab.ishan-gupta.dev.",
+          "ResourceRecords": [
+            {
+              "Value": "e7-s3-takeover-event-002.e3-lab.ishan-gupta.dev.s3-website-us-east-1.amazonaws.com"
+            }
+          ],
+          "TTL": 60,
+          "Type": "CNAME"
+        },
+        "resource": {
+          "head": "foreign_confirmed",
+          "method": "s3-head-bucket-expected-owner+create-bucket-probe",
+          "probe": "BucketAlreadyExists"
+        }
+      },
+      "finished_at": "2026-11-19T14:03:41.293612+00:00",
+      "hostname": "e7-s3-takeover-event-002.e3-lab.ishan-gupta.dev",
+      "mutation": {
+        "change_id": "/change/C0344660221UQRL7EH9E0",
+        "outcome": "submitted",
+        "submitted_at": "2026-11-19T14:03:41.015293+00:00"
+      },
+      "notification": {
+        "message_id": "bbcd6662-c6e3-5e94-a6e0-051bc51e3d50",
+        "status": "sent"
+      },
+      "policy": "delete_record",
+      "retries": [],
+      "started_at": "2026-11-19T14:03:39.873650+00:00",
+      "trigger": "event"
+    }
+  },
+  "reappeared": false,
+  "record_unchanged": false,
+  "route53_insync_observed_utc": "2026-11-19T14:04:15.183668Z",
+  "scenario": "takeover",
+  "service": "s3",
+  "status": "contained",
+  "sustained_cessation_s": 78.05856309999945,
+  "trial_id": "s3-takeover-event-002",
+  "trigger": "event",
+  "unavailable_resolver_observations": 0
+}

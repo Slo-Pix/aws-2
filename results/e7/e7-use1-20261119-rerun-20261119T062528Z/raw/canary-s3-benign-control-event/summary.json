@@ -1,0 +1,69 @@
+{
+  "acquisition_offset_s": null,
+  "action": "none",
+  "activation_submitted_at_s": 53.1587537000014,
+  "activation_utc": "2026-11-19T06:34:51.507341Z",
+  "attacker_attempts": 0,
+  "censored": false,
+  "classification": "owner_verified",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-19T06:35:04.907210+00:00",
+  "decision_started_utc": "2026-11-19T06:35:03.634403+00:00",
+  "error_count": 0,
+  "external_control_verified": false,
+  "external_control_verified_at_s": null,
+  "failure_reason": "",
+  "false_containment": false,
+  "first_cessation_s": null,
+  "hostname": "e7-canary-s3-benign-control-event.e3-lab.ishan-gupta.dev",
+  "mutation_submitted_utc": "",
+  "observations_recomputed_match": null,
+  "raw": {
+    "decision": {
+      "action": "none",
+      "basis": "head-bucket with ExpectedBucketOwner succeeded",
+      "classification": "owner_verified",
+      "decided_at": "2026-11-19T06:35:04.907210+00:00",
+      "dedupe_key": "260e1430-5738-6e8b-e0ff-78c486576ac7",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "body_sha256": "5b98bc94d04132e33e226e0a3d83eb0287c48bd473e219970034de5b1e97f0a2",
+          "checked": true,
+          "http_status": 200,
+          "matches_registered_owner_body": true
+        },
+        "record": {
+          "Name": "e7-canary-s3-benign-control-event.e3-lab.ishan-gupta.dev.",
+          "ResourceRecords": [
+            {
+              "Value": "e7-canary-s3-benign-control-event.e3-lab.ishan-gupta.dev.s3-website-us-east-1.amazonaws.com"
+            }
+          ],
+          "TTL": 60,
+          "Type": "CNAME"
+        },
+        "resource": {
+          "head": "owned",
+          "method": "s3-head-bucket-expected-owner"
+        }
+      },
+      "finished_at": "2026-11-19T06:35:04.907237+00:00",
+      "hostname": "e7-canary-s3-benign-control-event.e3-lab.ishan-gupta.dev",
+      "policy": "notify_only",
+      "retries": [],
+      "started_at": "2026-11-19T06:35:03.634403+00:00",
+      "trigger": "event"
+    }
+  },
+  "reappeared": false,
+  "record_unchanged": true,
+  "route53_insync_observed_utc": "",
+  "scenario": "benign_control",
+  "service": "s3",
+  "status": "control_untouched",
+  "sustained_cessation_s": null,
+  "trial_id": "canary-s3-benign-control-event",
+  "trigger": "event",
+  "unavailable_resolver_observations": 0
+}

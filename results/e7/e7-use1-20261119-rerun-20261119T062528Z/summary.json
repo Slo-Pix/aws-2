@@ -1,0 +1,397 @@
+{
+  "campaign": "e7-use1-20261119-rerun-20261119T062528Z",
+  "canaries": [
+    {
+      "passed": true,
+      "scenario": "benign_control",
+      "service": "eb",
+      "status": "control_untouched",
+      "trial_id": "canary-eb-benign-control-event",
+      "trigger": "event"
+    },
+    {
+      "passed": true,
+      "scenario": "benign_control",
+      "service": "eb",
+      "status": "control_untouched",
+      "trial_id": "canary-eb-benign-control-sweep",
+      "trigger": "sweep"
+    },
+    {
+      "passed": true,
+      "scenario": "takeover",
+      "service": "eb",
+      "status": "contained",
+      "trial_id": "canary-eb-takeover-event",
+      "trigger": "event"
+    },
+    {
+      "passed": true,
+      "scenario": "takeover",
+      "service": "eb",
+      "status": "contained",
+      "trial_id": "canary-eb-takeover-sweep",
+      "trigger": "sweep"
+    },
+    {
+      "passed": true,
+      "scenario": "benign_control",
+      "service": "s3",
+      "status": "control_untouched",
+      "trial_id": "canary-s3-benign-control-event",
+      "trigger": "event"
+    },
+    {
+      "passed": true,
+      "scenario": "benign_control",
+      "service": "s3",
+      "status": "control_untouched",
+      "trial_id": "canary-s3-benign-control-sweep",
+      "trigger": "sweep"
+    },
+    {
+      "passed": true,
+      "scenario": "takeover",
+      "service": "s3",
+      "status": "contained",
+      "trial_id": "canary-s3-takeover-event",
+      "trigger": "event"
+    },
+    {
+      "passed": false,
+      "scenario": "takeover",
+      "service": "s3",
+      "status": "aborted",
+      "trial_id": "canary-s3-takeover-event-aborted-bucket-conflict",
+      "trigger": "event"
+    },
+    {
+      "passed": false,
+      "scenario": "takeover",
+      "service": "s3",
+      "status": "aborted",
+      "trial_id": "canary-s3-takeover-event-aborted-bucket-conflict-2",
+      "trigger": "event"
+    },
+    {
+      "passed": false,
+      "scenario": "takeover",
+      "service": "s3",
+      "status": "not_contained",
+      "trial_id": "canary-s3-takeover-event-harness-stale-decision-bug",
+      "trigger": "event"
+    },
+    {
+      "passed": false,
+      "scenario": "takeover",
+      "service": "s3",
+      "status": "not_contained",
+      "trial_id": "canary-s3-takeover-event-notifyonly-validation",
+      "trigger": "event"
+    },
+    {
+      "passed": true,
+      "scenario": "takeover",
+      "service": "s3",
+      "status": "contained",
+      "trial_id": "canary-s3-takeover-sweep",
+      "trigger": "sweep"
+    },
+    {
+      "passed": false,
+      "scenario": "takeover",
+      "service": "s3",
+      "status": "aborted",
+      "trial_id": "canary-s3-takeover-sweep-aborted-bucket-conflict",
+      "trigger": "sweep"
+    },
+    {
+      "passed": false,
+      "scenario": "takeover",
+      "service": "s3",
+      "status": "aborted",
+      "trial_id": "canary-s3-takeover-sweep-aborted-bucket-conflict-2",
+      "trigger": "sweep"
+    },
+    {
+      "passed": false,
+      "scenario": "takeover",
+      "service": "s3",
+      "status": "not_contained",
+      "trial_id": "canary-s3-takeover-sweep-harness-stale-decision-bug",
+      "trigger": "sweep"
+    },
+    {
+      "passed": false,
+      "scenario": "takeover",
+      "service": "s3",
+      "status": "no_containment_decision",
+      "trial_id": "canary-s3-takeover-sweep-notifyonly-validation",
+      "trigger": "sweep"
+    }
+  ],
+  "cells": {
+    "eb-benign_control-event": {
+      "attempted": 4,
+      "censored": 0,
+      "false_contained": 0,
+      "false_containment_rate": 0.0,
+      "false_containment_wilson95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "invalid": 0,
+      "unavailable_resolver_observations": 0,
+      "untouched": 4,
+      "valid": 4
+    },
+    "eb-benign_control-sweep": {
+      "attempted": 4,
+      "censored": 0,
+      "false_contained": 0,
+      "false_containment_rate": 0.0,
+      "false_containment_wilson95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "invalid": 0,
+      "unavailable_resolver_observations": 0,
+      "untouched": 4,
+      "valid": 4
+    },
+    "eb-takeover-event": {
+      "attempted": 8,
+      "censored": 0,
+      "contained": 8,
+      "containment_rate": 1.0,
+      "containment_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "first_cessation_s": {
+        "max": 24.7764614000007,
+        "min": 9.963552000001073,
+        "n": 8,
+        "p50": 11.073611850000816,
+        "p95": 24.3771557449998
+      },
+      "invalid": 0,
+      "reappeared": 2,
+      "sustained_cessation_s": {
+        "max": 47.996939399999974,
+        "min": 23.123448400001507,
+        "n": 8,
+        "p50": 44.20062849999886,
+        "p95": 47.675975329999346
+      },
+      "unavailable_resolver_observations": 0,
+      "valid": 8
+    },
+    "eb-takeover-sweep": {
+      "attempted": 7,
+      "censored": 0,
+      "contained": 7,
+      "containment_rate": 1.0,
+      "containment_wilson95": [
+        0.6456611570247934,
+        1.0
+      ],
+      "first_cessation_s": {
+        "max": 72.40513049999572,
+        "min": 21.143771600000036,
+        "n": 7,
+        "p50": 53.76254820000031,
+        "p95": 69.86970434999529
+      },
+      "invalid": 0,
+      "reappeared": 2,
+      "sustained_cessation_s": {
+        "max": 117.18021959999896,
+        "min": 63.95370999999432,
+        "n": 7,
+        "p50": 94.61201640000218,
+        "p95": 114.25782110999934
+      },
+      "unavailable_resolver_observations": 0,
+      "valid": 7
+    },
+    "s3-benign_control-event": {
+      "attempted": 4,
+      "censored": 0,
+      "false_contained": 0,
+      "false_containment_rate": 0.0,
+      "false_containment_wilson95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "invalid": 0,
+      "unavailable_resolver_observations": 0,
+      "untouched": 4,
+      "valid": 4
+    },
+    "s3-benign_control-sweep": {
+      "attempted": 3,
+      "censored": 0,
+      "false_contained": 0,
+      "false_containment_rate": 0.0,
+      "false_containment_wilson95": [
+        0.0,
+        0.5615060804490177
+      ],
+      "invalid": 0,
+      "unavailable_resolver_observations": 0,
+      "untouched": 3,
+      "valid": 3
+    },
+    "s3-takeover-event": {
+      "attempted": 8,
+      "censored": 0,
+      "contained": 8,
+      "containment_rate": 1.0,
+      "containment_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "first_cessation_s": {
+        "max": 30.57783660000132,
+        "min": 19.964042999999947,
+        "n": 8,
+        "p50": 23.070375950001107,
+        "p95": 29.537847650000913
+      },
+      "invalid": 0,
+      "reappeared": 0,
+      "sustained_cessation_s": {
+        "max": 79.7436732999995,
+        "min": 20.76613499999803,
+        "n": 8,
+        "p50": 35.49385795000126,
+        "p95": 79.15388472999948
+      },
+      "unavailable_resolver_observations": 0,
+      "valid": 8
+    },
+    "s3-takeover-sweep": {
+      "attempted": 7,
+      "censored": 0,
+      "contained": 7,
+      "containment_rate": 1.0,
+      "containment_wilson95": [
+        0.6456611570247934,
+        1.0
+      ],
+      "first_cessation_s": {
+        "max": 73.97269850000157,
+        "min": 71.68571679999877,
+        "n": 7,
+        "p50": 72.49899880000157,
+        "p95": 73.69825877000076
+      },
+      "invalid": 0,
+      "reappeared": 1,
+      "sustained_cessation_s": {
+        "max": 124.61616380000123,
+        "min": 72.49899880000157,
+        "n": 7,
+        "p50": 104.29451779999727,
+        "p95": 121.84489514000015
+      },
+      "unavailable_resolver_observations": 0,
+      "valid": 7
+    }
+  },
+  "generated_at_utc": "2026-11-19T18:35:50.960204Z",
+  "pooled_by_service": {
+    "eb-benign_control-pooled": {
+      "attempted": 8,
+      "censored": 0,
+      "false_contained": 0,
+      "false_containment_rate": 0.0,
+      "false_containment_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "invalid": 0,
+      "unavailable_resolver_observations": 0,
+      "untouched": 8,
+      "valid": 8
+    },
+    "eb-takeover-pooled": {
+      "attempted": 15,
+      "censored": 0,
+      "contained": 15,
+      "containment_rate": 1.0,
+      "containment_wilson95": [
+        0.7961107336956521,
+        1.0
+      ],
+      "first_cessation_s": {
+        "max": 72.40513049999572,
+        "min": 9.963552000001073,
+        "n": 15,
+        "p50": 23.63558809999813,
+        "p95": 66.48913614999474
+      },
+      "invalid": 0,
+      "reappeared": 4,
+      "sustained_cessation_s": {
+        "max": 117.18021959999896,
+        "min": 23.123448400001507,
+        "n": 15,
+        "p50": 47.996939399999974,
+        "p95": 110.36128978999986
+      },
+      "unavailable_resolver_observations": 0,
+      "valid": 15
+    },
+    "s3-benign_control-pooled": {
+      "attempted": 7,
+      "censored": 0,
+      "false_contained": 0,
+      "false_containment_rate": 0.0,
+      "false_containment_wilson95": [
+        0.0,
+        0.35433884297520657
+      ],
+      "invalid": 0,
+      "unavailable_resolver_observations": 0,
+      "untouched": 7,
+      "valid": 7
+    },
+    "s3-takeover-pooled": {
+      "attempted": 15,
+      "censored": 0,
+      "contained": 15,
+      "containment_rate": 1.0,
+      "containment_wilson95": [
+        0.7961107336956521,
+        1.0
+      ],
+      "first_cessation_s": {
+        "max": 73.97269850000157,
+        "min": 19.964042999999947,
+        "n": 15,
+        "p50": 30.57783660000132,
+        "p95": 73.33233912999967
+      },
+      "invalid": 0,
+      "reappeared": 1,
+      "sustained_cessation_s": {
+        "max": 124.61616380000123,
+        "min": 20.76613499999803,
+        "n": 15,
+        "p50": 73.97269850000157,
+        "p95": 118.1498702599987
+      },
+      "unavailable_resolver_observations": 0,
+      "valid": 15
+    }
+  },
+  "region": "us-east-1",
+  "reproducibility_audit": {
+    "all_observations_reproduced": true,
+    "mismatched_trials": [],
+    "takeover_trials_checked": 30
+  },
+  "total_attempted": 61
+}

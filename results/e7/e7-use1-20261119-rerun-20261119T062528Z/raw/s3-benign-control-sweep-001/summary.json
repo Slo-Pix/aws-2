@@ -1,0 +1,69 @@
+{
+  "acquisition_offset_s": null,
+  "action": "none",
+  "activation_submitted_at_s": 53.041035599999304,
+  "activation_utc": "2026-11-19T12:41:12.253437Z",
+  "attacker_attempts": 0,
+  "censored": false,
+  "classification": "owner_verified",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-19T12:41:24.464259+00:00",
+  "decision_started_utc": "2026-11-19T12:41:22.600376+00:00",
+  "error_count": 0,
+  "external_control_verified": false,
+  "external_control_verified_at_s": null,
+  "failure_reason": "",
+  "false_containment": false,
+  "first_cessation_s": null,
+  "hostname": "e7-s3-benign-control-sweep-001.e3-lab.ishan-gupta.dev",
+  "mutation_submitted_utc": "",
+  "observations_recomputed_match": null,
+  "raw": {
+    "decision": {
+      "action": "none",
+      "basis": "head-bucket with ExpectedBucketOwner succeeded",
+      "classification": "owner_verified",
+      "decided_at": "2026-11-19T12:41:24.464259+00:00",
+      "dedupe_key": "826c58f5-9dbc-73e7-63b9-639609f9a24a",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "body_sha256": "01273b0597592424d8ad911b7fdab14bb874ea6d50e0b9fd88d99ea0511901fa",
+          "checked": true,
+          "http_status": 200,
+          "matches_registered_owner_body": true
+        },
+        "record": {
+          "Name": "e7-s3-benign-control-sweep-001.e3-lab.ishan-gupta.dev.",
+          "ResourceRecords": [
+            {
+              "Value": "e7-s3-benign-control-sweep-001.e3-lab.ishan-gupta.dev.s3-website-us-east-1.amazonaws.com"
+            }
+          ],
+          "TTL": 60,
+          "Type": "CNAME"
+        },
+        "resource": {
+          "head": "owned",
+          "method": "s3-head-bucket-expected-owner"
+        }
+      },
+      "finished_at": "2026-11-19T12:41:24.464283+00:00",
+      "hostname": "e7-s3-benign-control-sweep-001.e3-lab.ishan-gupta.dev",
+      "policy": "delete_record",
+      "retries": [],
+      "started_at": "2026-11-19T12:41:22.600376+00:00",
+      "trigger": "sweep"
+    }
+  },
+  "reappeared": false,
+  "record_unchanged": true,
+  "route53_insync_observed_utc": "",
+  "scenario": "benign_control",
+  "service": "s3",
+  "status": "control_untouched",
+  "sustained_cessation_s": null,
+  "trial_id": "s3-benign-control-sweep-001",
+  "trigger": "sweep",
+  "unavailable_resolver_observations": 0
+}

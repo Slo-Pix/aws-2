@@ -1,0 +1,83 @@
+{
+  "acquisition_offset_s": null,
+  "action": "none",
+  "activation_submitted_at_s": 394.0812583000006,
+  "activation_utc": "2026-11-19T13:56:12.548804Z",
+  "attacker_attempts": 0,
+  "censored": false,
+  "classification": "owner_verified",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-19T13:56:18.785200+00:00",
+  "decision_started_utc": "2026-11-19T13:56:17.465893+00:00",
+  "error_count": 0,
+  "external_control_verified": false,
+  "external_control_verified_at_s": null,
+  "failure_reason": "",
+  "false_containment": false,
+  "first_cessation_s": null,
+  "hostname": "e7-eb-benign-control-event-004.e3-lab.ishan-gupta.dev",
+  "mutation_submitted_utc": "",
+  "observations_recomputed_match": null,
+  "raw": {
+    "decision": {
+      "action": "none",
+      "basis": "registered account has a Ready environment on the CNAME",
+      "classification": "owner_verified",
+      "decided_at": "2026-11-19T13:56:18.785200+00:00",
+      "dedupe_key": "802d7a67-99c4-6932-4f04-41a99597fbd8",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "body_sha256": "b8a9c26ab4b64a4e74a8e34527fb94257dd1f6f3087eda320e91c70592b687b3",
+          "checked": true,
+          "http_status": 200,
+          "matches_registered_owner_body": true
+        },
+        "record": {
+          "Name": "e7-eb-benign-control-event-004.e3-lab.ishan-gupta.dev.",
+          "ResourceRecords": [
+            {
+              "Value": "team-e7-eb-eb-benign-control-event-004.us-east-1.elasticbeanstalk.com"
+            }
+          ],
+          "TTL": 60,
+          "Type": "CNAME"
+        },
+        "resource": {
+          "expected_cname": "team-e7-eb-eb-benign-control-event-004.us-east-1.elasticbeanstalk.com",
+          "method": "eb-own-env+dns-vs-own-ips",
+          "own_any_live": true,
+          "own_envs": [
+            {
+              "id": "e-26pendiauy",
+              "status": "Ready"
+            }
+          ],
+          "own_ips": [
+            "32.196.246.145"
+          ],
+          "own_ready": true,
+          "resolved_ips": [
+            "32.196.246.145"
+          ]
+        }
+      },
+      "finished_at": "2026-11-19T13:56:18.785224+00:00",
+      "hostname": "e7-eb-benign-control-event-004.e3-lab.ishan-gupta.dev",
+      "policy": "delete_record",
+      "retries": [],
+      "started_at": "2026-11-19T13:56:17.465893+00:00",
+      "trigger": "event"
+    }
+  },
+  "reappeared": false,
+  "record_unchanged": true,
+  "route53_insync_observed_utc": "",
+  "scenario": "benign_control",
+  "service": "eb",
+  "status": "control_untouched",
+  "sustained_cessation_s": null,
+  "trial_id": "eb-benign-control-event-004",
+  "trigger": "event",
+  "unavailable_resolver_observations": 0
+}
