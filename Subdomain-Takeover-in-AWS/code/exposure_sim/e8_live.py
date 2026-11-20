@@ -386,8 +386,14 @@ def write_reports(config: E8Config) -> dict[str, Any]:
     from .e7_probe import wilson_interval
 
     ns, web = [], []
+    superseded: dict[str, str] = {}
     for path in sorted(config.raw_dir.glob("*/summary.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
+        if "superseded" in path.parent.name:
+            # Preserved evidence of replaced canary attempts: listed, never mixed
+            # into the retained-trial rows (they reuse the canary trial ids).
+            superseded[path.parent.name] = data["status"]
+            continue
         if "bucket_name" in data:
             ns.append(data)
         else:
@@ -464,11 +470,7 @@ def write_reports(config: E8Config) -> dict[str, Any]:
             for r in ns + web
             if r["kind"] == "canary" and r["trial_id"] in plan_canaries
         },
-        "superseded_attempts": (
-            sorted(d.name for d in config.raw_dir.iterdir() if "superseded" in d.name)
-            if config.raw_dir.exists()
-            else []
-        ),
+        "superseded_attempts": dict(sorted(superseded.items())),
         "record_accounting": {
             "confirmatory_namespace": len(ns_conf),
             "confirmatory_website": len(web_conf),

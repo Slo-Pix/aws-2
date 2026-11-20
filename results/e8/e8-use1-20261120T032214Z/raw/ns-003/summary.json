@@ -1,0 +1,38 @@
+{
+  "acquired_mode": "",
+  "acquired_ownership_verified": null,
+  "bucket_name": "e8-n003-7e618a-063693212554-us-east-1-an",
+  "cleanup_status": "complete",
+  "code_fingerprint": "4d143f2d70daa947",
+  "config_fingerprint": "832339cc09224727",
+  "control_end_ok": true,
+  "control_start_ok": true,
+  "deleted_verified": true,
+  "ended_utc": "2026-11-20T06:50:02.286118Z",
+  "error_count": 0,
+  "failure_reason": "",
+  "kind": "confirmatory",
+  "namespace_mode": "account-regional",
+  "other_mode_codes": {
+    "m2_no_header": {
+      "MissingNamespaceHeader": 9
+    },
+    "m3_header_global": {
+      "InvalidNamespaceHeader": 9
+    }
+  },
+  "owner_account": "063693212554",
+  "owner_create_ok": true,
+  "owner_recreate_ok": true,
+  "owner_verified": true,
+  "primary_codes": {
+    "InvalidBucketNamespace": 9
+  },
+  "region": "us-east-1",
+  "rounds": 9,
+  "second_account": "138067046804",
+  "started_utc": "2026-11-20T06:40:40.686472Z",
+  "status": "rejected_control_validated",
+  "trial_id": "ns-003",
+  "window_s": 551.25
+}

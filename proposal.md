@@ -215,7 +215,7 @@ These are planning estimates, and all resources are torn down after each episode
 | --- | --- |
 | **EB also gives the owner an immediate window** (*D_owner* ≈ 0). If so, immediate reclaim prevents takeover for both services, and adaptive retry is not needed for them. | We report this as a finding. The paper's centre becomes the measured owner window plus the live event-driven responder and containment. Adaptive retry is presented as the fallback for services or regions whose owner window has not yet been observed, evaluated by sensitivity analysis. |
 | The attacker account cannot obtain the permissions needed for full EB content takeover (E3) | We report name reclaimability as provider-confirmed and state the limitation explicitly. |
-| The namespaced buckets in E8 support custom-hostname websites | We state that new deployments can be fully protected. The framework's role narrows to existing buckets and EB. |
+| The namespaced buckets in E8 support custom-hostname websites | We state that new deployments can be fully protected. The framework's role narrows to existing buckets and EB. *(E8 outcome: not realized for direct-CNAME hosting; namespaced buckets cannot be named after a hostname. See `results/e8`.)* |
 | The ethics review for E10 is delayed | We fall back to prevalence figures from prior work and state that the paper does not measure prevalence. |
 | Live E9 tool deployment cannot be completed in time | We present the sourced analytical comparison only, not a measured tool benchmark. |
 

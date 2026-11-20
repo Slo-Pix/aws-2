@@ -1,0 +1,9 @@
+{
+  "fully_clean": true,
+  "generated_note": "read-only; zone NS/SOA and unrelated resources intentionally excluded",
+  "owner_buckets": [],
+  "owner_prober_resources": [],
+  "second_buckets": [],
+  "second_prober_resources": [],
+  "zone_e8_records": []
+}

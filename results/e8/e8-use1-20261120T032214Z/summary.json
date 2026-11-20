@@ -7,34 +7,45 @@
     },
     "canary-web": {
       "cleanup": "complete",
-      "status": "invalid"
+      "status": "valid"
     }
   },
   "fingerprints_at_report": {
-    "code": "a30f976f3b8803d1",
+    "code": "59d5235efdb99c3b",
     "config": "832339cc09224727"
   },
   "namespace_mode": "account-regional",
   "namespace_trials": {
     "acquired": 0,
-    "acquisition_rate": null,
+    "acquisition_rate": 0.0,
     "acquisition_wilson95": [
       0.0,
-      1.0
+      0.20388926630434784
     ],
-    "attempted": 0,
-    "control_end_ok": 0,
-    "control_start_ok": 0,
-    "other_mode_code_histograms": {},
-    "owner_recreate_ok": 0,
-    "primary_mode_code_histogram": {},
-    "status_counts": {},
-    "valid": 0
+    "attempted": 15,
+    "control_end_ok": 15,
+    "control_start_ok": 15,
+    "other_mode_code_histograms": {
+      "m2_no_header": {
+        "MissingNamespaceHeader": 146
+      },
+      "m3_header_global": {
+        "InvalidNamespaceHeader": 146
+      }
+    },
+    "owner_recreate_ok": 15,
+    "primary_mode_code_histogram": {
+      "InvalidBucketNamespace": 146
+    },
+    "status_counts": {
+      "rejected_control_validated": 15
+    },
+    "valid": 15
   },
   "record_accounting": {
-    "confirmatory_namespace": 0,
-    "confirmatory_website": 0,
-    "total_summaries": 4
+    "confirmatory_namespace": 15,
+    "confirmatory_website": 3,
+    "total_summaries": 20
   },
   "region": "us-east-1",
   "scenario_matrix": [
@@ -75,18 +86,33 @@
       "status": "unmeasured (documentation only; no CDN or proxy was authorized or deployed)"
     }
   ],
-  "superseded_attempts": [
-    "canary-ns-superseded-1",
-    "canary-web-superseded-1"
-  ],
+  "superseded_attempts": {
+    "canary-ns-superseded-1": "rejected_control_validated",
+    "canary-ns-superseded-2": "rejected_control_validated",
+    "canary-web-superseded-1": "invalid",
+    "canary-web-superseded-2": "invalid"
+  },
   "website_checks": {
-    "attempted": 0,
-    "config_accepted": 0,
-    "control_custom_hostname_outcomes": {},
-    "naming_probe_outcomes": {},
+    "attempted": 3,
+    "config_accepted": 3,
+    "control_custom_hostname_outcomes": {
+      "served": 3
+    },
+    "naming_probe_outcomes": {
+      "no_header_name_with_an_suffix": {
+        "MissingNamespaceHeader": 3
+      },
+      "ns_header_hostname_style_name_without_suffix": {
+        "InvalidNamespaceHeader": 3
+      }
+    },
     "ns_custom_consistent_negative": 0,
-    "ns_custom_hostname_outcomes": {},
-    "ns_native_outcomes": {},
-    "valid": 0
+    "ns_custom_hostname_outcomes": {
+      "not_found": 3
+    },
+    "ns_native_outcomes": {
+      "served": 3
+    },
+    "valid": 3
   }
 }

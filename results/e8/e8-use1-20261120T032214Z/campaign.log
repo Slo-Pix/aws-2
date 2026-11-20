@@ -10,3 +10,43 @@
 2026-11-20T04:22:49.967269Z canary-web: status=invalid cleanup=complete
 2026-11-20T04:22:49.968667Z canary FAILED for web (status=invalid; positive hostname-routing control was not served); skipping its confirmatory trials
 2026-11-20T05:24:08Z amendment 2: canary attempt 2 superseded (web 307s were the operator network's web filter); in-AWS prober approved and added; re-running canaries as attempt 3
+2026-11-20T05:24:53.770061Z starting canary-ns
+2026-11-20T05:34:50.674919Z canary-ns: status=rejected_control_validated cleanup=complete
+2026-11-20T05:34:57.274252Z starting canary-web
+2026-11-20T05:51:30.523575Z canary-web: status=valid cleanup=complete
+2026-11-20T05:51:35.011739Z starting web-001
+2026-11-20T06:07:53.635859Z web-001: status=valid cleanup=complete
+2026-11-20T06:07:58.576600Z starting web-002
+2026-11-20T06:24:16.271750Z web-002: status=valid cleanup=complete
+2026-11-20T06:24:19.759183Z starting web-003
+2026-11-20T06:40:36.252379Z web-003: status=valid cleanup=complete
+2026-11-20T06:40:40.664680Z starting ns-002
+2026-11-20T06:40:40.681050Z starting ns-003
+2026-11-20T06:40:40.681673Z starting ns-004
+2026-11-20T06:40:40.730585Z starting ns-001
+2026-11-20T06:40:41.025069Z starting ns-005
+2026-11-20T06:50:01.761606Z ns-001: status=rejected_control_validated cleanup=complete
+2026-11-20T06:50:02.287016Z ns-003: status=rejected_control_validated cleanup=complete
+2026-11-20T06:50:05.066350Z starting ns-007
+2026-11-20T06:50:05.581766Z starting ns-006
+2026-11-20T06:50:05.797634Z ns-004: status=rejected_control_validated cleanup=complete
+2026-11-20T06:50:06.418163Z ns-005: status=rejected_control_validated cleanup=complete
+2026-11-20T06:50:08.728137Z starting ns-008
+2026-11-20T06:50:09.512262Z starting ns-009
+2026-11-20T06:50:42.256407Z ns-002: status=rejected_control_validated cleanup=complete
+2026-11-20T06:50:45.813530Z starting ns-010
+2026-11-20T07:00:23.618627Z ns-007: status=rejected_control_validated cleanup=complete
+2026-11-20T07:00:27.337273Z ns-006: status=rejected_control_validated cleanup=complete
+2026-11-20T07:00:27.469081Z starting ns-011
+2026-11-20T07:00:29.274223Z ns-008: status=rejected_control_validated cleanup=complete
+2026-11-20T07:00:29.318690Z ns-009: status=rejected_control_validated cleanup=complete
+2026-11-20T07:00:30.998570Z starting ns-012
+2026-11-20T07:00:33.372555Z starting ns-014
+2026-11-20T07:00:33.377493Z starting ns-013
+2026-11-20T07:00:44.882842Z ns-010: status=rejected_control_validated cleanup=complete
+2026-11-20T07:00:48.212578Z starting ns-015
+2026-11-20T07:10:10.767022Z ns-011: status=rejected_control_validated cleanup=complete
+2026-11-20T07:10:19.947772Z ns-014: status=rejected_control_validated cleanup=complete
+2026-11-20T07:10:21.366291Z ns-013: status=rejected_control_validated cleanup=complete
+2026-11-20T07:10:22.336530Z ns-012: status=rejected_control_validated cleanup=complete
+2026-11-20T07:10:27.484678Z ns-015: status=rejected_control_validated cleanup=complete

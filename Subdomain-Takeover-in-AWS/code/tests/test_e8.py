@@ -1097,3 +1097,23 @@ def test_prober_delete_touches_only_e8_prober_resources() -> None:
     assert set(result.values()) == {"deleted"}
     touched = [c[1] for c in sess.lam.calls + sess.iam.calls + sess.logs.calls]
     assert all("e8-prober" in str(t) for t in touched)
+
+
+def test_superseded_attempts_are_listed_but_never_mixed_into_reports(
+    tmp_path: Path,
+) -> None:
+    config, ran = make_config(tmp_path), []
+    live.run_campaign(config, runners=fake_runners(config, ran))
+    old = config.raw_dir / "canary-ns-superseded-1"
+    old.mkdir()
+    stale = good_ns(config, live.NS_CANARY, bucket_name="e8-cn1-old", status="censored")
+    (old / "summary.json").write_text(json.dumps(stale))
+    summary = live.write_reports(config)
+    assert summary["superseded_attempts"] == {"canary-ns-superseded-1": "censored"}
+    import csv as _csv
+
+    rows = list(_csv.DictReader((config.campaign_dir / "trials.csv").open()))
+    ids = [r["trial_id"] for r in rows]
+    assert ids.count(live.NS_CANARY) == 1 and "e8-cn1-old" not in {
+        r["bucket_name"] for r in rows
+    }

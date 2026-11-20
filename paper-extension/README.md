@@ -31,7 +31,7 @@ destinations, not completed findings.
 ```mermaid
 flowchart TD
     I["1 Introduction and threat model<br/>Evidence-bounded contributions"]
-    R["2 Related work and mitigations<br/>E9 sourced comparison; E8 PENDING"]
+    R["2 Related work and mitigations<br/>E9 sourced comparison; E8 MEASURED"]
     F["3 Framework and two-delay model<br/>E1 owner eligibility; E2 deployed EB path"]
     M["4 Experimental design<br/>Protocols for E1-E10; actual scopes and exclusions"]
     A["5.1-5.5 Metrics and historical context<br/>E3 extends EB evidence; separate old and new datasets"]
@@ -40,7 +40,7 @@ flowchart TD
     L["5.8 Live policy races<br/>E4: primary policy evidence"]
     S["5.9 Simulator consistency and extrapolation<br/>E5: secondary evidence"]
     C["5.10 Post-takeover containment<br/>E7 complete (corrected rerun)"]
-    P["5.11 Provider and tool comparison<br/>E8 PENDING; E9 quantitative work PENDING"]
+    P["5.11 Provider and tool comparison<br/>E8 MEASURED; E9 quantitative work PENDING"]
     V["5.12 Passive prevalence<br/>E10 PENDING"]
     Q["6 Discussion and limitations<br/>Original 5.8/5.9 material moves here"]
     Z["7 Conclusion<br/>Original Section 6 moves here"]
@@ -63,7 +63,7 @@ abstract/contributions accordingly.
 | **E5: simulator validation.** Offline comparison complete for the final 10 E4 cells. | Move original **5.7** simulation material and simulation Tables **9-10** to proposed **5.9 Simulator consistency and extrapolation**; revise rather than blindly reuse old model outputs. | Place live-versus-predicted plot directly after E4, plus input provenance and sensitivity results. Label all simulations; separate consistency checks from extrapolation. | RQ3; A2/A3 |
 | **E6: latency breakdown.** Complete at reduced scope: 18 valid trials/service, below the 30/service target. | Correct original **5.6** historical 18.7 s wording; new results in proposed **5.7.2 Latency decomposition**, before the live race. | Per-stage min/p50/p95/max with n and timing origin; separate first-action proxy, acquisition and verified Ready. Include correlation/clock limits and configuration-dependent EB polling. | RQ2; B7 |
 | **E7: post-takeover containment.** Complete via the corrected rerun (15/15 takeover trials per service contained; 0/15 false containment on controls; independently recomputed from raw run evidence plus the defender's exported decisions). Disclose: only 6 of 8 canaries pass strict final-policy gating, and recurrence of attacker content on single resolvers (19/30 trials) is unexplained. The historical campaign's identical-looking numbers are non-confirmatory and superseded; cite only the rerun (`e7-use1-20261119-rerun-20261119T062528Z`). | Describe the containment/reconciliation branch in Section 3; results in proposed **5.10 Post-takeover containment**, sourced from the corrected rerun. | Verified initial external control, event vs sweep detection/action timing, containment success with Wilson intervals, and the false-containment table. State the limits: only `delete_record` measured for both services; S3 automatic containment used the corrected `CreateBucket`-probe positive-ownership signal, observed live across all 15 S3 trials, the retained canaries and the preserved debugging attempts; controls are the easy same-account redeploy class; one AWS probe vantage via Google/Cloudflare DoH; reused zone with `e7-` prefix. | RQ4; A4 |
-| **E8: S3 account regional namespace.** Not started. | New **2.x Provider-side and open-source mitigations**, with E9; reserve proposed **5.11.1 Namespace evaluation**. | Source-backed background now; later add namespace reuse outcomes and custom-hostname website feasibility. Keep a configuration scenario matrix with unmeasured cells explicitly pending. | RQ5; A1/B9 |
+| **E8: S3 account regional namespace.** Complete (0/15 cross-account recreations of a deleted namespaced name; native website endpoint served, direct custom-hostname CNAME not served, with a measured naming incompatibility). | New **2.x Provider-side and open-source mitigations**, with E9; reserve proposed **5.11.1 Namespace evaluation**. | Source-backed background plus the measured outcomes: 0/15 acquired (95% Wilson 0%-20.4%, one structural rule, one region and account pair, 10-minute window; not a permanence claim); website split by path (native endpoint served 3/3; direct CNAME custom hostname 404 NoSuchBucket 3/3; positive control served 3/3). Keep the scenario matrix with HTTPS/CDN/proxy and the global-namespace re-measurement labelled unmeasured. State the observed error codes are not AWS-documented here and that custom-hostname fetches had to come from an in-AWS prober because the operator network's web filter intercepts the test domain. | RQ5; A1/B9 |
 | **E9: existing-tool comparison.** Sourced feature comparison drafted; no live competing-tool measurements. | Move/extend original **3.6 Comparative Analysis** into new **2.x**. Reserve proposed **5.11.2 Quantitative tool comparison**. | Feature matrix with pinned sources now. Distinguish documented capabilities, analytical timing assumptions and future measured detection/protection/cost comparisons. | RQ5; B1/B6, supports A1 |
 | **E10: passive prevalence.** Not started. | Add read-only classification/ethics methodology under Section 4 if undertaken; reserve proposed **5.12 Passive prevalence**. | After collection: dataset denominator, dangling counts by service, weekly persistence, censoring and classifier limitations. No prevalence number or population claim now. | RQ6; B3 |
 
@@ -78,7 +78,7 @@ abstract/contributions accordingly.
 | E5 | [Findings](../results/e5/e5-use1-20261028/findings.md), [comparison CSV](../results/e5/e5-use1-20261028/comparisons.csv), [protocol](../results/e5/e5-use1-20261028/protocol.md) |
 | E6 | [Stage tables and limitations](../results/e6/e6-use1-20261028/findings.md), [summary](../results/e6/e6-use1-20261028/summary.json) |
 | E7 | [Findings and limits](../results/e7/e7-use1-20261119/findings.md), [trial CSV](../results/e7/e7-use1-20261119/trials.csv), [stage latencies](../results/e7/e7-use1-20261119/stage-latencies.json), [protocol and deviations](../results/e7/e7-use1-20261119/protocol.md) |
-| E8 | [Pending scope](../results/e8/README.md), [planned design](../proposal.md#5-experimental-plan) |
+| E8 | [Findings](../results/e8/e8-use1-20261120T032214Z/findings.md), [protocol](../results/e8/e8-use1-20261120T032214Z/protocol.md), [trials.csv](../results/e8/e8-use1-20261120T032214Z/trials.csv), [website.csv](../results/e8/e8-use1-20261120T032214Z/website.csv), [summary](../results/e8/e8-use1-20261120T032214Z/summary.json) |
 | E9 | [Pinned-source comparison and evaluation plan](../results/e9/comparison.md). Its historical local-framework cells predate completed E2; update those cells using E2 evidence before insertion. |
 | E10 | [Pending scope and ethics boundary](../results/e10/README.md), [planned design](../proposal.md#5-experimental-plan) |
 
@@ -98,7 +98,7 @@ flowchart LR
     SIM --> CHECK
     E6["E6: separate latency campaign"] --> EXPLAIN["Interpret responder stages<br/>not E5 input retrofitting"]
     E7["E7: containment complete (corrected rerun)"] -.-> LIMIT["Separate from preventive reclaim"]
-    E8["E8: namespace PENDING"] -.-> POSITION["Provider/tool positioning"]
+    E8["E8: namespace MEASURED"] -.-> POSITION["Provider/tool positioning"]
     E9["E9: sourced features"] --> POSITION
     E10["E10: prevalence PENDING"] -.-> SCOPE["External relevance<br/>not policy effectiveness"]
 ```
@@ -137,7 +137,7 @@ on GitHub. Insert the PDFs into the manuscript at the destinations below.
 | **F5 / T5: live policy race** | Proposed 5.8, immediately after policy/setup paragraph | Two services x five policies; n=8/cell; takeover and permanent takeover with Wilson intervals; secured/no-release counts. Preserve S3's separate rows rather than hiding them in an aggregate row. | [Race figure](figs/e4_race.pdf), final E4 summary |
 | **F6 / T6: simulation consistency** | Proposed 5.9, immediately after the E4 comparison | Live intervals versus predictions, 10 cells; state that 20 rate comparisons are not 20 independent tests. Show assumptions/sensitivities beside the plot. | [Consistency figure](figs/e5_validation.pdf), E5 comparison CSV |
 | **F7 / T7: containment** | Reserved 5.10 | Timeline: verified initial control -> detection -> DNS action -> resolver stops serving marker; separate false-containment results. | Corrected rerun `e7-use1-20261119-rerun-20261119T062528Z`: [trials.csv](../results/e7/e7-use1-20261119-rerun-20261119T062528Z/trials.csv), [stage-latencies.json](../results/e7/e7-use1-20261119-rerun-20261119T062528Z/stage-latencies.json); no figure PDF generated yet |
-| **T8: namespace scenarios** | Background in 2.x; measured outcomes in reserved 5.11.1 | Rows: namespaced buckets, legacy global names, hostname-named websites, EB CNAMEs. Columns: applicability, reuse test, website feasibility, evidence status. Do not fill pending tests with expected outcomes. | **Pending E8** |
+| **T8: namespace scenarios** | Background in 2.x; measured outcomes in reserved 5.11.1 | Rows: namespaced buckets, legacy global names, hostname-named websites, EB CNAMEs. Columns: applicability, reuse test, website feasibility, evidence status. Do not fill unmeasured cells (HTTPS/CDN/proxy, global-namespace re-test) with expected outcomes. | [E8 findings and scenario matrix](../results/e8/e8-use1-20261120T032214Z/findings.md) |
 | **T9: feature comparison** | New 2.x | Trigger, configured schedule, discovery, services, protective action, owner-window use, already-owned handling; source pin/date and "not established" labels. | E9 sourced comparison |
 | **F8 / T10: tool timing and cost** | Reserved 5.11.2 | Separate analytical waiting-time models from measured detection/protection latency and cost. No speed-up ratio without comparable evidence. | **Quantitative E9 pending** |
 | **F9 / T11: prevalence** | Reserved 5.12 | Weekly persistence plot and service-level counts/denominators; dataset provenance, missing observations, censoring and classification uncertainty. | **Pending E10** |
@@ -190,9 +190,11 @@ result with uncertainty -> interpretation -> limitation**.
   S3's ~3600-3650 s release as setup (not containment) time, and the limits
   in that campaign's findings. The historical campaign's identical-looking
   numbers are non-confirmatory (a cessation-vs-transport-failure conflation
-  and an invalid S3 ownership signal) and must not be cited. **E8/E10:**
-  describe questions and planned outputs only while pending. No namespace
-  outcome or prevalence estimate exists here.
+  and an invalid S3 ownership signal) and must not be cited. **E8:**
+  report the measured outcome only as scoped in its findings (0/15, one rule,
+  10-minute window; website result by access path; HTTPS/CDN unmeasured).
+  **E10:** describe questions and planned outputs only while pending. No
+  prevalence estimate exists here.
 - **E9:** sourced feature comparison only. Domain Protect has optional automated
   resource acquisition; do not call it notify-only. Analytical scanner waiting
   time is not a measured benchmark; the AWS sample's identity as the reviewer's
@@ -213,7 +215,7 @@ a guarantee of zero takeover probability.
    reported samples in completed-result descriptions, while disclosing deviations.
 3. **Insert results in reading order:** E3 in the EB subsection; E1 -> E2/E6 ->
    E4 -> E5. Do not merge historical trials with revision trials.
-4. **Reserve unfinished results:** E7, E8, quantitative E9 and E10 stay visibly
+4. **Reserve unfinished results:** quantitative E9 and E10 stay visibly
    pending until their evidence exists. If omitted from the final evaluation,
    explain the resulting RQ/reviewer gaps rather than implying completion.
 5. **Move discussion:** consolidate original 5.8 Critical Findings and

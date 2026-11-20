@@ -492,6 +492,26 @@ def audit_web(
         and len(set(seen["ns_custom_hostname"][-3:])) == 1
         and seen["ns_custom_hostname"][-1].startswith("not_found:")
     )
+    # S3 website 404 bodies are HTML ("Code: NoSuchBucket", "BucketName: <host>"), which the
+    # production parser (XML only) did not read; extract them independently here.
+    body_neg = []
+    for r in obs:
+        d = r["details"]
+        if d["label"] == "ns_custom_hostname":
+            code = re.search(r"Code: (\w+)", d.get("body_head", ""))
+            name = re.search(
+                r"BucketName: (\S+?)(?:</li>|\s|$)", d.get("body_head", "")
+            )
+            body_neg.append(
+                (
+                    d.get("http_status"),
+                    code.group(1) if code else "",
+                    (name.group(1) if name else "") == d["host"],
+                )
+            )
+    body_consistent = len(body_neg) >= 3 and all(
+        x == (404, "NoSuchBucket", True) for x in body_neg
+    )
     probes = {
         r["details"]["label"]: (
             "created" if category(r) == "acquired" else r["error_code"]
@@ -516,7 +536,16 @@ def audit_web(
             "cleanup",
             f"created but no successful cleanup event: {sorted(creates - cleaned)}",
         )
-    return {"final": final, "consistent": consistent, "probes": probes}
+    return {
+        "final": final,
+        "consistent": consistent,
+        "probes": probes,
+        "body_negative": {
+            "polls": len(body_neg),
+            "all_404_NoSuchBucket_naming_the_hostname": body_consistent,
+            "distinct": sorted(set(map(str, body_neg))),
+        },
+    }
 
 
 def compare(out: Out, trial: str, name: str, target: Any, derived: Any) -> None:
@@ -715,6 +744,7 @@ def finish(out: Out, derived_ns: dict, derived_web: dict, extra: dict) -> dict:
                 "final_outcomes": dict(sorted(v["final"].items())),
                 "consistent_negative": v["consistent"],
                 "naming_probes": dict(sorted(v["probes"].items())),
+                "custom_hostname_body_evidence": v["body_negative"],
             }
             for t, v in sorted(derived_web.items())
         },

@@ -1,2 +1,3 @@
 {"boto3": "1.44.7", "botocore": "1.44.7", "code_fingerprint": "7104e507ef7b8836", "config_fingerprint": "7d4025d83741b1f6", "git_dirty": false, "git_head": "3b73c311fe735b3516b14a84155f4926199f8892", "stage": "canary", "utc": "2026-11-20T03:23:16.151548Z"}
 {"boto3": "1.44.7", "botocore": "1.44.7", "code_fingerprint": "a30f976f3b8803d1", "config_fingerprint": "832339cc09224727", "git_dirty": false, "git_head": "5863503ff943054e7176cb1c3123a5b608f5c33b", "stage": "canary", "utc": "2026-11-20T03:41:16.249498Z"}
+{"boto3": "1.44.7", "botocore": "1.44.7", "code_fingerprint": "4d143f2d70daa947", "config_fingerprint": "832339cc09224727", "git_dirty": false, "git_head": "63fb2b0b92a8733d327141176f9175319ac4683e", "stage": "all", "utc": "2026-11-20T05:24:51.025613Z"}
