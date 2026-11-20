@@ -1,0 +1,2 @@
+trial_id,kind,status,bucket_name,owner_create_ok,owner_verified,deleted_verified,control_start_ok,control_end_ok,rounds,primary_codes,other_mode_codes,acquired_mode,acquired_ownership_verified,owner_recreate_ok,window_s,cleanup_status,error_count,failure_reason
+canary-ns,canary,rejected_control_validated,e8-cn1-7e618a-063693212554-us-east-1-an,True,True,True,True,True,10,"{""InvalidBucketNamespace"": 10}","{""m2_no_header"": {""MissingNamespaceHeader"": 10}, ""m3_header_global"": {""InvalidNamespaceHeader"": 10}}",,,True,584.626,complete,0,

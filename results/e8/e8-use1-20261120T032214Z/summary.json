@@ -1,0 +1,89 @@
+{
+  "campaign": "e8-use1-20261120T032214Z",
+  "canaries": {
+    "canary-ns": {
+      "cleanup": "complete",
+      "status": "rejected_control_validated"
+    },
+    "canary-web": {
+      "cleanup": "complete",
+      "status": "invalid"
+    }
+  },
+  "fingerprints_at_report": {
+    "code": "7104e507ef7b8836",
+    "config": "7d4025d83741b1f6"
+  },
+  "namespace_mode": "account-regional",
+  "namespace_trials": {
+    "acquired": 0,
+    "acquisition_rate": null,
+    "acquisition_wilson95": [
+      0.0,
+      1.0
+    ],
+    "attempted": 0,
+    "control_end_ok": 0,
+    "control_start_ok": 0,
+    "other_mode_code_histograms": {},
+    "owner_recreate_ok": 0,
+    "primary_mode_code_histogram": {},
+    "status_counts": {},
+    "valid": 0
+  },
+  "record_accounting": {
+    "confirmatory_namespace": 0,
+    "confirmatory_website": 0,
+    "total_summaries": 2
+  },
+  "region": "us-east-1",
+  "scenario_matrix": [
+    {
+      "access_path": "S3 API (CreateBucket)",
+      "namespace": "account-regional",
+      "scenario": "Account-regional namespace bucket, delete then cross-account exact-name recreation",
+      "status": "measured (E8a)"
+    },
+    {
+      "access_path": "S3 API (CreateBucket)",
+      "namespace": "global",
+      "scenario": "Shared-global-namespace bucket, delete then cross-account recreation",
+      "status": "not re-measured in E8; AWS documents re-creation by anyone, E4/E7 measured ~3600 s release"
+    },
+    {
+      "access_path": "native website endpoint",
+      "namespace": "account-regional",
+      "scenario": "Namespaced bucket, native S3 website endpoint",
+      "status": "measured (E8b-B)"
+    },
+    {
+      "access_path": "custom hostname CNAME -> website endpoint",
+      "namespace": "account-regional",
+      "scenario": "Namespaced bucket, direct CNAME custom hostname under the authorized domain",
+      "status": "measured (E8b-C); naming constraint, see findings"
+    },
+    {
+      "access_path": "custom hostname CNAME -> website endpoint",
+      "namespace": "global",
+      "scenario": "Ordinary bucket named exactly like the hostname, direct CNAME (positive control)",
+      "status": "measured (E8b control)"
+    },
+    {
+      "access_path": "proxy or CDN",
+      "namespace": "account-regional",
+      "scenario": "HTTPS / CloudFront / proxy in front of a namespaced bucket",
+      "status": "unmeasured (documentation only; no CDN or proxy was authorized or deployed)"
+    }
+  ],
+  "superseded_attempts": [],
+  "website_checks": {
+    "attempted": 0,
+    "config_accepted": 0,
+    "control_custom_hostname_outcomes": {},
+    "naming_probe_outcomes": {},
+    "ns_custom_consistent_negative": 0,
+    "ns_custom_hostname_outcomes": {},
+    "ns_native_outcomes": {},
+    "valid": 0
+  }
+}

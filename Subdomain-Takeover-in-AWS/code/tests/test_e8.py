@@ -863,3 +863,64 @@ def test_reports_are_deterministic_and_provenance_is_write_once(tmp_path: Path) 
     }
     assert any("unmeasured" in row["status"] for row in s1["scenario_matrix"])
     assert s1["record_accounting"]["total_summaries"] == 20
+
+
+def test_website_observations_capture_redirect_headers_and_body_head(
+    tmp_path: Path,
+) -> None:
+    svc, r53, clock = Service(), Route53(), Clock()
+    deps = web_deps(svc, r53, clock)
+    inner = deps["http_get"]
+
+    def redirecting(host: str, path: str):
+        obs = inner(host, path)
+        if host.endswith(SUBTREE):
+            return {
+                "status": 307,
+                "body": b"<html>moved</html>",
+                "remote_ip": "1.2.3.4",
+                "error": "",
+                "headers": {"location": "http://elsewhere.example/"},
+            }
+        return obs
+
+    deps["http_get"] = redirecting
+    s = ns.run_website_check(web_cfg(), deps, tmp_path, ns.Registry())
+    assert s.control_custom_outcome == "http_307"
+    assert s.status == ns.INVALID  # failed positive control => not a valid check
+    obs = [
+        e
+        for e in events(tmp_path, "web-001")
+        if e["event_type"] == "http_observation"
+        and e["details"]["label"] == "control_custom_hostname"
+    ]
+    assert obs and obs[0]["details"]["response_headers"] == {
+        "location": "http://elsewhere.example/"
+    }
+    assert obs[0]["details"]["body_head"] == "<html>moved</html>"
+    # a 307 is never "served"
+    assert all(e["outcome"] == "http_307" for e in obs)
+
+
+def test_website_poll_horizon_default_allows_dns_propagation() -> None:
+    assert (
+        ns.WebConfig(
+            trial_id="w",
+            prefix="e8-w",
+            owner_account=OWNER,
+            zone_id="Z",
+            subtree=SUBTREE,
+        ).poll_horizon_s
+        == 900.0
+    )
+    assert (
+        live.E8Config(
+            campaign="c",
+            results_root=Path("."),
+            subtree=SUBTREE,
+            zone_id="Z",
+            owner_account=OWNER,
+            second_account=SECOND,
+        ).web_poll_horizon_s
+        == 900.0
+    )

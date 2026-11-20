@@ -671,7 +671,17 @@ def http_fetch(host: str, path: str, timeout_s: float = 10.0) -> dict[str, Any]:
         response = conn.getresponse()
         body = response.read(65536)
         peer = conn.sock.getpeername()[0] if conn.sock else ""
-        return {"status": response.status, "body": body, "remote_ip": peer, "error": ""}
+        wanted = ("location", "x-amz-bucket-region", "x-amz-request-id", "server")
+        headers = {
+            k.lower(): v for k, v in response.getheaders() if k.lower() in wanted
+        }
+        return {
+            "status": response.status,
+            "body": body,
+            "remote_ip": peer,
+            "error": "",
+            "headers": headers,
+        }
     except Exception as error:  # noqa: BLE001 - recorded as a transport outcome
         return {
             "status": None,
@@ -714,7 +724,7 @@ class WebConfig:
     subtree: str
     region: str = REGION
     poll_interval_s: float = 10.0
-    poll_horizon_s: float = 120.0
+    poll_horizon_s: float = 900.0
     dns_ttl_s: int = 60
     config_fingerprint: str = ""
     code_fingerprint: str = ""
@@ -849,6 +859,7 @@ def run_website_check(
                 "label": label,
                 "bucket_namespace_param": mode,
                 "region": config.region,
+                "http_status": result["http_status"],
             },
         )
         if not result["ok"]:
@@ -957,6 +968,8 @@ def run_website_check(
                     "body_sha256": hashlib.sha256(obs["body"]).hexdigest(),
                     "expected_marker_sha256": marker_sha,
                     "s3_error_code": s3_error_code(obs["body"]),
+                    "response_headers": obs.get("headers", {}),
+                    "body_head": obs["body"][:300].decode("utf-8", "replace"),
                 },
             )
             if outcome == "served" or monotonic() >= deadline:

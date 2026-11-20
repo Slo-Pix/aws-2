@@ -185,3 +185,10 @@ n = 15 in one region and one account pair; a 10-minute window; one run of the
 same structural rule; the feature's behaviour on other regions, accounts,
 account-regional buckets with other configurations, or a distinct error code
 from AWS is not covered; HTTPS/CDN paths are unmeasured.
+
+## Amendment 1 (2026-11-20, after canary attempt 1, before any confirmatory trial)
+
+- Canary attempt 1: `canary-ns` passed; `canary-web` failed its gate (positive hostname-routing control returned HTTP 307 for 120 s). Both are preserved as `raw/canary-*-superseded-1` with SUPERSEDED.md; the superseded `configuration-superseded-1.json` / `source-version-superseded-1.txt` record the original frozen state.
+- Observed in attempt 1 (informational, classification rules unchanged): the second account's exact-name attempts returned `InvalidBucketNamespace` (primary header mode), `MissingNamespaceHeader` (no header) and `InvalidNamespaceHeader` (`global`). These code names are not in the AWS pages cited above, so they are reported as observed codes; trial status still rests on the controls, not on the code name.
+- Changes: website poll horizon 120 s -> 900 s for each of B/C/control; per-observation capture of `Location`/`x-amz-*`/`server` response headers and a 300-byte body head; `http_status` recorded on website create events. No change to the namespace-trial procedure or classification.
+- Both canaries are re-run as attempt 2 (`--canary-attempt 2`, new bucket and hostname names) under the new config/code fingerprints; confirmatory trials gate on those.

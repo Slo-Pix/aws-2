@@ -1,0 +1,27 @@
+{
+  "blocked_by_public_access": false,
+  "cleanup_status": "complete",
+  "code_fingerprint": "7104e507ef7b8836",
+  "config_accepted": true,
+  "config_fingerprint": "7d4025d83741b1f6",
+  "control_config_accepted": true,
+  "control_custom_outcome": "http_307",
+  "control_hostname": "e8-w-cw1-7e618a-ctl.e3-lab.ishan-gupta.dev",
+  "ended_utc": "2026-11-20T03:38:46.485846Z",
+  "error_count": 0,
+  "failure_reason": "",
+  "kind": "canary",
+  "marker_sha256": "ae62d896d3028afd886c44ab0d7682e2b428fa19c85ab15acc576870edbb1a66",
+  "naming_probes": {
+    "no_header_name_with_an_suffix": "MissingNamespaceHeader",
+    "ns_header_hostname_style_name_without_suffix": "InvalidNamespaceHeader"
+  },
+  "ns_bucket": "e8-w-cw1-7e618a-063693212554-us-east-1-an",
+  "ns_custom_consistent_negative": false,
+  "ns_custom_outcome": "http_307",
+  "ns_hostname": "e8-w-cw1-7e618a-ns.e3-lab.ishan-gupta.dev",
+  "ns_native_outcome": "served",
+  "started_utc": "2026-11-20T03:33:15.131595Z",
+  "status": "invalid",
+  "trial_id": "canary-web"
+}

@@ -67,7 +67,7 @@ class E8Config:
     horizon_s: float = 600.0
     interval_s: float = 60.0
     web_poll_interval_s: float = 10.0
-    web_poll_horizon_s: float = 120.0
+    web_poll_horizon_s: float = 900.0
     parallelism: int = 5
     budget_ceiling_usd: float = 5.0
     per_trial_cost_usd: float = 0.01

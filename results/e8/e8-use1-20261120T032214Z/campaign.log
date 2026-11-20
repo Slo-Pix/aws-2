@@ -1,0 +1,6 @@
+2026-11-20T03:23:19.308654Z starting canary-ns
+2026-11-20T03:33:11.579816Z canary-ns: status=rejected_control_validated cleanup=complete
+2026-11-20T03:33:15.129010Z starting canary-web
+2026-11-20T03:38:46.488447Z canary-web: status=invalid cleanup=complete
+2026-11-20T03:38:46.489384Z canary FAILED for web (status=invalid; positive hostname-routing control was not served); skipping its confirmatory trials
+2026-11-20T03:41:12Z amendment 1: canary attempt 1 superseded (ns passed; web failed positive control with HTTP 307); code/config changed; re-running canaries as attempt 2
