@@ -71,9 +71,11 @@ def build(root: Path) -> live.E8Config:
     def run_web(trial_id):
         clock = Clock()
         kind = "canary" if trial_id == live.WEB_CANARY else "confirmatory"
+        deps = web_deps(svc, r53, clock)
+        deps["vantage"] = live.PROBER_VANTAGE
         s = ns.run_website_check(
             live.web_trial_config(config, trial_id),
-            web_deps(svc, r53, clock),
+            deps,
             config.raw_dir,
             registry,
             kind=kind,
@@ -341,3 +343,15 @@ def test_main_exit_codes(camp: Path, monkeypatch) -> None:
     assert audit.main() == 1
     written = json.loads((camp / "audit-report.json").read_text())
     assert written["audit_passed"] is False
+
+
+def test_website_fetched_from_the_local_network_is_rejected(camp: Path) -> None:
+    def local(rows):
+        for r in rows:
+            if r["event_type"] == "http_observation":
+                r["details"]["vantage"] = "local"
+
+    edit_events(camp, "web-002", local)
+    report = audit.run_audit(camp)
+    assert "vantage" in failures(report, "web-002")
+    assert not report["audit_passed"]

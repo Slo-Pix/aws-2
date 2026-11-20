@@ -12,12 +12,15 @@ configured canary is never silently reused; move it aside as superseded).
 from __future__ import annotations
 
 import argparse
+import base64
 import csv
 import hashlib
+import io
 import json
 import subprocess
 import threading
 import time
+import zipfile
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
@@ -37,7 +40,6 @@ from .e8_namespace import (
     WebConfig,
     code_fingerprint,
     config_fingerprint,
-    http_fetch,
     run_namespace_trial,
     run_website_check,
     verify_identities,
@@ -497,7 +499,182 @@ def _probe_tally(rows: list[dict]) -> dict[str, dict[str, int]]:
     return {k: dict(sorted(v.items())) for k, v in sorted(out.items())}
 
 
+# ---- in-AWS prober (operator-approved; created and deleted by this campaign) --
+
+PROBER_NAME = "e8-prober"
+PROBER_SOURCE = HERE.parent.parent / "framework" / "e8_prober.py"
+PROBER_VANTAGE = f"aws-lambda:{PROBER_NAME}"
+
+
+def _prober_zip() -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.write(PROBER_SOURCE, "e8_prober.py")
+    return buf.getvalue()
+
+
+def deploy_prober(session: Any, region: str, subtree: str) -> dict[str, str]:
+    """Create the minimal prober: logs-only role, 1-day log group, one Lambda
+    (python3.12, 128 MB, 15 s, no VPC). Refuses to touch an existing function."""
+    iam, lam, logs = (
+        session.client(n, region_name=region) for n in ("iam", "lambda", "logs")
+    )
+    group = f"/aws/lambda/{PROBER_NAME}"
+    try:
+        lam.get_function(FunctionName=PROBER_NAME)
+        raise RuntimeError(f"{PROBER_NAME} already exists; refusing to modify it")
+    except lam.exceptions.ResourceNotFoundException:
+        pass
+    logs.create_log_group(logGroupName=group)
+    logs.put_retention_policy(logGroupName=group, retentionInDays=1)
+    role = iam.create_role(
+        RoleName=PROBER_NAME,
+        AssumeRolePolicyDocument=json.dumps(
+            {
+                "Version": "2012-10-17",
+                "Statement": [
+                    {
+                        "Effect": "Allow",
+                        "Principal": {"Service": "lambda.amazonaws.com"},
+                        "Action": "sts:AssumeRole",
+                    }
+                ],
+            }
+        ),
+        Description="E8 prober: logs only; deleted at E8 cleanup",
+    )["Role"]["Arn"]
+    account = role.split(":")[4]
+    iam.put_role_policy(
+        RoleName=PROBER_NAME,
+        PolicyName="e8-prober-logs",
+        PolicyDocument=json.dumps(
+            {
+                "Version": "2012-10-17",
+                "Statement": [
+                    {
+                        "Effect": "Allow",
+                        "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+                        "Resource": f"arn:aws:logs:{region}:{account}:log-group:{group}:*",
+                    }
+                ],
+            }
+        ),
+    )
+    arn = ""
+    for _ in range(12):  # IAM propagation
+        try:
+            arn = lam.create_function(
+                FunctionName=PROBER_NAME,
+                Runtime="python3.12",
+                Role=role,
+                Handler="e8_prober.handler",
+                Code={"ZipFile": _prober_zip()},
+                Timeout=15,
+                MemorySize=128,
+                Environment={"Variables": {"E8_PROBE_SUFFIX": subtree}},
+            )["FunctionArn"]
+            break
+        except lam.exceptions.InvalidParameterValueException:
+            time.sleep(5)
+    if not arn:
+        raise RuntimeError("could not create the prober function")
+    lam.get_waiter("function_active_v2").wait(FunctionName=PROBER_NAME)
+    return {"function": arn, "role": role, "log_group": group}
+
+
+def delete_prober(session: Any, region: str) -> dict[str, str]:
+    """Delete exactly the e8-prober function, its role/policy and log group."""
+    iam, lam, logs = (
+        session.client(n, region_name=region) for n in ("iam", "lambda", "logs")
+    )
+    result = {}
+    for label, call in (
+        ("function", lambda: lam.delete_function(FunctionName=PROBER_NAME)),
+        (
+            "role_policy",
+            lambda: iam.delete_role_policy(
+                RoleName=PROBER_NAME, PolicyName="e8-prober-logs"
+            ),
+        ),
+        ("role", lambda: iam.delete_role(RoleName=PROBER_NAME)),
+        (
+            "log_group",
+            lambda: logs.delete_log_group(logGroupName=f"/aws/lambda/{PROBER_NAME}"),
+        ),
+    ):
+        try:
+            call()
+            result[label] = "deleted"
+        except (
+            Exception
+        ) as error:  # noqa: BLE001 - reported, then verified by inventory
+            result[label] = type(error).__name__
+    return result
+
+
+def make_prober_fetch(lambda_client: Any) -> Callable[[str, str], dict[str, Any]]:
+    """http_get(host, path) executed inside AWS by the prober; same result shape
+    as ``http_fetch`` plus headers and the in-AWS resolver's answer."""
+
+    def failed(error: str, resolved: list[str] | None = None) -> dict[str, Any]:
+        return {
+            "status": None,
+            "body": b"",
+            "remote_ip": "",
+            "error": error,
+            "headers": {},
+            "resolved": resolved or [],
+        }
+
+    def get(host: str, path: str) -> dict[str, Any]:
+        try:
+            response = lambda_client.invoke(
+                FunctionName=PROBER_NAME,
+                Payload=json.dumps({"host": host, "path": path}).encode(),
+            )
+            out = json.loads(response["Payload"].read())
+        except Exception as error:  # noqa: BLE001 - invocation failure
+            return failed(f"Invoke:{type(error).__name__}")
+        if "error" in out:
+            return failed(str(out["error"]), out.get("resolved", []))
+        return {
+            "status": int(out["status"]),
+            "body": base64.b64decode(out["body_b64"]),
+            "remote_ip": out.get("remote_ip", ""),
+            "error": "",
+            "headers": out.get("headers", {}),
+            "resolved": out.get("resolved", []),
+        }
+
+    return get
+
+
 # ---- inventory (read-only) -------------------------------------------------
+
+
+def _prober_residue(session: Any, region: str = REGION) -> list[str]:
+    """Any e8-* Lambda function, IAM role or Lambda log group (read-only)."""
+    found: list[str] = []
+    lam = session.client("lambda", region_name=region)
+    for page in lam.get_paginator("list_functions").paginate():
+        found += [
+            f"lambda:{f['FunctionName']}"
+            for f in page["Functions"]
+            if f["FunctionName"].startswith("e8-")
+        ]
+    iam = session.client("iam")
+    for page in iam.get_paginator("list_roles").paginate():
+        found += [
+            f"role:{r['RoleName']}"
+            for r in page["Roles"]
+            if r["RoleName"].startswith("e8-")
+        ]
+    logs = session.client("logs", region_name=region)
+    for page in logs.get_paginator("describe_log_groups").paginate(
+        logGroupNamePrefix="/aws/lambda/e8-"
+    ):
+        found += [f"log-group:{g['logGroupName']}" for g in page["logGroups"]]
+    return sorted(found)
 
 
 def inventory(
@@ -523,6 +700,8 @@ def inventory(
             if not token:
                 break
         out[f"{label}_buckets"] = sorted(buckets)
+    for label, session in (("owner", session_owner), ("second", session_second)):
+        out[f"{label}_prober_resources"] = _prober_residue(session)
     r53 = session_owner.client("route53")
     records: list[str] = []
     kwargs = {"HostedZoneId": zone_id}
@@ -541,7 +720,11 @@ def inventory(
         )
     out["zone_e8_records"] = sorted(records)
     out["fully_clean"] = not (
-        out["owner_buckets"] or out["second_buckets"] or out["zone_e8_records"]
+        out["owner_buckets"]
+        or out["second_buckets"]
+        or out["zone_e8_records"]
+        or out["owner_prober_resources"]
+        or out["second_prober_resources"]
     )
     out["generated_note"] = (
         "read-only; zone NS/SOA and unrelated resources intentionally excluded"
@@ -613,7 +796,15 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--parallelism", type=int, default=5)
     p.add_argument(
         "--stage",
-        choices=["plan", "canary", "all", "report", "inventory"],
+        choices=[
+            "plan",
+            "canary",
+            "all",
+            "report",
+            "inventory",
+            "prober-deploy",
+            "prober-delete",
+        ],
         default="plan",
     )
     p.add_argument("--inventory-label", default="final")
@@ -649,6 +840,16 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     owner = boto3.Session(profile_name=config.owner_profile)
     second = boto3.Session(profile_name=config.second_profile)
+    if args.stage == "prober-deploy":
+        verify_identities(
+            {"owner": owner.client("sts"), "second": second.client("sts")},
+            {"owner": config.owner_account, "second": config.second_account},
+        )
+        print(json.dumps(deploy_prober(owner, config.region, config.subtree), indent=1))
+        return 0
+    if args.stage == "prober-delete":
+        print(json.dumps(delete_prober(owner, config.region), indent=1))
+        return 0
     if args.stage == "inventory":
         result = inventory(owner, second, config.zone_id, config.subtree)
         out = config.campaign_dir / f"cleanup-inventory-{args.inventory_label}.json"
@@ -675,7 +876,10 @@ def main(argv: list[str] | None = None) -> int:
         "route53": owner.client("route53"),
         "monotonic": time.monotonic,
         "sleeper": time.sleep,
-        "http_get": http_fetch,
+        "http_get": make_prober_fetch(
+            owner.client("lambda", region_name=config.region)
+        ),
+        "vantage": PROBER_VANTAGE,
         "dns_lookup": _doh,
     }
     registry = Registry()

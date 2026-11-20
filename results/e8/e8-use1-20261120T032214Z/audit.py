@@ -100,7 +100,9 @@ def read_events(path: Path, trial: str, out: Out) -> list[dict]:
     if [r.get("sequence") for r in rows] != list(range(1, len(rows) + 1)):
         out.add(trial, "events-sequence", "sequence numbers are not 1..n")
     stamps = [ts(r.get("timestamp_utc")) for r in rows]
-    if any(s is None for s in stamps) or any(b < a for a, b in zip(stamps, stamps[1:], strict=False)):
+    if any(s is None for s in stamps) or any(
+        b < a for a, b in zip(stamps, stamps[1:], strict=False)
+    ):
         out.add(trial, "events-time", "missing or decreasing timestamps")
     if any(r.get("trial_id") != trial for r in rows):
         out.add(trial, "events-identity", "an event carries a different trial_id")
@@ -431,6 +433,12 @@ def audit_web(
                 trial,
                 "classification",
                 f"{d['label']}: recorded {r['outcome']!r}, derived {derive_http(r)!r}",
+            )
+        if d.get("vantage") != "aws-lambda:e8-prober":
+            out.add(
+                trial,
+                "vantage",
+                f"{d['label']}: fetched from {d.get('vantage')!r}, not the in-AWS prober (operator network filter intercepts the test domain)",
             )
         if d["host_header"] != d["host"]:
             out.add(

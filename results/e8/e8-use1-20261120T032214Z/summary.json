@@ -11,8 +11,8 @@
     }
   },
   "fingerprints_at_report": {
-    "code": "7104e507ef7b8836",
-    "config": "7d4025d83741b1f6"
+    "code": "a30f976f3b8803d1",
+    "config": "832339cc09224727"
   },
   "namespace_mode": "account-regional",
   "namespace_trials": {
@@ -34,7 +34,7 @@
   "record_accounting": {
     "confirmatory_namespace": 0,
     "confirmatory_website": 0,
-    "total_summaries": 2
+    "total_summaries": 4
   },
   "region": "us-east-1",
   "scenario_matrix": [
@@ -75,7 +75,10 @@
       "status": "unmeasured (documentation only; no CDN or proxy was authorized or deployed)"
     }
   ],
-  "superseded_attempts": [],
+  "superseded_attempts": [
+    "canary-ns-superseded-1",
+    "canary-web-superseded-1"
+  ],
   "website_checks": {
     "attempted": 0,
     "config_accepted": 0,

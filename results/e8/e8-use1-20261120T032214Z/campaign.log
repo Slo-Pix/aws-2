@@ -4,3 +4,9 @@
 2026-11-20T03:38:46.488447Z canary-web: status=invalid cleanup=complete
 2026-11-20T03:38:46.489384Z canary FAILED for web (status=invalid; positive hostname-routing control was not served); skipping its confirmatory trials
 2026-11-20T03:41:12Z amendment 1: canary attempt 1 superseded (ns passed; web failed positive control with HTTP 307); code/config changed; re-running canaries as attempt 2
+2026-11-20T03:41:19.782500Z starting canary-ns
+2026-11-20T03:51:12.682322Z canary-ns: status=rejected_control_validated cleanup=complete
+2026-11-20T03:51:15.514581Z starting canary-web
+2026-11-20T04:22:49.967269Z canary-web: status=invalid cleanup=complete
+2026-11-20T04:22:49.968667Z canary FAILED for web (status=invalid; positive hostname-routing control was not served); skipping its confirmatory trials
+2026-11-20T05:24:08Z amendment 2: canary attempt 2 superseded (web 307s were the operator network's web filter); in-AWS prober approved and added; re-running canaries as attempt 3

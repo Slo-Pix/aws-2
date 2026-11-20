@@ -924,3 +924,176 @@ def test_website_poll_horizon_default_allows_dns_propagation() -> None:
         ).web_poll_horizon_s
         == 900.0
     )
+
+
+# ---- in-AWS prober -----------------------------------------------------------
+
+import importlib.util as _ilu  # noqa: E402
+
+_PROBER = Path(__file__).resolve().parents[2] / "framework" / "e8_prober.py"
+_pspec = _ilu.spec_from_file_location("e8_prober", _PROBER)
+prober = _ilu.module_from_spec(_pspec)
+_pspec.loader.exec_module(prober)
+
+
+def test_prober_only_fetches_e8_hosts_in_scope() -> None:
+    ok = [
+        f"e8-w-cw3-abc123-ns.{SUBTREE}",
+        "e8-w-cw3-abc123-063693212554-us-east-1-an.s3-website-us-east-1.amazonaws.com",
+    ]
+    for host in ok:
+        assert prober.allowed(host, SUBTREE)
+    for host in (
+        f"www.{SUBTREE}",  # in the zone but not e8-
+        "e8-x.example.com",  # e8- but another domain
+        "e8-x.s3-website-eu-west-1.amazonaws.com",  # other region endpoint
+        "evil.com",
+        f"e7-x.{SUBTREE}",
+    ):
+        assert not prober.allowed(host, SUBTREE), host
+
+
+def test_prober_handler_rejects_out_of_scope_without_any_network(monkeypatch) -> None:
+    monkeypatch.setenv("E8_PROBE_SUFFIX", SUBTREE)
+    assert prober.handler({"host": "evil.com", "path": ""}, None) == {
+        "error": "host outside the authorized E8 scope"
+    }
+
+
+def test_prober_fetch_wrapper_converts_results_and_errors() -> None:
+    import base64
+    import io
+
+    class Lam:
+        def __init__(self, payload):
+            self.payload = payload
+
+        def invoke(self, FunctionName, Payload):
+            assert FunctionName == "e8-prober"
+            assert json.loads(Payload) == {"host": "e8-h", "path": "p"}
+            return {"Payload": io.BytesIO(json.dumps(self.payload).encode())}
+
+    good = {
+        "status": 200,
+        "body_b64": base64.b64encode(b"hi").decode(),
+        "remote_ip": "1.2.3.4",
+        "headers": {"server": "AmazonS3"},
+        "resolved": ["1.2.3.4"],
+    }
+    got = live.make_prober_fetch(Lam(good))("e8-h", "p")
+    assert got["status"] == 200 and got["body"] == b"hi" and got["error"] == ""
+    assert got["headers"] == {"server": "AmazonS3"} and got["resolved"] == ["1.2.3.4"]
+    bad = live.make_prober_fetch(Lam({"error": "DnsError:gaierror", "resolved": []}))(
+        "e8-h", "p"
+    )
+    assert bad["status"] is None and bad["error"] == "DnsError:gaierror"
+
+    class Boom:
+        def invoke(self, **kw):
+            raise RuntimeError("x")
+
+    assert live.make_prober_fetch(Boom())("e8-h", "p")["error"] == "Invoke:RuntimeError"
+
+
+class _Iam:
+    def __init__(self):
+        self.calls = []
+
+    def create_role(self, **kw):
+        self.calls.append(("create_role", kw["RoleName"]))
+        return {"Role": {"Arn": f"arn:aws:iam::{OWNER}:role/{kw['RoleName']}"}}
+
+    def put_role_policy(self, **kw):
+        self.calls.append(("put_role_policy", kw["RoleName"], kw["PolicyDocument"]))
+
+    def delete_role_policy(self, **kw):
+        self.calls.append(("delete_role_policy", kw["RoleName"]))
+
+    def delete_role(self, **kw):
+        self.calls.append(("delete_role", kw["RoleName"]))
+
+
+class _Logs:
+    def __init__(self):
+        self.calls = []
+
+    def create_log_group(self, **kw):
+        self.calls.append(("create_log_group", kw["logGroupName"]))
+
+    def put_retention_policy(self, **kw):
+        self.calls.append(("retention", kw["retentionInDays"]))
+
+    def delete_log_group(self, **kw):
+        self.calls.append(("delete_log_group", kw["logGroupName"]))
+
+
+class _Lambda:
+    class exceptions:  # noqa: N801 - mirrors the botocore client attribute
+        class ResourceNotFoundException(Exception):
+            pass
+
+        class InvalidParameterValueException(Exception):
+            pass
+
+    def __init__(self, exists=False):
+        self.exists, self.calls = exists, []
+
+    def get_function(self, FunctionName):
+        if not self.exists:
+            raise self.exceptions.ResourceNotFoundException()
+        return {}
+
+    def create_function(self, **kw):
+        self.calls.append(
+            (
+                "create_function",
+                kw["FunctionName"],
+                kw["Environment"],
+                kw["Timeout"],
+                kw["MemorySize"],
+            )
+        )
+        return {"FunctionArn": "arn:fn"}
+
+    def get_waiter(self, name):
+        class W:
+            def wait(self, **kw):
+                return None
+
+        return W()
+
+    def delete_function(self, **kw):
+        self.calls.append(("delete_function", kw["FunctionName"]))
+
+
+class _Session:
+    def __init__(self, lam):
+        self.iam, self.logs, self.lam = _Iam(), _Logs(), lam
+
+    def client(self, name, region_name=None):
+        return {"iam": self.iam, "logs": self.logs, "lambda": self.lam}[name]
+
+
+def test_prober_deploy_is_minimal_scoped_and_refuses_existing() -> None:
+    sess = _Session(_Lambda())
+    out = live.deploy_prober(sess, "us-east-1", SUBTREE)
+    assert out["log_group"] == "/aws/lambda/e8-prober"
+    policy = json.loads(next(c for c in sess.iam.calls if c[0] == "put_role_policy")[2])
+    actions = policy["Statement"][0]["Action"]
+    assert actions == ["logs:CreateLogStream", "logs:PutLogEvents"]  # logs only
+    assert policy["Statement"][0]["Resource"].endswith(
+        "log-group:/aws/lambda/e8-prober:*"
+    )
+    fn = next(c for c in sess.lam.calls if c[0] == "create_function")
+    assert fn[1] == "e8-prober" and fn[3] == 15 and fn[4] == 128
+    assert fn[2] == {"Variables": {"E8_PROBE_SUFFIX": SUBTREE}}
+    with pytest.raises(RuntimeError):
+        live.deploy_prober(_Session(_Lambda(exists=True)), "us-east-1", SUBTREE)
+
+
+def test_prober_delete_touches_only_e8_prober_resources() -> None:
+    sess = _Session(_Lambda())
+    result = live.delete_prober(sess, "us-east-1")
+    assert set(result.values()) == {"deleted"}
+    touched = [c[1] for c in sess.lam.calls + sess.iam.calls + sess.logs.calls]
+    assert all("e8-prober" in str(t) for t in touched)

@@ -969,6 +969,8 @@ def run_website_check(
                     "expected_marker_sha256": marker_sha,
                     "s3_error_code": s3_error_code(obs["body"]),
                     "response_headers": obs.get("headers", {}),
+                    "vantage": deps.get("vantage", "local"),
+                    "prober_resolved_ips": obs.get("resolved", []),
                     "body_head": obs["body"][:300].decode("utf-8", "replace"),
                 },
             )

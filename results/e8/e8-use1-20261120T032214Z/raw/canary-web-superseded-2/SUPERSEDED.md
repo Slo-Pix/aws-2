@@ -1,0 +1,3 @@
+# SUPERSEDED: canary-web attempt 2
+
+FAILED its gate and, more importantly, was not a valid measurement of custom-hostname routing: the response Location header (captured this time) shows every HTTP request whose Host is under e3-lab.ishan-gupta.dev was intercepted by the operator network's web filter (a 307 to a campus gateway block page), 87 polls over ~15 min for both the namespaced hostname and the ordinary-bucket positive control. The native amazonaws.com endpoint was not intercepted and served the exact marker. Custom-hostname fetches therefore need an in-AWS vantage (operator approved a minimal logs-only prober Lambda on 2026-11-20). Preserved unmodified.
