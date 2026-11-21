@@ -40,7 +40,7 @@ flowchart TD
     L["5.8 Live policy races<br/>E4: primary policy evidence"]
     S["5.9 Simulator consistency and extrapolation<br/>E5: secondary evidence"]
     C["5.10 Post-takeover containment<br/>E7 complete (corrected rerun)"]
-    P["5.11 Provider and tool comparison<br/>E8 MEASURED; E9 quantitative work PENDING"]
+    P["5.11 Provider and tool comparison<br/>E8 MEASURED; E9 sourced + analytical (model)"]
     V["5.12 Passive prevalence<br/>E10 PENDING"]
     Q["6 Discussion and limitations<br/>Original 5.8/5.9 material moves here"]
     Z["7 Conclusion<br/>Original Section 6 moves here"]
@@ -73,7 +73,7 @@ abstract/contributions accordingly.
 | --- | --- |
 | E1 | [S3 findings](../results/e1/findings.md), [EB findings](../results/e1/eb-findings.md), [S3 table](../results/e1/s3-20261027-run02/table.md), [EB table](../results/e1/eb-20261027T064926Z/table.md) |
 | E2 | [Findings](../results/e2/findings.md), [milestone table](../results/e2/eb-20261027T164400Z/table.md), [trial CSV](../results/e2/eb-20261027T164400Z/trials.csv) |
-| E3 | [Completed-campaign findings](../results/e3/e3-use1-20261028/findings.md), [trial CSV](../results/e3/e3-use1-20261028/trials.csv). The short [E3 README](../results/e3/README.md) still says not started; that status is stale. |
+| E3 | [Completed-campaign findings](../results/e3/e3-use1-20261028/findings.md), [trial CSV](../results/e3/e3-use1-20261028/trials.csv). |
 | E4 | [Final findings and accounting](../results/e4/e4-use1-20261028/findings.md), [summary](../results/e4/e4-use1-20261028/summary.json), [protocol](../results/e4/e4-use1-20261028/protocol.md) |
 | E5 | [Findings](../results/e5/e5-use1-20261028/findings.md), [comparison CSV](../results/e5/e5-use1-20261028/comparisons.csv), [protocol](../results/e5/e5-use1-20261028/protocol.md) |
 | E6 | [Stage tables and limitations](../results/e6/e6-use1-20261028/findings.md), [summary](../results/e6/e6-use1-20261028/summary.json) |
@@ -195,10 +195,12 @@ result with uncertainty -> interpretation -> limitation**.
   10-minute window; website result by access path; HTTPS/CDN unmeasured).
   **E10:** describe questions and planned outputs only while pending. No
   prevalence estimate exists here.
-- **E9:** sourced feature comparison only. Domain Protect has optional automated
-  resource acquisition; do not call it notify-only. Analytical scanner waiting
-  time is not a measured benchmark; the AWS sample's identity as the reviewer's
-  intended reference remains unconfirmed.
+- **E9:** sourced feature comparison plus an analytical timing model; no live
+  head-to-head. Domain Protect has optional automated resource acquisition and
+  a 10-minute production example; do not call it notify-only or present its
+  24 h default as typical. Every scanner number is a model output under stated
+  assumptions, not a measured benchmark; no speed-up ratio. The AWS sample's
+  identity as the reviewer's intended reference remains unconfirmed.
 
 For E1-E4 success proportions, retain the campaign's 95% Wilson intervals.
 For example, 0/8 takeover still has an upper bound of about 32.4%; it is not
@@ -215,7 +217,7 @@ a guarantee of zero takeover probability.
    reported samples in completed-result descriptions, while disclosing deviations.
 3. **Insert results in reading order:** E3 in the EB subsection; E1 -> E2/E6 ->
    E4 -> E5. Do not merge historical trials with revision trials.
-4. **Reserve unfinished results:** quantitative E9 and E10 stay visibly
+4. **Reserve unfinished results:** E10 (and any live E9 head-to-head) stay visibly
    pending until their evidence exists. If omitted from the final evaluation,
    explain the resulting RQ/reviewer gaps rather than implying completion.
 5. **Move discussion:** consolidate original 5.8 Critical Findings and

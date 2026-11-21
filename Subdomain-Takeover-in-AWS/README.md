@@ -138,8 +138,9 @@ Lambda environment, set by `main.tf` and overridable per deployment:
 
 The S3 and Route 53 reclaim paths have historical deployed measurements. The Elastic IP
 path is implemented but, as our measurements show, cannot succeed cross-account
-because AWS allocation is account-sticky. The Elastic Beanstalk path is now
-implemented and offline-tested, but **new deployed E2 measurements are pending**.
+because AWS allocation is account-sticky. The Elastic Beanstalk path is
+implemented and has been deployed and measured: revision experiment E2 restored
+15/15 EB CNAMEs from genuine termination events (outer workspace `results/e2`).
 The EB owner-lifecycle measurements in the outer workspace's E1 directory
 do not exercise this event-driven path.
 
