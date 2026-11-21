@@ -27,12 +27,15 @@ Pinned source revisions:
 | --- | --- | --- |
 | A1 | AWS sample README | [a37142a README](https://github.com/aws-samples/sample-dangling-dns-detection/blob/a37142afd872ab9793bcca4ddf431dab2eb4d2d6/README.md) (still the latest commit on 21 Nov 2026) |
 | A2 | AWS sample trigger configuration | [a37142a template](https://github.com/aws-samples/sample-dangling-dns-detection/blob/a37142afd872ab9793bcca4ddf431dab2eb4d2d6/infrastructure/template.yaml) |
+| A4 | AWS sample IAM permissions | IAM statements in the [a37142a template](https://github.com/aws-samples/sample-dangling-dns-detection/blob/a37142afd872ab9793bcca4ddf431dab2eb4d2d6/infrastructure/template.yaml) (A2) |
 | A3 | AWS sample record discovery | [a37142a src/discovery.py](https://github.com/aws-samples/sample-dangling-dns-detection/blob/a37142afd872ab9793bcca4ddf431dab2eb4d2d6/src/discovery.py) |
 | D1 | Current Domain Protect README | [115438c README](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/README.md) |
 | D2 | Current Domain Protect defaults | [115438c variables.tf](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/variables.tf) and [main.tf](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/main.tf) |
 | D3 | Domain Protect automated-takeover documentation | [115438c docs/automated-takeover.md](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/docs/automated-takeover.md) (source of the domainprotect.cloud page; previously cited as the live page) |
 | D4 | Domain Protect documented coverage | [115438c docs/vulnerability-types.md](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/docs/vulnerability-types.md) |
 | D5 | Old repository relocation notice | [d906ea9 README](https://github.com/domain-protect/domain-protect/blob/d906ea91444e93d6f589da1be3921de3a311601c/README.md) |
+| D7 | Domain Protect takeover implementation | [s3.yaml](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/lambda_code/takeover/s3.yaml), [eb-vpc.yaml](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/lambda_code/takeover/eb-vpc.yaml), [takeover.py](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/lambda_code/takeover/takeover.py) at 115438c |
+| D8 | Domain Protect cross-account audit policy | [domain-protect-audit.json](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/aws-iam-policies/domain-protect-audit.json) at 115438c |
 | D6 | Domain Protect production example | [115438c examples/prd/main.tf](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/examples/prd/main.tf) |
 | L1 | Local reclaim responder (S3 and EB) | [reclaim Lambda](../../Subdomain-Takeover-in-AWS/framework/reclaim_lambda.py), [deployment and event rules](../../Subdomain-Takeover-in-AWS/framework/main.tf) |
 | L2 | Local reclaim workflow | [state machine](../../Subdomain-Takeover-in-AWS/framework/statemachine.asl.json) |
@@ -41,6 +44,7 @@ Pinned source revisions:
 | L5 | Deployed EB reclaim | [E2 findings](../e2/findings.md) |
 | L6 | Containment controller and its measurement | [controller](../../Subdomain-Takeover-in-AWS/framework/e7_containment.py), [stack](../../Subdomain-Takeover-in-AWS/framework/e7/main.tf), [E7 findings](../e7/e7-use1-20261119-rerun-20261119T062528Z/findings.md) |
 | L7 | Cross-account release measurements | [E3 findings](../e3/e3-use1-20261028/findings.md) (EB), [E4 findings](../e4/e4-use1-20261028/findings.md) (S3 calibration) |
+| L9 | Local IAM scoping | [reclaim stack](../../Subdomain-Takeover-in-AWS/framework/main.tf), [containment stack](../../Subdomain-Takeover-in-AWS/framework/e7/main.tf) |
 | L8 | S3 account regional namespace | [E8 findings](../e8/e8-use1-20261120T032214Z/findings.md) |
 
 **Domain Protect re-pin (8ec92d0 -> 115438c).** The 12 commits in between change
@@ -69,6 +73,12 @@ proof that a feature is impossible.
 | After the name is already held by another party | Containment controller: positive ownership evidence, then deletes or repoints the authorized DNS record. **Measured** with `delete_record`: 15/15 contained per service, 0/15 false containment on legitimate redeploys (L6). Reclaim cannot evict | Reports `NON_COMPLIANT` to Config / Security Hub / SNS; DNS fix is manual (A1) | Alerts; DNS correction and stack deletion are manual steps (D3). Behaviour of an attempted takeover on an already-held name is reported as success/failure notifications (D3); automatic DNS containment is not established |
 | Pre-existing dangling records | Only registered hostnames: the containment sweep re-evaluates them, including those dangling before deployment (L6). Unregistered records are not found | Yes, within scanned zones: scheduled evaluation covers existing CNAMEs (A1) | Yes, organization-wide: scheduled scans cover existing records (D1/D4) |
 | False-positive handling | Fails closed: an ambiguous S3 403 stays UNKNOWN unless a `CreateBucket` probe returns `BucketAlreadyExists`; unknown evidence is only notified (L6) | Findings "require manual review before action" (A1) | Not established in the inspected sources |
+| Coverage breadth | S3 buckets, EB CNAMEs, Route 53 records; Elastic IP path implemented but cannot succeed cross-account (L1, L3). Measured in this revision: S3 and EB | Dangling CNAMEs to S3, CloudFront and EB (A1) | S3, EB, CloudFront-with-missing-S3-origin (CNAME and alias), A records to released IPs, NS delegations, missing hosted zones, Azure and GCS CNAMEs, Cloudflare (D4). **Broadest of the three** |
+| Permissions needed | Single account. Reclaim: `s3:CreateBucket`, `route53:ChangeResourceRecordSets`, Elastic IP calls; EB only via an administrator-reviewed provisioning policy (opt-in). Containment: `route53:ChangeResourceRecordSets` restricted by IAM condition to record names under the authorised prefix and subtree (L9) | Read-only for DNS and resources (`route53:List*`, `config:SelectResourceConfig`); writes only Config evaluations, Security Hub findings, SNS, metrics (A4) | Read-only audit role assumed in every member account (`route53:List*`, `ec2:Describe*`, `organizations:ListAccounts`, ...) (D8); resource creation via CloudFormation in the security account when takeover is on (D3/D7) |
+| Safety controls on automatic actions | Containment: notify-only default; DNS change needs opt-in policy **and** positive external-ownership evidence; ambiguous evidence fails closed; record re-read before an exact-match change (L6). EB reclaim refuses to deploy without a no-ingress security group (L9) | Not applicable: no automatic action (A1) | `takeover` flag (default false) and production-environment gating (D2); success checked by fetching the hostname over HTTP/HTTPS (D7) |
+| Exposure of the protective resource | Empty **private** S3 bucket; EB: single instance, no load balancer, **no-ingress** security group (L1, L5) | Not applicable | S3: **public** website bucket (public-access block disabled, `s3:GetObject` to `*`) serving a notice page; EB: **load-balanced** environment with tcp/80 open to `0.0.0.0/0` (D7) |
+| Legitimate-redeploy handling (false positives) | Measured: 0/15 false containment on owner redeploys (L6, E7) | Not established | Not established |
+| Cleanup after protection | Reclaimed resource stays in the owner's account until the owner removes it; for EB that includes a running instance's cost (L1, L5) | Nothing is created; stack deletion only (A1) | Manual: correct DNS, empty the S3 bucket, delete the CloudFormation stack; daily report of takeover resources (D3) |
 | Outputs | DynamoDB decision/timing records; SNS alerts for containment (L1/L6) | Config compliance, Security Hub findings, optional SNS, CloudWatch metrics (A1) | Slack/SNS notifications, reports, DynamoDB, optional bug-bounty integration (D1/D3) |
 | Measured comparable latency | Our own pipeline only (E2, E6, E7); no common dataset with the other tools | No live measurement collected here | No live measurement collected here |
 
@@ -87,6 +97,7 @@ Changes from the 27 October draft:
 | AWS: schedule range | 24 h default | 24 h default, 1 h minimum | A2 (`AllowedValues`) |
 | DP: production schedule | 24 h default, 1 h example | 24 h module default; the project's production example scans every 10 minutes | D2, D6 |
 | DP: which delay governs | Not covered | $D_{cross}$, inferred from the security-account design | D3 + L7 |
+| All: coverage, permissions, safety controls, resource exposure, false positives, cleanup | Not covered | Six rows added | L1/L5/L6/L9, A1/A4, D2-D4/D7/D8 |
 | DP: D3/D4 sources | Live website | Pinned repository `docs/` at 115438c | D3, D4 |
 
 ### Documentation conflict (still present at 115438c)
