@@ -403,14 +403,14 @@ def write_reports(config: E8Config) -> dict[str, Any]:
     with (config.campaign_dir / "trials.csv").open(
         "w", encoding="utf-8", newline=""
     ) as f:
-        w = csv.DictWriter(f, fieldnames=NS_COLUMNS, extrasaction="ignore")
+        w = csv.DictWriter(f, fieldnames=NS_COLUMNS, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         for r in ns:
             w.writerow({k: _csv_value(r.get(k)) for k in NS_COLUMNS})
     with (config.campaign_dir / "website.csv").open(
         "w", encoding="utf-8", newline=""
     ) as f:
-        w = csv.DictWriter(f, fieldnames=WEB_COLUMNS, extrasaction="ignore")
+        w = csv.DictWriter(f, fieldnames=WEB_COLUMNS, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         for r in web:
             w.writerow({k: _csv_value(r.get(k)) for k in WEB_COLUMNS})
@@ -430,7 +430,6 @@ def write_reports(config: E8Config) -> dict[str, Any]:
             for code, n in hist.items():
                 m = other.setdefault(mode, {})
                 m[code] = m.get(code, 0) + n
-    cfg_fp, code_fp = fingerprints(config)
     plan_canaries = {NS_CANARY, WEB_CANARY}
     summary = {
         "campaign": config.campaign,
@@ -477,7 +476,19 @@ def write_reports(config: E8Config) -> dict[str, Any]:
             "total_summaries": len(ns) + len(web),
         },
         "scenario_matrix": SCENARIO_MATRIX,
-        "fingerprints_at_report": {"config": cfg_fp, "code": code_fp},
+        # Derived only from the per-trial records, so regenerating the report
+        # with later code reproduces it byte-for-byte. The fingerprints of the
+        # code doing the regeneration go to run-log.jsonl, not here.
+        "trial_fingerprints": {
+            kind: {
+                "code": sorted({r["code_fingerprint"] for r in recs}),
+                "config": sorted({r["config_fingerprint"] for r in recs}),
+            }
+            for kind, recs in (
+                ("confirmatory", ns_conf + web_conf),
+                ("canary", [r for r in ns + web if r["kind"] == "canary"]),
+            )
+        },
     }
     (config.campaign_dir / "summary.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8"

@@ -26,7 +26,6 @@ import csv
 import hashlib
 import json
 import math
-import subprocess
 from pathlib import Path
 
 CAMPDIR = Path(__file__).resolve().parent
@@ -114,15 +113,6 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def git_rev():
-    try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=CAMPDIR, text=True
-        ).strip()
-    except Exception:
-        return "unknown"
-
-
 def main():
     with TRIALS.open(encoding="utf-8", newline="") as fh:
         rows = list(csv.DictReader(fh))
@@ -198,7 +188,9 @@ def main():
         "provenance": {
             "source_revision_file": "source-version.txt",
             "source_revision": (CAMPDIR / "source-version.txt").read_text().strip(),
-            "git_head_at_analysis": git_rev(),
+            # Hash of this script rather than the repository HEAD, so the
+            # summary only changes when the analysis itself changes.
+            "analyzer_sha256": sha256(Path(__file__)),
             "analysis_command": "python results/e4/e4-use1-20261028/analyze.py",
             "input_sha256": {
                 "trials.csv": sha256(TRIALS),

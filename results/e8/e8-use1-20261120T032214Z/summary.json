@@ -10,10 +10,6 @@
       "status": "valid"
     }
   },
-  "fingerprints_at_report": {
-    "code": "59d5235efdb99c3b",
-    "config": "832339cc09224727"
-  },
   "namespace_mode": "account-regional",
   "namespace_trials": {
     "acquired": 0,
@@ -91,6 +87,24 @@
     "canary-ns-superseded-2": "rejected_control_validated",
     "canary-web-superseded-1": "invalid",
     "canary-web-superseded-2": "invalid"
+  },
+  "trial_fingerprints": {
+    "canary": {
+      "code": [
+        "4d143f2d70daa947"
+      ],
+      "config": [
+        "832339cc09224727"
+      ]
+    },
+    "confirmatory": {
+      "code": [
+        "4d143f2d70daa947"
+      ],
+      "config": [
+        "832339cc09224727"
+      ]
+    }
   },
   "website_checks": {
     "attempted": 3,

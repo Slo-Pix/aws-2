@@ -289,10 +289,16 @@ class Recorder:
 
 
 def code_fingerprint(paths: list[Path]) -> str:
+    """Hash the code with line endings normalised to LF, so the same commit
+    gives the same fingerprint on a CRLF (Windows) and an LF checkout.
+
+    Fingerprints recorded before this normalisation (e.g. campaign
+    e8-use1-20261120T032214Z, ``4d143f2d70daa947``) were taken on a CRLF
+    checkout: they equal this function applied to the CRLF form of the file."""
     h = hashlib.sha256()
     for path in sorted(paths):
         h.update(path.name.encode())
-        h.update(path.read_bytes())
+        h.update(path.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:16]
 
 

@@ -15,7 +15,6 @@ import json
 import math
 import platform
 import random
-import subprocess
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -594,13 +593,10 @@ def run_validation(
             "s3_release_analysis.py",
         )
     }
-    repository_root = Path(__file__).resolve().parents[3]
-    revision = subprocess.check_output(
-        ["git", "-C", str(repository_root), "rev-parse", "HEAD"], text=True
-    ).strip()
+    # No git HEAD here: source_sha256 already pins the simulator code, and a
+    # HEAD stamp would change the manifest on every unrelated commit.
     manifest = {
         "model_version": MODEL_VERSION,
-        "base_git_revision": revision,
         "python": platform.python_version(),
         "source_sha256": sources,
         "input_sha256": evidence.hashes,

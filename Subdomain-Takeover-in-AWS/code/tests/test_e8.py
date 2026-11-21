@@ -1117,3 +1117,37 @@ def test_superseded_attempts_are_listed_but_never_mixed_into_reports(
     assert ids.count(live.NS_CANARY) == 1 and "e8-cn1-old" not in {
         r["bucket_name"] for r in rows
     }
+
+
+def test_code_fingerprint_ignores_line_endings(tmp_path: Path) -> None:
+    """A CRLF (Windows) checkout and an LF checkout of the same commit must
+    fingerprint identically, or resume/report gating breaks across machines."""
+    lf, crlf = tmp_path / "lf", tmp_path / "crlf"
+    lf.mkdir()
+    crlf.mkdir()
+    (lf / "m.py").write_bytes(b"a = 1\nb = 2\n")
+    (crlf / "m.py").write_bytes(b"a = 1\r\nb = 2\r\n")
+    assert ns.code_fingerprint([lf / "m.py"]) == ns.code_fingerprint([crlf / "m.py"])
+    (crlf / "m.py").write_bytes(b"a = 1\r\nb = 3\r\n")
+    assert ns.code_fingerprint([lf / "m.py"]) != ns.code_fingerprint([crlf / "m.py"])
+
+
+def test_reports_are_lf_and_carry_only_trial_fingerprints(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Regenerating reports with different code must not change their bytes."""
+    config, ran = make_config(tmp_path), []
+    live.run_campaign(config, runners=fake_runners(config, ran))
+    live.write_reports(config)
+    first = {
+        n: (config.campaign_dir / n).read_bytes()
+        for n in ("trials.csv", "website.csv", "summary.json")
+    }
+    assert b"\r" not in first["trials.csv"] + first["website.csv"]
+    summary = json.loads(first["summary.json"])
+    assert "fingerprints_at_report" not in summary
+    assert set(summary["trial_fingerprints"]) == {"confirmatory", "canary"}
+    monkeypatch.setattr(live, "fingerprints", lambda _c: ("other-cfg", "other-code"))
+    live.write_reports(config)
+    for name, data in first.items():
+        assert (config.campaign_dir / name).read_bytes() == data, name

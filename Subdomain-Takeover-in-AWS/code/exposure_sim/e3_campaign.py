@@ -155,7 +155,7 @@ def run_campaign(
             f"{trial_id}: status={record.status} "
             f"marker_verified={record.marker_verified} cleanup={record.cleanup_status}",
         )
-    write_episode_csv(config.campaign_dir / "trials.csv", records)
+    write_episode_csv(config.campaign_dir / "trials.csv", records, lineterminator="\n")
     return records
 
 
@@ -214,7 +214,7 @@ def write_campaign_artifacts(
     ) as stream:
         import csv
 
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(list(summary.keys()))
         writer.writerow(
             [json.dumps(v) if isinstance(v, list) else v for v in summary.values()]
@@ -234,9 +234,11 @@ def write_campaign_artifacts(
         ),
         encoding="utf-8",
     )
-    (config.campaign_dir / "source-version.txt").write_text(
-        source_version() + "\n", encoding="utf-8"
-    )
+    # Run-time provenance: write once so a later report regeneration never
+    # stamps a different commit onto an old campaign.
+    version = config.campaign_dir / "source-version.txt"
+    if not version.exists():
+        version.write_text(source_version() + "\n", encoding="utf-8")
     _write_findings(config, records, summary)
     return summary
 

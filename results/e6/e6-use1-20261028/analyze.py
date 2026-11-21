@@ -4,7 +4,7 @@ Deterministic and read-only on trials.csv. Produces per-stage min/p50/p95/max
 with each stage's own count of complete observations, the deletion-to-first-action
 / acquisition / verified-ready roll-ups, an interval-aware safety margin against
 E4's censored D_cross, explicit trial accounting, and provenance (source revision,
-git HEAD, input hashes).
+analyzer hash, input hashes).
 
     python results/e6/e6-use1-20261028/analyze.py
 """
@@ -14,7 +14,6 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-import subprocess
 import sys
 from pathlib import Path
 
@@ -93,15 +92,6 @@ def _free_tier_block(rows: list[dict]) -> dict:
             }
         )
     return block
-
-
-def git_rev() -> str:
-    try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=CAMPDIR, text=True
-        ).strip()
-    except Exception:
-        return "unknown"
 
 
 def main() -> None:
@@ -210,7 +200,9 @@ def main() -> None:
         "free_tier": _free_tier_block(rows),
         "provenance": {
             "source_revision": (CAMPDIR / "source-version.txt").read_text().strip(),
-            "git_head_at_analysis": git_rev(),
+            # Hash of this script rather than the repository HEAD, so the
+            # summary only changes when the analysis itself changes.
+            "analyzer_sha256": sha256(Path(__file__)),
             "analysis_command": "python results/e6/e6-use1-20261028/analyze.py",
             "input_sha256": {
                 "trials.csv": sha256(TRIALS),
@@ -245,8 +237,9 @@ def main() -> None:
                 f"{fmt(s['p95']):>8s} {fmt(s['max']):>8s}"
             )
     print(
-        f"\nE6 total transitions added: {summary['free_tier']['e6_added_transitions']}"
-        f" / 4000 free"
+        f"\nE6 transitions added (all executions): "
+        f"{summary['free_tier'].get('true_added_all_executions', 'n/a')}; "
+        f"account total {summary['free_tier'].get('total_transitions', 'n/a')} / 4000 free"
     )
 
 

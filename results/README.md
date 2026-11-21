@@ -21,6 +21,40 @@ every experiment, see the [E1-E10 placement map](../paper-extension/README.md).
 | [e9](e9/README.md) | Existing-tool comparison | Sourced comparison drafted; quantitative evaluation pending |
 | [e10](e10/README.md) | Passive prevalence | Not started in this results collection |
 
+## Reproducibility status (2026-11-21)
+
+Offline report regeneration is byte-identical for every report that can be
+regenerated without AWS: E4 and E6 `summary.json`, the E5 outputs, E7 rerun
+`trials.csv`/`stage-latencies.json`, and E8 `trials.csv`/`website.csv`/
+`summary.json` (37 files, stable across repeated regenerations; E7 and E8
+audits pass). What was fixed, and what the paper may and may not claim:
+
+- **Line endings.** Some campaigns were run in a CRLF (Windows) checkout and
+  committed as LF, so hashes recorded at analysis time described CRLF bytes.
+  The repository now has a `.gitattributes` (LF for text on every platform,
+  CSVs never converted), and revision CSV writers pin `"\n"`.
+- **Volatile provenance removed from derived reports.** E4/E6 summaries record
+  `analyzer_sha256` instead of the git HEAD at analysis time; the E5 manifest
+  drops `base_git_revision` (its `source_sha256` already pins the code); E8's
+  `summary.json` records `trial_fingerprints` taken from the trial records
+  instead of a hash of whatever code produced the report. E3/E4 now write
+  `source-version.txt` once, as E7/E8 already did.
+- **E4/E6 input hashes were refreshed.** The previously committed
+  `input_sha256` values were hashes of the CRLF form of the inputs, so they
+  did not match the committed files; regeneration replaced them. No reported
+  number changed.
+- **E8 run-time fingerprint.** The trials' `code_fingerprint`
+  `4d143f2d70daa947` equals commit `63fb2b0` hashed in CRLF form. The
+  fingerprint function now normalises line endings, so future values are
+  platform-independent but not comparable with that historical value.
+- **Not reproducible offline:** live AWS observations (raw per-trial records,
+  E1-E3 and E4/E6 `trials.csv`, which are written only during live runs) and
+  the Python version recorded in the E5 manifest.
+
+Suggested paper wording: *"All derived tables and summaries regenerate
+byte-identically from the archived per-trial records; the live measurements
+themselves are not repeatable and are archived as collected."*
+
 Existing evidence remains in
 [the original artifact](../Subdomain-Takeover-in-AWS/results/README.md).
 Preserve original raw records; distinguish historical observations, simulations,
