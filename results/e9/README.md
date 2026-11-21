@@ -2,8 +2,9 @@
 
 Status: **Phase A complete (21 November 2026)**: the sourced feature comparison is
 re-pinned and claim-checked against the current tools and this revision's
-E2/E7 results. Phase B (analytical timing) is not done. No competing tool has
-been deployed or timed.
+E2/E7 results. **Phase B complete:** analytical timing model in
+[phase-b/](phase-b/) (model output, not a live measurement). No competing
+tool has been deployed or timed (Phase C not done).
 
 See [comparison, sources, and execution plan](comparison.md).
 Addresses B6 directly, supports B1's positioning and A1's AWS-reference request,

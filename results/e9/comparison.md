@@ -144,7 +144,9 @@ namespaced names (0/15) but cannot back a custom-hostname website.
   as well as the 24 h default, and the AWS sample at 1 h and 24 h; model
   Domain Protect's protective acquisition with $D_{cross}$, not $D_{owner}$.
 
-### Phase B: analytical timing comparison, not a measured benchmark
+### Phase B: analytical timing comparison, not a measured benchmark (complete, 21 November 2026)
+
+Results: [Section 3.1](#31-phase-b-results-model-output). Below is the frozen plan the model follows.
 
 Define distinct quantities:
 
@@ -188,6 +190,90 @@ Require E6 for stage-specific measured inputs. Use only separately verified
 D_cross data; E1 does not measure D_cross. Include uncertainty and sensitivity
 to scan phase, retries, missed events, and input sampling.
 
+### 3.1 Phase B results (model output)
+
+**Everything in this subsection is a model output under stated assumptions,
+except rows marked measured.** It is not a live head-to-head and must not be
+described as one. Code: [phase-b/model.py](phase-b/model.py); results:
+[phase-b/summary.json](phase-b/summary.json) and the paper-ready
+[phase-b/table.md](phase-b/table.md); checks:
+[phase-b/test_model.py](phase-b/test_model.py) (14 tests against closed-form
+results). Deterministic: two runs give byte-identical output.
+
+**Inputs (all measured in this revision):** cross-account release $D_{cross}$
+for EB from the 15 E3 brackets (123.1-206.3 s); for S3 from the 15 E7
+second-account acquisitions with 60 s polling, as brackets $[t-60, t]$
+(3575-3648 s). Our framework's numbers are E6 timings and E4 live outcomes,
+quoted and not modelled. The historical "18.7 s" figure is **not used**
+(superseded by E6, as the plan requires).
+
+**Model.** A scanner evaluates the record at instants with a uniformly random
+phase, every $I$ seconds. Domain Protect creates its protective resource in a
+separate account, so an attempt succeeds only at or after $D_{cross}$. R1
+(optimistic) re-attempts at every scan; R2 (pessimistic) attempts once, on
+first detection. The attacker polls every $p$ seconds from deletion and holds
+the name at $D_{cross} + V$, $V \sim U[0, p]$. Closed form for R1 with no lag:
+$P(\text{protected}) = p / (2I)$; the simulation reproduces it.
+
+Results with $p = 15$ s (E4), no detection lag, instant action (both favour the
+scanners):
+
+| | S3 | EB |
+| --- | --- | --- |
+| **Ours, measured:** deletion to first action, p50 (E6) | 7.5 s | 21.2 s |
+| **Ours, measured:** deletion to acquisition, p50 (E6) | 8.2 s | 250.3 s |
+| **Ours, measured:** live takeovers, best policy (E4) | 0/8 under every policy | 0/8 adaptive (immediate 5/8) |
+| Domain Protect 10 min (prod example), P(protected), R1 / R2 | 1.24% / 0.00% | 1.25% / 1.24% |
+| Domain Protect 1 h, P(protected), R1 | 0.19% | 0.20% |
+| Domain Protect 24 h (default), P(protected), R1 | 0.01% | 0.01% |
+| AWS sample 1 h: P(alert before the name is claimable) | 99.89% | 4.60% |
+| AWS sample 24 h: P(alert before the name is claimable) | 4.25% | 0.20% |
+
+Full rows, with detection-time percentiles and bootstrap intervals, are in
+[phase-b/table.md](phase-b/table.md).
+
+**Findings (state these, with these qualifiers).**
+
+1. **Against an attacker who is already racing for the name, a scheduled
+   cross-account protector almost always loses.** Under the model, P(protected)
+   is about $p/(2I)$: 1.2% at Domain Protect's 10-minute production schedule,
+   0.2% at 1 h and 0.01% at 24 h, for both services. The result is driven by
+   the schedule, not by the measured inputs: the bootstrap over the 15 trials
+   moves it by about ±0.15 percentage points. Attacker polling of 20 s or 60 s
+   raises it to about 1.7% or 5% at 10 minutes.
+2. **For S3, the single-attempt variant (R2) never protects:** its first
+   detection (within one scan interval) always precedes the ~1 h cross-account
+   release, so its one attempt fails. Only re-attempting at every scan gives
+   any protection.
+3. **Our framework avoids this race on S3 by reclaiming as the owner:** it
+   acquires the name at a p50 of 8.2 s (E6), about an hour before any other
+   account could (E4/E7), and E4 measured 0/8 takeovers under every policy. On
+   EB both delays are minutes; only the adaptive policy measured 0/8 takeovers
+   (E4).
+4. **Detection-only (AWS sample):** at a 1 h schedule an alert arrives before an
+   S3 name becomes claimable in 99.9% of deletions, but before an EB name does
+   in only 4.6%. At 24 h, 4.3% and 0.2%. Its protection latency is not
+   applicable; no human response time is assumed.
+5. **Sensitivity** (Domain Protect at 10 min, attacker 15 s, in `summary.json`):
+   a detection lag of 60 s changes nothing; a lag of 300 s drives EB
+   protection to 0 (it exceeds the EB release time) but not S3. Any protective
+   action slower than the attacker's poll interval (A = 60 s against p = 15 s)
+   gives 0. Using lower, upper or midpoint bracket values instead of
+   uniform sampling changes results by under 0.1 percentage points.
+
+**What this does not show.** The race assumes an attacker who polls this exact
+name from the moment of deletion (the threat model of this paper; E3/E4 show it
+is feasible). Without such an attacker, Domain Protect does protect: its R1
+protection time is about $D_{cross}$ plus up to one scan interval (p50
+3909 s for S3 and
+462 s for EB at 10 minutes). Both scanners also
+find long-lived dangling records and records whose deletion event was missed,
+which our framework does not (missed-event sensitivity: our protection is at
+most $(1-m)$ times the live rate, for missed-event rate $m$). Domain Protect's
+retry behaviour, detection lag and action time were not measured: R1 and R2
+bound the behaviour, and zero lag/action favour it. No speed-up ratio is
+claimed.
+
 ### Phase C: optional live head-to-head, separately approved
 
 Not required to execute the analytical E9 described in the proposal, but needed
@@ -227,10 +313,10 @@ Actual measured cost is unavailable until a bounded deployment has run.
 
 | Reviewer item | E9 deliverable | Remaining boundary |
 | --- | --- | --- |
-| B6: missing Domain Protect comparison | **Done (Phase A):** current module re-pinned (115438c); automatic protection, 10-minute production example and security-account design acknowledged; claim-checked side-by-side table | Phase B analytical timing; no live comparative performance claim until a deployment experiment |
+| B6: missing Domain Protect comparison | **Done (Phase A):** current module re-pinned (115438c); automatic protection, 10-minute production example and security-account design acknowledged; claim-checked side-by-side table | Phase B done (model output, Section 3.1); no live comparative performance claim until a deployment experiment |
 | B1: novelty/positioning | Narrow event/owner-window distinction and explicit limitations | Broader prior measurement literature still needs its separate related-work review |
 | A1: AWS reference | Named AWS sample and version, documented detector architecture and outputs; CNAME-only and no-remediation now source-verified | Reviewer-intended artifact identity remains to confirm; E8 addresses namespace behavior separately |
-| RQ5 | Documented feature/configuration matrix plus explicitly analytical timing model | Quantitative input audit, calculations and final manuscript integration pending |
+| RQ5 | Documented feature/configuration matrix plus explicitly analytical timing model | **Phase B complete:** model, tests and results (Section 3.1); manuscript integration pending; live head-to-head (Phase C) not done |
 
 Final E9 requires a claim-to-source checked table, reproducible analytical
 calculations/tests with fixed assumptions and sensitivity cases, scoped cost
