@@ -109,3 +109,25 @@ for svc in ("s3", "eb"):
     for k in ("deletion_to_first_action_s", "deletion_to_acquisition_s", "deletion_to_verified_ready_s"):
         v = [f(r[k]) for r in rs]; print(svc, k, len(v), np.median(v), np.percentile(v, 95))
 print(e3stats)
+
+# ---- E7: post-takeover containment latency (corrected rerun)
+e7 = json.load(open(R/"e7/e7-use1-20261119-rerun-20261119T062528Z/stage-latencies.json"))
+cells = [("eb-takeover-event", "EB event"), ("eb-takeover-sweep", "EB sweep"),
+         ("s3-takeover-event", "S3 event"), ("s3-takeover-sweep", "S3 sweep")]
+stages = [("activation_to_decision_start_s", "decision start", "C7"),
+          ("activation_to_first_cessation_s", "first cessation", "C1"),
+          ("activation_to_sustained_cessation_s", "sustained cessation", "C3")]
+fig, ax = plt.subplots(figsize=(3.4, 2.6))
+h = .26
+for j, (k, lab, c) in enumerate(stages):
+    for i, (cell, _) in enumerate(cells):
+        s = e7[cell][k]
+        y = i + (j - 1) * h
+        ax.barh(y, s["p50"], h, color=c, label=lab if i == 0 else None)
+        ax.plot([s["p50"], s["p95"]], [y, y], color="k", lw=.7)
+ax.set_yticks(range(len(cells)))
+ax.set_yticklabels([f"{l} (n={e7[c]['activation_to_sustained_cessation_s']['n']})" for c, l in cells])
+ax.invert_yaxis(); ax.set_xlabel("s after activation (bar p50, line to p95)")
+ax.legend(fontsize=6, loc="lower center", bbox_to_anchor=(.42, 1.0), ncol=3,
+          frameon=False, handlelength=1, columnspacing=.8)
+fig.tight_layout(); fig.savefig(OUT/"e7_containment.pdf"); plt.close(fig)
