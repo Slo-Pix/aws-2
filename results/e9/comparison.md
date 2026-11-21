@@ -1,16 +1,20 @@
 # E9: Sourced tool comparison and evaluation plan
 
-Source inspection date: 27 October 2026.
+Source inspection: 27 October 2026; **re-inspected and re-pinned 21 November
+2026 (Phase A complete)**.
 
-**Status:** documented/source-backed capabilities compared; no new comparative
-performance measurement. Do not describe this as a live head-to-head experiment.
+**Status:** Phase A (source-grounded positioning) is complete: every table cell
+below is checked against a pinned source (Section 2.1). No new comparative
+performance measurement exists. Do not describe this as a live head-to-head
+experiment. Phases B (analytical timing) and C (optional live deployment) are
+not done.
 
 ## 1. Scope and source identity
 
 Compare:
 
-1. The local event-driven framework in its current implementation, not the
-   proposed final system.
+1. The local framework **as implemented and measured in this revision** (E2
+   EB reclaim, E7 containment controller), not a proposed final system.
 2. AWS's `aws-samples/sample-dangling-dns-detection` reference sample. This is a
    concrete AWS-published comparison candidate; the exact artifact intended by
    the reviewer's unspecified reference has not been independently confirmed.
@@ -21,72 +25,124 @@ Pinned source revisions:
 
 | ID | Source | Revision / locator |
 | --- | --- | --- |
-| A1 | AWS sample README | [a37142a README](https://github.com/aws-samples/sample-dangling-dns-detection/blob/a37142afd872ab9793bcca4ddf431dab2eb4d2d6/README.md) |
+| A1 | AWS sample README | [a37142a README](https://github.com/aws-samples/sample-dangling-dns-detection/blob/a37142afd872ab9793bcca4ddf431dab2eb4d2d6/README.md) (still the latest commit on 21 Nov 2026) |
 | A2 | AWS sample trigger configuration | [a37142a template](https://github.com/aws-samples/sample-dangling-dns-detection/blob/a37142afd872ab9793bcca4ddf431dab2eb4d2d6/infrastructure/template.yaml) |
-| D1 | Current Domain Protect README | [8ec92d0 README](https://github.com/domain-protect/terraform-aws-domain-protect/blob/8ec92d0568bfe375e7942528df8446e142a044aa/README.md) |
-| D2 | Current Domain Protect defaults | [8ec92d0 variables](https://github.com/domain-protect/terraform-aws-domain-protect/blob/8ec92d0568bfe375e7942528df8446e142a044aa/variables.tf) |
-| D3 | Domain Protect automated protection documentation | [Automated takeover](https://domainprotect.cloud/automated-takeover/) (live documentation; accessed on inspection date) |
-| D4 | Domain Protect documented coverage | [Vulnerability types](https://domainprotect.cloud/vulnerability-types/) (live documentation) |
+| A3 | AWS sample record discovery | [a37142a src/discovery.py](https://github.com/aws-samples/sample-dangling-dns-detection/blob/a37142afd872ab9793bcca4ddf431dab2eb4d2d6/src/discovery.py) |
+| D1 | Current Domain Protect README | [115438c README](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/README.md) |
+| D2 | Current Domain Protect defaults | [115438c variables.tf](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/variables.tf) and [main.tf](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/main.tf) |
+| D3 | Domain Protect automated-takeover documentation | [115438c docs/automated-takeover.md](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/docs/automated-takeover.md) (source of the domainprotect.cloud page; previously cited as the live page) |
+| D4 | Domain Protect documented coverage | [115438c docs/vulnerability-types.md](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/docs/vulnerability-types.md) |
 | D5 | Old repository relocation notice | [d906ea9 README](https://github.com/domain-protect/domain-protect/blob/d906ea91444e93d6f589da1be3921de3a311601c/README.md) |
-| L1 | Current local responder implementation | [reclaim Lambda](../../Subdomain-Takeover-in-AWS/framework/reclaim_lambda.py) |
-| L2 | Current local workflow | [state machine](../../Subdomain-Takeover-in-AWS/framework/statemachine.asl.json) |
+| D6 | Domain Protect production example | [115438c examples/prd/main.tf](https://github.com/domain-protect/terraform-aws-domain-protect/blob/115438c/examples/prd/main.tf) |
+| L1 | Local reclaim responder (S3 and EB) | [reclaim Lambda](../../Subdomain-Takeover-in-AWS/framework/reclaim_lambda.py), [deployment and event rules](../../Subdomain-Takeover-in-AWS/framework/main.tf) |
+| L2 | Local reclaim workflow | [state machine](../../Subdomain-Takeover-in-AWS/framework/statemachine.asl.json) |
 | L3 | Historical local measurements and caveats | [artifact results](../../Subdomain-Takeover-in-AWS/results/README.md) |
-| L4 | New owner-only S3 observations | [E1 findings](../e1/findings.md) |
+| L4 | Owner-only release observations | [E1 S3 findings](../e1/findings.md), [E1 EB findings](../e1/eb-findings.md) |
+| L5 | Deployed EB reclaim | [E2 findings](../e2/findings.md) |
+| L6 | Containment controller and its measurement | [controller](../../Subdomain-Takeover-in-AWS/framework/e7_containment.py), [stack](../../Subdomain-Takeover-in-AWS/framework/e7/main.tf), [E7 findings](../e7/e7-use1-20261119-rerun-20261119T062528Z/findings.md) |
+| L7 | Cross-account release measurements | [E3 findings](../e3/e3-use1-20261028/findings.md) (EB), [E4 findings](../e4/e4-use1-20261028/findings.md) (S3 calibration) |
+| L8 | S3 account regional namespace | [E8 findings](../e8/e8-use1-20261120T032214Z/findings.md) |
+
+**Domain Protect re-pin (8ec92d0 -> 115438c).** The 12 commits in between change
+only dependency pins, CI workflows and the deploy IAM policy
+(`aws-iam-policies/domain-protect-deploy.json`); none touches `README.md`,
+`variables.tf`, `main.tf` behaviour cited here, or `docs/`. Every cited value
+was re-read at 115438c.
 
 These are paraphrased findings with source links, not republished upstream code
 or documentation. External repository code was read, not executed or deployed.
 
 ## 2. Feature comparison
 
-Here "not documented" means not established by the inspected sources, not proof
-that a feature is impossible. "Planned" means not available as a demonstrated
-capability of the current local system.
+Here "not established" means not established by the inspected sources, not
+proof that a feature is impossible.
 
-| Dimension | Our current framework | AWS reference sample | OWASP Domain Protect |
+| Dimension | Our framework (this revision) | AWS reference sample | OWASP Domain Protect |
 | --- | --- | --- | --- |
-| Trigger | Resource-deletion events through CloudTrail/EventBridge and workflow execution (L1/L2) | AWS Config scheduled custom-rule notification (A2) | Scheduled organizational DNS scanning; configurable scan schedule (D1/D2/D3) |
-| Default schedule | Event-driven rather than fixed scan interval | README states default evaluation every 24 h; template has ScheduledNotification (A1/A2) | `scan_schedule = "24 hours"` and `update_schedule = "24 hours"` in pinned code; configurable, including 1 h example (D1/D2) |
-| Discovery basis | Deletion-event resource identifiers and framework matching; not demonstrated organization-wide periodic discovery (L1/L2) | Route 53 CNAME targets matched to AWS resource types and AWS Config inventory (A1) | Route 53 across an AWS Organization, with additional Cloudflare support (D1/D4) |
-| S3 / EB coverage | S3 reclaim implemented; EB defender reclaim raises NotImplementedError (L1) | Detection of S3, CloudFront, EB CNAMEs documented (A1); do not infer alias coverage | S3/EB CNAME and alias checks documented, plus broader vulnerability classes (D4) |
-| Automatic protective resource creation | Same-owner S3 reclaim implemented (L1) | Not established; documented outputs are compliance/findings/alerts (A1) | Optional resource creation in a security account for S3/EB; CloudFormation-based flow documented (D3) |
-| Protection enabled by default | Depends on deployed event rules/configuration; do not infer deployment status from source alone | No reclaim capability established | Current pinned `takeover` default is false; production-environment gating also applies (D2) |
-| Original-owner eligibility | Explicitly modeled separately from cross-account eligibility; E1 measures same-owner S3 behavior (L4) | No explicit owner-window mechanism documented in inspected sources | Documented security-account acquisition is not an explicit same-owner priority-window method (D3); do not claim it cannot be configured in other ways |
-| After external ownership | Current code records quarantine and leaves DNS unchanged; DNS containment is planned, not demonstrated (L1) | Can flag inventory mismatch; no demonstrated external-owner attribution or automatic DNS containment in inspected sources (A1) | Successful resource creation is not possible if another party already holds the name; automatic post-hijack DNS containment is not established by inspected docs (D3) |
-| Existing dangling records | Periodic reconciliation is planned, not yet demonstrated by the inspected responder | Scheduled discovery can inspect pre-existing CNAMEs in covered zones (A1) | Scheduled discovery can inspect pre-existing supported DNS records (D1/D4) |
-| Alert/report outputs | DynamoDB timing/quarantine records in inspected responder (L1) | AWS Config compliance, Security Hub findings, optional SNS, CloudWatch metrics (A1) | Notifications/reporting and optional bug-bounty integrations documented (D1/D3) |
-| Measured comparable latency | Not yet a common comparative dataset | No live measurements collected here | No live measurements collected here |
+| Trigger | Reclaim: CloudTrail `DeleteBucket` / `TerminateEnvironment` -> EventBridge -> Step Functions (L1/L2). Containment: an EventBridge event per registered hostname, plus a scheduled sweep (L6) | AWS Config custom rule, `ScheduledNotification` (A2) | Scheduled organization-wide scan (D1/D2) |
+| Schedule | Reclaim is event-driven. Containment sweep is configurable; `rate(1 minute)` default and as measured in E7 (L6) | `EvaluationFrequency` One_Hour to TwentyFour_Hours, **default 24 h**; 1 h is the fastest allowed (A2) | `scan_schedule` and `update_schedule` default `"24 hours"` (D2); the project's own production example uses **`"10 minutes"`** (D6) |
+| Discovery basis | Identifiers from deletion events (reclaim); an explicit hostname registry (containment). No zone- or organization-wide discovery (L1/L6) | Route 53 **CNAME** records only (non-CNAME record sets are skipped, A3), matched to S3/CloudFront/EB patterns and checked against inventory (A1) | Route 53 across an AWS Organization plus Cloudflare; CNAME and alias records (D1/D4) |
+| S3 / EB coverage | S3 and EB reclaim implemented; EB reclaim deployed and measured: 15/15 restorations (L1/L5) | Detects dangling CNAMEs to S3, CloudFront and EB (A1). **Alias records are not evaluated** (A3) | S3 and EB CNAME and alias checks, plus broader classes (A records, NS delegations, other clouds) (D4) |
+| Automatic protective resource creation | Same-owner reclaim of S3 bucket or EB CNAME (L1) | **None**: the README states it "does not perform automated remediation" (A1) | Optional creation of S3 buckets / EB environments **in a separate security account** via CloudFormation (D3) |
+| Protection enabled by default | Reclaim: depends on the deployed event rules. Containment: `policy` default `notify_only`; DNS mutation needs explicit opt-in (L6) | Not applicable (detection only) | Module `takeover` default **`false`**; resources are created only when `var.takeover` is true (D2). The production example sets `takeover = true` (D6). The docs say otherwise; see the conflict below |
+| Which release delay governs protection | **Owner eligibility** $D_{owner}$: S3 recreate within 1.64 s (45/45); EB first reclaim fails, eligibility p50 114-133 s (lower-upper bracket) (L4) | Not applicable | **Cross-account eligibility** $D_{cross}$, because the protective resource is created in another account (D3): EB 123-206 s (L7, E3); S3 about 3600 s (L7, E4 calibration; E7 3635-3648 s). This is an inference from the documented design, not a measurement of Domain Protect |
+| After the name is already held by another party | Containment controller: positive ownership evidence, then deletes or repoints the authorized DNS record. **Measured** with `delete_record`: 15/15 contained per service, 0/15 false containment on legitimate redeploys (L6). Reclaim cannot evict | Reports `NON_COMPLIANT` to Config / Security Hub / SNS; DNS fix is manual (A1) | Alerts; DNS correction and stack deletion are manual steps (D3). Behaviour of an attempted takeover on an already-held name is reported as success/failure notifications (D3); automatic DNS containment is not established |
+| Pre-existing dangling records | Only registered hostnames: the containment sweep re-evaluates them, including those dangling before deployment (L6). Unregistered records are not found | Yes, within scanned zones: scheduled evaluation covers existing CNAMEs (A1) | Yes, organization-wide: scheduled scans cover existing records (D1/D4) |
+| False-positive handling | Fails closed: an ambiguous S3 403 stays UNKNOWN unless a `CreateBucket` probe returns `BucketAlreadyExists`; unknown evidence is only notified (L6) | Findings "require manual review before action" (A1) | Not established in the inspected sources |
+| Outputs | DynamoDB decision/timing records; SNS alerts for containment (L1/L6) | Config compliance, Security Hub findings, optional SNS, CloudWatch metrics (A1) | Slack/SNS notifications, reports, DynamoDB, optional bug-bounty integration (D1/D3) |
+| Measured comparable latency | Our own pipeline only (E2, E6, E7); no common dataset with the other tools | No live measurement collected here | No live measurement collected here |
 
-### Documentation conflict
+### 2.1 Claim-to-source check (Phase A)
 
-D3 says automated protection is enabled by default in production. D2's current
-module code instead defaults `takeover` to false. Report the pinned module
-default and disclose the conflict; never repeat the older documentation claim
-as an unconditional current default. Explicitly record the flag and production
-environment in any future deployment.
+Every cell above was re-read at the pinned revision on 21 November 2026.
+Changes from the 27 October draft:
+
+| Cell | Was | Now | Evidence |
+| --- | --- | --- | --- |
+| Ours: EB coverage | "EB defender reclaim raises NotImplementedError" | Implemented, deployed and measured 15/15 | L1 (`route_eb_deletion`, `_reclaim_ebs`), L5 |
+| Ours: after external ownership | "Records quarantine; DNS containment planned, not demonstrated" | Measured `delete_record` containment, 15/15 per service, 0/15 false containment | L6 |
+| Ours: pre-existing records | "Periodic reconciliation planned" | Implemented and measured for **registered** hostnames only | L6 |
+| AWS: alias coverage | "Do not infer alias coverage" | Alias records are not evaluated | A3 (`discovery.py` skips non-CNAME record sets) |
+| AWS: protective action | "Not established" | Explicitly none | A1 ("does not perform automated remediation") |
+| AWS: schedule range | 24 h default | 24 h default, 1 h minimum | A2 (`AllowedValues`) |
+| DP: production schedule | 24 h default, 1 h example | 24 h module default; the project's production example scans every 10 minutes | D2, D6 |
+| DP: which delay governs | Not covered | $D_{cross}$, inferred from the security-account design | D3 + L7 |
+| DP: D3/D4 sources | Live website | Pinned repository `docs/` at 115438c | D3, D4 |
+
+### Documentation conflict (still present at 115438c)
+
+D3 says automated takeover is an "optional feature turned on by default in
+production" and "automatically enabled for the `prd` terraform workspace",
+switchable via a `production_workspace` variable. The code (D2) instead defaults
+`takeover` to `false`, creates takeover resources only when `var.takeover` is
+true, and names the variable `production_environment`, not
+`production_workspace`. Report the code default, disclose the conflict, and
+never state the documentation claim as the current default. In any future
+deployment, record the flag and the production environment explicitly.
 
 ### Fair positioning
 
-Domain Protect already automates both discovery and protective resource
-creation: do not call it notify-only or claim automated reclamation is new.
-The AWS sample provides inventory-backed scheduled detection and reporting:
-do not equate its detection time with protection time.
+Domain Protect already automates both organization-wide discovery and protective
+resource creation, and its production example scans every 10 minutes: do not
+call it notify-only, do not present its 24 h module default as typical, and do
+not claim automated reclamation is new. The AWS sample provides inventory-backed
+scheduled detection and reporting only: do not equate its detection time with
+protection time. Both tools find records that predate deployment or whose
+deletion events were missed; our framework finds only those it receives events
+for or that are registered.
 
-Our candidate distinction is deletion-triggered, original-owner S3 reclamation
-with explicit owner/cross-account timing and a live evaluation to be completed.
-It is not proof of superior protection, unique automation, deployed EB support,
-or existing post-takeover containment. Scheduled discovery also has an advantage
-for records that predate deployment or whose deletion events were missed.
+Our evidence-backed distinctions are narrower:
+
+1. **Owner-window reclaim.** We reclaim as the original owner, so protection is
+   bounded by $D_{owner}$, not $D_{cross}$. For S3 this is the decisive
+   difference: the owner recreated 45/45 names within 1.64 s (E1), while a
+   different account, such as a security account, could not acquire the name
+   for about an hour (E4, E7). The E4 live race shows owner reclaim prevents S3
+   takeover under every tested policy. For EB both delays are minutes, and
+   only the adaptive policy prevented takeover in the live race (E4).
+2. **Measured post-takeover containment** of registered hostnames (E7), which
+   neither inspected tool documents.
+
+This is not evidence of superior detection coverage, which both tools have and
+we lack, and not a measured comparative latency. The $D_{cross}$ argument for
+Domain Protect is an inference from its documented design plus our
+measurements of the AWS release behaviour, not a measurement of Domain Protect.
+E8 adds that S3 account regional namespaces, which the AWS sample's README
+recommends as a complementary layer (A1), blocked cross-account recreation of
+namespaced names (0/15) but cannot back a custom-hostname website.
 
 ## 3. Quantitative comparison plan
 
-### Phase A: finish source-grounded positioning
+### Phase A: source-grounded positioning (complete, 21 November 2026)
 
-- Check each feature against pinned docs/configuration and record unresolved
-  distinctions, including alias handling, resource creation location, defaults,
-  false-positive handling, and already-owned names.
-- Use the table above in the revision with citations and explicit planned versus
-  implemented labels.
-- No extra AWS infrastructure or account access is needed for this phase.
+- Done: every feature re-checked against pinned docs/configuration/code,
+  including alias handling, resource-creation location, defaults,
+  false-positive handling and already-owned names (Section 2.1).
+- The table above is ready to insert into the revision with citations.
+- No AWS infrastructure or account access was used.
+- Carry into Phase B: model Domain Protect at its 10-minute production example
+  as well as the 24 h default, and the AWS sample at 1 h and 24 h; model
+  Domain Protect's protective acquisition with $D_{cross}$, not $D_{owner}$.
 
 ### Phase B: analytical timing comparison, not a measured benchmark
 
@@ -171,9 +227,9 @@ Actual measured cost is unavailable until a bounded deployment has run.
 
 | Reviewer item | E9 deliverable | Remaining boundary |
 | --- | --- | --- |
-| B6: missing Domain Protect comparison | Current module identified; existing automatic protection acknowledged; sourced side-by-side table | No live comparative performance claim until a deployment experiment |
+| B6: missing Domain Protect comparison | **Done (Phase A):** current module re-pinned (115438c); automatic protection, 10-minute production example and security-account design acknowledged; claim-checked side-by-side table | Phase B analytical timing; no live comparative performance claim until a deployment experiment |
 | B1: novelty/positioning | Narrow event/owner-window distinction and explicit limitations | Broader prior measurement literature still needs its separate related-work review |
-| A1: AWS reference | Named AWS sample and version, documented detector architecture and outputs | Reviewer-intended artifact identity remains to confirm; E8 addresses namespace behavior separately |
+| A1: AWS reference | Named AWS sample and version, documented detector architecture and outputs; CNAME-only and no-remediation now source-verified | Reviewer-intended artifact identity remains to confirm; E8 addresses namespace behavior separately |
 | RQ5 | Documented feature/configuration matrix plus explicitly analytical timing model | Quantitative input audit, calculations and final manuscript integration pending |
 
 Final E9 requires a claim-to-source checked table, reproducible analytical
