@@ -2,14 +2,6 @@
 
 Running log of decisions I need from you, judgment calls I made while editing `paper-new/main.tex`, and known problems. Newest entries go at the top of each section. Settled items are deleted, not ticked.
 
-## Decisions needed from you
-
-- [ ] **Commit?** Uncommitted:
-  - `paper-new/`, `todo.md` and this file;
-  - the E6 correction in `results/e6/` (new `correct_acquisition.py` and `trials.pre-correction.csv`; regenerated `trials.csv`, `summary.json` and `findings.md`; one-line path fix in `analyze.py`);
-  - the regenerated `results/e9/phase-b/` (table and summary);
-  - `paper-extension/` (figure-script fix, regenerated `figs/`, E6 numbers in `draft.tex`, rebuilt `draft.pdf`).
-
 ## Judgment calls to review
 
 ### Batch 3 (2026-12-03): remaining to-dos
