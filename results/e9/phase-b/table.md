@@ -13,7 +13,7 @@ or action time (both favour the scanner tools).
 | S3 | Domain Protect (model) | 10min | 301 / 571 | 100.00% | 1.24% [1.11%-1.38%] | 0.00% |
 | S3 | Domain Protect (model) | 1h | 1798 / 3421 | 99.90% | 0.19% [0.15%-0.27%] | 0.05% |
 | S3 | Domain Protect (model) | 24h | 43210 / 82047 | 4.18% | 0.01% [0.00%-0.03%] | 0.01% |
-| EB | **This framework (measured)** | event-driven | first action 21.2 / 30.0; acquisition 250.3 / 274.0 (E6) | n/a | live E4 takeovers: adaptive 0/8, immediate 5/8, no_defence 8/8, p95_wait 8/8, static_wait 8/8 | - |
+| EB | **This framework (measured)** | event-driven | first action 21.2 / 30.0; acquisition 264.6 / 274.1 (E6) | n/a | live E4 takeovers: adaptive 0/8, immediate 5/8, no_defence 8/8, p95_wait 8/8, static_wait 8/8 | - |
 | EB | AWS sample (model) | 1h | 1793 / 3422 | 4.60% | n/a (detection only) | - |
 | EB | AWS sample (model) | 24h | 43092 / 82145 | 0.20% | n/a (detection only) | - |
 | EB | Domain Protect (model) | 10min | 301 / 570 | 27.00% | 1.25% [1.10%-1.38%] | 1.24% |

@@ -232,7 +232,7 @@ scanners):
 | | S3 | EB |
 | --- | --- | --- |
 | **Ours, measured:** deletion to first action, p50 (E6) | 7.5 s | 21.2 s |
-| **Ours, measured:** deletion to acquisition, p50 (E6) | 8.2 s | 250.3 s |
+| **Ours, measured:** deletion to acquisition, p50 (E6) | 8.2 s | 264.6 s |
 | **Ours, measured:** live takeovers, best policy (E4) | 0/8 under every policy | 0/8 adaptive (immediate 5/8) |
 | Domain Protect 10 min (prod example), P(protected), R1 / R2 | 1.24% / 0.00% | 1.25% / 1.24% |
 | Domain Protect 1 h, P(protected), R1 | 0.19% | 0.20% |

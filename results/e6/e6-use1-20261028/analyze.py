@@ -19,6 +19,7 @@ from pathlib import Path
 
 CAMPDIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path("D:/Colloquium/aws-2/Subdomain-Takeover-in-AWS/code")))
+sys.path.insert(0, str(CAMPDIR.parents[2] / "Subdomain-Takeover-in-AWS" / "code"))
 
 from exposure_sim.e6_stages import (  # noqa: E402
     percentile,

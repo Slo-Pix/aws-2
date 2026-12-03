@@ -19,11 +19,11 @@ s3 = [r for r in s3 if r["label"] == "confirmatory" and r["status"] == "success"
 eb = rows(R/"e1/eb-20261027T064926Z/trials.csv")
 fig, ax = plt.subplots(1, 2, figsize=(7, 2.6))
 regs = ["us-east-1", "ap-south-1", "eu-west-1"]
-data = [[f(r["response_origin_completion_s"]) for r in s3 if r["region"] == g] for g in regs]
+data = [[f(r["request_origin_completion_s"]) for r in s3 if r["region"] == g] for g in regs]
 ax[0].boxplot(data, tick_labels=regs, widths=.5)
 for i, d in enumerate(data, 1):
     ax[0].scatter(np.random.default_rng(1).normal(i, .04, len(d)), d, s=6, alpha=.6)
-ax[0].set_ylabel("delete→recreate completion (s)")
+ax[0].set_ylabel("delete request → recreate done (s)")
 ax[0].set_title("(a) S3 same-account recreate, n=15/region")
 eb_sorted = sorted(eb, key=lambda r: f(r["eligibility_upper_s"]))
 for i, r in enumerate(eb_sorted):

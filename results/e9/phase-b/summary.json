@@ -222,8 +222,8 @@
     "dcross_s3": "E7 second-account acquisition offset t, bracket [t-60, t] (15 trials)",
     "sha256": {
       "e3/e3-use1-20261028/trials.csv": "b5e404ceaf436117c5ce3482911b1632e5ad078cf4dce05e1c682a3f9aab448c",
-      "e4/e4-use1-20261028/summary.json": "7c677b5dd020f5d722243df891b32f305ee4f539b2055bf02f247760897d356d",
-      "e6/e6-use1-20261028/trials.csv": "3adb3f2d29802d92f66ca577a0ca8c9602007c54f50cdee54fb72aae32f2a4a6",
+      "e4/e4-use1-20261028/summary.json": "858a4a808d762b1be3e85070da53c852da4dcc082a53cbc85fdab38f871dce49",
+      "e6/e6-use1-20261028/trials.csv": "f2f9e2d4531add321e167c89c06f112ae5bd242fdd12362e1bda0c25b97d47a0",
       "e7/e7-use1-20261119-rerun-20261119T062528Z/trials.csv": "cbcb6b91b32d85575841d527e49b8a60c3290df4a072148417802d6c491b00bc"
     }
   },
@@ -244,8 +244,8 @@
     },
     "eb": {
       "deletion_to_acquisition_s": {
-        "p50": 250.322,
-        "p95": 274.0453
+        "p50": 264.5816,
+        "p95": 274.0538
       },
       "deletion_to_first_action_s": {
         "p50": 21.1606,
@@ -260,8 +260,8 @@
     },
     "s3": {
       "deletion_to_acquisition_s": {
-        "p50": 8.2018,
-        "p95": 10.3452
+        "p50": 8.1873,
+        "p95": 10.3303
       },
       "deletion_to_first_action_s": {
         "p50": 7.5454,
