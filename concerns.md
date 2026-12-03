@@ -1,6 +1,6 @@
 # Concerns and items for review
 
-Running log of decisions I need from you, judgment calls I made while editing `paper-new/main.tex`, and known problems. Newest entries go at the top of each section. Settled items are deleted, not ticked.
+Running log of decisions I need from you and judgment calls I made while editing `paper-new/main.tex`. Newest entries go at the top of each section. Settled items are deleted, not ticked.
 
 ## Judgment calls to review
 
@@ -54,9 +54,3 @@ Running log of decisions I need from you, judgment calls I made while editing `p
 - **The E3 release distribution is bimodal** (125–145 s and 185–206 s). The text reports the mean and median only.
 - **Image filenames** `takeover-revised.png` and `revised-framework.png` contain "revised". They are invisible in the PDF but visible if the LaTeX source is submitted. They can be renamed at the accept-changes step.
 - **Section 4.1 is still titled "Simulation Setup"**, although it describes the deployment. It is unchanged original wording.
-
-## Known problems still in the paper
-
-- A 1.5 pt vertical overflow on the last page, where the references split across columns. It isn't visible.
-- 22 pages with all the struck text included; the accepted version will be shorter.
-- `results/e4/e4-use1-20261028/summary.json` has a different hash from the one recorded when E9 Phase B was last generated, so it was edited at some point after that. The Phase B numbers did not change, but you may want to know why the file changed.
