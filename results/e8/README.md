@@ -36,6 +36,7 @@ the frozen [protocol](e8-use1-20261120T032214Z/protocol.md) (two dated amendment
   AWS-documented in the cited pages. The global-namespace case was not
   re-measured.
 - **Independence and cleanup:** the stdlib-only audit passes (0 failures) and
-  reports regenerate byte-identically; the final inventory reports
+  reports regenerate byte-identically (true after the 2026-11-21 line-ending
+  and fingerprint fix; see the [results README](../README.md)); the final inventory reports
   `fully_clean: true` in both accounts (no `e8-*` buckets, prober resources or
   records; the reused zone is preserved).

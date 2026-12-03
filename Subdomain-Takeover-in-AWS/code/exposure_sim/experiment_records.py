@@ -104,11 +104,19 @@ def read_events(path: Path) -> list[EventRecord]:
     return records
 
 
-def write_episode_csv(path: Path, episodes: list[EpisodeRecord]) -> None:
-    """Write analysis-ready summaries using a stable, declared column order."""
+def write_episode_csv(
+    path: Path, episodes: list[EpisodeRecord], lineterminator: str = "\r\n"
+) -> None:
+    """Write analysis-ready summaries using a stable, declared column order.
+
+    The default keeps the csv-module CRLF used by the legacy artifact; the
+    revision campaigns pass ``"\n"`` so regenerated reports match the committed
+    LF bytes."""
     path.parent.mkdir(parents=True, exist_ok=True)
     column_names = [item.name for item in fields(EpisodeRecord)]
     with path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=column_names)
+        writer = csv.DictWriter(
+            stream, fieldnames=column_names, lineterminator=lineterminator
+        )
         writer.writeheader()
         writer.writerows(asdict(episode) for episode in episodes)

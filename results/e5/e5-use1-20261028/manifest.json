@@ -1,5 +1,4 @@
 {
-  "base_git_revision": "7f49604f2d90d60047fd9e2a2eb2d58ab7eafa78",
   "bootstrap_replicates": 1000,
   "input_sha256": {
     "e1/eb-20261027T064926Z/trials.csv": "1316b90a26916bc247234c1b58d49a4167943776bd1b1500954ddf894b22ceeb",
@@ -176,7 +175,7 @@
     "e4/e4-use1-20261028/raw/s3-static_wait-007/result.json": "96c4f9550efb9a3308f2962b0bda2c10eca364b02d679f0eeb31d7aea75f3017",
     "e4/e4-use1-20261028/raw/s3-static_wait-008/api-events.jsonl": "698149cf2e7a0177cfc4b0a50439c22fb888f6adf1d2d12ef112953dd8461977",
     "e4/e4-use1-20261028/raw/s3-static_wait-008/result.json": "06b8bc90da2cec016282d9428382343c77b2c4f7d2ab3ef41c8f8fe78fc17c38",
-    "e4/e4-use1-20261028/summary.json": "7c677b5dd020f5d722243df891b32f305ee4f539b2055bf02f247760897d356d",
+    "e4/e4-use1-20261028/summary.json": "858a4a808d762b1be3e85070da53c852da4dcc082a53cbc85fdab38f871dce49",
     "e4/e4-use1-20261028/timing-inputs.json": "315b3fcdb65f10b9d03b3e3619fa17717d9323663edbae6a49a4f015a92fa806",
     "e4/e4-use1-20261028/trials.csv": "3de42a910880bda116d9a1f8448109c37d74bb963b4f68b411459ac9f4daf310"
   },
@@ -187,7 +186,7 @@
   "source_sha256": {
     "exposure_sim/dart.py": "0157f7687140573d0c1ca23b706be26f6f3b2ad48a738ad27bf931fabc292568",
     "exposure_sim/e4_policies.py": "644c1fe51aa40f5f31b6c1bdb5e2395ed6a75ad25323f0df24b6488715b90f01",
-    "exposure_sim/e5_validation.py": "7b4d10907c15f90f3ce9304f795f10b4845594476d06982d6235c471c8e37460",
+    "exposure_sim/e5_validation.py": "6abd37385f7b2ef298ef35fb0412c128311323ec0deb6eddb99d564d94d5b2eb",
     "exposure_sim/model.py": "63d2c0cbbf7f1287b41c76802d491f7d3101bc72359c5591efb29b631929ea14",
     "exposure_sim/s3_release_analysis.py": "de6c1b32a1c30e6aaec070293df78a394fe8dd4ed6f6fa4f3d926c86845c95d0"
   },

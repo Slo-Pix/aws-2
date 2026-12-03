@@ -189,7 +189,7 @@ def load_seed_canaries() -> None:
 
 def write_csv(records: list[dict]) -> None:
     with (CAMPDIR / "trials.csv").open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=CSV_FIELDS)
+        w = csv.DictWriter(fh, fieldnames=CSV_FIELDS, lineterminator="\n")
         w.writeheader()
         for row in SEED_ROWS:
             w.writerow(row)

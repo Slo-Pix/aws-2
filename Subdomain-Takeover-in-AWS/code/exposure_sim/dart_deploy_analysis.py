@@ -1,8 +1,11 @@
-"""Aggregate deployed-DART detection episodes into a detection-latency table.
+"""Aggregate deployed-DART episodes into a deletion-to-reclaim latency table.
 
 Reads ``results/aws/<trial>/episode.csv`` for the campaign trials and reports the
-end-to-end detection-to-reclaim latency of the deployed event-driven controller
--- the stage the event-latency decomposition previously reported as not deployed.
+end-to-end latency of the deployed event-driven controller, measured from the
+DeleteBucket CloudTrail ``eventTime`` to the responder's reclaim timestamp. It
+is deletion-to-reclaim, not isolated detection: it includes CloudTrail ->
+EventBridge delivery, workflow start and the reclaim call (stage breakdown:
+revision experiment E6).
 Pure and offline.
 """
 
@@ -76,22 +79,23 @@ def write_manuscript_table(path: Path, rows: list[dict[str, str]],
     stats = summarize(rows)
     n = stats["n"]
     lines = [
-        f"Deployed event-driven DART controller -- detection-to-reclaim latency "
-        f"(seconds), {region}, n={n}:",
+        f"Deployed event-driven DART controller -- deletion-to-reclaim latency "
+        f"(seconds, from the DeleteBucket CloudTrail eventTime), {region}, n={n}:",
         "",
         "| Metric | Value |",
         "| --- | ---: |",
         f"| Episodes | {_fmt(stats['n'])} |",
         f"| Reclaim observed | {_fmt(stats['reclaim_observed'])} / {_fmt(stats['n'])} |",
-        f"| Detection latency min (s) | {_fmt(stats['min_s'])} |",
-        f"| Detection latency median (s) | {_fmt(stats['median_s'])} |",
-        f"| Detection latency p95 (s) | {_fmt(stats['p95_s'])} |",
-        f"| Detection latency max (s) | {_fmt(stats['max_s'])} |",
+        f"| Deletion-to-reclaim min (s) | {_fmt(stats['min_s'])} |",
+        f"| Deletion-to-reclaim median (s) | {_fmt(stats['median_s'])} |",
+        f"| Deletion-to-reclaim p95 (s) | {_fmt(stats['p95_s'])} |",
+        f"| Deletion-to-reclaim max (s) | {_fmt(stats['max_s'])} |",
         "",
-        "Detection is dominated by CloudTrail -> EventBridge delivery; the owner "
-        "reclaim itself is sub-second (Experiments 1-3, latency decomposition). "
-        "This is the deployed responder's exposure window from delete to "
-        "automated re-secure.",
+        "This is not isolated detection latency: it spans CloudTrail -> EventBridge "
+        "delivery, workflow start and the reclaim call, and is dominated by event "
+        "delivery; the owner reclaim itself is sub-second (Experiments 1-3, latency "
+        "decomposition). Per-stage timings are in revision experiment E6. This is "
+        "the deployed responder's exposure window from delete to automated re-secure.",
     ]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -112,8 +116,8 @@ def write_detection_plot(path: Path, rows: list[dict[str, str]]) -> bool:
     order = sorted(range(len(latencies)), key=lambda i: latencies[i])
     axis.bar(range(len(latencies)), [latencies[i] for i in order], color="#3366aa")
     axis.set_xlabel("episode (sorted by latency)")
-    axis.set_ylabel("detection-to-reclaim (s)")
-    axis.set_title("Deployed DART controller: detection latency")
+    axis.set_ylabel("deletion-to-reclaim (s)")
+    axis.set_title("Deployed DART controller: deletion-to-reclaim latency")
     figure.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=120)

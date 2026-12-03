@@ -248,12 +248,12 @@
   },
   "provenance": {
     "analysis_command": "python results/e6/e6-use1-20261028/analyze.py",
-    "git_head_at_analysis": "b9919f2aec33f553d65d31cc88c85c563fe5b4fa",
+    "analyzer_sha256": "1f058ff8bcd7e481d5b62b1d6fe2275813963e68f9955051d3b77c047feecdee",
     "input_sha256": {
       "configuration.json": "7b98115b77ba0d7d3062657d5db065814b7637a33cb96894557db13efa77dd80",
       "protocol.md": "c917c64851dbab2aa1d786209eb53956d6086696eb6a4938d71c596d42311b9c",
-      "timing-inputs-e4-reference.json": "df9242c2cd0818b3fbbde13d9a0d474a903d1b8a9574c09f855308bd7e4ab038",
-      "trials.csv": "6a6fc786a6ed68b46e6b5999f4f517aa8988b07251bd1982206f865ddaa87447"
+      "timing-inputs-e4-reference.json": "315b3fcdb65f10b9d03b3e3619fa17717d9323663edbae6a49a4f015a92fa806",
+      "trials.csv": "3adb3f2d29802d92f66ca577a0ca8c9602007c54f50cdee54fb72aae32f2a4a6"
     },
     "source_revision": "b9919f2aec33f553d65d31cc88c85c563fe5b4fa"
   },

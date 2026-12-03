@@ -426,7 +426,7 @@ def write_trials_csv(path: Path, summaries: list[TrialSummary]) -> None:
         "resolver_reappearance_events",
     ]
     with path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=columns)
+        writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         for summary in summaries:
             row = {k: v for k, v in asdict(summary).items() if k in columns}

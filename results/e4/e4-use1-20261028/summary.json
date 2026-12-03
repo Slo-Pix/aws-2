@@ -359,12 +359,12 @@
   "episodes_per_cell": 8,
   "provenance": {
     "analysis_command": "python results/e4/e4-use1-20261028/analyze.py",
-    "git_head_at_analysis": "804e780699d04e0bc5e3d8f7e2007f2a0cc11989",
+    "analyzer_sha256": "292d90c212ca0af53ec5f9994538440d853113ebc663063f807941101f30bdb7",
     "input_sha256": {
-      "configuration.json": "265ee9f1edd7f80d7ede27d79e2baf3020ff08fe92e7306c8833cc8489c5551e",
-      "protocol.md": "2b78fa3c5aab64fd13a663ec5d8d4dc8e462ed119ebe3a0a9ec460c3a5fa2926",
-      "timing-inputs.json": "df9242c2cd0818b3fbbde13d9a0d474a903d1b8a9574c09f855308bd7e4ab038",
-      "trials.csv": "2679a51242c4b13ee53984ceffe96b4a96140731f957bc44e9cf352ca694ef75"
+      "configuration.json": "576b660b7d9578872ac2e0325abc7815cafd4d9c5598fea4e01ae1c4fce23c53",
+      "protocol.md": "d44fb098c04fa21096ae5247207fad3b8ff499eff6ce8799996e0b0191bfc072",
+      "timing-inputs.json": "315b3fcdb65f10b9d03b3e3619fa17717d9323663edbae6a49a4f015a92fa806",
+      "trials.csv": "3de42a910880bda116d9a1f8448109c37d74bb963b4f68b411459ac9f4daf310"
     },
     "selection_rules": "(declared, final):\n  * A cell's reported confirmatory trials are the 8 trials whose trial_id starts\n    with \"<service>-<policy>-\" (zero-padded 001..008), excluding canaries.\n  * For the adaptive EB cell the reported trials are the re-run confirmatory\n    eb-adaptive-rerun-001..008 (authoritative DNS+instance-IP ownership check).\n    The superseded originals eb-adaptive-001..008 are retained in trials.csv but\n    excluded from the reported cell.\n  * Canaries (trial_id starts with \"canary-\" or ends with \"-canary\") are the\n    per-cell gate only and are never in the reported statistics.\n  * VALID outcomes for rate denominators: defender_secured, takeover,\n    permanent_takeover, no_release. `ambiguous` and `invalid` are excluded from\n    the denominator and never counted as takeover/permanent/secured.",
     "source_revision": "b60782207ce9ded81d1f742cc01594bfc0e65bd5",

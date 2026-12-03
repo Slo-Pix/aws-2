@@ -232,7 +232,7 @@ def run_campaign(
             for fut in as_completed(futures):
                 records.append(fut.result())
 
-    write_episode_csv(config.campaign_dir / "trials.csv", records)
+    write_episode_csv(config.campaign_dir / "trials.csv", records, lineterminator="\n")
     return records
 
 
@@ -306,7 +306,7 @@ def source_version() -> str:
 def write_campaign_artifacts(
     config: CampaignConfig, records: list[EpisodeRecord], timing_inputs: dict
 ) -> dict:
-    write_episode_csv(config.campaign_dir / "trials.csv", records)
+    write_episode_csv(config.campaign_dir / "trials.csv", records, lineterminator="\n")
     summary = summarize(config, records)
     (config.campaign_dir / "summary.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8"
@@ -329,9 +329,11 @@ def write_campaign_artifacts(
         ),
         encoding="utf-8",
     )
-    (config.campaign_dir / "source-version.txt").write_text(
-        source_version() + "\n", encoding="utf-8"
-    )
+    # Run-time provenance: write once so a later report regeneration never
+    # stamps a different commit onto an old campaign.
+    version = config.campaign_dir / "source-version.txt"
+    if not version.exists():
+        version.write_text(source_version() + "\n", encoding="utf-8")
     _write_findings(config, summary)
     return summary
 

@@ -236,5 +236,5 @@ def test_analysis_summary_and_outputs(tmp_path: Path) -> None:
     assert observed == 2
     assert (tmp_path / "out" / "dart-deploy-episodes.csv").exists()
     table = (tmp_path / "out" / "dart-deploy-table.md").read_text()
-    assert "detection-to-reclaim" in table
+    assert "deletion-to-reclaim" in table
     assert "n=2" in table

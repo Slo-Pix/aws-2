@@ -1,0 +1,21 @@
+# Byte-reproducible evidence.
+#
+# Analysis scripts hash their inputs (sha256 of trials.csv, protocol.md, ...)
+# and the E8 driver fingerprints its own source. A CRLF checkout (Windows,
+# core.autocrlf=true) yields different bytes than the LF content in git, so
+# hashes recorded on one machine could not be reproduced on another.
+
+# Text files: stored LF and checked out LF on every platform.
+* text=auto eol=lf
+
+# CSVs: never converted in either direction. Python's csv module chooses the
+# line terminator; the revision writers pin "\n", and the legacy artifact's
+# CRLF CSVs stay byte-identical to what was committed.
+*.csv -text
+
+# Binary artifacts.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.tfplan binary
+*.zip binary

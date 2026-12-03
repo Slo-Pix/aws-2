@@ -5,7 +5,6 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -243,12 +242,7 @@ def test_saved_campaign_end_to_end_and_reproducibility(tmp_path: Path) -> None:
         if path.suffix == ".csv":
             assert b"\r" not in path.read_bytes()
     manifest = json.loads((first / "manifest.json").read_text())
-    assert (
-        manifest["base_git_revision"]
-        == subprocess.check_output(
-            ["git", "-C", str(ROOT.parent), "rev-parse", "HEAD"], text=True
-        ).strip()
-    )
+    assert "base_git_revision" not in manifest  # source_sha256 pins the code
     for relative, digest in manifest["input_sha256"].items():
         assert hashlib.sha256((ROOT / relative).read_bytes()).hexdigest() == digest
     with (first / "predictions.csv").open() as stream:

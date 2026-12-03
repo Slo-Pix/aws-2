@@ -40,7 +40,7 @@ flowchart TD
     L["5.8 Live policy races<br/>E4: primary policy evidence"]
     S["5.9 Simulator consistency and extrapolation<br/>E5: secondary evidence"]
     C["5.10 Post-takeover containment<br/>E7 complete (corrected rerun)"]
-    P["5.11 Provider and tool comparison<br/>E8 MEASURED; E9 quantitative work PENDING"]
+    P["5.11 Provider and tool comparison<br/>E8 MEASURED; E9 sourced + analytical (model)"]
     V["5.12 Passive prevalence<br/>E10 PENDING"]
     Q["6 Discussion and limitations<br/>Original 5.8/5.9 material moves here"]
     Z["7 Conclusion<br/>Original Section 6 moves here"]
@@ -64,7 +64,7 @@ abstract/contributions accordingly.
 | **E6: latency breakdown.** Complete at reduced scope: 18 valid trials/service, below the 30/service target. | Correct original **5.6** historical 18.7 s wording; new results in proposed **5.7.2 Latency decomposition**, before the live race. | Per-stage min/p50/p95/max with n and timing origin; separate first-action proxy, acquisition and verified Ready. Include correlation/clock limits and configuration-dependent EB polling. | RQ2; B7 |
 | **E7: post-takeover containment.** Complete via the corrected rerun (15/15 takeover trials per service contained; 0/15 false containment on controls; independently recomputed from raw run evidence plus the defender's exported decisions). Disclose: only 6 of 8 canaries pass strict final-policy gating, and recurrence of attacker content on single resolvers (19/30 trials) is unexplained. The historical campaign's identical-looking numbers are non-confirmatory and superseded; cite only the rerun (`e7-use1-20261119-rerun-20261119T062528Z`). | Describe the containment/reconciliation branch in Section 3; results in proposed **5.10 Post-takeover containment**, sourced from the corrected rerun. | Verified initial external control, event vs sweep detection/action timing, containment success with Wilson intervals, and the false-containment table. State the limits: only `delete_record` measured for both services; S3 automatic containment used the corrected `CreateBucket`-probe positive-ownership signal, observed live across all 15 S3 trials, the retained canaries and the preserved debugging attempts; controls are the easy same-account redeploy class; one AWS probe vantage via Google/Cloudflare DoH; reused zone with `e7-` prefix. | RQ4; A4 |
 | **E8: S3 account regional namespace.** Complete (0/15 cross-account recreations of a deleted namespaced name; native website endpoint served, direct custom-hostname CNAME not served, with a measured naming incompatibility). | New **2.x Provider-side and open-source mitigations**, with E9; reserve proposed **5.11.1 Namespace evaluation**. | Source-backed background plus the measured outcomes: 0/15 acquired (95% Wilson 0%-20.4%, one structural rule, one region and account pair, 10-minute window; not a permanence claim); website split by path (native endpoint served 3/3; direct CNAME custom hostname 404 NoSuchBucket 3/3; positive control served 3/3). Keep the scenario matrix with HTTPS/CDN/proxy and the global-namespace re-measurement labelled unmeasured. State the observed error codes are not AWS-documented here and that custom-hostname fetches had to come from an in-AWS prober because the operator network's web filter intercepts the test domain. | RQ5; A1/B9 |
-| **E9: existing-tool comparison.** Sourced feature comparison drafted; no live competing-tool measurements. | Move/extend original **3.6 Comparative Analysis** into new **2.x**. Reserve proposed **5.11.2 Quantitative tool comparison**. | Feature matrix with pinned sources now. Distinguish documented capabilities, analytical timing assumptions and future measured detection/protection/cost comparisons. | RQ5; B1/B6, supports A1 |
+| **E9: existing-tool comparison.** Phases A and B complete: sourced feature comparison re-pinned and claim-checked (AWS sample a37142a, Domain Protect 115438c); analytical timing model with tests in `results/e9/phase-b` (model output, not measured); no live competing-tool measurements. | Move/extend original **3.6 Comparative Analysis** into new **2.x**. Reserve proposed **5.11.2 Quantitative tool comparison**. | Feature matrix with pinned sources now. Distinguish documented capabilities, analytical timing assumptions and future measured detection/protection/cost comparisons. | RQ5; B1/B6, supports A1 |
 | **E10: passive prevalence.** Not started. | Add read-only classification/ethics methodology under Section 4 if undertaken; reserve proposed **5.12 Passive prevalence**. | After collection: dataset denominator, dangling counts by service, weekly persistence, censoring and classifier limitations. No prevalence number or population claim now. | RQ6; B3 |
 
 ### Source of truth for each insertion
@@ -73,13 +73,13 @@ abstract/contributions accordingly.
 | --- | --- |
 | E1 | [S3 findings](../results/e1/findings.md), [EB findings](../results/e1/eb-findings.md), [S3 table](../results/e1/s3-20261027-run02/table.md), [EB table](../results/e1/eb-20261027T064926Z/table.md) |
 | E2 | [Findings](../results/e2/findings.md), [milestone table](../results/e2/eb-20261027T164400Z/table.md), [trial CSV](../results/e2/eb-20261027T164400Z/trials.csv) |
-| E3 | [Completed-campaign findings](../results/e3/e3-use1-20261028/findings.md), [trial CSV](../results/e3/e3-use1-20261028/trials.csv). The short [E3 README](../results/e3/README.md) still says not started; that status is stale. |
+| E3 | [Completed-campaign findings](../results/e3/e3-use1-20261028/findings.md), [trial CSV](../results/e3/e3-use1-20261028/trials.csv). |
 | E4 | [Final findings and accounting](../results/e4/e4-use1-20261028/findings.md), [summary](../results/e4/e4-use1-20261028/summary.json), [protocol](../results/e4/e4-use1-20261028/protocol.md) |
 | E5 | [Findings](../results/e5/e5-use1-20261028/findings.md), [comparison CSV](../results/e5/e5-use1-20261028/comparisons.csv), [protocol](../results/e5/e5-use1-20261028/protocol.md) |
 | E6 | [Stage tables and limitations](../results/e6/e6-use1-20261028/findings.md), [summary](../results/e6/e6-use1-20261028/summary.json) |
 | E7 | [Findings and limits](../results/e7/e7-use1-20261119/findings.md), [trial CSV](../results/e7/e7-use1-20261119/trials.csv), [stage latencies](../results/e7/e7-use1-20261119/stage-latencies.json), [protocol and deviations](../results/e7/e7-use1-20261119/protocol.md) |
 | E8 | [Findings](../results/e8/e8-use1-20261120T032214Z/findings.md), [protocol](../results/e8/e8-use1-20261120T032214Z/protocol.md), [trials.csv](../results/e8/e8-use1-20261120T032214Z/trials.csv), [website.csv](../results/e8/e8-use1-20261120T032214Z/website.csv), [summary](../results/e8/e8-use1-20261120T032214Z/summary.json) |
-| E9 | [Pinned-source comparison and evaluation plan](../results/e9/comparison.md). Its historical local-framework cells predate completed E2; update those cells using E2 evidence before insertion. |
+| E9 | [Pinned-source comparison and evaluation plan](../results/e9/comparison.md). Section 2 is claim-checked against E2/E7 and current upstream sources (Section 2.1 lists every change). |
 | E10 | [Pending scope and ethics boundary](../results/e10/README.md), [planned design](../proposal.md#5-experimental-plan) |
 
 ## 4. How the evidence fits together
@@ -195,10 +195,12 @@ result with uncertainty -> interpretation -> limitation**.
   10-minute window; website result by access path; HTTPS/CDN unmeasured).
   **E10:** describe questions and planned outputs only while pending. No
   prevalence estimate exists here.
-- **E9:** sourced feature comparison only. Domain Protect has optional automated
-  resource acquisition; do not call it notify-only. Analytical scanner waiting
-  time is not a measured benchmark; the AWS sample's identity as the reviewer's
-  intended reference remains unconfirmed.
+- **E9:** sourced feature comparison plus an analytical timing model; no live
+  head-to-head. Domain Protect has optional automated resource acquisition and
+  a 10-minute production example; do not call it notify-only or present its
+  24 h default as typical. Every scanner number is a model output under stated
+  assumptions, not a measured benchmark; no speed-up ratio. The AWS sample's
+  identity as the reviewer's intended reference remains unconfirmed.
 
 For E1-E4 success proportions, retain the campaign's 95% Wilson intervals.
 For example, 0/8 takeover still has an upper bound of about 32.4%; it is not
@@ -215,7 +217,7 @@ a guarantee of zero takeover probability.
    reported samples in completed-result descriptions, while disclosing deviations.
 3. **Insert results in reading order:** E3 in the EB subsection; E1 -> E2/E6 ->
    E4 -> E5. Do not merge historical trials with revision trials.
-4. **Reserve unfinished results:** quantitative E9 and E10 stay visibly
+4. **Reserve unfinished results:** E10 (and any live E9 head-to-head) stay visibly
    pending until their evidence exists. If omitted from the final evaluation,
    explain the resulting RQ/reviewer gaps rather than implying completion.
 5. **Move discussion:** consolidate original 5.8 Critical Findings and

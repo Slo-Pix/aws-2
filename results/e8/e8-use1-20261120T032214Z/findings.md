@@ -112,7 +112,11 @@ Post-run changes: only `write_reports` in `e8_live.py` (superseded attempt
 directories are listed separately and no longer mixed into the retained-trial
 CSVs, which had duplicated the canary ids) and the audit/tests. The
 evidence-producing code (`e8_namespace.py`, `e8_prober.py`) is unchanged since
-`63fb2b0`; `summary.json` records the report-time code fingerprint separately.
+`63fb2b0`; `summary.json` records the trials' own code/config fingerprints
+(`trial_fingerprints`), not a hash of the code that regenerates the report.
+The recorded `4d143f2d...` is `63fb2b0` hashed from a CRLF checkout; the
+fingerprint function now normalises line endings (see the
+[results README](../../README.md#reproducibility-status-2026-11-21)).
 
 ## Independent audit
 
