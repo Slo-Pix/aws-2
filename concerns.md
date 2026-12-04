@@ -35,4 +35,3 @@ Running log of decisions I need from you and judgment calls I made while editing
 - **Figures:** three new ones (E1, E3, E5); E2, E4, E6 and E7 are tables only. The E6 stacked-median figure was dropped.
 - **The E3 release distribution is bimodal** (125–145 s and 185–206 s). The text reports the mean and median only.
 - **Image filenames** `takeover-revised.png` and `revised-framework.png` contain "revised". They are invisible in the PDF but visible if the LaTeX source is submitted. They can be renamed at the accept-changes step.
-- **Section 4.1 is still titled "Simulation Setup"**, although it describes the deployment. It is unchanged original wording.

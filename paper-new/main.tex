@@ -484,7 +484,7 @@ The framework stays light because it reads the organization's own AWS audit logs
 \section{Experimental Design}
 \label{section:setup}
 
-\subsection{Simulation Setup}
+\subsection{\texorpdfstring{\removed{Simulation Setup}\added{Testbed Setup}}{Testbed Setup}}
 {\sloppy To evaluate our design, we registered the domain \textit{\removed{slopixel.site}\added{example-testbed.tld}} on AWS Route~53 and created subdomains that point to resources in our AWS environment. We hosted a public zone that is accessible online, so anyone can query its DNS records to find the addresses associated with the domain names. We did not turn on DNSSEC key signing for our hosted zone. When DNSSEC is on, Route~53 adds a Delegation Signer (DS) record in the parent zone to prove that the DNS answers are genuine. We left it off because the problem we studied comes from reusing a freed name or address (which does not depend on whether the record is signed). Furthermore, we added DNS records to the public zone and associated them with AWS resources across \textit{us-east-1}, \textit{ap-south-1} and \textit{eu-west-1}.\par}
 
 \begin{table}[h!]
