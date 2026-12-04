@@ -31,24 +31,6 @@ Running log of decisions I need from you and judgment calls I made while editing
 - **Overclaims softened:** Novelty's "in near real time" and "substantial performance improvement".
 - **Captions:** the original data captions now state region, measured/simulated status, timing origin and censoring. The two simulator tables say "measured" and "simulated" respectively.
 
-### Editing convention
-- Removed text is **red with a strikethrough**, not just red, so that it can't be mistaken for kept text. Changing the `\removed` macro in the preamble switches this everywhere.
-- Layout-only fixes are not coloured: long URLs and error codes allowed to wrap, the slightly smaller font in Table 4, `\emergencystretch`, and `\sloppy` around struck paragraphs, which can't hyphenate.
-- Struck sections, figures and tables keep their numbers (for example "3.7 ~~Comparative Analysis~~" and struck Table 14), so all numbers shift once the struck material is deleted. Cross-references are all `\ref`, so they will follow.
-- Where struck and added text meet without a space (for example "~~accounts~~our"), the final text reads correctly once the struck part is deleted.
-
-### Content I removed or relabelled (batch 2)
-- **Old Table 9 (policy head-to-head) and its claims are struck.** The simulator assumed the owner must wait for D_cross, but the E1 owner measurements show the S3 owner can re-create within 1.64 s. The live races (5.8) and the corrected simulator check (5.9) replace it. Please confirm you agree with dropping it rather than re-running the simulation.
-- **Old Table 10 (grace period) is kept, relabelled "safe-delete" only.** Its "re-secure" part would be wrong for EB. I re-checked its 17% and 15% cells against `grace-period-measured.csv`; the simulation was not re-run.
-- **The original 4 S3 owner trials are struck** and replaced by the 45-trial E1 result.
-
-### Wording that relies on weaker sources
-- **"with 15 deletions issued concurrently" (Section 5.6) and "which may have slowed event delivery" (5.7.2).** These come from the old results README, not from raw data I checked. The raw records do confirm that 18.7 s is measured from the deletion.
-- **"the network we worked from intercepted plain HTTP requests" (5.11.1).** This names no network, but check that it is acceptable for anonymity.
-- **Permissions table (Table 3):** the new rows come from the current Terraform. I assumed the code at HEAD matches what was deployed. The EB row says only "Separate reviewed policy".
-- **5.9 simplifies the S3 simulator inputs** as "calibration runs". E5 actually used five excluded E4 canaries plus the calibration.
-- **"Each call took about 250 ms" (cost section)** is original text with no source I could find; 6.3 now says that costs are estimates.
-
 ### Presentation choices
 - **Figures:** three new ones (E1, E3, E5); E2, E4, E6 and E7 are tables only. The E6 stacked-median figure was dropped.
 - **The E3 release distribution is bimodal** (125–145 s and 185–206 s). The text reports the mean and median only.
