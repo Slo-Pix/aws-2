@@ -18,7 +18,6 @@ Running log of decisions I need from you and judgment calls I made while editing
 - **Spelling:** "defense" (American) throughout; the tracked version mixed "defence" and "defense".
 - **Latency:** the old text said S3 acquisition "median 8.20 s" while the table said 8.19; the rewrite uses 8.19, which matches `summary.json`.
 - **Images:** the framework and dangling-S3 figures use the copies `framework.png` and `dangling-s3-bucket.png` (fixes the "danglimg" typo); Figure 1 uses `takeover-revised.png`, as in your Introduction text.
-- **`new-paper.zip` is now out of date;** it holds the tracked version. Rebuild it from the rewrite before sending.
 
 ### Batch 3 (2026-12-03): remaining to-dos
 - **Abstract:** its last three sentences are struck and replaced with measured results: S3 owner within 1.64 s (45/45); the EB races (0/8 adaptive vs 8/8 and 5/8); no S3 benefit; containment 30/30 with 0/15 false; the namespace finding. Please check that the tone and length suit the journal.

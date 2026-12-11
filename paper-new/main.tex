@@ -15,6 +15,9 @@
 \usepackage{fancyvrb}
 \usepackage{xcolor}
 \usepackage{enumitem}
+% Red reviewing notes: set \explainfalse to hide them all.
+\newif\ifexplain \explaintrue
+\newcommand{\explain}[1]{\ifexplain\par\noindent{\color{red}[#1]}\par\fi}
 \usepackage{array}
 \newcommand{\Downer}{D_{\mathrm{owner}}}
 \newcommand{\Dcross}{D_{\mathrm{cross}}}
@@ -27,6 +30,7 @@
 
 \begin{abstract}
 Securing cloud environments remains a critical concern, with vulnerabilities such as subdomain takeovers posing a significant threat to organizations. This study focuses on subdomain takeovers resulting from misconfigured DNS records caused by improper deallocation of cloud resources. Deleting a cloud resource without removing the DNS record that references it can leave a subdomain vulnerable to takeover once the provider releases the resource name. We show that defending against it in Amazon Web Services (AWS) is a race between the owner and the attacker, and that the outcome depends on two waiting times: how long the owner must wait before it can re-create the deleted name, and how long everyone else must wait. We measured both with real AWS accounts. For Amazon S3 buckets, the owner re-created the name within $1.64$~s in all $45$ trials, while another account had to wait about an hour. For AWS Elastic Beanstalk, both had to wait a few minutes, and their windows overlapped. Guided by these measurements, we built an event-driven framework that notices a deletion and re-creates the resource for its owner at the right moment. In live races against an account that tried to take the name every $15$~s, our adaptive timing was the only tested policy that prevented every Elastic Beanstalk takeover ($0$ of $8$ trials, against $8$ of $8$ with no defense or a fixed wait and $5$ of $8$ with immediate retries). For S3, the owner can re-create a name long before any other account. When the attacker had already taken the name, our framework changed the DNS record so that the subdomain no longer pointed to the attacker, which contained the takeover in all $30$ trials. Finally, we show that S3 account regional namespaces prevent another account from recreating them. However, they cannot serve a website under a custom hostname; hence, they do not protect the buckets this attack targets.
+\explain{Summary of the whole paper: the problem, the two-waiting-times idea, the key measurements, the framework's results and the S3 namespace finding.}
 \end{abstract}
 
 \begin{CCSXML}
@@ -54,21 +58,30 @@ Securing cloud environments remains a critical concern, with vulnerabilities suc
 %% ===================================================================
 \section{Introduction}
 \label{section:introduction}
+\explain{Section 1: introduces the problem and why it matters.}
 The adoption of cloud computing has revolutionized information technology, offering on-demand access to scalable computing resources. Cloud platforms provide organizations with cost-effective solutions for storage, processing power, and a wide range of software services. However, while the benefits of cloud adoption are undeniable, security remains a huge concern. Cloud security is a shared responsibility between cloud providers and their users. Although providers invest heavily in securing their infrastructure, user misconfigurations and improper management practices can create security vulnerabilities~\cite{b28,b29}. Human errors (such as granting excessive permissions or leaving resources publicly accessible) can expose sensitive data and services to unauthorized access. Implementing robust access controls, following security best practices, and continuously monitoring cloud environments are crucial to mitigate misconfiguration risks~\cite{b30}.
+\explain{Cloud security depends on users configuring resources correctly; misconfiguration is a major source of risk.}
 
 Improper deallocation of cloud resources can lead to security issues, because a deleted resource's name or address returns to a shared pool from which any customer can claim it. Besides causing unnecessary costs, resources that are not cleaned up properly can leave dangling configurations behind. A well-studied example is the public Elastic IP address. While an IP address is allocated to a user, it can be referenced by resources and services within the cloud, by third-party services, and by Domain Name System (DNS) records~\cite{b12,b16}. When the address is released, the provider can assign it to another user, so every reference to it should be removed first. Otherwise, the new holder of the address receives whatever traffic those references still send, and attackers can exploit this to gain unauthorized access to data, disrupt services, or launch further attacks within the cloud environment~\cite{b11}.
+\explain{Deleting resources carelessly leaves dangling references; reuse of released Elastic IP addresses is a known example.}
 
 Amazon Web Services (AWS) stands as the predominant cloud service provider (CSP), with over 31\% market share\footnote{\url{https://www.statista.com/chart/18819/worldwide-market-share-of-leading-cloud-infrastructure-service-providers/}} within the cloud computing landscape. AWS offers a comprehensive suite of cloud computing services that enable businesses of all sizes to leverage scalable and on-demand computing resources. This facilitates everything from data storage and processing to application development and deployment. Notably, Amazon Route 53 is used as a DNS service provider by an estimated 4.7\% of websites worldwide\footnote{\url{https://w3techs.com/technologies/overview/dns_server}}. If the subdomains of these websites are taken over, the attack will have a greater impact on the affected users. This wide usage necessitates a deeper understanding of the potential security vulnerabilities associated with subdomain takeover in AWS deployments.
+\explain{Why AWS: it is the largest provider and Route 53 is widely used, so takeovers there affect many websites.}
 
 A subdomain takeover is a security vulnerability that allows attackers to gain control of a subdomain within a larger domain name. It has several causes, including expired registrations, abandoned third-party services, stale name-server delegation, and cloud-resource reuse~\cite{b8,b9,b16}. In this work, we study one class: a DNS record that remains after the referenced cloud resource is deleted and its identifier becomes reclaimable by another user. Within AWS, subdomain takeover vulnerabilities often involve exploiting misconfigurations in AWS Route 53\footnote{\url{https://aws.amazon.com/route53}} (the service that manages DNS records for domains hosted on AWS). Although multiple AWS resources can serve as an alias to a subdomain, we have identified the two services vulnerable to the attack: Amazon S3 buckets\footnote{\url{https://aws.amazon.com/s3}} and AWS Elastic Beanstalk (EB) environments\footnote{\url{https://aws.amazon.com/elasticbeanstalk}}.
+\explain{Defines a subdomain takeover, lists its causes and sets our scope: S3 and Elastic Beanstalk in AWS.}
 
 Once control is established, the attacker can redirect users trying to access the subdomain to their malicious content hosted on the compromised service. HackerOne\footnote{\url{https://www.hackerone.com}} bug bounty reports have disclosed the prior existence of this vulnerability at popular organizations such as Starbucks\footnote{\url{https://hackerone.com/reports/186766}}, X (formerly Twitter)\footnote{\url{https://hackerone.com/reports/1406335}}, and Uber\footnote{\url{https://hackerone.com/reports/219205}}. There have been studies~\cite{b9,b26} to determine the impact of subdomain takeover. Suppose an attacker can gain control of a subdomain (a related-domain attacker). In that case, they may be able to read cookies set by the primary domain, engage in cross-site scripting, abuse CORS, use postMessage, or circumvent content security rules. This process allows them to intercept protected information (login details, passwords) or send harmful content to unaware users.
+\explain{Impact: real incidents (Starbucks, X, Uber) and what an attacker can do with a taken subdomain.}
 
 \subsection{Motivation and Contributions}
 \label{sub:motivation}
+\explain{Section 1.1: why a new defense is needed and what this paper contributes.}
 The usual defense is to find dangling records and delete them, typically by scanning DNS zones on a schedule. A scan, however, can only find the problem after it exists, and it may come too late. A more direct defense is for the owner itself to re-create the deleted resource and keep holding the name, so that nobody else can take it. This raises the question at the heart of this paper: \emph{after a resource is deleted, who can get its name back first, the owner or someone else?} If the owner tries too early, AWS refuses, because it is still cleaning up the old resource. If the owner waits too long, an attacker may already hold the name.
+\explain{Scanning finds the problem too late; the owner should re-create the resource itself. Key question: who gets the name back first?}
 
 We answer this question by measuring, with real AWS accounts, how long each side has to wait. The answer differs sharply between services. For S3, the owner can re-create its bucket almost immediately, while everyone else waits about an hour, so the owner has a long head start. For Elastic Beanstalk, both the owner and everyone else wait a few minutes, and their windows overlap, so the owner wins only if its attempts are well timed. Building on these measurements, we designed and deployed a framework that watches for deletions, re-creates the resource for its owner at the right moment, and, if a name has already been lost, changes the dangling DNS record so that it no longer reaches the attacker.
+\explain{Short answer: the S3 owner is far ahead, while for Elastic Beanstalk the windows overlap; we built a framework around this.}
 
 Our contributions are as follows.
 
@@ -79,13 +92,17 @@ Our contributions are as follows.
     \item An evaluation of the deployed framework in live races and containment trials, with a simulator checked against the races (Section~\ref{section:evaluation}).
     \item A test of S3 account regional namespaces and a comparison with existing tools (Sections~\ref{sub:namespace} and~\ref{sub:tools-model}).
 \end{itemize}
+\explain{The five contributions, each linked to the section that covers it.}
 
 %% ===================================================================
 \section{Background and Problem Setup}
 \label{section:background}
+\explain{Section 2: the knowledge needed to follow the paper, and the definition of our problem.}
 
 \subsection{DNS Records and AWS Resource Names}
+\explain{Section 2.1: how DNS works and how the three AWS resources are named.}
 The Domain Name System (DNS) translates human-readable names, such as \textit{subdomain.\allowbreak example.\allowbreak com}, into the network addresses of the servers that host their content. An organization stores the DNS records of its domain in a \emph{hosted zone}; in AWS, hosted zones are managed by Amazon Route~53\footnote{\url{https://aws.amazon.com/route53}}. When a user visits a subdomain, the browser asks a DNS resolver, which looks up the records for that name and follows them until it reaches an IP address. Two record types matter for this paper. A \emph{CNAME} (canonical name) record makes one name an alias of another: it can state, for example, that \textit{subdomain.example.com} is really the AWS hostname of a bucket or a web application, and the resolver then continues the lookup with that AWS hostname. An \emph{A} record maps a name directly to an IPv4 address. Route~53 also offers \emph{alias A} records, an AWS-specific extension that points a name at an AWS resource, such as an S3 website endpoint, and answers with that resource's current IP addresses. In every case, the record refers to the resource only by its name or address. DNS does not check whether the resource still exists or who owns it, which is why a record left behind after a deletion is dangerous.
+\explain{How DNS turns names into addresses; CNAME, A and alias A records; DNS never checks whether the target still exists.}
 
 The three AWS resources in our study are reached in different ways:
 \begin{itemize}[leftmargin=*]
@@ -93,8 +110,10 @@ The three AWS resources in our study are reached in different ways:
     \item \textbf{Elastic Beanstalk environment.} Elastic Beanstalk runs a web application and gives it a hostname of the form \textit{prefix.region.elasticbeanstalk.com}. The organization points its own hostname to this name with a CNAME record. The prefix is again shared by all customers in a region.
     \item \textbf{Elastic IP address.} An Elastic IP is a public IPv4 address that an account keeps until it releases it. An A record can point a hostname to it.
 \end{itemize}
+\explain{How S3 buckets, Elastic Beanstalk environments and Elastic IPs are named, and how DNS records point to them.}
 
 \subsection{How a Takeover Happens}
+\explain{Section 2.2: the steps of the attack and how an attacker spots a dangling record.}
 \begin{figure}[t]
     \centering
     \includegraphics[width=0.9\columnwidth]{Images/takeover-revised.png}
@@ -103,8 +122,10 @@ The three AWS resources in our study are reached in different ways:
 \end{figure}
 
 A takeover has three steps (Figure~\ref{fig:subdomain_takeover}). First, the organization deletes a resource but leaves its DNS record in place. Second, an attacker finds the dangling record. Third, the attacker creates a resource with the same name and serves its own content through the organization's hostname.
+\explain{The three steps of a takeover, shown in Figure 1.}
 
 To find dangling records, an attacker first lists the subdomains of a target domain, for example with \textit{OWASP Amass}\footnote{\url{https://github.com/owasp-amass/amass}}, and then checks each one. For Elastic Beanstalk, the sign is a CNAME that points to an \textit{elasticbeanstalk.com} name that no longer resolves; a browser then shows an error such as \textsf{ERR\_NAME\_NOT\_RESOLVED} (Figure~\ref{fig:dangling ebs}). For S3, the sign is in the error that S3 returns (Table~\ref{tab:s3-responses}). Only the error code \textsf{NoSuchBucket} (Figure~\ref{fig:dangling s3}) means that the bucket no longer exists. Other errors, such as \textsf{NoSuchKey}, \textsf{NoSuchWebsiteConfiguration} or \textsf{AccessDenied}, come from a bucket that still exists and cannot be taken over. In our own experiments we skip this discovery step, because we know our hostnames in advance.
+\explain{How attackers find dangling records: list subdomains, then look for error signs (Table 1, Figures 2 and 3).}
 
 \begin{table}[t]
 \caption{Responses from an S3 website endpoint reached through a subdomain, and what they reveal about the bucket.}
@@ -137,43 +158,61 @@ To find dangling records, an attacker first lists the subdomains of a target dom
 
 \subsection{The Race and Its Two Waiting Times}
 \label{sub:race-model}
+\explain{Section 2.3: the core idea of the paper, the race between the owner and the attacker.}
 AWS does not free a deleted name at once. For a while after a deletion, a request to create a resource with the same name is refused. AWS notes, for example, that S3 bucket deletion is queued and can take time to complete\footnote{https://repost.aws/knowledge-center/s3-conflicting-conditional-operation}. What matters for both sides is how long this lasts, and it need not be the same for the owner as for everyone else. We therefore define two waiting times, both measured from the moment the deletion is requested:
 \begin{itemize}[leftmargin=*]
     \item the \textbf{owner wait} ($\Downer$): how long until the account that deleted the resource can create it again;
     \item the \textbf{cross-account wait} ($\Dcross$): how long until any other account can create it. This is when a dangling record becomes exploitable.
 \end{itemize}
+\explain{AWS holds a deleted name for a while; this defines the two waiting times, the owner's and everyone else's.}
 
 AWS does not publish either value. An owner that wants to keep its name must re-create the resource after $\Downer$ has passed, but before an attacker succeeds, which can happen from $\Dcross$ onwards. If $\Downer$ is much shorter than $\Dcross$, this is easy: the owner only has to react reasonably quickly. If the two are similar, a single attempt is either too early, because the name is not yet free for the owner, or risks being too late, because an attacker may already have it. The owner then needs several attempts spaced closely around the moment the name becomes free. Re-creation can only prevent a takeover: once another account holds the name, the owner cannot take it back. At that point, the only thing the owner still controls is its own DNS record.
+\explain{Why the two waits decide the defense: easy when the owner's wait is much shorter, hard when they are similar.}
 
 \subsection{Threat Model}
+\explain{Section 2.4: what we assume about the attacker and the defender.}
 The attacker has an ordinary AWS account of its own. It knows, or has discovered, a hostname whose DNS record still points to a deleted S3 bucket or Elastic Beanstalk environment. It may try to create a resource with the freed name as often as AWS allows, and once it succeeds, it serves its own content. It has no access to the victim's AWS account, DNS zone or logs.
+\explain{The attacker has its own AWS account and can retry creation, but has no access to the victim's account.}
 
 Taking over a hostname gives the attacker control of the content served under it, but not of the victim's AWS permissions, servers or networks. What else the attacker gains depends on what trusts the hostname~\cite{b9}. Cookies scoped to the parent domain are sent to the attacker's server. A login provider (OAuth or OpenID Connect) that accepts the hostname as a redirect target leaks authorization codes or tokens to it. Web security rules (CORS, CSP or \textsf{postMessage}) that trust every subdomain also trust the attacker. Apps, webhooks and other programs that send credentials to the hostname hand them over. A certificate authority that checks only control of the domain will issue a valid certificate for the hostname to the attacker~\cite{b17}. Even without any of these, the attacker can use the trusted name for phishing, malware or search-engine abuse.
+\explain{What a takeover gives the attacker: content under the hostname and whatever trusts it (cookies, logins), not the victim's account.}
 
 The defender owns the AWS account and the DNS zone, and deploys our framework in that account. Our framework and measurements cover AWS only; other providers free names on their own schedules, which we did not measure.
+\explain{The defender owns the account and DNS zone; our scope is AWS only.}
 
 %% ===================================================================
 \section{Related Work}
 \label{section:related}
+\explain{Section 3: what earlier research and tools do, and where they fall short.}
 
 \subsection{Research on Dangling Records}
+\explain{Section 3.1: academic studies of dangling records.}
 Several studies have measured how dangling records are found and abused. Frie{\ss} et al.~\cite{b7} found that hijacked subdomains are most often used to push malicious content up search-engine rankings. They also observed that guessing a released IP address is costly for attackers, which steers them toward cloud resources that can be re-created simply by choosing the same name. Zhang et al.~\cite{b8} built a system that detected $10{,}351$ vulnerable domains among the top one million over seven months, and listed more than $65$ vulnerable services, including Elastic Beanstalk. Squarcina et al.~\cite{b9} catalogued how DNS records become dangling, mostly through expired domains, discontinued services and deleted cloud instances, and checked IP ranges of six providers, including AWS, for addresses that could be taken over. Continella et al.~\cite{b10} studied misconfigured S3 buckets. They pointed out that S3 does not check domain ownership before serving a bucket under a custom name, and they found $13$ websites that loaded content from buckets that no longer existed.
+\explain{Studies of how dangling records are found and abused, and systems that detect them.}
 
 Reuse of released IP addresses has been studied by Liu et al.~\cite{b12} and Borgolte et al.~\cite{b17}. Pauley et al.~\cite{b11} built a telescope that observed traffic to released IP addresses of several AWS services in one region, and proposed ways for providers to make it harder for attackers to obtain recently released addresses. Studies like these scan large parts of the Internet. They need substantial infrastructure and time, and they produce lists of possibly vulnerable resources across many organizations. They are less suited to a single organization that simply wants to protect its own resources as soon as something is deleted.
+\explain{Studies of IP address reuse; Internet-wide scans need large infrastructure and do not help a single organization in time.}
 
 \subsection{Measures Offered by AWS}
 \label{sub:aws-measures}
+\explain{Section 3.2: what AWS itself offers against this problem.}
 Best-practice guides for AWS~\cite{b21,b22} recommend removing DNS records together with the resources they point to. The AWS console warns users before they delete a resource that may still be referenced by a DNS record. This warning does not help when resources are deleted by scripts, the command line or the AWS SDKs\footnote{https://aws.amazon.com/sdk-for-javascript}, which is how most automated deployments work. Amazon CloudFront, the AWS content delivery network, has given each distribution a random hostname since 2020, which makes its names hard to re-create. Using CloudFront is recommended but not required, and costs extra, so it does not remove the risk for S3 websites and Elastic Beanstalk. AWS services such as GuardDuty\footnote{https://aws.amazon.com/guardduty}, Config\footnote{https://aws.amazon.com/config} and Inspector\footnote{https://aws.amazon.com/inspector} have no built-in check for dangling records, and the AWS guide on dangling DNS\footnote{https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/protection-from-dangling-dns.html} covers only name-server (NS) records.
+\explain{AWS best-practice advice and console warnings, which do not help with automated deletions.}
 
 AWS now also offers an \emph{account regional namespace} for S3 buckets\footnote{\url{https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html}}. A bucket in this namespace has a name that ends with the owner's account ID, the region and the suffix \textsf{-an}, and AWS states that no other account can ever create it. This directly targets the reuse step of the attack. However, a bucket that serves a website under a custom hostname must have the same name as that hostname, and a hostname under a normal domain cannot end in an account and region suffix. The namespace therefore may not help the buckets that this attack targets. We test both properties in Section~\ref{sub:namespace}.
+\explain{The new S3 account regional namespace, which blocks name reuse but cannot be used for website buckets under a custom hostname.}
 
 \subsection{Detection and Protection Tools}
 \label{sub:mitigations}
+\explain{Section 3.3: existing tools that detect or protect dangling records.}
 Several tools look for dangling records independently of deletions. Microsoft's Azure Network Security script\footnote{\url{https://github.com/Azure/Azure-Network-Security/tree/master/Cross\%20Product/DNS\%20-\%20Find\%20Dangling\%20DNS\%20Records}} finds dangling subdomains in Azure, but must be started by hand. TrendMicro's knowledge base\footnote{\url{https://www.trendmicro.com/cloudoneconformity-staging/knowledge-base/aws/Route53/dangling-dns-records.html}} describes manual checks focused on A records that point to released Elastic IPs. Commercial cloud security platforms such as Prisma Cloud\footnote{https://www.paloaltonetworks.com/prisma/cloud} also report dangling references, but from periodic inventories rather than with automatic remediation.
+\explain{General scanners and checks that look for dangling records independently of deletions.}
 
 Two AWS-focused tools are closest to our work. AWS publishes a reference sample for detecting dangling DNS records\footnote{\url{https://github.com/aws-samples/sample-dangling-dns-detection}}. It runs as an AWS Config rule every $1$ to $24$~hours ($24$~hours by default), compares Route~53 CNAME records with the S3, CloudFront and Elastic Beanstalk resources in the account, and reports the dangling ones. It does not check alias records and does not fix anything. OWASP Domain Protect\footnote{\url{https://github.com/domain-protect/terraform-aws-domain-protect}} scans Route~53 across a whole AWS organization, as well as Cloudflare, and covers many more record and service types. It can optionally protect a name by creating the missing resource itself, from a separate security account. In its code this protection is off by default and scans run every $24$~hours; its production example scans every $10$~minutes with protection on.
+\explain{The two closest AWS tools: the AWS reference sample (alerts only) and OWASP Domain Protect (re-creates from another account).}
 
 Table~\ref{tab:tools} compares these tools with our framework. The key difference is which waiting time limits them. Domain Protect re-creates the resource from a different account, so, like an attacker, it must wait for $\Dcross$. Our framework re-creates the resource as its original owner, so it only has to wait for $\Downer$. The scanners have clear strengths of their own. They find records that were dangling before they were installed, or whose deletion was never reported, and Domain Protect covers far more services. Our framework only acts on the deletions it observes and the hostnames registered with it. Finally, Domain Protect holds a name by serving public content, whereas the resources our framework re-creates are private or accept no traffic.
+\explain{Comparison with our framework (Table 2): which waiting time limits each tool, and where scanners are stronger.}
 
 \begin{table*}[t]
 \caption{Our framework compared with existing tools, based on their documentation and source code as of 21 November 2026 (AWS sample at commit \texttt{a37142a}; Domain Protect at commit \texttt{115438c}). The comparison covers features, not measured performance.}
@@ -196,6 +235,7 @@ Protective resource & Private S3 bucket; Elastic Beanstalk environment with no i
 \end{table*}
 
 \subsection{Novelty}
+\explain{Section 3.4: what makes our approach different.}
 Earlier work measured how common dangling records are and how to find them from the outside. We look at the problem from the inside, as the organization that deletes a resource. This brings three advantages:
 \begin{itemize}[leftmargin=*]
     \item \textbf{No subdomain enumeration.} Existing tools first list a domain's subdomains and then probe each one, which takes most of their running time and misses names that never appear in public sources. For example, S3 website endpoints do not support HTTPS, so their names rarely appear in certificate logs, a common source for enumeration tools. Our framework starts from the deletion itself, so it does not need to enumerate or probe anything.
@@ -203,28 +243,39 @@ Earlier work measured how common dangling records are and how to find them from 
     \item \textbf{Detecting names already taken over.} Scanners flag a subdomain only when it returns an error, such as a timeout or an HTTP 404. A subdomain that an attacker already controls returns normal content and is missed. Because our framework knows which resources the organization deleted, it can recognize such subdomains and contain them (Section~\ref{sub:containment}).
 \end{itemize}
 The price of this approach is that it protects only organizations that deploy it, and it depends on how quickly AWS reports a deletion.
+\explain{Three advantages of working from inside the organization, and the trade-off of this approach.}
 
 %% ===================================================================
 \section{Measuring the Race}
 \label{section:measurement}
+\explain{Section 4: measurements of how long each side must wait after a deletion.}
 Before designing a defense, we measured how long each side must wait. This section first describes how we measured, then reports the cross-account wait (how long an attacker waits) and the owner wait, and closes with what the results mean for a defender.
+\explain{Overview of the order of this section.}
 
 \subsection{How We Measured}
 \label{sub:protocol}
+\explain{Section 4.1: how the experiments were set up and what counts as a result.}
 We used AWS accounts that we own and a test domain, \textit{example-testbed.tld}, hosted in Route~53. One account played the victim and owned the domain; another played the attacker. All tests stayed inside our own accounts and domain. We did not enable DNSSEC signing, because the attack reuses a freed name and does not depend on whether DNS answers are signed.
+\explain{Test setup: our own AWS accounts and test domain; one account plays the victim, another the attacker.}
 
 Each trial follows the same steps. The victim creates a resource, publishes a DNS record for it, checks that the site works, and then deletes the resource, leaving the record dangling. The other account then tries, at fixed intervals, to create a resource with the same name until it succeeds or we stop. Most experiments ran in the \textit{us-east-1} region, and some were repeated in \textit{ap-south-1} and \textit{eu-west-1}. Unless stated otherwise, we repeated each case $15$ times.
+\explain{The steps of every trial and the regions used.}
 
 We never see the exact moment at which AWS frees a name. We only see that one attempt failed and a later one succeeded. We therefore report each waiting time as a \emph{bracket}: from the start of the last failed attempt to the end of the first successful one. When we report a success rate, such as $15$ of $15$, we add a $95\%$ Wilson confidence interval, which stays accurate for small samples and for rates close to $0$ or $100\%$. With $15$ trials, $15$ of $15$ still allows a true rate as low as $79.6\%$, so the intervals should be read alongside the counts.
+\explain{Why we report brackets instead of exact times, and how confidence intervals are computed.}
 
 We counted a takeover only with proof. Being told by AWS that a name is free, or seeing that a DNS record still resolves, is not enough. In the basic experiments, the attacker had to create the resource and read back its own marker file from it. In the stronger \emph{content control} test, the attacker had to serve its own marker through the victim's hostname, exactly as a visitor would see it. Trials that served only to test the setup, or that failed before the deletion, were excluded from all results; they are kept in our artifacts.
+\explain{What counts as proof of a takeover, and which trials were excluded.}
 
 \subsection{How Long an Attacker Waits}
 \label{sub:cross}
+\explain{Section 4.2: how long an attacker must wait before taking a deleted name.}
 
 \subsubsection{S3}
 \label{sub:s3}
+\explain{Section 4.2.1: the attacker's wait for S3.}
 We tested three S3 setups: a bucket with no DNS record, a bucket reached through a CNAME record, and a bucket reached through an alias A record. The results were the same for all three. In every one of the $15$ trials of each setup, the attacker took over the deleted bucket's name, and in every case it had to wait about $59$ to $61$ minutes after the deletion (Table~\ref{tab:sidebyside}). Until then, every creation attempt failed (Figure~\ref{fig:create_error}); Figure~\ref{fig:s3-release} shows the bracket of each CNAME trial. Across all $45$ trials, the name became free after $60.09$ minutes on average (standard deviation $0.35$ minutes). For the two setups with a DNS record, the record still resolved after the takeover, so visitors would have reached the attacker's bucket. An alias A record resolves to IP addresses that many S3 websites share, so those addresses alone do not show who owns the bucket. In every trial, we therefore confirmed ownership by reading the attacker's marker file back through S3.
+\explain{S3: in all setups the attacker took the name, but only after about one hour.}
 
 \begin{figure}[t]
     \centering
@@ -242,7 +293,9 @@ We tested three S3 setups: a bucket with no DNS record, a bucket reached through
 
 \subsubsection{Elastic Beanstalk}
 \label{sub:eb-cross}
+\explain{Section 4.2.2: the attacker's wait for Elastic Beanstalk.}
 The victim created a single-instance Elastic Beanstalk environment, pointed a test hostname to its \textit{prefix.\allowbreak region.\allowbreak elasticbeanstalk.\allowbreak com} name, and then deleted the environment. Every $45$~s, the attacker account asked AWS whether the prefix was available. In all $15$ trials in \textit{us-east-1}, the prefix became available after a few minutes: the median bracket was $184$--$229$~s after the deletion, and all brackets fell between $138$ and $231$~s. That is more than ten times faster than for S3. The two other regions behaved the same way, with median brackets of $182$--$227$~s in \textit{ap-south-1} and $138$--$183$~s in \textit{eu-west-1} (Figure~\ref{fig:eb-region}), so the short wait is not specific to one region.
+\explain{Elastic Beanstalk: the name became available to another account after a few minutes, varying by region.}
 
 \begin{figure}[t]
     \centering
@@ -252,6 +305,7 @@ The victim created a single-instance Elastic Beanstalk environment, pointed a te
 \end{figure}
 
 AWS reporting a name as available does not prove that an attacker can use it. We therefore carried out the full attack in $15$ further trials. This time, the attacker tried every $20$~s to create its own environment under the freed prefix, deployed a small application with its own marker, and loaded the marker through the victim's hostname. The attack succeeded in all $15$ trials ($95\%$ interval $79.6$--$100\%$). The name became free to the attacker between $123.1$ and $206.3$~s after the deletion; the midpoints of the brackets had a median of $135.4$~s and a mean of $162.5$~s. Because a new environment takes time to start, visitors saw the attacker's content somewhat later, a median of $325.7$~s after the deletion and at most $379.2$~s (Figure~\ref{fig:eb-content}). In the earlier availability trials, the name became free after $3.14$ minutes on average (standard deviation $0.37$ minutes).
+\explain{The full attack also succeeded: the attacker served its own content through the victim's hostname in every trial.}
 
 \begin{figure*}[t]
     \centering
@@ -262,7 +316,9 @@ AWS reporting a name as available does not prove that an attacker can use it. We
 
 \subsubsection{Elastic IP}
 \label{sub:eip}
+\explain{Section 4.2.3: the attacker's wait for Elastic IP addresses.}
 An Elastic IP address is different: the attacker cannot choose it, but can only request addresses from AWS and hope to receive the one the victim released. In $15$ trials, the attacker requested $300$ addresses in total and never received the victim's address ($0$ of $15$; $95\%$ interval $0$--$20.4\%$). Only $9$ different addresses came back across all $300$ requests, so in our tests AWS kept handing the attacker a small set of addresses. We did not study how AWS chooses these addresses, and another account, region or request rate may behave differently. We also found that Route~53 does not allow DNAME records and that AWS offers no reusable IPv6 address that could be left dangling, so we did not study these record types further.
+\explain{Elastic IP: the attacker never received the victim's released address; Table 3 summarises all services.}
 
 \begin{table}[t]
 \caption{How long another account had to wait before it could take a deleted name ($15$ trials per row, \textit{us-east-1}; brackets measured from the deletion). For S3, the range covers all trials; for Elastic Beanstalk, it is the median bracket.}
@@ -282,12 +338,17 @@ Elastic IP, A & 0/15 taken & 0--20.4\% & never in our tests & 300 \\ \hline
 
 \subsection{How Long the Owner Waits}
 \label{sub:owner}
+\explain{Section 4.3: how long the owner must wait before re-creating its own deleted name.}
 
 \subsubsection{S3}
+\explain{Section 4.3.1: the owner's wait for S3.}
 The owner deleted a private, empty bucket and immediately tried to create one with the same name. We repeated this $15$ times in each of the three regions, and recorded every attempt individually. The owner succeeded on its very first attempt in all $45$ trials. Measured from the start of the deletion to the completed re-creation, the median time was $1.02$, $1.23$ and $1.13$~s in the three regions, and the longest was $1.64$~s (Figure~\ref{fig:owner}a). Since the first attempt always worked, these times are upper limits; the true owner wait may be shorter still. The owner therefore has a head start of about an hour over any other account.
+\explain{S3: the owner re-created its bucket on the first attempt, within 1.64 s, in all 45 trials.}
 
 \subsubsection{Elastic Beanstalk}
+\explain{Section 4.3.2: the owner's wait for Elastic Beanstalk.}
 Here the picture is different. The owner deleted a single-instance environment and then tried every $15$~s to create a new one with the same prefix. In all $10$ trials in \textit{us-east-1}, the owner eventually got its name back ($95\%$ interval $72.2$--$100\%$), but never on the first attempt ($0$ of $10$): every trial was first told that the name was still in use. Table~\ref{tab:owner-eb} and Figure~\ref{fig:owner}b give the brackets. The name became free to the owner between $65$ and $199$~s after the deletion, with a median bracket of about $114$--$133$~s. The owner therefore also waits minutes, and its window overlaps the $123$--$206$~s in which the name became free to the attacker.
+\explain{Elastic Beanstalk: the owner also had to wait a few minutes, so its window overlaps with the attacker's.}
 
 \begin{table}[t]
 \caption{When the owner could re-create a deleted Elastic Beanstalk name ($10$ trials, \textit{us-east-1}; seconds after the deletion). The rows summarize the ends of each trial's bracket.}
@@ -312,12 +373,16 @@ New environment ready & 213.0 & 276.0 & 334.4 & 342.0 \\ \hline
 
 \subsection{What This Means for a Defender}
 \label{sub:meaning}
+\explain{Section 4.4: what the measurements mean for designing a defense.}
 The two services call for different defenses. For S3, the owner can re-create a deleted bucket within seconds, while an attacker must wait an hour. Any owner that reacts to a deletion within that hour keeps its name, and timing hardly matters. For Elastic Beanstalk, the owner and the attacker both wait a few minutes, and the two windows overlap. An owner that tries once, immediately, is refused because the name is not yet free. An owner that waits for a fixed time may arrive after the attacker. To win, the owner must try repeatedly, with short gaps, during the period when the name is likely to become free. A fixed delay is also risky across services: a delay that is safe for S3 is far too long for Elastic Beanstalk. These observations shaped the framework we describe next. It reacts to every deletion at once, and it times its retries from the owner waits it has observed for each service and region.
+\explain{S3 needs only a prompt reaction; Elastic Beanstalk needs well-timed repeated attempts. This shapes the framework.}
 
 %% ===================================================================
 \section{Our Framework}
 \label{section:framework}
+\explain{Section 5: the framework we built from these measurements.}
 Our framework watches an AWS account for the deletion of S3 buckets and Elastic Beanstalk environments. When a deleted resource still has a DNS record pointing to it, the framework re-creates the resource under the original name, on behalf of its owner, so that nobody else can take it. Because the owner may have to wait before the name is free, the framework retries on a schedule learned from earlier deletions. If another account has already taken the name, a separate containment component changes the DNS record instead. The framework is built entirely from managed, pay-per-use AWS services (Figure~\ref{fig:framework}).
+\explain{Overview: watch for deletions, re-create the resource for its owner on a learned schedule, and contain names already lost.}
 
 \begin{figure*}[t]
     \centering
@@ -327,6 +392,7 @@ Our framework watches an AWS account for the deletion of S3 buckets and Elastic 
 \end{figure*}
 
 \subsection{Noticing a Deletion}
+\explain{Section 5.1: how the framework learns that a resource was deleted.}
 AWS CloudTrail\footnote{https://aws.amazon.com/cloudtrail} records every action taken in an AWS account, including deletions. Amazon EventBridge\footnote{https://aws.amazon.com/eventbridge} can watch this record and react to specific events. We configured EventBridge to match two events, the deletion of an S3 bucket and the termination of an Elastic Beanstalk environment:
 
 {\small
@@ -345,20 +411,28 @@ AWS CloudTrail\footnote{https://aws.amazon.com/cloudtrail} records every action 
 }
 
 \noindent Each matching event starts a workflow for the deleted resource. The workflow keeps the time recorded by CloudTrail, which in our measurements was within about $1.1$~s of the actual deletion request, so that all later delays can be measured from the deletion itself. For Elastic Beanstalk, a small routing step first checks that the termination succeeded, that it happened in the framework's own account and region, and that the environment was registered with the framework beforehand. Other events are ignored.
+\explain{CloudTrail logs deletions and EventBridge matches them; each match starts a workflow timed from the deletion.}
 
 \subsection{Timing the Re-creation}
 \label{sub:modelling}
+\explain{Section 5.2: how the framework decides when to retry.}
 The workflow runs in AWS Step Functions\footnote{https://aws.amazon.com/step-functions}, a service that executes multi-step workflows and can pause between steps without running, or paying for, any code in the meantime. The workflow makes one attempt as soon as it starts, and then a series of scheduled retries.
+\explain{Step Functions runs the workflow: one attempt at once, then scheduled retries.}
 
 The schedule comes from a history of earlier deletions, stored in an Amazon DynamoDB table for each service and region. Every successful re-creation adds one bracket to this history: the time of the last refused attempt and the time of the successful one. From these brackets, the framework estimates the earliest and latest moments at which the name is likely to become free to the owner, and it places its retries within that interval. The gap between retries is $\delta = \epsilon\, a_{\min}$, where $a_{\min}$ is the shortest interval between attempts that we assume an attacker uses, and $\epsilon$ is the largest acceptable chance that an attacker attempt falls between two of our retries. If the name is still not free at the end of the interval, the framework continues with growing gaps. For a service or region without any history, it falls back to a conservative schedule until the first bracket is recorded.
+\explain{Retries are placed using a history of earlier waiting times for each service and region.}
 
 \subsection{Re-creating the Resource}
 \label{sub:lambda}
+\explain{Section 5.3: how the resource is re-created for its owner.}
 Each attempt runs a short AWS Lambda\footnote{https://aws.amazon.com/pm/lambda/} function, written in Python, that follows Algorithm~\ref{alg:dangling-dns-recovery}. The function first looks up the DNS records that still point to the deleted resource. If there are none, nothing needs protecting and the workflow ends. Otherwise, it tries to re-create the resource. If this succeeds, it records the timing bracket and applies the organization's policy. If AWS reports that another account already owns the name, the function quarantines the DNS records and alerts an administrator. If the name is simply not yet free, the workflow waits for the next retry.
+\explain{The Lambda function checks for dangling records and tries to re-create the resource (Algorithm 1).}
 
 For S3, re-creating means creating an empty, private bucket with the original name. For Elastic Beanstalk, the function creates a new environment under the original prefix from an approved template. This placeholder carries ownership tags, runs a single instance with no load balancer, and accepts no inbound traffic, so it holds the name without serving anything. An accepted creation request is not yet treated as success, because Elastic Beanstalk sometimes reports an environment as ready even when part of it failed to start. The attempt only counts once the environment that holds the name reports \textsf{Ready} and the framework has checked its instance and its isolation.
+\explain{What re-creation means for S3 and Elastic Beanstalk, and when an attempt counts as successful.}
 
 The organization's policy decides what happens next. If the hostname is still needed, for example because a new resource is about to be deployed or other systems rely on it, the placeholder keeps the name until then. If the record is clearly no longer needed, it can be removed. When the situation is unclear, the framework does not delete the record on its own; it alerts an administrator instead, so that our defense does not break a service that still depends on the hostname.
+\explain{After re-creation, the organization's policy decides whether to keep the name, remove the record or alert an administrator.}
 
 \begin{algorithm}[t]
 \caption{Re-creating a deleted resource for its owner}
@@ -395,17 +469,24 @@ The organization's policy decides what happens next. If the hostname is still ne
 
 \subsection{Containment When a Name Is Already Lost}
 \label{sub:containment}
+\explain{Section 5.4: what the framework does when an attacker already holds the name.}
 Re-creation cannot help once another account holds the name. The only thing the owner still controls is its own DNS record. A second Lambda function, the containment component, therefore checks the hostnames registered with it and, when another account holds the resource behind one of them, changes the record so that the hostname no longer leads to the attacker.
+\explain{Containment: if another account holds the name, the framework changes the owner's DNS record instead.}
 
 The component runs in two ways. It can be triggered by an event that names a single hostname, and it also checks every registered hostname on a schedule (every minute in our deployment). The scheduled check also catches records that were already dangling before the framework was installed. Both use the same decision rules, and these rely only on what the owner's account can see. For S3, an ``access denied'' answer is ambiguous, because AWS gives the same answer when the owner has lost its own permissions. The component therefore also tries to create the bucket, and concludes that another account holds it only if AWS answers \textsf{BucketAlreadyExists}. For Elastic Beanstalk, it concludes that another account holds the name only if no environment in the owner's account holds it and the name resolves to an address outside the owner's own instances. Anything else, such as a failed re-creation, a 404 answer or a name that does not resolve, counts as unknown and only triggers an alert.
+\explain{How containment is triggered (event or scheduled check) and how it decides that a name is taken.}
 
 By default, the component only sends alerts. It changes DNS only if the organization has chosen a policy to do so, either deleting the record or pointing it at a safe target of its own, and only with positive evidence that another account holds the name. Just before the change, it reads the record again and submits a change that applies only if the record is still exactly the same, so a record that someone else has edited in the meantime is left alone.
+\explain{Safeguards: alerts by default, DNS changes only by policy and with positive evidence.}
 
 \subsection{Deployment and Cost}
 \label{sub:deployment}
+\explain{Section 5.5: how the framework is deployed, its permissions and its cost.}
 We deployed the framework in \textit{us-east-1}. A CloudTrail trail records management events. One EventBridge rule matches bucket deletions, limited to the bucket names the framework protects, and a second rule matches Elastic Beanstalk terminations and passes them to the routing step. A Step Functions state machine runs the loop of planning, waiting and re-creating until the name is secured, another account is found to hold it, or the attempt budget runs out. The DynamoDB table stores the timing history. The re-creation and containment functions run on Python~3.12 with separate roles, and the containment function is triggered both by an EventBridge rule and by a schedule.
+\explain{The AWS services used in our deployment and how they are connected.}
 
 Each component has only the permissions it needs (Table~\ref{table:permissions}). Where AWS allows it, permissions are limited to specific resources: bucket creation to the protected bucket names, DNS changes to one hosted zone, and database access to the timing table. The logging and Elastic IP permissions cannot be meaningfully limited this way. Creating an Elastic Beanstalk environment requires broad permissions for several other AWS services, so these are granted through a separate policy that an administrator reviews. The containment function may change only CNAME records under the registered names.
+\explain{Each component gets only the permissions it needs (Table 5).}
 
 \begin{table}[t]
 \caption{Permissions granted to each component of the framework.}
@@ -455,6 +536,7 @@ sns:Publish
 \end{table}
 
 The framework costs very little to run, because every part is billed only when it is used. Lambda charges for the number of calls, their duration and their memory. Our function uses $128$~MB, and a call took about $250$~ms on average; at the current price\footnote{https://aws.amazon.com/lambda/pricing} of \$0.0000000021 per millisecond, about two million calls cost roughly \$1. EventBridge does not charge for AWS's own service events\footnote{https://aws.amazon.com/eventbridge/pricing}. Step Functions charges per step; each attempt uses two steps (the wait and the function call), the first $4{,}000$ steps each month are free, and after that they cost \$0.025 per $1{,}000$\footnote{https://aws.amazon.com/step-functions/pricing}. Since the framework only runs when a bucket or environment is deleted, it costs nothing while idle, and an empty S3 bucket is free to keep. The framework is also light in another sense: it reads the account's own logs instead of scanning hostnames from the outside.
+\explain{Running cost: very low, because every component is billed only when used.}
 
 %% ===================================================================
 \section{Evaluation}

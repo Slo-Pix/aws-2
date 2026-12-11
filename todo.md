@@ -11,4 +11,5 @@ Completed items are deleted from this file, not ticked (history is in `done.md` 
 ## Open
 
 - [ ] Read through the rewritten paper (`paper-new/main.pdf`) section by section and adjust the wording together.
-- [ ] Professor review of the rewritten paper; rebuild `new-paper.zip` from it before sending (the current zip holds the tracked-change version).
+- [ ] Professor review of the rewritten paper (`new-paper.zip` rebuilt 2026-12-11 from the current `paper-new`; rebuild again after further edits).
+- [ ] Before submission, hide the red [explanation] notes in `paper-new/main.tex` (Sections 1–5) by changing `\explaintrue` to `\explainfalse` in the preamble.
