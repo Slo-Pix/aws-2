@@ -4,6 +4,22 @@ Running log of decisions I need from you and judgment calls I made while editing
 
 ## Judgment calls to review
 
+### Batch 4 (2026-12-10): plain-language rewrite
+`paper-new/main.tex` is now the rewrite; the tracked version is `main-tracked.tex`. Every number was carried over from the tracked version. Choices worth checking:
+- **New order:** Introduction → Background (incl. the two waiting times and the threat model) → Related Work → Measuring the Race → Framework → Evaluation → Discussion and Limitations → Conclusion. 14 pages instead of 20 (accepted tracked version).
+- **Dropped claims:**
+  - "EB can only be taken over through CNAME records, not alias A records" (old attack procedure); we never tested it.
+  - "No limit on the number of vulnerable resources an attacker can compromise" (old motivation).
+  - The set notation ($L$, $R$, $e \in L \cap R$) of the old framework model, which nothing else used.
+- **Experiment Details appendix removed (2026-12-11, at your request):** the accounts used by each experiment, the timing and concurrency rules, and the per-experiment list of excluded test runs are no longer in the paper. Section 4.1 now says only that test runs and runs that failed before the deletion were excluded and are kept in the artifacts. To fit 14 pages, the Ethics paragraph and the Limitations bullets (Reaction time, Live races, Containment, Namespace, Existing tools) were reworded more briefly; no caveat was dropped.
+- **Abstract number fixed:** the abstract sent to the professor said the attacker won "5/8 with a fixed wait"; the race table shows 8/8 for both fixed waits (5/8 was immediate retries). The rewrite's abstract matches the table.
+- **Introduction (2026-12-11):** your text, followed by a new Section 1.1 "Motivation and Contributions" (the usual defense and why it falls short, our question and answer, the contributions list and the roadmap, all taken from the earlier rewrite). The three-step list and Figure 1 moved out of the Introduction; Figure 1 now sits in Section 2.2. The Introduction's "reverse DNS lookup" discovery method is no longer mentioned anywhere (Section 2.2 mentions subdomain enumeration with OWASP Amass).
+- **Removed tables:** the testbed subdomain list, the measurement matrix, the per-form S3 table, the EB-by-region table and the $D_\text{cross}$ mean/sd table. Their numbers are in the text or in the summary table (Table 3) and Figure 6.
+- **Spelling:** "defense" (American) throughout; the tracked version mixed "defence" and "defense".
+- **Latency:** the old text said S3 acquisition "median 8.20 s" while the table said 8.19; the rewrite uses 8.19, which matches `summary.json`.
+- **Images:** the framework and dangling-S3 figures use the copies `framework.png` and `dangling-s3-bucket.png` (fixes the "danglimg" typo); Figure 1 uses `takeover-revised.png`, as in your Introduction text.
+- **`new-paper.zip` is now out of date;** it holds the tracked version. Rebuild it from the rewrite before sending.
+
 ### Batch 3 (2026-12-03): remaining to-dos
 - **Abstract:** its last three sentences are struck and replaced with measured results: S3 owner within 1.64 s (45/45); the EB races (0/8 adaptive vs 8/8 and 5/8); no S3 benefit; containment 30/30 with 0/15 false; the namespace finding. Please check that the tone and length suit the journal.
 - **Contributions:** all three original bullets are struck, and six new ones are added, one per result section.

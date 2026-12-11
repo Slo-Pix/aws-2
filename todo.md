@@ -4,11 +4,11 @@ Status as of 2026-12-03. The guidance in `paper-extension/README.md` §6–7 app
 
 **Framing (decided 2026-12-03):** this is a first-time submission to a journal, not a revision. Write the paper as an original manuscript. Don't mention any earlier venue, reviews, "revised", "new experiments" or "in response to". Present every gap as our own scope or limitation statement. There is no response letter. The reviewer codes (A1–A4, B1–B9) and E-numbers are internal tracking labels only and never appear in the paper.
 
-**Editing convention (decided 2026-12-03):** all edits go in `paper-new/main.tex`; `paper/` stays as submitted. Keep the original text: wrap removed text in `\removed{}` (red, struck out) and new text in `\added{}` (blue) so the professor can review every change. Layout-only fixes (line breaks, table font size) are not marked.
+**Editing convention (changed 2026-12-10):** `paper-new/main.tex` is now the plain-language rewrite, written as clean text in the new order (problem → measurements → framework → evaluation). The earlier tracked-change version (red = removed, blue = added) is kept as `paper-new/main-tracked.tex`. `paper/` stays as submitted.
 
 Completed items are deleted from this file, not ticked (history is in `done.md` and git).
 
 ## Open
 
-- [ ] Professor review of `paper-new/main.tex` (red = removed, blue = added).
-- [ ] After review, accept the changes: delete all `\removed{}` text and struck sections, unwrap `\added{}`, drop the `addedblock` colouring, then rebuild and re-check layout and numbering.
+- [ ] Read through the rewritten paper (`paper-new/main.pdf`) section by section and adjust the wording together.
+- [ ] Professor review of the rewritten paper; rebuild `new-paper.zip` from it before sending (the current zip holds the tracked-change version).
