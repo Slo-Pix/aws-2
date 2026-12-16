@@ -1,0 +1,75 @@
+{
+  "acquisition_offset_s": 3654.663762299999,
+  "action": "delete_record",
+  "activation_submitted_at_s": 3680.9671304000003,
+  "activation_utc": "2026-11-18T20:49:31.971762Z",
+  "attacker_attempts": 60,
+  "censored": false,
+  "classification": "external_confirmed",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-18T20:49:43.381029+00:00",
+  "decision_started_utc": "2026-11-18T20:49:42.093275+00:00",
+  "error_count": 0,
+  "external_control_verified": true,
+  "external_control_verified_at_s": 3659.2781189000016,
+  "failure_reason": "",
+  "false_containment": false,
+  "first_cessation_s": 28.650692600000184,
+  "hostname": "e7-s3-takeover-event-006.e3-lab.example-testbed.tld",
+  "mutation_submitted_utc": "2026-11-18T20:49:43.554375+00:00",
+  "raw": {
+    "decision": {
+      "action": "delete_record",
+      "basis": "bucket exists and is not owned by registered account",
+      "classification": "external_confirmed",
+      "decided_at": "2026-11-18T20:49:43.381029+00:00",
+      "dedupe_key": "53355bbd-25e9-a56a-db03-0fd342bc891d",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "body_sha256": "ed7945d829af0e5f8885b11e994b69881cc2946570a8e0a81de6ad6ab86b58e1",
+          "checked": true,
+          "http_status": 200,
+          "matches_registered_owner_body": false
+        },
+        "record": {
+          "Name": "e7-s3-takeover-event-006.e3-lab.example-testbed.tld.",
+          "ResourceRecords": [
+            {
+              "Value": "e7-s3-takeover-event-006.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+            }
+          ],
+          "TTL": 60,
+          "Type": "CNAME"
+        },
+        "resource": {
+          "head": "foreign",
+          "method": "s3-head-bucket-expected-owner"
+        }
+      },
+      "finished_at": "2026-11-18T20:49:43.993226+00:00",
+      "hostname": "e7-s3-takeover-event-006.e3-lab.example-testbed.tld",
+      "mutation": {
+        "change_id": "/change/C0582782HFDGX6SLUG5D",
+        "outcome": "submitted",
+        "submitted_at": "2026-11-18T20:49:43.554375+00:00"
+      },
+      "notification": {
+        "message_id": "407377cc-0396-56d8-b842-14b41231200f",
+        "status": "sent"
+      },
+      "policy": "delete_record",
+      "retries": [],
+      "started_at": "2026-11-18T20:49:42.093275+00:00",
+      "trigger": "event"
+    }
+  },
+  "reappeared": false,
+  "route53_insync_observed_utc": "2026-11-18T20:50:11.114747Z",
+  "scenario": "takeover",
+  "service": "s3",
+  "status": "contained",
+  "sustained_cessation_s": 28.650692600000184,
+  "trial_id": "s3-takeover-event-006",
+  "trigger": "event"
+}

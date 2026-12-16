@@ -1,0 +1,6 @@
+{
+  "bucket": "coll-s3-release-e1-55a1e00577e3417f8af0",
+  "region": "ap-south-1",
+  "label": "canary",
+  "created_utc": "2026-10-27T05:40:51.435536+00:00"
+}

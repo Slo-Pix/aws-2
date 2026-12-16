@@ -1,0 +1,50 @@
+{
+  "n": 10,
+  "canaries_excluded": 1,
+  "verified_ready": 10,
+  "success_wilson_95": [
+    0.7224672001371107,
+    0.9999999999999999
+  ],
+  "first_attempt_successes": 0,
+  "first_attempt_wilson_95": [
+    0.0,
+    0.2775327998628892
+  ],
+  "metrics_seconds": {
+    "eligibility_lower_s": {
+      "min": 65.27790613200341,
+      "p50": 114.35287604749828,
+      "p95": 179.72455178770105,
+      "max": 180.2798918260014
+    },
+    "eligibility_upper_s": {
+      "min": 83.55653303299914,
+      "p50": 132.72643640849856,
+      "p95": 198.05506107514975,
+      "max": 198.65654737099976
+    },
+    "termination_response_to_acceptance_s": {
+      "min": 83.04649699899892,
+      "p50": 132.18193292449723,
+      "p95": 197.48846907994994,
+      "max": 198.04426707200037
+    },
+    "ready_observed_s": {
+      "min": 212.997809212,
+      "p50": 275.96589141250297,
+      "p95": 334.40972419624995,
+      "max": 342.0122981359964
+    }
+  },
+  "raw_sha256": {
+    "status.json": "f15093baf45eb3e94a96a4df7146e1a43a68ed991765f66ad492aa8a1263aecb",
+    "events.jsonl": "155071a67b7604e80cd205219c2a633ee7e6a7b20f2ec320fcd9a9cd2c78e712",
+    "environment-observations.jsonl": "2616994c58f8537a9fd7d913e40b5c632caa36587f50a319a710009fdb4182a9"
+  },
+  "analysis_source_sha256": "8fff0548c57cce442ec898b0869b03def053eee9909b7f9ebbcadc4a1ce55a22",
+  "runner_source_sha256": "2c126aece9b3e843d0aba3c91697076a7ccee1736855cd2c19270e9129a708b9",
+  "interval_origin": "Termination request start; lower=last unavailable call start; upper=accepted create response completion",
+  "ready_metric": "Observed Ready plus one-instance/no-ingress checks, not public content availability",
+  "caution": "Quantiles summarize bounds and observed latencies, not exact provider release times"
+}

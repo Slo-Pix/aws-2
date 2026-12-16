@@ -1,0 +1,74 @@
+{
+  "acquisition_offset_s": 3613.13005539999,
+  "action": "notify",
+  "activation_submitted_at_s": 3644.475808899995,
+  "activation_utc": "2026-11-19T07:49:14.562124Z",
+  "attacker_attempts": 59,
+  "censored": false,
+  "classification": "external_confirmed",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-19T07:49:28.123929+00:00",
+  "decision_started_utc": "2026-11-19T07:49:26.973906+00:00",
+  "error_count": 0,
+  "external_control_verified": true,
+  "external_control_verified_at_s": 3622.003635999994,
+  "failure_reason": "classification=external_confirmed action=notify mutation=none sustained_cessation=None",
+  "false_containment": false,
+  "first_cessation_s": null,
+  "hostname": "e7-canary-s3-takeover-event.e3-lab.example-testbed.tld",
+  "mutation_submitted_utc": "",
+  "observations_recomputed_match": true,
+  "raw": {
+    "decision": {
+      "action": "notify",
+      "basis": "head-bucket 403 plus a CreateBucket probe returning BucketAlreadyExists: the name is held by a different account",
+      "classification": "external_confirmed",
+      "decided_at": "2026-11-19T07:49:28.123929+00:00",
+      "dedupe_key": "b6efe4d4-70e5-4929-53f8-0c30e5a2fe2b",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "body_sha256": "d012b21c1347e98a732d092934b70dadd6bc5314e82bf188937b47544e24af18",
+          "checked": true,
+          "http_status": 200,
+          "matches_registered_owner_body": false
+        },
+        "record": {
+          "Name": "e7-canary-s3-takeover-event.e3-lab.example-testbed.tld.",
+          "ResourceRecords": [
+            {
+              "Value": "e7-canary-s3-takeover-event.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+            }
+          ],
+          "TTL": 60,
+          "Type": "CNAME"
+        },
+        "resource": {
+          "head": "foreign_confirmed",
+          "method": "s3-head-bucket-expected-owner+create-bucket-probe",
+          "probe": "BucketAlreadyExists"
+        }
+      },
+      "finished_at": "2026-11-19T07:49:28.316160+00:00",
+      "hostname": "e7-canary-s3-takeover-event.e3-lab.example-testbed.tld",
+      "notification": {
+        "message_id": "4f72727e-3ed7-5b3a-8195-1106929f527f",
+        "status": "sent"
+      },
+      "policy": "notify_only",
+      "retries": [],
+      "started_at": "2026-11-19T07:49:26.973906+00:00",
+      "trigger": "event"
+    }
+  },
+  "reappeared": false,
+  "record_unchanged": true,
+  "route53_insync_observed_utc": "",
+  "scenario": "takeover",
+  "service": "s3",
+  "status": "not_contained",
+  "sustained_cessation_s": null,
+  "trial_id": "canary-s3-takeover-event-notifyonly-validation",
+  "trigger": "event",
+  "unavailable_resolver_observations": 0
+}

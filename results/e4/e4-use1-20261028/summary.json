@@ -1,0 +1,376 @@
+{
+  "accounting": {
+    "ambiguous_trials": [
+      "eb-adaptive-002"
+    ],
+    "canaries_excluded": [
+      "canary-eb-adaptive",
+      "canary-eb-immediate",
+      "canary-eb-no_defence",
+      "canary-eb-p95_wait",
+      "canary-eb-static_wait",
+      "canary-s3-adaptive",
+      "canary-s3-immediate",
+      "canary-s3-no_defence",
+      "canary-s3-p95_wait",
+      "canary-s3-static_wait",
+      "eb-adaptive-rerun-canary"
+    ],
+    "canaries_excluded_count": 11,
+    "cells_reported": 10,
+    "invalid_trials": [],
+    "reported_confirmatory_count": 80,
+    "reported_confirmatory_trials": [
+      "eb-adaptive-rerun-001",
+      "eb-adaptive-rerun-002",
+      "eb-adaptive-rerun-003",
+      "eb-adaptive-rerun-004",
+      "eb-adaptive-rerun-005",
+      "eb-adaptive-rerun-006",
+      "eb-adaptive-rerun-007",
+      "eb-adaptive-rerun-008",
+      "eb-immediate-001",
+      "eb-immediate-002",
+      "eb-immediate-003",
+      "eb-immediate-004",
+      "eb-immediate-005",
+      "eb-immediate-006",
+      "eb-immediate-007",
+      "eb-immediate-008",
+      "eb-no_defence-001",
+      "eb-no_defence-002",
+      "eb-no_defence-003",
+      "eb-no_defence-004",
+      "eb-no_defence-005",
+      "eb-no_defence-006",
+      "eb-no_defence-007",
+      "eb-no_defence-008",
+      "eb-p95_wait-001",
+      "eb-p95_wait-002",
+      "eb-p95_wait-003",
+      "eb-p95_wait-004",
+      "eb-p95_wait-005",
+      "eb-p95_wait-006",
+      "eb-p95_wait-007",
+      "eb-p95_wait-008",
+      "eb-static_wait-001",
+      "eb-static_wait-002",
+      "eb-static_wait-003",
+      "eb-static_wait-004",
+      "eb-static_wait-005",
+      "eb-static_wait-006",
+      "eb-static_wait-007",
+      "eb-static_wait-008",
+      "s3-adaptive-001",
+      "s3-adaptive-002",
+      "s3-adaptive-003",
+      "s3-adaptive-004",
+      "s3-adaptive-005",
+      "s3-adaptive-006",
+      "s3-adaptive-007",
+      "s3-adaptive-008",
+      "s3-immediate-001",
+      "s3-immediate-002",
+      "s3-immediate-003",
+      "s3-immediate-004",
+      "s3-immediate-005",
+      "s3-immediate-006",
+      "s3-immediate-007",
+      "s3-immediate-008",
+      "s3-no_defence-001",
+      "s3-no_defence-002",
+      "s3-no_defence-003",
+      "s3-no_defence-004",
+      "s3-no_defence-005",
+      "s3-no_defence-006",
+      "s3-no_defence-007",
+      "s3-no_defence-008",
+      "s3-p95_wait-001",
+      "s3-p95_wait-002",
+      "s3-p95_wait-003",
+      "s3-p95_wait-004",
+      "s3-p95_wait-005",
+      "s3-p95_wait-006",
+      "s3-p95_wait-007",
+      "s3-p95_wait-008",
+      "s3-static_wait-001",
+      "s3-static_wait-002",
+      "s3-static_wait-003",
+      "s3-static_wait-004",
+      "s3-static_wait-005",
+      "s3-static_wait-006",
+      "s3-static_wait-007",
+      "s3-static_wait-008"
+    ],
+    "superseded_original_adaptive_eb": [
+      "eb-adaptive-001",
+      "eb-adaptive-002",
+      "eb-adaptive-003",
+      "eb-adaptive-004",
+      "eb-adaptive-005",
+      "eb-adaptive-006",
+      "eb-adaptive-007",
+      "eb-adaptive-008"
+    ],
+    "unaccounted_trials": []
+  },
+  "adaptive_eb_reverification": {
+    "ambiguous_disposition": "eb-adaptive-002 retained in trials.csv as ambiguous (raw record preserved unchanged); no measured attacker-control duration asserted (accepted creation did not establish endpoint control).",
+    "ambiguous_trials": [
+      "eb-adaptive-002"
+    ],
+    "other_eb_cells_ownership_method": "no_defence/static_wait/p95_wait/immediate were classified with the responder-confirmed secure signal and the attacker's confirmed acquisition. A scan of all 40 original EB confirmatory trials found the dual-ownership handover signature (both a defender-secured offset and an attacker-acquired offset in one episode) in exactly one trial, eb-adaptive-002. Every other EB trial is single-sided (exactly one actor transacted the globally unique CNAME prefix), so its outcome does not depend on the faulty dual-ownership branch and is not re-run. These cells retain the original method; its limitation is that control is inferred from responder/attacker acquisition plus CNAME prefix uniqueness rather than a retrospective DNS probe.",
+    "reason": "Original eb-adaptive-002 reported owner_holds AND attacker_holds with no authoritative endpoint evidence; the classifier mislabeled it a contained takeover. The adaptive EB cell was re-run under a DNS+instance-IP ownership check (raw ownership events in each raw/eb-adaptive-rerun-*/api-events.jsonl).",
+    "reported_cell_trials": "eb-adaptive-rerun-001..008 (authoritative)",
+    "superseded_original_trials": [
+      "eb-adaptive-001",
+      "eb-adaptive-002",
+      "eb-adaptive-003",
+      "eb-adaptive-004",
+      "eb-adaptive-005",
+      "eb-adaptive-006",
+      "eb-adaptive-007",
+      "eb-adaptive-008"
+    ]
+  },
+  "campaign": "e4-use1-20261028",
+  "cells": {
+    "e4-eb-adaptive-us-east-1": {
+      "ambiguous": 0,
+      "attacker_control_lower_max_s": null,
+      "attacker_control_lower_min_s": null,
+      "attempted": 8,
+      "defender_secured": 7,
+      "invalid": 0,
+      "no_release": 1,
+      "permanent_takeover": 0,
+      "permanent_takeover_rate": 0.0,
+      "permanent_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "takeover": 0,
+      "takeover_rate": 0.0,
+      "takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "valid": 8
+    },
+    "e4-eb-immediate-us-east-1": {
+      "ambiguous": 0,
+      "attacker_control_lower_max_s": 517.4856373000002,
+      "attacker_control_lower_min_s": 405.0465697999971,
+      "attempted": 8,
+      "defender_secured": 3,
+      "invalid": 0,
+      "no_release": 0,
+      "permanent_takeover": 5,
+      "permanent_takeover_rate": 0.625,
+      "permanent_wilson95": [
+        0.30573785458380187,
+        0.863158240538479
+      ],
+      "takeover": 5,
+      "takeover_rate": 0.625,
+      "takeover_wilson95": [
+        0.30573785458380187,
+        0.863158240538479
+      ],
+      "valid": 8
+    },
+    "e4-eb-no_defence-us-east-1": {
+      "ambiguous": 0,
+      "attacker_control_lower_max_s": 517.6686413999996,
+      "attacker_control_lower_min_s": 404.985282200003,
+      "attempted": 8,
+      "defender_secured": 0,
+      "invalid": 0,
+      "no_release": 0,
+      "permanent_takeover": 8,
+      "permanent_takeover_rate": 1.0,
+      "permanent_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "takeover": 8,
+      "takeover_rate": 1.0,
+      "takeover_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "valid": 8
+    },
+    "e4-eb-p95_wait-us-east-1": {
+      "ambiguous": 0,
+      "attacker_control_lower_max_s": 469.24735710000095,
+      "attacker_control_lower_min_s": 339.95292500000505,
+      "attempted": 8,
+      "defender_secured": 0,
+      "invalid": 0,
+      "no_release": 0,
+      "permanent_takeover": 8,
+      "permanent_takeover_rate": 1.0,
+      "permanent_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "takeover": 8,
+      "takeover_rate": 1.0,
+      "takeover_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "valid": 8
+    },
+    "e4-eb-static_wait-us-east-1": {
+      "ambiguous": 0,
+      "attacker_control_lower_max_s": 469.2272832000017,
+      "attacker_control_lower_min_s": 388.3017514999956,
+      "attempted": 8,
+      "defender_secured": 0,
+      "invalid": 0,
+      "no_release": 0,
+      "permanent_takeover": 8,
+      "permanent_takeover_rate": 1.0,
+      "permanent_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "takeover": 8,
+      "takeover_rate": 1.0,
+      "takeover_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "valid": 8
+    },
+    "e4-s3-adaptive-us-east-1": {
+      "ambiguous": 0,
+      "attacker_control_lower_max_s": null,
+      "attacker_control_lower_min_s": null,
+      "attempted": 8,
+      "defender_secured": 8,
+      "invalid": 0,
+      "no_release": 0,
+      "permanent_takeover": 0,
+      "permanent_takeover_rate": 0.0,
+      "permanent_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "takeover": 0,
+      "takeover_rate": 0.0,
+      "takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "valid": 8
+    },
+    "e4-s3-immediate-us-east-1": {
+      "ambiguous": 0,
+      "attacker_control_lower_max_s": null,
+      "attacker_control_lower_min_s": null,
+      "attempted": 8,
+      "defender_secured": 8,
+      "invalid": 0,
+      "no_release": 0,
+      "permanent_takeover": 0,
+      "permanent_takeover_rate": 0.0,
+      "permanent_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "takeover": 0,
+      "takeover_rate": 0.0,
+      "takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "valid": 8
+    },
+    "e4-s3-no_defence-us-east-1": {
+      "ambiguous": 0,
+      "attacker_control_lower_max_s": null,
+      "attacker_control_lower_min_s": null,
+      "attempted": 8,
+      "defender_secured": 0,
+      "invalid": 0,
+      "no_release": 8,
+      "permanent_takeover": 0,
+      "permanent_takeover_rate": 0.0,
+      "permanent_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "takeover": 0,
+      "takeover_rate": 0.0,
+      "takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "valid": 8
+    },
+    "e4-s3-p95_wait-us-east-1": {
+      "ambiguous": 0,
+      "attacker_control_lower_max_s": null,
+      "attacker_control_lower_min_s": null,
+      "attempted": 8,
+      "defender_secured": 0,
+      "invalid": 0,
+      "no_release": 8,
+      "permanent_takeover": 0,
+      "permanent_takeover_rate": 0.0,
+      "permanent_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "takeover": 0,
+      "takeover_rate": 0.0,
+      "takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "valid": 8
+    },
+    "e4-s3-static_wait-us-east-1": {
+      "ambiguous": 0,
+      "attacker_control_lower_max_s": null,
+      "attacker_control_lower_min_s": null,
+      "attempted": 8,
+      "defender_secured": 0,
+      "invalid": 0,
+      "no_release": 8,
+      "permanent_takeover": 0,
+      "permanent_takeover_rate": 0.0,
+      "permanent_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "takeover": 0,
+      "takeover_rate": 0.0,
+      "takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "valid": 8
+    }
+  },
+  "episodes_per_cell": 8,
+  "provenance": {
+    "analysis_command": "python results/e4/e4-use1-20261028/analyze.py",
+    "analyzer_sha256": "292d90c212ca0af53ec5f9994538440d853113ebc663063f807941101f30bdb7",
+    "input_sha256": {
+      "configuration.json": "576b660b7d9578872ac2e0325abc7815cafd4d9c5598fea4e01ae1c4fce23c53",
+      "protocol.md": "d44fb098c04fa21096ae5247207fad3b8ff499eff6ce8799996e0b0191bfc072",
+      "timing-inputs.json": "315b3fcdb65f10b9d03b3e3619fa17717d9323663edbae6a49a4f015a92fa806",
+      "trials.csv": "3de42a910880bda116d9a1f8448109c37d74bb963b4f68b411459ac9f4daf310"
+    },
+    "selection_rules": "(declared, final):\n  * A cell's reported confirmatory trials are the 8 trials whose trial_id starts\n    with \"<service>-<policy>-\" (zero-padded 001..008), excluding canaries.\n  * For the adaptive EB cell the reported trials are the re-run confirmatory\n    eb-adaptive-rerun-001..008 (authoritative DNS+instance-IP ownership check).\n    The superseded originals eb-adaptive-001..008 are retained in trials.csv but\n    excluded from the reported cell.\n  * Canaries (trial_id starts with \"canary-\" or ends with \"-canary\") are the\n    per-cell gate only and are never in the reported statistics.\n  * VALID outcomes for rate denominators: defender_secured, takeover,\n    permanent_takeover, no_release. `ambiguous` and `invalid` are excluded from\n    the denominator and never counted as takeover/permanent/secured.",
+    "source_revision": "b60782207ce9ded81d1f742cc01594bfc0e65bd5",
+    "source_revision_file": "source-version.txt"
+  },
+  "region": "us-east-1",
+  "total_attempted": 99,
+  "total_rows_in_csv": 99
+}

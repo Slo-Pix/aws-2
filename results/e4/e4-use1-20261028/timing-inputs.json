@@ -1,0 +1,38 @@
+{
+  "version": "e4-timing-inputs-v2",
+  "frozen_at_utc": "2026-10-28",
+  "note": "v2 freezes S3 D_cross as a measured LOWER BOUND. A 15-min calibration probe (calibration/s3-dcross-raw.json) got 78/78 OperationAborted cross-account (attacker never acquired); a longer probe refines the bound. Since S3 D_cross >> the 600 s operational horizon, S3 static/p95 reclaims fall outside the horizon and cross-account S3 takeover is infeasible in-horizon. Calibration inputs, not evaluation data.",
+  "eb": {
+    "D_cross_seconds": {
+      "mean": 162.54,
+      "p95": 195.734,
+      "n": 15,
+      "source": "E3 campaign e3-use1-20261028: cross-account dangling-CNAME release-bound midpoints",
+      "convention": "interval midpoint of (release_lower_bound_s, release_upper_bound_s)"
+    },
+    "D_owner_seconds": {
+      "p50_lower": 114.353,
+      "p95_lower": 179.725,
+      "p50_upper": 132.726,
+      "p95_upper": 198.055,
+      "first_attempt_acceptance": "0/10",
+      "source": "E1 EB campaign eb-20261027T064926Z (n=10, interval-censored owner eligibility)"
+    }
+  },
+  "s3": {
+    "D_owner_seconds": {
+      "p50": 0.0,
+      "observed_completion_p50": 1.023,
+      "observed_completion_p95": 1.156,
+      "convention": "left-censored [0, completion]; owner window ~= 0",
+      "source": "E1 S3 us-east-1 (n=15 of 45)"
+    },
+    "D_cross_seconds": {
+      "mean": 3600.0,
+      "p95": 3600.0,
+      "lower_bound": true,
+      "convention": "measured lower bound; true value exceeds this (and the horizon)",
+      "source": "E4 S3 calibration 2026-10-28: 310/310 OperationAborted over 3600s (1h), never acquired cross-account"
+    }
+  }
+}

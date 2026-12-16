@@ -1,0 +1,465 @@
+{
+  "agreeing_rate_comparisons": 20,
+  "attacker_interval_s": 15.0,
+  "bootstrap_replicates": 1000,
+  "comparisons": [
+    {
+      "ambiguous": 0,
+      "confirmatory_attempted": 8,
+      "coverage": "complete",
+      "excluded_canaries": 1,
+      "excluded_superseded": 0,
+      "input_bootstrap95": [
+        1.0,
+        1.0
+      ],
+      "invalid": 0,
+      "live_permanent_takeover": 8,
+      "live_permanent_takeover_rate": 1.0,
+      "live_permanent_takeover_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "live_takeover": 8,
+      "live_takeover_rate": 1.0,
+      "live_takeover_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "permanent_takeover_agrees": true,
+      "policy": "no_defence",
+      "service": "eb",
+      "simulated_permanent_takeover_rate": 1.0,
+      "simulated_takeover_rate": 1.0,
+      "takeover_agrees": true,
+      "valid": 8
+    },
+    {
+      "ambiguous": 0,
+      "confirmatory_attempted": 8,
+      "coverage": "complete",
+      "excluded_canaries": 1,
+      "excluded_superseded": 0,
+      "input_bootstrap95": [
+        0.5110777777777777,
+        0.8986999999999999
+      ],
+      "invalid": 0,
+      "live_permanent_takeover": 8,
+      "live_permanent_takeover_rate": 1.0,
+      "live_permanent_takeover_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "live_takeover": 8,
+      "live_takeover_rate": 1.0,
+      "live_takeover_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "permanent_takeover_agrees": true,
+      "policy": "static_wait",
+      "service": "eb",
+      "simulated_permanent_takeover_rate": 0.716,
+      "simulated_takeover_rate": 0.716,
+      "takeover_agrees": true,
+      "valid": 8
+    },
+    {
+      "ambiguous": 0,
+      "confirmatory_attempted": 8,
+      "coverage": "complete",
+      "excluded_canaries": 1,
+      "excluded_superseded": 0,
+      "input_bootstrap95": [
+        0.8222222222222222,
+        1.0
+      ],
+      "invalid": 0,
+      "live_permanent_takeover": 8,
+      "live_permanent_takeover_rate": 1.0,
+      "live_permanent_takeover_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "live_takeover": 8,
+      "live_takeover_rate": 1.0,
+      "live_takeover_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "permanent_takeover_agrees": true,
+      "policy": "p95_wait",
+      "service": "eb",
+      "simulated_permanent_takeover_rate": 0.9333333333333333,
+      "simulated_takeover_rate": 0.9333333333333333,
+      "takeover_agrees": true,
+      "valid": 8
+    },
+    {
+      "ambiguous": 0,
+      "confirmatory_attempted": 8,
+      "coverage": "complete",
+      "excluded_canaries": 1,
+      "excluded_superseded": 0,
+      "input_bootstrap95": [
+        0.1306111111111111,
+        0.5769222222222222
+      ],
+      "invalid": 0,
+      "live_permanent_takeover": 5,
+      "live_permanent_takeover_rate": 0.625,
+      "live_permanent_takeover_wilson95": [
+        0.30573785458380187,
+        0.863158240538479
+      ],
+      "live_takeover": 5,
+      "live_takeover_rate": 0.625,
+      "live_takeover_wilson95": [
+        0.30573785458380187,
+        0.863158240538479
+      ],
+      "permanent_takeover_agrees": true,
+      "policy": "immediate",
+      "service": "eb",
+      "simulated_permanent_takeover_rate": 0.32622222222222225,
+      "simulated_takeover_rate": 0.32622222222222225,
+      "takeover_agrees": true,
+      "valid": 8
+    },
+    {
+      "ambiguous": 0,
+      "confirmatory_attempted": 8,
+      "coverage": "complete",
+      "excluded_canaries": 2,
+      "excluded_superseded": 8,
+      "input_bootstrap95": [
+        0.05333333333333334,
+        0.44
+      ],
+      "invalid": 0,
+      "live_permanent_takeover": 0,
+      "live_permanent_takeover_rate": 0.0,
+      "live_permanent_takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "live_takeover": 0,
+      "live_takeover_rate": 0.0,
+      "live_takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "permanent_takeover_agrees": true,
+      "policy": "adaptive",
+      "service": "eb",
+      "simulated_permanent_takeover_rate": 0.21333333333333335,
+      "simulated_takeover_rate": 0.21333333333333335,
+      "takeover_agrees": true,
+      "valid": 8
+    },
+    {
+      "ambiguous": 0,
+      "confirmatory_attempted": 8,
+      "coverage": "complete",
+      "excluded_canaries": 1,
+      "excluded_superseded": 0,
+      "input_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "invalid": 0,
+      "live_permanent_takeover": 0,
+      "live_permanent_takeover_rate": 0.0,
+      "live_permanent_takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "live_takeover": 0,
+      "live_takeover_rate": 0.0,
+      "live_takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "permanent_takeover_agrees": true,
+      "policy": "no_defence",
+      "service": "s3",
+      "simulated_permanent_takeover_rate": 0.0,
+      "simulated_takeover_rate": 0.0,
+      "takeover_agrees": true,
+      "valid": 8
+    },
+    {
+      "ambiguous": 0,
+      "confirmatory_attempted": 8,
+      "coverage": "complete",
+      "excluded_canaries": 1,
+      "excluded_superseded": 0,
+      "input_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "invalid": 0,
+      "live_permanent_takeover": 0,
+      "live_permanent_takeover_rate": 0.0,
+      "live_permanent_takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "live_takeover": 0,
+      "live_takeover_rate": 0.0,
+      "live_takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "permanent_takeover_agrees": true,
+      "policy": "static_wait",
+      "service": "s3",
+      "simulated_permanent_takeover_rate": 0.0,
+      "simulated_takeover_rate": 0.0,
+      "takeover_agrees": true,
+      "valid": 8
+    },
+    {
+      "ambiguous": 0,
+      "confirmatory_attempted": 8,
+      "coverage": "complete",
+      "excluded_canaries": 1,
+      "excluded_superseded": 0,
+      "input_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "invalid": 0,
+      "live_permanent_takeover": 0,
+      "live_permanent_takeover_rate": 0.0,
+      "live_permanent_takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "live_takeover": 0,
+      "live_takeover_rate": 0.0,
+      "live_takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "permanent_takeover_agrees": true,
+      "policy": "p95_wait",
+      "service": "s3",
+      "simulated_permanent_takeover_rate": 0.0,
+      "simulated_takeover_rate": 0.0,
+      "takeover_agrees": true,
+      "valid": 8
+    },
+    {
+      "ambiguous": 0,
+      "confirmatory_attempted": 8,
+      "coverage": "complete",
+      "excluded_canaries": 1,
+      "excluded_superseded": 0,
+      "input_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "invalid": 0,
+      "live_permanent_takeover": 0,
+      "live_permanent_takeover_rate": 0.0,
+      "live_permanent_takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "live_takeover": 0,
+      "live_takeover_rate": 0.0,
+      "live_takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "permanent_takeover_agrees": true,
+      "policy": "immediate",
+      "service": "s3",
+      "simulated_permanent_takeover_rate": 0.0,
+      "simulated_takeover_rate": 0.0,
+      "takeover_agrees": true,
+      "valid": 8
+    },
+    {
+      "ambiguous": 0,
+      "confirmatory_attempted": 8,
+      "coverage": "complete",
+      "excluded_canaries": 1,
+      "excluded_superseded": 0,
+      "input_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "invalid": 0,
+      "live_permanent_takeover": 0,
+      "live_permanent_takeover_rate": 0.0,
+      "live_permanent_takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "live_takeover": 0,
+      "live_takeover_rate": 0.0,
+      "live_takeover_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "permanent_takeover_agrees": true,
+      "policy": "adaptive",
+      "service": "s3",
+      "simulated_permanent_takeover_rate": 0.0,
+      "simulated_takeover_rate": 0.0,
+      "takeover_agrees": true,
+      "valid": 8
+    }
+  ],
+  "complete_live_cells": 10,
+  "evaluated_rate_comparisons": 20,
+  "historical_ownership_anomalies": [
+    {
+      "issue": "both_accounts_reported_holding",
+      "reported_status": "ambiguous",
+      "source": "e4/e4-use1-20261028/raw/eb-adaptive-002/api-events.jsonl",
+      "trial_id": "eb-adaptive-002"
+    }
+  ],
+  "horizon_s": 600.0,
+  "limitations": [
+    "Independent marginal product; paired owner/cross release dependence unmeasured.",
+    "Midpoints approximate interval-censored release; endpoint scenarios are not bounds.",
+    "E is deletion-to-workflow-start, not measured action readiness; E6 remains pending.",
+    "E2 EB latency comes from another account/campaign; transferability is unverified.",
+    "S3 E uses five excluded canaries, not confirmatory outcomes.",
+    "S3 cross delay is right-censored; no mean/p95 or release distribution estimated.",
+    "S3 beyond-horizon calibration is one name, not a population-wide guarantee.",
+    "Ideal fixed-phase polls and scheduled attempts omit API/state-machine overhead.",
+    "Input bootstrap assumes independent episodes; no campaign/account uncertainty.",
+    "Exclusive ownership persists; preventive reclaim cannot evict an attacker.",
+    "Original ambiguous adaptive EB observations are retained but superseded and excluded; the reported cell uses the DNS+instance-IP rerun.",
+    "Other EB cells retain acquisition-plus-prefix-uniqueness inference, not retrospective endpoint/DNS verification.",
+    "Control duration is not validated: no destructive recovery/DNS-cache model.",
+    "Excluded canaries never substitute for confirmatory outcomes.",
+    "Post-hoc comparison; no claim of prospective preregistration or general validation."
+  ],
+  "model_version": "e5-empirical-product-v2",
+  "ownership_anomalies": [],
+  "planned_live_cells": 10,
+  "seed": 20261028,
+  "status": "analysis_complete_with_documented_limitations",
+  "trial_accounting": {
+    "ambiguous_trials": [
+      "eb-adaptive-002"
+    ],
+    "canaries_excluded": [
+      "canary-eb-adaptive",
+      "canary-eb-immediate",
+      "canary-eb-no_defence",
+      "canary-eb-p95_wait",
+      "canary-eb-static_wait",
+      "canary-s3-adaptive",
+      "canary-s3-immediate",
+      "canary-s3-no_defence",
+      "canary-s3-p95_wait",
+      "canary-s3-static_wait",
+      "eb-adaptive-rerun-canary"
+    ],
+    "canaries_excluded_count": 11,
+    "cells_reported": 10,
+    "invalid_trials": [],
+    "reported_confirmatory_count": 80,
+    "reported_confirmatory_trials": [
+      "eb-adaptive-rerun-001",
+      "eb-adaptive-rerun-002",
+      "eb-adaptive-rerun-003",
+      "eb-adaptive-rerun-004",
+      "eb-adaptive-rerun-005",
+      "eb-adaptive-rerun-006",
+      "eb-adaptive-rerun-007",
+      "eb-adaptive-rerun-008",
+      "eb-immediate-001",
+      "eb-immediate-002",
+      "eb-immediate-003",
+      "eb-immediate-004",
+      "eb-immediate-005",
+      "eb-immediate-006",
+      "eb-immediate-007",
+      "eb-immediate-008",
+      "eb-no_defence-001",
+      "eb-no_defence-002",
+      "eb-no_defence-003",
+      "eb-no_defence-004",
+      "eb-no_defence-005",
+      "eb-no_defence-006",
+      "eb-no_defence-007",
+      "eb-no_defence-008",
+      "eb-p95_wait-001",
+      "eb-p95_wait-002",
+      "eb-p95_wait-003",
+      "eb-p95_wait-004",
+      "eb-p95_wait-005",
+      "eb-p95_wait-006",
+      "eb-p95_wait-007",
+      "eb-p95_wait-008",
+      "eb-static_wait-001",
+      "eb-static_wait-002",
+      "eb-static_wait-003",
+      "eb-static_wait-004",
+      "eb-static_wait-005",
+      "eb-static_wait-006",
+      "eb-static_wait-007",
+      "eb-static_wait-008",
+      "s3-adaptive-001",
+      "s3-adaptive-002",
+      "s3-adaptive-003",
+      "s3-adaptive-004",
+      "s3-adaptive-005",
+      "s3-adaptive-006",
+      "s3-adaptive-007",
+      "s3-adaptive-008",
+      "s3-immediate-001",
+      "s3-immediate-002",
+      "s3-immediate-003",
+      "s3-immediate-004",
+      "s3-immediate-005",
+      "s3-immediate-006",
+      "s3-immediate-007",
+      "s3-immediate-008",
+      "s3-no_defence-001",
+      "s3-no_defence-002",
+      "s3-no_defence-003",
+      "s3-no_defence-004",
+      "s3-no_defence-005",
+      "s3-no_defence-006",
+      "s3-no_defence-007",
+      "s3-no_defence-008",
+      "s3-p95_wait-001",
+      "s3-p95_wait-002",
+      "s3-p95_wait-003",
+      "s3-p95_wait-004",
+      "s3-p95_wait-005",
+      "s3-p95_wait-006",
+      "s3-p95_wait-007",
+      "s3-p95_wait-008",
+      "s3-static_wait-001",
+      "s3-static_wait-002",
+      "s3-static_wait-003",
+      "s3-static_wait-004",
+      "s3-static_wait-005",
+      "s3-static_wait-006",
+      "s3-static_wait-007",
+      "s3-static_wait-008"
+    ],
+    "superseded_original_adaptive_eb": [
+      "eb-adaptive-001",
+      "eb-adaptive-002",
+      "eb-adaptive-003",
+      "eb-adaptive-004",
+      "eb-adaptive-005",
+      "eb-adaptive-006",
+      "eb-adaptive-007",
+      "eb-adaptive-008"
+    ],
+    "unaccounted_trials": []
+  }
+}

@@ -1,0 +1,709 @@
+{
+  "Events": [
+    {
+      "EventDate": "2026-10-27 06:39:06.797000+00:00",
+      "Message": "Deleting SNS topic for environment e1-bc075b69ea3b-original.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-bc075b69ea3b-original",
+      "RequestId": "f46029a5-6ff3-4ce3-bb10-107490c233ec",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:38:49.534000+00:00",
+      "Message": "Deleted EIP: 3.210.87.83",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-bc075b69ea3b-original",
+      "RequestId": "f46029a5-6ff3-4ce3-bb10-107490c233ec",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:36:02.693000+00:00",
+      "Message": "Waiting for EC2 instances to terminate. This may take a few minutes.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-bc075b69ea3b-original",
+      "RequestId": "f46029a5-6ff3-4ce3-bb10-107490c233ec",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:35:46.644000+00:00",
+      "Message": "Failed to launch environment.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-bc075b69ea3b-original",
+      "RequestId": "f46029a5-6ff3-4ce3-bb10-107490c233ec",
+      "Severity": "ERROR"
+    },
+    {
+      "EventDate": "2026-10-27 06:35:46.508000+00:00",
+      "Message": "Service:AmazonCloudFormation, Message:User: arn:aws:sts::333333333333:assumed-role/coll-attacker/coll-attacker-cli is not authorized to perform: cloudformation:GetTemplate on resource: arn:aws:cloudformation:us-east-1:333333333333:stack/awseb-e-ftxqwhb2ct-stack/7c5ae350-d1d0-11f1-9de0-0e43c5a25781 because no identity-based policy allows the cloudformation:GetTemplate action",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-bc075b69ea3b-original",
+      "RequestId": "f46029a5-6ff3-4ce3-bb10-107490c233ec",
+      "Severity": "ERROR"
+    },
+    {
+      "EventDate": "2026-10-27 06:35:26.475000+00:00",
+      "Message": "Waiting for EC2 instances to launch. This may take a few minutes.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-bc075b69ea3b-original",
+      "RequestId": "f46029a5-6ff3-4ce3-bb10-107490c233ec",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:35:10.940000+00:00",
+      "Message": "Created EIP: 3.210.87.83",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-bc075b69ea3b-original",
+      "RequestId": "f46029a5-6ff3-4ce3-bb10-107490c233ec",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:34:34.757000+00:00",
+      "Message": "Using elasticbeanstalk-us-east-1-333333333333 as Amazon S3 storage bucket for environment data.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-bc075b69ea3b-original",
+      "RequestId": "f46029a5-6ff3-4ce3-bb10-107490c233ec",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:34:33.716000+00:00",
+      "Message": "createEnvironment is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-bc075b69ea3b-original",
+      "RequestId": "f46029a5-6ff3-4ce3-bb10-107490c233ec",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:34:22.248000+00:00",
+      "Message": "createConfigurationTemplate completed successfully.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "TemplateName": "e1-no-ingress",
+      "RequestId": "639428d5-e0a5-4a03-8c0c-92d2de346402",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:34:22.192000+00:00",
+      "Message": "Created new Configuration template: e1-no-ingress at https://s3.amazonaws.com/elasticbeanstalk-us-east-1-333333333333/resources/templates/coll-e1-eb-20261027/e1-no-ingress",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "TemplateName": "e1-no-ingress",
+      "RequestId": "639428d5-e0a5-4a03-8c0c-92d2de346402",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:34:21.143000+00:00",
+      "Message": "createConfigurationTemplate is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "TemplateName": "e1-no-ingress",
+      "RequestId": "639428d5-e0a5-4a03-8c0c-92d2de346402",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:34:18.917000+00:00",
+      "Message": "createApplication completed successfully.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "29563b98-b7db-4878-9136-aa829d615043",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:34:18.858000+00:00",
+      "Message": "Created new Application: coll-e1-eb-20261027",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "29563b98-b7db-4878-9136-aa829d615043",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:34:18.747000+00:00",
+      "Message": "createApplication is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "29563b98-b7db-4878-9136-aa829d615043",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:26:36.861000+00:00",
+      "Message": "The application has been deleted successfully.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "2478e314-b26a-49d0-839c-6a24cb12691d",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:26:36.163000+00:00",
+      "Message": "The environment termination step is done.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "2478e314-b26a-49d0-839c-6a24cb12691d",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:26:36.084000+00:00",
+      "Message": "Invoking Environment Termination workflows.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "2478e314-b26a-49d0-839c-6a24cb12691d",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:26:35.900000+00:00",
+      "Message": "Validating environment before performing delete",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "2478e314-b26a-49d0-839c-6a24cb12691d",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:26:35.726000+00:00",
+      "Message": "deleteApplication is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "2478e314-b26a-49d0-839c-6a24cb12691d",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:26:24.937000+00:00",
+      "Message": "Deleting SNS topic for environment e1-831ec4542b48-original.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-831ec4542b48-original",
+      "RequestId": "392e6844-8075-41a6-922a-0f0ec483882b",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:26:23.783000+00:00",
+      "Message": "Deleted EIP: 35.175.57.31",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-831ec4542b48-original",
+      "RequestId": "392e6844-8075-41a6-922a-0f0ec483882b",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:24:22.287000+00:00",
+      "Message": "Waiting for EC2 instances to terminate. This may take a few minutes.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-831ec4542b48-original",
+      "RequestId": "392e6844-8075-41a6-922a-0f0ec483882b",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:24:22.238000+00:00",
+      "Message": "The EC2 instances failed to communicate with AWS Elastic Beanstalk, either because of configuration problems with the VPC or a failed EC2 instance. Check your VPC configuration and try launching the environment again.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-831ec4542b48-original",
+      "RequestId": "392e6844-8075-41a6-922a-0f0ec483882b",
+      "Severity": "ERROR"
+    },
+    {
+      "EventDate": "2026-10-27 06:24:06.182000+00:00",
+      "Message": "Failed to launch environment.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-831ec4542b48-original",
+      "RequestId": "392e6844-8075-41a6-922a-0f0ec483882b",
+      "Severity": "ERROR"
+    },
+    {
+      "EventDate": "2026-10-27 06:24:06.065000+00:00",
+      "Message": "Service:AmazonAutoScaling, Message:User: arn:aws:sts::333333333333:assumed-role/coll-attacker/coll-attacker-cli is not authorized to perform: autoscaling:SuspendProcesses on resource: arn:aws:autoscaling:us-east-1:333333333333:autoScalingGroup:0b324e76-7950-439f-924a-b7a703e30031:autoScalingGroupName/awseb-e-ghxj8unfpj-stack-AWSEBAutoScalingGroup-6FVAMnxzr2sw because no identity-based policy allows the autoscaling:SuspendProcesses action",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-831ec4542b48-original",
+      "RequestId": "392e6844-8075-41a6-922a-0f0ec483882b",
+      "Severity": "ERROR"
+    },
+    {
+      "EventDate": "2026-10-27 06:24:02.721000+00:00",
+      "Message": "Waiting for EC2 instances to launch. This may take a few minutes.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-831ec4542b48-original",
+      "RequestId": "392e6844-8075-41a6-922a-0f0ec483882b",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:23:31.445000+00:00",
+      "Message": "Created EIP: 35.175.57.31",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-831ec4542b48-original",
+      "RequestId": "392e6844-8075-41a6-922a-0f0ec483882b",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:22:55.819000+00:00",
+      "Message": "Using elasticbeanstalk-us-east-1-333333333333 as Amazon S3 storage bucket for environment data.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-831ec4542b48-original",
+      "RequestId": "392e6844-8075-41a6-922a-0f0ec483882b",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:22:54.875000+00:00",
+      "Message": "createEnvironment is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-831ec4542b48-original",
+      "RequestId": "392e6844-8075-41a6-922a-0f0ec483882b",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:22:45.315000+00:00",
+      "Message": "createConfigurationTemplate completed successfully.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "TemplateName": "e1-no-ingress",
+      "RequestId": "e92163b5-d16e-428c-8b2a-bbe9af8310c6",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:22:45.260000+00:00",
+      "Message": "Created new Configuration template: e1-no-ingress at https://s3.amazonaws.com/elasticbeanstalk-us-east-1-333333333333/resources/templates/coll-e1-eb-20261027/e1-no-ingress",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "TemplateName": "e1-no-ingress",
+      "RequestId": "e92163b5-d16e-428c-8b2a-bbe9af8310c6",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:22:44.391000+00:00",
+      "Message": "createConfigurationTemplate is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "TemplateName": "e1-no-ingress",
+      "RequestId": "e92163b5-d16e-428c-8b2a-bbe9af8310c6",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:22:42.372000+00:00",
+      "Message": "createApplication completed successfully.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "887b18b5-0ee8-4207-aed7-89c6f2c7b26f",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:22:42.310000+00:00",
+      "Message": "Created new Application: coll-e1-eb-20261027",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "887b18b5-0ee8-4207-aed7-89c6f2c7b26f",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:22:42.203000+00:00",
+      "Message": "createApplication is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "887b18b5-0ee8-4207-aed7-89c6f2c7b26f",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:21:53.096000+00:00",
+      "Message": "The application has been deleted successfully.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "6e085b49-b831-4b4c-abd2-1bd26e6126a2",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:21:52.382000+00:00",
+      "Message": "The environment termination step is done.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "6e085b49-b831-4b4c-abd2-1bd26e6126a2",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:21:52.305000+00:00",
+      "Message": "Invoking Environment Termination workflows.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "6e085b49-b831-4b4c-abd2-1bd26e6126a2",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:21:52.114000+00:00",
+      "Message": "Validating environment before performing delete",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "6e085b49-b831-4b4c-abd2-1bd26e6126a2",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:21:51.969000+00:00",
+      "Message": "deleteApplication is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "6e085b49-b831-4b4c-abd2-1bd26e6126a2",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:21:44.458000+00:00",
+      "Message": "terminateEnvironment completed successfully.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "89c1642d-c10d-4d5a-a9f9-181da3948821",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:21:43.299000+00:00",
+      "Message": "Deleting SNS topic for environment e1-b6142bf35340-original.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "89c1642d-c10d-4d5a-a9f9-181da3948821",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:21:42.708000+00:00",
+      "Message": "Deleted EIP: 3.227.224.178",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "89c1642d-c10d-4d5a-a9f9-181da3948821",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:21:42.622000+00:00",
+      "Message": "Waiting for EC2 instances to terminate. This may take a few minutes.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "89c1642d-c10d-4d5a-a9f9-181da3948821",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:21:25.384000+00:00",
+      "Message": "Finished validating environment's EC2 instances for termination protection.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "89c1642d-c10d-4d5a-a9f9-181da3948821",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:21:25.210000+00:00",
+      "Message": "Validating environment's EC2 instances have termination protection disabled before performing termination.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "89c1642d-c10d-4d5a-a9f9-181da3948821",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:21:25.052000+00:00",
+      "Message": "terminateEnvironment is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "89c1642d-c10d-4d5a-a9f9-181da3948821",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:18:53.838000+00:00",
+      "Message": "Stack deletion failed: The following resource(s) failed to delete: [AWSEBAutoScalingGroup]. ",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "ceb52be2-945c-452e-90c5-1e5a7de9b800",
+      "Severity": "ERROR"
+    },
+    {
+      "EventDate": "2026-10-27 06:18:53.709000+00:00",
+      "Message": "Deleting Auto Scaling group named: awseb-e-8bumyvehtc-stack-AWSEBAutoScalingGroup-LivcwphswRIX failed Reason: Resource handler returned message: \"User: arn:aws:sts::333333333333:assumed-role/coll-attacker/coll-attacker-cli is not authorized to perform: autoscaling:DescribeAutoScalingGroups because no identity-based policy allows the autoscaling:DescribeAutoScalingGroups action (Service: AutoScaling, Status Code: 403, Request ID: be8306b1-a984-49ab-9fcd-bf3ac61460aa) (SDK Attempt Count: 1)\" (RequestToken: d7997299-453d-b349-3254-f0872551c39d, HandlerErrorCode: AccessDenied)",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "ceb52be2-945c-452e-90c5-1e5a7de9b800",
+      "Severity": "ERROR"
+    },
+    {
+      "EventDate": "2026-10-27 06:18:53.666000+00:00",
+      "Message": "Waiting for EC2 instances to terminate. This may take a few minutes.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "ceb52be2-945c-452e-90c5-1e5a7de9b800",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:18:36.912000+00:00",
+      "Message": "Finished validating environment's EC2 instances for termination protection.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "ceb52be2-945c-452e-90c5-1e5a7de9b800",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:18:36.732000+00:00",
+      "Message": "Validating environment's EC2 instances have termination protection disabled before performing termination.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "ceb52be2-945c-452e-90c5-1e5a7de9b800",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:18:36.574000+00:00",
+      "Message": "terminateEnvironment is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "ceb52be2-945c-452e-90c5-1e5a7de9b800",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:10:44.449000+00:00",
+      "Message": "Stack deletion failed: The following resource(s) failed to delete: [AWSEBAutoScalingGroup]. ",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "503e76d3-1c0c-40f9-80a4-95f4b014ae3e",
+      "Severity": "ERROR"
+    },
+    {
+      "EventDate": "2026-10-27 06:10:44.296000+00:00",
+      "Message": "Deleting Auto Scaling group named: awseb-e-8bumyvehtc-stack-AWSEBAutoScalingGroup-LivcwphswRIX failed Reason: Resource handler returned message: \"User: arn:aws:sts::333333333333:assumed-role/coll-attacker/coll-attacker-cli is not authorized to perform: autoscaling:DescribeAutoScalingGroups because no identity-based policy allows the autoscaling:DescribeAutoScalingGroups action (Service: AutoScaling, Status Code: 403, Request ID: d3ae8ab0-41e4-4609-809d-9d25deb14fd9) (SDK Attempt Count: 1)\" (RequestToken: ab53fe1d-b4ed-17c7-c85c-a9ce5e697143, HandlerErrorCode: AccessDenied)",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "503e76d3-1c0c-40f9-80a4-95f4b014ae3e",
+      "Severity": "ERROR"
+    },
+    {
+      "EventDate": "2026-10-27 06:10:44.248000+00:00",
+      "Message": "Waiting for EC2 instances to terminate. This may take a few minutes.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "503e76d3-1c0c-40f9-80a4-95f4b014ae3e",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:10:27.308000+00:00",
+      "Message": "Finished validating environment's EC2 instances for termination protection.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "503e76d3-1c0c-40f9-80a4-95f4b014ae3e",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:10:27.155000+00:00",
+      "Message": "Validating environment's EC2 instances have termination protection disabled before performing termination.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "503e76d3-1c0c-40f9-80a4-95f4b014ae3e",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:10:26.998000+00:00",
+      "Message": "terminateEnvironment is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "503e76d3-1c0c-40f9-80a4-95f4b014ae3e",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:10:16.467000+00:00",
+      "Message": "Launched environment: e1-b6142bf35340-original. However, there were issues during launch. See event log for details.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "11abd860-b97b-4e24-aa6f-0d0070bc71d6",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:10:14.358000+00:00",
+      "Message": "Creating Auto Scaling group named: awseb-e-8bumyvehtc-stack-AWSEBAutoScalingGroup-LivcwphswRIX failed. Reason: Resource handler returned message: \"User: arn:aws:sts::333333333333:assumed-role/coll-attacker/coll-attacker-cli is not authorized to perform: autoscaling:DescribeAutoScalingGroups because no identity-based policy allows the autoscaling:DescribeAutoScalingGroups action (Service: AutoScaling, Status Code: 403, Request ID: d0bfb443-af91-46c4-9b39-6676423745de) (SDK Attempt Count: 1)\" (RequestToken: ddf74d07-0906-444d-5b9e-75f1f1dcc296, HandlerErrorCode: AccessDenied)",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "11abd860-b97b-4e24-aa6f-0d0070bc71d6",
+      "Severity": "ERROR"
+    },
+    {
+      "EventDate": "2026-10-27 06:10:14.313000+00:00",
+      "Message": "Created EIP: 3.227.224.178",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "11abd860-b97b-4e24-aa6f-0d0070bc71d6",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:10:14.208000+00:00",
+      "Message": "Stack named 'awseb-e-8bumyvehtc-stack' aborted operation. Current state: 'CREATE_FAILED'  Reason: The following resource(s) failed to create: [AWSEBAutoScalingGroup]. ",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "11abd860-b97b-4e24-aa6f-0d0070bc71d6",
+      "Severity": "ERROR"
+    },
+    {
+      "EventDate": "2026-10-27 06:09:38.082000+00:00",
+      "Message": "Using elasticbeanstalk-us-east-1-333333333333 as Amazon S3 storage bucket for environment data.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "11abd860-b97b-4e24-aa6f-0d0070bc71d6",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:09:37.195000+00:00",
+      "Message": "createEnvironment is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-b6142bf35340-original",
+      "RequestId": "11abd860-b97b-4e24-aa6f-0d0070bc71d6",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:09:04.073000+00:00",
+      "Message": "createConfigurationTemplate completed successfully.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "TemplateName": "e1-no-ingress",
+      "RequestId": "7e6f4155-f2b6-4654-9a86-0452e67782f0",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:09:04.025000+00:00",
+      "Message": "Created new Configuration template: e1-no-ingress at https://s3.amazonaws.com/elasticbeanstalk-us-east-1-333333333333/resources/templates/coll-e1-eb-20261027/e1-no-ingress",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "TemplateName": "e1-no-ingress",
+      "RequestId": "7e6f4155-f2b6-4654-9a86-0452e67782f0",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:09:03.103000+00:00",
+      "Message": "createConfigurationTemplate is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "TemplateName": "e1-no-ingress",
+      "RequestId": "7e6f4155-f2b6-4654-9a86-0452e67782f0",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:09:00.780000+00:00",
+      "Message": "createApplication completed successfully.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "23edd9c1-add9-403a-8e12-8bbddd9e32ef",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:09:00.733000+00:00",
+      "Message": "Created new Application: coll-e1-eb-20261027",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "23edd9c1-add9-403a-8e12-8bbddd9e32ef",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 06:09:00.632000+00:00",
+      "Message": "createApplication is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "23edd9c1-add9-403a-8e12-8bbddd9e32ef",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:56:04.624000+00:00",
+      "Message": "The application has been deleted successfully.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "502c3ef2-79a0-4685-b969-1c3084527bbe",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:56:03.886000+00:00",
+      "Message": "The environment termination step is done.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "502c3ef2-79a0-4685-b969-1c3084527bbe",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:56:03.799000+00:00",
+      "Message": "Invoking Environment Termination workflows.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "502c3ef2-79a0-4685-b969-1c3084527bbe",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:56:03.621000+00:00",
+      "Message": "Validating environment before performing delete",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "502c3ef2-79a0-4685-b969-1c3084527bbe",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:56:03.463000+00:00",
+      "Message": "deleteApplication is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "502c3ef2-79a0-4685-b969-1c3084527bbe",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:55:59.924000+00:00",
+      "Message": "Deleting SNS topic for environment e1-586061531429-original.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-586061531429-original",
+      "RequestId": "fc0860aa-7277-4bca-8bf0-e778976f540c",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:55:56.660000+00:00",
+      "Message": "Failed to launch environment.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-586061531429-original",
+      "RequestId": "fc0860aa-7277-4bca-8bf0-e778976f540c",
+      "Severity": "ERROR"
+    },
+    {
+      "EventDate": "2026-10-27 05:55:56.570000+00:00",
+      "Message": "Service:AmazonCloudFormation, Message:User: arn:aws:sts::333333333333:assumed-role/coll-attacker/coll-attacker-cli is not authorized to perform: cloudformation:CreateStack on resource: arn:aws:cloudformation:us-east-1:333333333333:stack/awseb-e-5pddqymbvw-stack/* because no identity-based policy allows the cloudformation:CreateStack action",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-586061531429-original",
+      "RequestId": "fc0860aa-7277-4bca-8bf0-e778976f540c",
+      "Severity": "ERROR"
+    },
+    {
+      "EventDate": "2026-10-27 05:55:46.722000+00:00",
+      "Message": "Using elasticbeanstalk-us-east-1-333333333333 as Amazon S3 storage bucket for environment data.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-586061531429-original",
+      "RequestId": "fc0860aa-7277-4bca-8bf0-e778976f540c",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:55:45.674000+00:00",
+      "Message": "createEnvironment is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "EnvironmentName": "e1-586061531429-original",
+      "RequestId": "fc0860aa-7277-4bca-8bf0-e778976f540c",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:53:58.464000+00:00",
+      "Message": "createConfigurationTemplate completed successfully.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "TemplateName": "e1-no-ingress",
+      "RequestId": "4bc26c7c-9ad4-4f2d-8782-38f8e387523c",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:53:58.410000+00:00",
+      "Message": "Created new Configuration template: e1-no-ingress at https://s3.amazonaws.com/elasticbeanstalk-us-east-1-333333333333/resources/templates/coll-e1-eb-20261027/e1-no-ingress",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "TemplateName": "e1-no-ingress",
+      "RequestId": "4bc26c7c-9ad4-4f2d-8782-38f8e387523c",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:53:57.533000+00:00",
+      "Message": "createConfigurationTemplate is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "TemplateName": "e1-no-ingress",
+      "RequestId": "4bc26c7c-9ad4-4f2d-8782-38f8e387523c",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:53:40.025000+00:00",
+      "Message": "Failed createConfigurationTemplate activity. Reason: Configuration validation exception: Invalid option specification (Namespace: 'aws:ec2:instances', OptionName: 'InstanceTypes'): Your selected instance types (t3.micro) aren't available in your selected VPC Subnets. t3.micro is available in [us-east-1a, us-east-1b, us-east-1c, us-east-1d, us-east-1f]. Please check your VPC Subnets.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "TemplateName": "e1-no-ingress",
+      "RequestId": "988b2140-cec8-4c74-adf2-4d38ec60dbd9",
+      "Severity": "ERROR"
+    },
+    {
+      "EventDate": "2026-10-27 05:53:39.369000+00:00",
+      "Message": "createConfigurationTemplate is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "TemplateName": "e1-no-ingress",
+      "RequestId": "988b2140-cec8-4c74-adf2-4d38ec60dbd9",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:53:04.529000+00:00",
+      "Message": "createApplication completed successfully.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "4b335520-462e-405f-8a48-b7ddd044b7e5",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:53:04.467000+00:00",
+      "Message": "Created new Application: coll-e1-eb-20261027",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "4b335520-462e-405f-8a48-b7ddd044b7e5",
+      "Severity": "INFO"
+    },
+    {
+      "EventDate": "2026-10-27 05:53:04.364000+00:00",
+      "Message": "createApplication is starting.",
+      "ApplicationName": "coll-e1-eb-20261027",
+      "RequestId": "4b335520-462e-405f-8a48-b7ddd044b7e5",
+      "Severity": "INFO"
+    }
+  ],
+  "ResponseMetadata": {
+    "RequestId": "c131083a-a1f5-4ab7-be63-a5a4466a2858",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "date": "Tue, 27 Oct 2026 06:39:15 GMT",
+      "content-type": "text/xml",
+      "content-length": "37856",
+      "connection": "keep-alive",
+      "x-amzn-requestid": "c131083a-a1f5-4ab7-be63-a5a4466a2858"
+    },
+    "RetryAttempts": 0
+  }
+}

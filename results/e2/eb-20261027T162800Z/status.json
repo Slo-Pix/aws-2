@@ -1,0 +1,63 @@
+{
+  "status": "stopped",
+  "started_utc": "2026-10-27T16:27:15.514334+00:00",
+  "trials": [
+    {
+      "index": 0,
+      "label": "canary",
+      "original": "e2-original-db47f43884d649ef",
+      "placeholder": "coll-e2-eb-c61fc1e6b81edf3e",
+      "cname_prefix": "coll-e2-db47f43884d649ef",
+      "status": "waiting_for_deployed_defender",
+      "cleanup": "environments_terminated_inventory_removed_rule_disabled",
+      "inventory_keys": [
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e2-original-db47f43884d649ef"
+        },
+        {
+          "class_region": "inventory#ebs#us-east-1",
+          "ts": "e-uxfnrzfxei"
+        }
+      ],
+      "original_id": "e-uxfnrzfxei",
+      "deletion": {
+        "operation": "TerminateOriginalMeasured",
+        "utc_start": "2026-10-27T16:29:57.483334+00:00",
+        "start_s": 151.9972669609997,
+        "outcome": "success",
+        "end_s": 152.66880317499454,
+        "utc_end": "2026-10-27T16:29:58.154881+00:00",
+        "request_id": "2faeb587-3f46-4722-885b-c965bdcb82df",
+        "http_status": 200,
+        "sdk_retries": 0
+      },
+      "execution_arn": "arn:aws:states:us-east-1:333333333333:execution:coll-e2-reclaim:eb-96a4296339c25d294e9e0de4edad0fbabeb77495"
+    }
+  ],
+  "cleanup": "trial_resources_cleaned",
+  "budget_usd": 10,
+  "runtime_hours": 6,
+  "config": {
+    "account": "333333333333",
+    "application": "coll-e2-eb-20261027",
+    "function_name": "coll-e2-reclaim",
+    "history_table": "coll-e2-d-history",
+    "region": "us-east-1",
+    "rule_name": "coll-e2-on-eb-delete",
+    "security_group": "sg-03d27bc90fe9eb297",
+    "state_machine_arn": "arn:aws:states:us-east-1:333333333333:stateMachine:coll-e2-reclaim",
+    "template": "e2-no-ingress",
+    "trail_name": "coll-e2-trail"
+  },
+  "collection_deadline_utc": "2026-10-27T22:04:10.590909+00:00",
+  "heartbeat_utc": "2026-10-27T16:40:35.703977+00:00",
+  "pid": 2796170,
+  "last_operation": "ExportHistory",
+  "defender_source_sha256": "a445af4cdd9c8869297475fe71c9ea4f5476ab69f8ac966f47c6ad008df55543",
+  "lambda_code_sha256": "GYlNKUnrlGyZJ92OnuJ+9QhlwjPCpbr8T5ZbE4KLV5M=",
+  "lambda_timeout_seconds": 90,
+  "error": "Deployed workflow failed: FAILED; see execution.json",
+  "cleanup_failures": [],
+  "retained": "Terraform controller resources, logs, shared EB storage; administrator teardown/audit required"
+}

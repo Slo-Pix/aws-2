@@ -1,0 +1,75 @@
+{
+  "acquisition_offset_s": 3647.7988936999973,
+  "action": "delete_record",
+  "activation_submitted_at_s": 3674.1123047,
+  "activation_utc": "2026-11-18T20:49:30.261086Z",
+  "attacker_attempts": 59,
+  "censored": false,
+  "classification": "external_confirmed",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-18T20:50:23.387771+00:00",
+  "decision_started_utc": "2026-11-18T20:50:23.093271+00:00",
+  "error_count": 0,
+  "external_control_verified": true,
+  "external_control_verified_at_s": 3651.9953941999993,
+  "failure_reason": "",
+  "false_containment": false,
+  "first_cessation_s": 59.69133119999606,
+  "hostname": "e7-s3-takeover-sweep-003.e3-lab.example-testbed.tld",
+  "mutation_submitted_utc": "2026-11-18T20:50:23.544758+00:00",
+  "raw": {
+    "decision": {
+      "action": "delete_record",
+      "basis": "bucket exists and is not owned by registered account",
+      "classification": "external_confirmed",
+      "decided_at": "2026-11-18T20:50:23.387771+00:00",
+      "dedupe_key": "d8da5f40-66ad-a6f8-70a1-2111aa078ace",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "body_sha256": "972995081870891b45c23257bdbbc12a035273a722ff51d9d945d55e51e1e0ce",
+          "checked": true,
+          "http_status": 200,
+          "matches_registered_owner_body": false
+        },
+        "record": {
+          "Name": "e7-s3-takeover-sweep-003.e3-lab.example-testbed.tld.",
+          "ResourceRecords": [
+            {
+              "Value": "e7-s3-takeover-sweep-003.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+            }
+          ],
+          "TTL": 60,
+          "Type": "CNAME"
+        },
+        "resource": {
+          "head": "foreign",
+          "method": "s3-head-bucket-expected-owner"
+        }
+      },
+      "finished_at": "2026-11-18T20:50:23.793255+00:00",
+      "hostname": "e7-s3-takeover-sweep-003.e3-lab.example-testbed.tld",
+      "mutation": {
+        "change_id": "/change/C001901636OG5G8IIGO9T",
+        "outcome": "submitted",
+        "submitted_at": "2026-11-18T20:50:23.544758+00:00"
+      },
+      "notification": {
+        "message_id": "48a0b5ec-6cec-5f4b-9cd2-d6947d237d33",
+        "status": "sent"
+      },
+      "policy": "delete_record",
+      "retries": [],
+      "started_at": "2026-11-18T20:50:23.093271+00:00",
+      "trigger": "sweep"
+    }
+  },
+  "reappeared": false,
+  "route53_insync_observed_utc": "2026-11-18T20:50:52.204964Z",
+  "scenario": "takeover",
+  "service": "s3",
+  "status": "contained",
+  "sustained_cessation_s": 103.20084710000083,
+  "trial_id": "s3-takeover-sweep-003",
+  "trigger": "sweep"
+}

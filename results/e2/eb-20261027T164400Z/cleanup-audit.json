@@ -1,0 +1,345 @@
+{
+  "checked_utc": "2026-10-27T20:27:36Z",
+  "scoped_residuals": {
+    "applications": [],
+    "environments": [],
+    "security_groups": [],
+    "instances": [],
+    "volumes": [],
+    "addresses": [],
+    "autoscaling_groups": [],
+    "stacks": [],
+    "log_groups": []
+  },
+  "terraform_state_resources": [],
+  "controller_absence_checks": [
+    {
+      "service": "lambda",
+      "operation": "get_function_configuration",
+      "parameters": {
+        "FunctionName": "coll-e2-reclaim"
+      },
+      "status": "verified_absent"
+    },
+    {
+      "service": "stepfunctions",
+      "operation": "describe_state_machine",
+      "parameters": {
+        "stateMachineArn": "arn:aws:states:us-east-1:333333333333:stateMachine:coll-e2-reclaim"
+      },
+      "status": "verified_absent"
+    },
+    {
+      "service": "events",
+      "operation": "describe_rule",
+      "parameters": {
+        "Name": "coll-e2-on-eb-delete"
+      },
+      "status": "verified_absent"
+    },
+    {
+      "service": "events",
+      "operation": "describe_rule",
+      "parameters": {
+        "Name": "coll-e2-on-delete"
+      },
+      "status": "verified_absent"
+    },
+    {
+      "service": "dynamodb",
+      "operation": "describe_table",
+      "parameters": {
+        "TableName": "coll-e2-d-history"
+      },
+      "status": "verified_absent"
+    },
+    {
+      "service": "cloudtrail",
+      "operation": "get_trail_status",
+      "parameters": {
+        "Name": "coll-e2-trail"
+      },
+      "status": "verified_absent"
+    },
+    {
+      "service": "iam",
+      "operation": "get_policy",
+      "parameters": {
+        "PolicyArn": "arn:aws:iam::333333333333:policy/coll-e2-eb-runtime"
+      },
+      "status": "verified_absent"
+    },
+    {
+      "service": "s3",
+      "operation": "head_bucket",
+      "parameters": {
+        "Bucket": "coll-trail-logs-333333333333-coll-e2"
+      },
+      "status": "verified_absent"
+    },
+    {
+      "service": "iam",
+      "operation": "get_role",
+      "parameters": {
+        "RoleName": "coll-e2-events"
+      },
+      "status": "verified_absent"
+    },
+    {
+      "service": "iam",
+      "operation": "get_role",
+      "parameters": {
+        "RoleName": "coll-e2-sfn"
+      },
+      "status": "verified_absent"
+    },
+    {
+      "service": "iam",
+      "operation": "get_role",
+      "parameters": {
+        "RoleName": "coll-e2-reclaim-lambda"
+      },
+      "status": "verified_absent"
+    }
+  ],
+  "retained_shared_eb_storage_objects": [
+    {
+      "key": ".elasticbeanstalk",
+      "size": 0
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-2f3djygmx5/eb-deployment-5311bf49-422e-4006-932a-9825d8bbc76c.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-2kvptq3ymj/eb-deployment-2580b719-2459-4f00-a2fb-7e34701808d9.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-2qjmva8zpr/eb-deployment-6c7a919d-2aed-4ac8-b3a6-3e1bf4bd940a.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-2zwdz9v2cy/eb-deployment-6ef7fe1e-7b49-46fa-b201-8d7e38ec7263.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-33d8pgk5pa/eb-deployment-17eee45c-1bca-49fa-9d20-3ca8f63b93a3.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-3qmt4z5qwp/eb-deployment-020bbef8-0416-4431-bfda-ae4e36ff733d.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-5q2vmc4pp8/eb-deployment-ec538cd8-3281-402e-86a9-fbffc7aa0c4c.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-6drfcxkppa/eb-deployment-dfa1f478-febf-4486-ac63-ba4705c5e0c0.log",
+      "size": 1552
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-728fwuyzsm/eb-deployment-4481a6b0-25dc-429d-b848-b55a2521e473.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-7brquxcrxp/eb-deployment-19878f09-a083-45a6-8547-83c808f9d5c1.log",
+      "size": 1537
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-bmbm82auer/eb-deployment-5e2d4e43-fdac-4b1b-9903-7dc540e05563.log",
+      "size": 1552
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-bnmm3imv3f/eb-deployment-70d7b39a-9858-4764-b434-ceef884f5eab.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-bw8pnmhepg/eb-deployment-f5f6d86c-82f9-4d1e-8e73-0f08ca2a43df.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-csmuave8du/eb-deployment-e7f41069-aa85-4a33-b629-5193088c0875.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-d2n2ufsxit/eb-deployment-beef4c21-45e6-4808-a27a-aebf8b612dfa.log",
+      "size": 1552
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-dfjygibt42/eb-deployment-675ff78c-75dc-4821-964d-e602c8a9e4d7.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-esk22ma2ew/eb-deployment-66d0fcd0-376d-4915-a008-913cc370a42d.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-fgkmjvjvhm/eb-deployment-470e27a8-5a99-462b-92c3-5ea1922ebfeb.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-fsytfapr8m/eb-deployment-4511df67-3ce9-46ce-94e5-0d0ad1d280fa.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-gyiih4qgvj/eb-deployment-f81ae4c3-9a31-47f5-bc6b-aa311ddaaa23.log",
+      "size": 1552
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-h2ut3j2hte/eb-deployment-23b9168a-ffc9-4089-b234-5ff8c60639c6.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-haxy2xeai2/eb-deployment-9552b8d3-e870-4082-8619-fd3608e83cd4.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-i2uybggiub/eb-deployment-fae8151a-f9a8-4de5-8717-dcf343548fd8.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-j8jxced4iv/eb-deployment-539f8649-7a5e-473f-9701-98d90be5f5e8.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-jeff3ccf2n/eb-deployment-05915a01-3cc1-42d8-ab99-2f1634083744.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-jm6gptpiby/eb-deployment-ca946613-f49d-4cda-8439-dd6ec4e0fab6.log",
+      "size": 1552
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-jrt7tymmv8/eb-deployment-adee0586-ca5d-43b6-8b07-23809a0acfb6.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-khni7q7tca/eb-deployment-888b3576-d752-44c0-baa3-e65b874d6a5b.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-kqkxd2kzmm/eb-deployment-9036a83a-f500-4dad-b35f-8296884e1c16.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-mc4qvatcp6/eb-deployment-3302b936-47c0-40d8-b5ec-6944b9de78fa.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-mcbxb28x7q/eb-deployment-18ae6293-94bb-46a4-bd8e-d93ebea82519.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-mnd5kptwbc/eb-deployment-3296f91f-0a18-4cf9-9048-345f753e92df.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-mp3jga4tuk/eb-deployment-3a6aeb94-9cf3-4bef-a758-e1d3e8b9839b.log",
+      "size": 1552
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-mr439rt62p/eb-deployment-31c8b6e3-65a3-4bb4-929b-ef9e4af9f3f4.log",
+      "size": 1552
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-mwe5zihppt/eb-deployment-8687f075-47c7-411a-a6a6-688c0be2af22.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-ngpj9mhtzh/eb-deployment-73d6599d-13aa-4075-baab-e54258c5e3e9.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-ny3uaiagmm/eb-deployment-120e2dc1-ec14-4dbe-ab1c-5b1e99e23c53.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-p2dr2smcqz/eb-deployment-db16319e-f9b3-4bbc-9a46-a76351838a67.log",
+      "size": 1552
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-p5sdmqwqxi/eb-deployment-191c4a58-43d5-4827-962d-8b70e9d17af7.log",
+      "size": 1537
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-pfrj7pt3bu/eb-deployment-b3718a0e-6fa6-4baf-be54-0b1e1a1935e4.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-puvh3e2vgx/eb-deployment-6ce8f761-c7b1-4c68-a178-093886eaf3f6.log",
+      "size": 1552
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-puzsaiz4uv/eb-deployment-a23fa7f0-b463-4f8a-9690-51c7cfe554a6.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-r5ktswms2i/eb-deployment-1b65b79f-e42e-45c0-94c2-341f67d7ef9e.log",
+      "size": 1552
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-scnzmf2j7n/eb-deployment-478d5991-5cb6-45e1-a1eb-133261dfc57e.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-stmvynmrry/eb-deployment-3b854b61-0af3-4cb3-8bda-c80e437bafc0.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-tir5g2ejuv/eb-deployment-70f5a491-843c-43f9-a70d-936ec1b94e54.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-uazi3tm9sf/eb-deployment-9497aec8-3f13-48d0-9090-a1f7ef083d78.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-ubmgkrf2wy/eb-deployment-85972157-4769-468f-951c-6f10ddd8b585.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-ueji76jfsy/eb-deployment-0a0df35d-d3cb-4946-a643-7da0454cc814.log",
+      "size": 1537
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-umjnxqr4af/eb-deployment-c55e7afd-898f-4ee3-9f44-b103412ee327.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-uxfnrzfxei/eb-deployment-487ffcb3-e8c9-46f0-b2db-a533607b54bf.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-vsnmpjmjde/eb-deployment-59b3c783-9cd9-46f2-b518-408e35c33263.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-winam5zhrb/eb-deployment-a3bddbdb-a7b3-43e0-93b6-4bf8c7d9481c.log",
+      "size": 1552
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-x2qa2tm6yi/eb-deployment-4430e6c3-ace3-40d9-a2a9-3d0271bfca49.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-xpdrcypuu3/eb-deployment-795707b8-b5b7-4531-8ac1-d12fe067cee9.log",
+      "size": 1547
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-ycwipqwvra/eb-deployment-1fd22250-87f1-4d7e-858f-6e0a21c14800.log",
+      "size": 1542
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-yq7yb2yj3r/eb-deployment-d4636f89-1277-4c2c-8669-bb1c2e848647.log",
+      "size": 1537
+    },
+    {
+      "key": "resources/environments/logs/deployments/e-z6xiybrqip/eb-deployment-ef2334a7-2f00-4151-8296-3c2f9ffa5603.log",
+      "size": 1547
+    }
+  ],
+  "status": "verified_no_scoped_residuals",
+  "billing": "not queried; no exact expenditure claim"
+}

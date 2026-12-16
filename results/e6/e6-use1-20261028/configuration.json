@@ -1,0 +1,22 @@
+{
+  "campaign": "e6-use1-20261028",
+  "region": "us-east-1",
+  "owner_profile": "e3-owner",
+  "owner_account": "111111111111",
+  "attacker_account": null,
+  "namespace": "team-e6",
+  "statemachine_variant": "statemachine-e6.asl.json",
+  "services": ["s3", "eb"],
+  "eb_schedule": {"start_offset_seconds": 0, "delta_seconds": 240, "max_attempts": 5},
+  "s3_schedule": {"start_offset_seconds": 0, "delta_seconds": 20, "max_attempts": 5},
+  "free_tier_guard": {
+    "metric": "AWS Step Functions StateTransition",
+    "monthly_free_limit": 4000,
+    "ceiling": 3960,
+    "used_at_start_note": "queried live at run start; 3435 as of the 2026-10-28 alert",
+    "max_per_service": 30,
+    "note": "confirmatory sample sized from canary-measured transitions so the worst case never crosses the ceiling; may be below the 30/service target (operator-imposed free-tier deviation)"
+  },
+  "horizons": {"workflow_s": 900, "eb_ready_s": 1200},
+  "route53_stage": "not_applicable (preventive reclaim makes no DNS change)"
+}

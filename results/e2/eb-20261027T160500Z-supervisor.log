@@ -1,0 +1,22 @@
+{"checked_utc": "2026-10-27T16:04:10Z", "status": "preflight", "heartbeat_utc": "2026-10-27T16:04:10.443213+00:00", "verified_confirmatory": 0, "last_operation": null, "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T16:09:10Z", "status": "running", "heartbeat_utc": "2026-10-27T16:08:55.928969+00:00", "verified_confirmatory": 0, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T16:14:27Z", "status": "running", "heartbeat_utc": "2026-10-27T16:14:25.219993+00:00", "verified_confirmatory": 0, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{"checked_utc": "2026-10-27T16:19:27Z", "status": "running", "heartbeat_utc": "2026-10-27T16:19:20.155712+00:00", "verified_confirmatory": 0, "last_operation": "DescribeExecution", "error": null, "cleanup": "not_started"}
+{
+  "status": "stopped",
+  "pid": 2720044,
+  "error": "Deployed workflow failed: ABORTED; see execution.json",
+  "teardown": "failed",
+  "teardown_error": "See terraform-teardown.log"
+}
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/aws/results/e2/supervise.py", line 215, in <module>
+    
+  File "/home/user/aws/results/e2/supervise.py", line 211, in main
+    print(json.dumps(final, indent=2), flush=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: E2 incomplete; inspect supervisor-status.json

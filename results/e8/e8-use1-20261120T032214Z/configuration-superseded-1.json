@@ -1,0 +1,18 @@
+{
+  "budget_ceiling_usd": 5.0,
+  "campaign": "e8-use1-20261120T032214Z",
+  "horizon_s": 600.0,
+  "interval_s": 60.0,
+  "namespace_mode": "account-regional",
+  "owner_account": "111111111111",
+  "owner_profile": "e3-owner",
+  "per_trial_cost_usd": 0.01,
+  "region": "us-east-1",
+  "runtime_cap_s": 14400.0,
+  "second_account": "222222222222",
+  "second_profile": "e3-second",
+  "subtree": "e3-lab.example-testbed.tld",
+  "web_poll_horizon_s": 120.0,
+  "web_poll_interval_s": 10.0,
+  "zone_id": "Z07762652U5SXI7ZJLIJ7"
+}

@@ -1,0 +1,164 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "E2EnvironmentLifecycle",
+      "Effect": "Allow",
+      "Action": [
+        "elasticbeanstalk:CreateEnvironment",
+        "elasticbeanstalk:TerminateEnvironment",
+        "elasticbeanstalk:ListTagsForResource",
+        "elasticbeanstalk:AddTags",
+        "elasticbeanstalk:RemoveTags"
+      ],
+      "Resource": [
+        "arn:aws:elasticbeanstalk:us-east-1:111111111111:application/team-e4-app",
+        "arn:aws:elasticbeanstalk:us-east-1:111111111111:configurationtemplate/team-e4-app/team-e4-no-ingress",
+        "arn:aws:elasticbeanstalk:us-east-1:111111111111:environment/team-e4-app/team-e4-eb-*",
+        "arn:aws:elasticbeanstalk:us-east-1::solutionstack/*"
+      ]
+    },
+    {
+      "Sid": "RegionalProvisioningDiscovery",
+      "Effect": "Allow",
+      "Action": [
+        "elasticbeanstalk:Describe*",
+        "elasticbeanstalk:ListAvailableSolutionStacks",
+        "ec2:Describe*",
+        "autoscaling:Describe*",
+        "cloudformation:Describe*",
+        "cloudformation:List*",
+        "cloudformation:Get*",
+        "cloudformation:ValidateTemplate"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-1"
+        }
+      }
+    },
+    {
+      "Sid": "GeneratedEBStacks",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateStack",
+        "cloudformation:UpdateStack",
+        "cloudformation:DeleteStack",
+        "cloudformation:SignalResource",
+        "cloudformation:TagResource",
+        "cloudformation:UntagResource"
+      ],
+      "Resource": "arn:aws:cloudformation:us-east-1:111111111111:stack/awseb-e-*/*"
+    },
+    {
+      "Sid": "GeneratedEBAutoScaling",
+      "Effect": "Allow",
+      "Action": "autoscaling:*",
+      "Resource": [
+        "arn:aws:autoscaling:us-east-1:111111111111:launchConfiguration:*:launchConfigurationName/awseb-e-*",
+        "arn:aws:autoscaling:us-east-1:111111111111:autoScalingGroup:*:autoScalingGroupName/awseb-e-*"
+      ]
+    },
+    {
+      "Sid": "RegionalInstanceProvisioning",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:RunInstances",
+        "ec2:CreateLaunchTemplate",
+        "ec2:CreateLaunchTemplateVersion",
+        "ec2:DeleteLaunchTemplate",
+        "ec2:DeleteLaunchTemplateVersions",
+        "ec2:CreateTags",
+        "ec2:DeleteTags",
+        "ec2:AllocateAddress",
+        "ec2:AssociateAddress",
+        "ec2:DisassociateAddress",
+        "ec2:ReleaseAddress"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-1"
+        }
+      }
+    },
+    {
+      "Sid": "TerminateOnlyEBStackInstances",
+      "Effect": "Allow",
+      "Action": "ec2:TerminateInstances",
+      "Resource": "arn:aws:ec2:us-east-1:111111111111:instance/*",
+      "Condition": {
+        "StringLike": {
+          "ec2:ResourceTag/aws:cloudformation:stack-id": "arn:aws:cloudformation:us-east-1:111111111111:stack/awseb-e-*/*"
+        }
+      }
+    },
+    {
+      "Sid": "ReadApprovedInstanceIdentity",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetRole",
+        "iam:GetInstanceProfile"
+      ],
+      "Resource": [
+        "arn:aws:iam::111111111111:role/aws-elasticbeanstalk-ec2-role",
+        "arn:aws:iam::111111111111:instance-profile/aws-elasticbeanstalk-ec2-role",
+        "arn:aws:iam::111111111111:role/aws-service-role/elasticbeanstalk.amazonaws.com/AWSServiceRoleForElasticBeanstalk",
+        "arn:aws:iam::111111111111:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"
+      ]
+    },
+    {
+      "Sid": "PassOnlyApprovedInstanceRole",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::111111111111:role/aws-elasticbeanstalk-ec2-role",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": [
+            "ec2.amazonaws.com",
+            "elasticbeanstalk.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "RegionalEBServiceStorage",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetBucket*",
+        "s3:ListBucket",
+        "s3:GetObject*",
+        "s3:PutObject",
+        "s3:PutObjectAcl"
+      ],
+      "Resource": [
+        "arn:aws:s3:::elasticbeanstalk-us-east-1-111111111111",
+        "arn:aws:s3:::elasticbeanstalk-us-east-1-111111111111/*"
+      ]
+    },
+    {
+      "Sid": "GeneratedEBEventNotificationTopics",
+      "Effect": "Allow",
+      "Action": [
+        "sns:CreateTopic",
+        "sns:DeleteTopic",
+        "sns:GetTopicAttributes",
+        "sns:Publish",
+        "sns:SetTopicAttributes",
+        "sns:Subscribe",
+        "sns:Unsubscribe"
+      ],
+      "Resource": "arn:aws:sns:us-east-1:111111111111:ElasticBeanstalkNotifications-*"
+    },
+    {
+      "Sid": "ReadProviderSampleApplication",
+      "Effect": "Allow",
+      "Action": "s3:GetObject*",
+      "Resource": [
+        "arn:aws:s3:::elasticbeanstalk-platform-assets-us-east-1/*",
+        "arn:aws:s3:::elasticbeanstalk-samples-us-east-1/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "attacker": {
+    "eb_application": "team-e4-atk-app",
+    "eb_template": "team-e4-atk-no-ingress"
+  },
+  "attacker_account": "222222222222",
+  "history_table": "team-e4-d-history",
+  "owner": {
+    "eb_application": "team-e4-app",
+    "eb_security_group_id": "sg-01d7cd522eb83d38a",
+    "eb_template": "team-e4-no-ingress"
+  },
+  "owner_account": "111111111111",
+  "region": "us-east-1",
+  "state_machine_arn": "arn:aws:states:us-east-1:111111111111:stateMachine:team-e4-reclaim"
+}

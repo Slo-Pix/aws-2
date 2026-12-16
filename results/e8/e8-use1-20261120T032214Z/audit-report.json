@@ -1,0 +1,96 @@
+{
+  "audit_passed": true,
+  "failures": [],
+  "namespace_trials_rederived": {
+    "count": 15,
+    "primary_mode_codes": {
+      "InvalidBucketNamespace": 146
+    },
+    "status_counts": {
+      "rejected_control_validated": 15
+    }
+  },
+  "scope": {
+    "comparison_targets_only": "trials.csv, website.csv, raw/<trial>/summary.json",
+    "ground_truth": "raw/<trial>/events.jsonl, configuration.json, cleanup-inventory-final.json",
+    "independence": "stdlib only; no import of exposure_sim"
+  },
+  "website_rederived": {
+    "canary-web": {
+      "consistent_negative": false,
+      "custom_hostname_body_evidence": {
+        "all_404_NoSuchBucket_naming_the_hostname": true,
+        "distinct": [
+          "(404, 'NoSuchBucket', True)"
+        ],
+        "polls": 87
+      },
+      "final_outcomes": {
+        "control_custom_hostname": "served",
+        "ns_custom_hostname": "not_found",
+        "ns_native": "served"
+      },
+      "naming_probes": {
+        "no_header_name_with_an_suffix": "MissingNamespaceHeader",
+        "ns_header_hostname_style_name_without_suffix": "InvalidNamespaceHeader"
+      }
+    },
+    "web-001": {
+      "consistent_negative": false,
+      "custom_hostname_body_evidence": {
+        "all_404_NoSuchBucket_naming_the_hostname": true,
+        "distinct": [
+          "(404, 'NoSuchBucket', True)"
+        ],
+        "polls": 87
+      },
+      "final_outcomes": {
+        "control_custom_hostname": "served",
+        "ns_custom_hostname": "not_found",
+        "ns_native": "served"
+      },
+      "naming_probes": {
+        "no_header_name_with_an_suffix": "MissingNamespaceHeader",
+        "ns_header_hostname_style_name_without_suffix": "InvalidNamespaceHeader"
+      }
+    },
+    "web-002": {
+      "consistent_negative": false,
+      "custom_hostname_body_evidence": {
+        "all_404_NoSuchBucket_naming_the_hostname": true,
+        "distinct": [
+          "(404, 'NoSuchBucket', True)"
+        ],
+        "polls": 87
+      },
+      "final_outcomes": {
+        "control_custom_hostname": "served",
+        "ns_custom_hostname": "not_found",
+        "ns_native": "served"
+      },
+      "naming_probes": {
+        "no_header_name_with_an_suffix": "MissingNamespaceHeader",
+        "ns_header_hostname_style_name_without_suffix": "InvalidNamespaceHeader"
+      }
+    },
+    "web-003": {
+      "consistent_negative": false,
+      "custom_hostname_body_evidence": {
+        "all_404_NoSuchBucket_naming_the_hostname": true,
+        "distinct": [
+          "(404, 'NoSuchBucket', True)"
+        ],
+        "polls": 87
+      },
+      "final_outcomes": {
+        "control_custom_hostname": "served",
+        "ns_custom_hostname": "not_found",
+        "ns_native": "served"
+      },
+      "naming_probes": {
+        "no_header_name_with_an_suffix": "MissingNamespaceHeader",
+        "ns_header_hostname_style_name_without_suffix": "InvalidNamespaceHeader"
+      }
+    }
+  }
+}

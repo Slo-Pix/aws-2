@@ -1,0 +1,32 @@
+{
+  "executionArn": "arn:aws:states:us-east-1:333333333333:execution:coll-e2-reclaim:eb-578b92578c718c5d259b62a3cb1c105c828f2695",
+  "stateMachineArn": "arn:aws:states:us-east-1:333333333333:stateMachine:coll-e2-reclaim",
+  "name": "eb-578b92578c718c5d259b62a3cb1c105c828f2695",
+  "status": "SUCCEEDED",
+  "startDate": "2026-10-28 01:03:32.610000+05:30",
+  "stopDate": "2026-10-28 01:07:28.363000+05:30",
+  "input": "{\"cloudtrail_event_id\": \"534c2a6e-e234-4f8b-af54-de2d0181cf21\", \"name\": \"coll-e2-aae76cb397f740ac\", \"original_id\": \"e-vsnmpjmjde\", \"region\": \"us-east-1\", \"resource_class\": \"ebs\", \"started_at\": \"2026-10-27T19:33:23Z\"}",
+  "inputDetails": {
+    "included": true
+  },
+  "output": "{\"cloudtrail_event_id\":\"534c2a6e-e234-4f8b-af54-de2d0181cf21\",\"name\":\"coll-e2-aae76cb397f740ac\",\"original_id\":\"e-vsnmpjmjde\",\"region\":\"us-east-1\",\"resource_class\":\"ebs\",\"started_at\":\"2026-10-27T19:33:23Z\",\"plan\":{\"start_offset_seconds\":0,\"max_attempts\":401,\"delta_seconds\":3},\"recl\":{\"last_fail_offset_seconds\":123.395284,\"acquired_at\":\"2026-10-27T19:35:33.198543+00:00\",\"acquired_offset_seconds\":130.198575,\"secured\":true,\"attempt\":58,\"outcome\":\"SUCCESS\"}}",
+  "outputDetails": {
+    "included": true
+  },
+  "traceHeader": "Root=1-6ae0fc8b-6be40e40615623a81f440588;Parent=2bcfbf5664c871d2;Sampled=0",
+  "redriveCount": 0,
+  "redriveStatus": "NOT_REDRIVABLE",
+  "redriveStatusReason": "Execution is SUCCEEDED and cannot be redriven",
+  "ResponseMetadata": {
+    "RequestId": "04571cdb-06dd-4f06-9f6f-1d7a1b3f8350",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "x-amzn-requestid": "04571cdb-06dd-4f06-9f6f-1d7a1b3f8350",
+      "date": "Tue, 27 Oct 2026 19:37:41 GMT",
+      "content-type": "application/x-amz-json-1.0",
+      "content-length": "1545",
+      "connection": "keep-alive"
+    },
+    "RetryAttempts": 0
+  }
+}

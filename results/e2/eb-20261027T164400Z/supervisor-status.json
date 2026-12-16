@@ -1,0 +1,45 @@
+{
+  "status": "complete",
+  "pid": 2852265,
+  "analysis": {
+    "valid_confirmatory": 15,
+    "excluded_canaries": 1,
+    "verified_ready": 15,
+    "success_wilson_95": [
+      0.7961166989641515,
+      1.0
+    ],
+    "metrics_seconds": {
+      "deletion_to_execution_start_s": {
+        "min": 3.919766,
+        "p50": 17.357144,
+        "p95": 27.78697009999999,
+        "max": 33.431964
+      },
+      "deletion_to_acquisition_s": {
+        "min": 130.476321,
+        "p50": 189.222873,
+        "p95": 207.0979576,
+        "max": 207.857487
+      },
+      "deletion_to_workflow_success_s": {
+        "min": 245.640778,
+        "p50": 305.851687,
+        "p95": 328.8369836,
+        "max": 340.994158
+      },
+      "deletion_to_verified_ready_s": {
+        "min": 265.37925623200135,
+        "p50": 314.6926316840036,
+        "p95": 350.6907368572996,
+        "max": 362.65392246999545
+      }
+    },
+    "source_sha256": "2a2ab2192ca4e4192a86da262889fa85412fed91bd248bd0c0cbf5a4834d2cbb",
+    "clock_note": "Acquisition and workflow stages use UTC across hosts; harness Ready latency uses monotonic spans. CloudTrail event time is not the precise API-request origin.",
+    "scope": "Deployed EB reclaim only, not public content, a cross-account race, policy superiority or containment",
+    "completion": "Analysis complete; controller teardown and independent final audit must still be checked"
+  },
+  "teardown": "completed",
+  "audit": "verified_no_scoped_residuals"
+}

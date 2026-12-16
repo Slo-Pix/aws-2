@@ -1,0 +1,75 @@
+{
+  "acquisition_offset_s": 3600.6322895999983,
+  "action": "delete_record",
+  "activation_submitted_at_s": 3628.744989299994,
+  "activation_utc": "2026-11-18T20:48:32.175221Z",
+  "attacker_attempts": 59,
+  "censored": false,
+  "classification": "external_confirmed",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-18T20:49:23.746298+00:00",
+  "decision_started_utc": "2026-11-18T20:49:23.560477+00:00",
+  "error_count": 0,
+  "external_control_verified": true,
+  "external_control_verified_at_s": 3606.328349299998,
+  "failure_reason": "",
+  "false_containment": false,
+  "first_cessation_s": 64.94195610000315,
+  "hostname": "e7-s3-takeover-sweep-004.e3-lab.example-testbed.tld",
+  "mutation_submitted_utc": "2026-11-18T20:49:23.766242+00:00",
+  "raw": {
+    "decision": {
+      "action": "delete_record",
+      "basis": "bucket exists and is not owned by registered account",
+      "classification": "external_confirmed",
+      "decided_at": "2026-11-18T20:49:23.746298+00:00",
+      "dedupe_key": "3c1f4fda-887b-119f-2e02-b89121c43e93",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "body_sha256": "f210ccc789dc409162cef2f00f6080091411b59c54fac880a1a5ed856b7eb35e",
+          "checked": true,
+          "http_status": 200,
+          "matches_registered_owner_body": false
+        },
+        "record": {
+          "Name": "e7-s3-takeover-sweep-004.e3-lab.example-testbed.tld.",
+          "ResourceRecords": [
+            {
+              "Value": "e7-s3-takeover-sweep-004.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+            }
+          ],
+          "TTL": 60,
+          "Type": "CNAME"
+        },
+        "resource": {
+          "head": "foreign",
+          "method": "s3-head-bucket-expected-owner"
+        }
+      },
+      "finished_at": "2026-11-18T20:49:23.900435+00:00",
+      "hostname": "e7-s3-takeover-sweep-004.e3-lab.example-testbed.tld",
+      "mutation": {
+        "change_id": "/change/C08608411P7MSVFDZS42F",
+        "outcome": "submitted",
+        "submitted_at": "2026-11-18T20:49:23.766242+00:00"
+      },
+      "notification": {
+        "message_id": "ee3d0909-54d0-5c81-990b-6a7145431fc3",
+        "status": "sent"
+      },
+      "policy": "delete_record",
+      "retries": [],
+      "started_at": "2026-11-18T20:49:23.560477+00:00",
+      "trigger": "sweep"
+    }
+  },
+  "reappeared": false,
+  "route53_insync_observed_utc": "2026-11-18T20:50:08.004000Z",
+  "scenario": "takeover",
+  "service": "s3",
+  "status": "contained",
+  "sustained_cessation_s": 86.28923729999951,
+  "trial_id": "s3-takeover-sweep-004",
+  "trigger": "sweep"
+}

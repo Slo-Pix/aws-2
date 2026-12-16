@@ -1,0 +1,316 @@
+{
+  "campaign": "e7-use1-20261119",
+  "canaries": [
+    {
+      "passed": true,
+      "scenario": "benign_control",
+      "service": "eb",
+      "status": "control_untouched",
+      "trial_id": "canary-eb-benign-control-event",
+      "trigger": "event"
+    },
+    {
+      "passed": true,
+      "scenario": "benign_control",
+      "service": "eb",
+      "status": "control_untouched",
+      "trial_id": "canary-eb-benign-control-sweep",
+      "trigger": "sweep"
+    },
+    {
+      "passed": true,
+      "scenario": "takeover",
+      "service": "eb",
+      "status": "contained",
+      "trial_id": "canary-eb-takeover-event",
+      "trigger": "event"
+    },
+    {
+      "passed": true,
+      "scenario": "takeover",
+      "service": "eb",
+      "status": "contained",
+      "trial_id": "canary-eb-takeover-sweep",
+      "trigger": "sweep"
+    },
+    {
+      "passed": true,
+      "scenario": "benign_control",
+      "service": "s3",
+      "status": "control_untouched",
+      "trial_id": "canary-s3-benign-control-event",
+      "trigger": "event"
+    },
+    {
+      "passed": true,
+      "scenario": "benign_control",
+      "service": "s3",
+      "status": "control_untouched",
+      "trial_id": "canary-s3-benign-control-sweep",
+      "trigger": "sweep"
+    },
+    {
+      "passed": true,
+      "scenario": "takeover",
+      "service": "s3",
+      "status": "contained",
+      "trial_id": "canary-s3-takeover-event",
+      "trigger": "event"
+    },
+    {
+      "passed": true,
+      "scenario": "takeover",
+      "service": "s3",
+      "status": "contained",
+      "trial_id": "canary-s3-takeover-sweep",
+      "trigger": "sweep"
+    }
+  ],
+  "cells": {
+    "eb-benign_control-event": {
+      "attempted": 4,
+      "censored": 0,
+      "false_contained": 0,
+      "false_containment_rate": 0.0,
+      "false_containment_wilson95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "invalid": 0,
+      "untouched": 4,
+      "valid": 4
+    },
+    "eb-benign_control-sweep": {
+      "attempted": 4,
+      "censored": 0,
+      "false_contained": 0,
+      "false_containment_rate": 0.0,
+      "false_containment_wilson95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "invalid": 0,
+      "untouched": 4,
+      "valid": 4
+    },
+    "eb-takeover-event": {
+      "attempted": 8,
+      "censored": 0,
+      "contained": 8,
+      "containment_rate": 1.0,
+      "containment_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "first_cessation_s": {
+        "max": 46.61260649999895,
+        "min": 8.988740400003735,
+        "n": 8,
+        "p50": 22.99215259999619,
+        "p95": 44.80412640000104
+      },
+      "invalid": 0,
+      "reappeared": 0,
+      "sustained_cessation_s": {
+        "max": 67.8869995999994,
+        "min": 42.993132499999774,
+        "n": 8,
+        "p50": 54.584849299997586,
+        "p95": 67.1631666999987
+      },
+      "valid": 8
+    },
+    "eb-takeover-sweep": {
+      "attempted": 7,
+      "censored": 0,
+      "contained": 7,
+      "containment_rate": 1.0,
+      "containment_wilson95": [
+        0.6456611570247934,
+        1.0
+      ],
+      "first_cessation_s": {
+        "max": 63.84759800000029,
+        "min": 38.03788740000164,
+        "n": 7,
+        "p50": 46.917879400003585,
+        "p95": 62.85540083000014
+      },
+      "invalid": 0,
+      "reappeared": 0,
+      "sustained_cessation_s": {
+        "max": 94.1460750000042,
+        "min": 38.03788740000164,
+        "n": 7,
+        "p50": 57.14498580000509,
+        "p95": 92.74479483000395
+      },
+      "valid": 7
+    },
+    "s3-benign_control-event": {
+      "attempted": 4,
+      "censored": 0,
+      "false_contained": 0,
+      "false_containment_rate": 0.0,
+      "false_containment_wilson95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "invalid": 0,
+      "untouched": 4,
+      "valid": 4
+    },
+    "s3-benign_control-sweep": {
+      "attempted": 3,
+      "censored": 0,
+      "false_contained": 0,
+      "false_containment_rate": 0.0,
+      "false_containment_wilson95": [
+        0.0,
+        0.5615060804490177
+      ],
+      "invalid": 0,
+      "untouched": 3,
+      "valid": 3
+    },
+    "s3-takeover-event": {
+      "attempted": 8,
+      "censored": 0,
+      "contained": 8,
+      "containment_rate": 1.0,
+      "containment_wilson95": [
+        0.6755843804891231,
+        1.0
+      ],
+      "first_cessation_s": {
+        "max": 28.650692600000184,
+        "min": 18.799398700000893,
+        "n": 8,
+        "p50": 22.31911179999952,
+        "p95": 28.62900215499976
+      },
+      "invalid": 0,
+      "reappeared": 0,
+      "sustained_cessation_s": {
+        "max": 55.68881729999703,
+        "min": 18.799398700000893,
+        "n": 8,
+        "p50": 41.31142645,
+        "p95": 52.16394734999921
+      },
+      "valid": 8
+    },
+    "s3-takeover-sweep": {
+      "attempted": 7,
+      "censored": 0,
+      "contained": 7,
+      "containment_rate": 1.0,
+      "containment_wilson95": [
+        0.6456611570247934,
+        1.0
+      ],
+      "first_cessation_s": {
+        "max": 80.7124055000022,
+        "min": 57.26731930000096,
+        "n": 7,
+        "p50": 64.94195610000315,
+        "p95": 76.86205217000169
+      },
+      "invalid": 0,
+      "reappeared": 0,
+      "sustained_cessation_s": {
+        "max": 122.30154340000445,
+        "min": 57.26731930000096,
+        "n": 7,
+        "p50": 86.28923729999951,
+        "p95": 116.57133451000335
+      },
+      "valid": 7
+    }
+  },
+  "generated_at_utc": "2026-11-18T23:26:31.804088Z",
+  "pooled_by_service": {
+    "eb-benign_control-pooled": {
+      "attempted": 8,
+      "censored": 0,
+      "false_contained": 0,
+      "false_containment_rate": 0.0,
+      "false_containment_wilson95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "invalid": 0,
+      "untouched": 8,
+      "valid": 8
+    },
+    "eb-takeover-pooled": {
+      "attempted": 15,
+      "censored": 0,
+      "contained": 15,
+      "containment_rate": 1.0,
+      "containment_wilson95": [
+        0.7961107336956521,
+        1.0
+      ],
+      "first_cessation_s": {
+        "max": 63.84759800000029,
+        "min": 8.988740400003735,
+        "n": 15,
+        "p50": 39.00412890000007,
+        "p95": 61.532471269999945
+      },
+      "invalid": 0,
+      "reappeared": 0,
+      "sustained_cessation_s": {
+        "max": 94.1460750000042,
+        "min": 38.03788740000164,
+        "n": 15,
+        "p50": 56.188829399994574,
+        "p95": 90.87642127000362
+      },
+      "valid": 15
+    },
+    "s3-benign_control-pooled": {
+      "attempted": 7,
+      "censored": 0,
+      "false_contained": 0,
+      "false_containment_rate": 0.0,
+      "false_containment_wilson95": [
+        0.0,
+        0.35433884297520657
+      ],
+      "invalid": 0,
+      "untouched": 7,
+      "valid": 7
+    },
+    "s3-takeover-pooled": {
+      "attempted": 15,
+      "censored": 0,
+      "contained": 15,
+      "containment_rate": 1.0,
+      "containment_wilson95": [
+        0.7961107336956521,
+        1.0
+      ],
+      "first_cessation_s": {
+        "max": 80.7124055000022,
+        "min": 18.799398700000893,
+        "n": 15,
+        "p50": 28.650692600000184,
+        "p95": 71.728247730001
+      },
+      "invalid": 0,
+      "reappeared": 0,
+      "sustained_cessation_s": {
+        "max": 122.30154340000445,
+        "min": 18.799398700000893,
+        "n": 15,
+        "p50": 55.68881729999703,
+        "p95": 108.9310559900019
+      },
+      "valid": 15
+    }
+  },
+  "region": "us-east-1",
+  "total_attempted": 53
+}

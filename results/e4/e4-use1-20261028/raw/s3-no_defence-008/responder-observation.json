@@ -1,0 +1,8 @@
+{
+  "event_ingestion_latency_s": 8.972206354141235,
+  "execution_arn": "arn:aws:states:us-east-1:111111111111:execution:team-e4-reclaim:e1d38a11-e140-7849-b287-c324fdde7110_10462c0d-64ef-e132-fdb5-edb262d0a5dc",
+  "schedule_exhausted": true,
+  "secured": false,
+  "secured_offset_s": null,
+  "workflow_outcome": "NOT_YET"
+}

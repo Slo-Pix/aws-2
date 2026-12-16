@@ -1,0 +1,85 @@
+{
+  "acquisition_offset_s": 154.2192740999999,
+  "action": "delete_record",
+  "activation_submitted_at_s": 294.62793109999984,
+  "activation_utc": "2026-11-19T15:35:08.567453Z",
+  "attacker_attempts": 11,
+  "censored": false,
+  "classification": "external_confirmed",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-19T15:35:13.020746+00:00",
+  "decision_started_utc": "2026-11-19T15:35:11.843504+00:00",
+  "error_count": 0,
+  "external_control_verified": true,
+  "external_control_verified_at_s": 272.347501799999,
+  "failure_reason": "",
+  "false_containment": false,
+  "first_cessation_s": 10.84959340000205,
+  "hostname": "e7-eb-takeover-event-003.e3-lab.example-testbed.tld",
+  "mutation_submitted_utc": "2026-11-19T15:35:13.047957+00:00",
+  "observations_recomputed_match": true,
+  "raw": {
+    "decision": {
+      "action": "delete_record",
+      "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+      "classification": "external_confirmed",
+      "decided_at": "2026-11-19T15:35:13.020746+00:00",
+      "dedupe_key": "38989d47-8bd5-4462-7965-6f3e672637e2",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "body_sha256": "d0b09dc3702c5d25b6d0c91f04ec6411d0ce146e7b8af4eab9ad0f7231b74678",
+          "checked": true,
+          "http_status": 200,
+          "matches_registered_owner_body": false
+        },
+        "record": {
+          "Name": "e7-eb-takeover-event-003.e3-lab.example-testbed.tld.",
+          "ResourceRecords": [
+            {
+              "Value": "team-e7-eb-eb-takeover-event-003.us-east-1.elasticbeanstalk.com"
+            }
+          ],
+          "TTL": 60,
+          "Type": "CNAME"
+        },
+        "resource": {
+          "expected_cname": "team-e7-eb-eb-takeover-event-003.us-east-1.elasticbeanstalk.com",
+          "method": "eb-own-env+dns-vs-own-ips",
+          "own_any_live": false,
+          "own_envs": [],
+          "own_ips": [],
+          "own_ready": false,
+          "resolved_ips": [
+            "3.215.4.17"
+          ]
+        }
+      },
+      "finished_at": "2026-11-19T15:35:13.343726+00:00",
+      "hostname": "e7-eb-takeover-event-003.e3-lab.example-testbed.tld",
+      "mutation": {
+        "change_id": "/change/C02171011CIX7ZGBEX128",
+        "outcome": "submitted",
+        "submitted_at": "2026-11-19T15:35:13.047957+00:00"
+      },
+      "notification": {
+        "message_id": "65376eb1-4d87-51eb-84e9-0dc854f6848d",
+        "status": "sent"
+      },
+      "policy": "delete_record",
+      "retries": [],
+      "started_at": "2026-11-19T15:35:11.843504+00:00",
+      "trigger": "event"
+    }
+  },
+  "reappeared": true,
+  "record_unchanged": false,
+  "route53_insync_observed_utc": "2026-11-19T15:35:53.234264Z",
+  "scenario": "takeover",
+  "service": "eb",
+  "status": "contained",
+  "sustained_cessation_s": 45.83143449999989,
+  "trial_id": "eb-takeover-event-003",
+  "trigger": "event",
+  "unavailable_resolver_observations": 0
+}

@@ -1,0 +1,18 @@
+{
+  "attacker_account": {
+    "live_instances": [],
+    "non_terminated_environments": [],
+    "residual_applications": []
+  },
+  "fully_clean": true,
+  "generated_at_utc": "2026-10-27T22:21:18.461402Z",
+  "hosted_zone_id": "Z07762652U5SXI7ZJLIJ7",
+  "note": "Elastic Beanstalk deletion is asynchronous; environments shown as Terminating complete on their own with no running instances.",
+  "owner_account": {
+    "live_instances": [],
+    "non_terminated_environments": [],
+    "residual_applications": []
+  },
+  "region": "us-east-1",
+  "residual_dns_records": []
+}

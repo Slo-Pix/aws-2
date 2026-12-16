@@ -1,0 +1,721 @@
+{
+  "activation_offset_event_estimate_minus_offset_s": {
+    "allowed": [
+      -0.5,
+      6.0
+    ],
+    "max": 4.194,
+    "min": 0.549
+  },
+  "all_reproduced": true,
+  "audit_passed": true,
+  "canaries_not_passing_final_policy_gate": [
+    "canary-s3-benign-control-event",
+    "canary-s3-benign-control-sweep"
+  ],
+  "canary_final_policy_gate": {
+    "canary-eb-benign-control-event": {
+      "passed_final_policy_gate": true,
+      "reasons": []
+    },
+    "canary-eb-benign-control-sweep": {
+      "passed_final_policy_gate": true,
+      "reasons": []
+    },
+    "canary-eb-takeover-event": {
+      "passed_final_policy_gate": true,
+      "reasons": []
+    },
+    "canary-eb-takeover-sweep": {
+      "passed_final_policy_gate": true,
+      "reasons": []
+    },
+    "canary-s3-benign-control-event": {
+      "passed_final_policy_gate": false,
+      "reasons": [
+        "decision policy 'notify_only' != 'delete_record'"
+      ]
+    },
+    "canary-s3-benign-control-sweep": {
+      "passed_final_policy_gate": false,
+      "reasons": [
+        "no in-window defender decision for this canary's activation"
+      ]
+    },
+    "canary-s3-takeover-event": {
+      "passed_final_policy_gate": true,
+      "reasons": []
+    },
+    "canary-s3-takeover-sweep": {
+      "passed_final_policy_gate": true,
+      "reasons": []
+    }
+  },
+  "dns_rcode_scan_confirmatory": {
+    "observations_by_dns_status": {
+      "dns_status=0 available=True": 1057,
+      "dns_status=3 available=True": 1487
+    },
+    "observations_with_non_valid_rcode_or_unavailable": 0
+  },
+  "expected_trials": 45,
+  "failures": [],
+  "matrix": {
+    "eb-benign-control-event": {
+      "contained": 0,
+      "expected": 4,
+      "false_containment": 0,
+      "found_on_disk": 4,
+      "other": 0,
+      "trials": 4,
+      "untouched": 4
+    },
+    "eb-benign-control-sweep": {
+      "contained": 0,
+      "expected": 4,
+      "false_containment": 0,
+      "found_on_disk": 4,
+      "other": 0,
+      "trials": 4,
+      "untouched": 4
+    },
+    "eb-takeover-event": {
+      "contained": 8,
+      "expected": 8,
+      "false_containment": 0,
+      "found_on_disk": 8,
+      "other": 0,
+      "trials": 8,
+      "untouched": 0
+    },
+    "eb-takeover-sweep": {
+      "contained": 7,
+      "expected": 7,
+      "false_containment": 0,
+      "found_on_disk": 7,
+      "other": 0,
+      "trials": 7,
+      "untouched": 0
+    },
+    "s3-benign-control-event": {
+      "contained": 0,
+      "expected": 4,
+      "false_containment": 0,
+      "found_on_disk": 4,
+      "other": 0,
+      "trials": 4,
+      "untouched": 4
+    },
+    "s3-benign-control-sweep": {
+      "contained": 0,
+      "expected": 3,
+      "false_containment": 0,
+      "found_on_disk": 3,
+      "other": 0,
+      "trials": 3,
+      "untouched": 3
+    },
+    "s3-takeover-event": {
+      "contained": 8,
+      "expected": 8,
+      "false_containment": 0,
+      "found_on_disk": 8,
+      "other": 0,
+      "trials": 8,
+      "untouched": 0
+    },
+    "s3-takeover-sweep": {
+      "contained": 7,
+      "expected": 7,
+      "false_containment": 0,
+      "found_on_disk": 7,
+      "other": 0,
+      "trials": 7,
+      "untouched": 0
+    }
+  },
+  "mismatches": {},
+  "reappearance": {
+    "after_the_sustained_streak": {
+      "all_trials_end_with_every_resolver_clear": true,
+      "meaning": "'contained' means the first run of sustain_rounds all-clear rounds was reached; it does not preclude a later single-resolver attacker observation",
+      "trials_with_attacker_observation_after_streak": {
+        "eb-takeover-event-004": [
+          [
+            "google",
+            65.9
+          ]
+        ],
+        "s3-takeover-sweep-003": [
+          [
+            "google",
+            113.9
+          ]
+        ],
+        "s3-takeover-sweep-005": [
+          [
+            "google",
+            114.3
+          ]
+        ]
+      }
+    },
+    "attribution": "none: recurrence cause is unexplained/uncertain; no resolver-cache-staleness attribution is supported by this evidence",
+    "by_cell": {
+      "eb-event": {
+        "resolver_flip_events": 7,
+        "trials_with_resolver_flip": 5,
+        "trials_with_total_relapse": 2
+      },
+      "eb-sweep": {
+        "resolver_flip_events": 10,
+        "trials_with_resolver_flip": 5,
+        "trials_with_total_relapse": 2
+      },
+      "s3-event": {
+        "resolver_flip_events": 4,
+        "trials_with_resolver_flip": 3,
+        "trials_with_total_relapse": 0
+      },
+      "s3-sweep": {
+        "resolver_flip_events": 8,
+        "trials_with_resolver_flip": 6,
+        "trials_with_total_relapse": 1
+      }
+    },
+    "definitions": {
+      "resolver_flip (csv column 'resolver_reappeared')": "a single resolver's own observation goes clear -> attacker (UNAVAILABLE skipped)",
+      "total_relapse (csv column 'reappeared', frozen)": "after the first round with any clear resolver, a later round with NO clear resolver"
+    },
+    "insync_vs_first_recurrence": {
+      "note": "route53_insync_observed_utc is stamped when the harness first polls get_change AFTER an observation round, so it trails the true INSYNC instant by up to one round (~10 s) and in the same iteration trails that round's own timestamp by ~0.3 s. 'observed before' is therefore the strongest statement the instrumentation supports; it is not an exact INSYNC time.",
+      "resolver_flip_trials": 19,
+      "resolver_flip_with_insync_observed_before_first_flip": 5,
+      "total_relapse_trials": 5,
+      "total_relapse_with_insync_observed_before_first_relapse": 3
+    },
+    "trials": [
+      {
+        "cell": "eb-event",
+        "first_recurrence_round_utc": "2026-11-19T15:35:42.079665+00:00",
+        "insync_observed_before_first_resolver_flip": false,
+        "insync_observed_before_first_total_relapse": false,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -28.468,
+            "reported_ttl": 4,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T15:35:42.079665+00:00",
+            "seconds_after_mutation_submitted": 29.032
+          },
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -30.468,
+            "reported_ttl": 2,
+            "resolver": "google",
+            "round_utc": "2026-11-19T15:35:42.079665+00:00",
+            "seconds_after_mutation_submitted": 29.032
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T15:35:53.234264+00:00",
+        "total_relapse": true,
+        "total_relapse_round_utc": "2026-11-19T15:35:42.079665+00:00",
+        "trial": "eb-takeover-event-003"
+      },
+      {
+        "cell": "eb-event",
+        "first_recurrence_round_utc": "2026-11-19T15:50:05.355726+00:00",
+        "insync_observed_before_first_resolver_flip": true,
+        "insync_observed_before_first_total_relapse": null,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": 4.028,
+            "reported_ttl": 6,
+            "resolver": "google",
+            "round_utc": "2026-11-19T15:50:05.355726+00:00",
+            "seconds_after_mutation_submitted": 59.528
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T15:49:34.373931+00:00",
+        "total_relapse": false,
+        "total_relapse_round_utc": null,
+        "trial": "eb-takeover-event-004"
+      },
+      {
+        "cell": "eb-event",
+        "first_recurrence_round_utc": "2026-11-19T16:18:58.822397+00:00",
+        "insync_observed_before_first_resolver_flip": false,
+        "insync_observed_before_first_total_relapse": null,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -29.396,
+            "reported_ttl": 4,
+            "resolver": "google",
+            "round_utc": "2026-11-19T16:18:58.822397+00:00",
+            "seconds_after_mutation_submitted": 28.104
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T16:18:59.120477+00:00",
+        "total_relapse": false,
+        "total_relapse_round_utc": null,
+        "trial": "eb-takeover-event-006"
+      },
+      {
+        "cell": "eb-event",
+        "first_recurrence_round_utc": "2026-11-19T16:33:01.043340+00:00",
+        "insync_observed_before_first_resolver_flip": false,
+        "insync_observed_before_first_total_relapse": null,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -27.296,
+            "reported_ttl": 17,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T16:33:01.043340+00:00",
+            "seconds_after_mutation_submitted": 17.204
+          },
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -28.425,
+            "reported_ttl": 5,
+            "resolver": "google",
+            "round_utc": "2026-11-19T16:33:11.913800+00:00",
+            "seconds_after_mutation_submitted": 28.075
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T16:33:12.219811+00:00",
+        "total_relapse": false,
+        "total_relapse_round_utc": null,
+        "trial": "eb-takeover-event-007"
+      },
+      {
+        "cell": "eb-event",
+        "first_recurrence_round_utc": "2026-11-19T16:47:37.299287+00:00",
+        "insync_observed_before_first_resolver_flip": false,
+        "insync_observed_before_first_total_relapse": false,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -29.655,
+            "reported_ttl": 2,
+            "resolver": "google",
+            "round_utc": "2026-11-19T16:47:37.299287+00:00",
+            "seconds_after_mutation_submitted": 29.845
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T16:47:37.595088+00:00",
+        "total_relapse": true,
+        "total_relapse_round_utc": "2026-11-19T16:47:37.299287+00:00",
+        "trial": "eb-takeover-event-008"
+      },
+      {
+        "cell": "eb-sweep",
+        "first_recurrence_round_utc": "2026-11-19T17:02:00.383286+00:00",
+        "insync_observed_before_first_resolver_flip": false,
+        "insync_observed_before_first_total_relapse": true,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": 0.557,
+            "reported_ttl": 27,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T17:02:00.383286+00:00",
+            "seconds_after_mutation_submitted": 35.057
+          },
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": 0.605,
+            "reported_ttl": 16,
+            "resolver": "google",
+            "round_utc": "2026-11-19T17:02:11.430493+00:00",
+            "seconds_after_mutation_submitted": 46.105
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T17:02:00.686892+00:00",
+        "total_relapse": true,
+        "total_relapse_round_utc": "2026-11-19T17:02:11.430493+00:00",
+        "trial": "eb-takeover-sweep-001"
+      },
+      {
+        "cell": "eb-sweep",
+        "first_recurrence_round_utc": "2026-11-19T17:14:48.746696+00:00",
+        "insync_observed_before_first_resolver_flip": false,
+        "insync_observed_before_first_total_relapse": true,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": 1.521,
+            "reported_ttl": 38,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T17:14:48.746696+00:00",
+            "seconds_after_mutation_submitted": 25.021
+          },
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": 1.044,
+            "reported_ttl": 16,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T17:15:10.269712+00:00",
+            "seconds_after_mutation_submitted": 46.544
+          },
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -0.199,
+            "reported_ttl": 4,
+            "resolver": "google",
+            "round_utc": "2026-11-19T17:15:21.026767+00:00",
+            "seconds_after_mutation_submitted": 57.301
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T17:14:59.711037+00:00",
+        "total_relapse": true,
+        "total_relapse_round_utc": "2026-11-19T17:15:21.026767+00:00",
+        "trial": "eb-takeover-sweep-002"
+      },
+      {
+        "cell": "eb-sweep",
+        "first_recurrence_round_utc": "2026-11-19T17:27:50.143983+00:00",
+        "insync_observed_before_first_resolver_flip": false,
+        "insync_observed_before_first_total_relapse": null,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -29.185,
+            "reported_ttl": 6,
+            "resolver": "google",
+            "round_utc": "2026-11-19T17:27:50.143983+00:00",
+            "seconds_after_mutation_submitted": 26.315
+          },
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": 3.036,
+            "reported_ttl": 17,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T17:28:11.365355+00:00",
+            "seconds_after_mutation_submitted": 47.536
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T17:27:50.438078+00:00",
+        "total_relapse": false,
+        "total_relapse_round_utc": null,
+        "trial": "eb-takeover-sweep-003"
+      },
+      {
+        "cell": "eb-sweep",
+        "first_recurrence_round_utc": "2026-11-19T18:08:10.671903+00:00",
+        "insync_observed_before_first_resolver_flip": false,
+        "insync_observed_before_first_total_relapse": null,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": 2.665,
+            "reported_ttl": 26,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T18:08:10.671903+00:00",
+            "seconds_after_mutation_submitted": 38.165
+          },
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": 2.868,
+            "reported_ttl": 5,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T18:08:31.875344+00:00",
+            "seconds_after_mutation_submitted": 59.368
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T18:08:10.981613+00:00",
+        "total_relapse": false,
+        "total_relapse_round_utc": null,
+        "trial": "eb-takeover-sweep-006"
+      },
+      {
+        "cell": "eb-sweep",
+        "first_recurrence_round_utc": "2026-11-19T18:23:02.019689+00:00",
+        "insync_observed_before_first_resolver_flip": false,
+        "insync_observed_before_first_total_relapse": null,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": 4.054,
+            "reported_ttl": 27,
+            "resolver": "google",
+            "round_utc": "2026-11-19T18:23:02.019689+00:00",
+            "seconds_after_mutation_submitted": 38.554
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T18:23:02.325604+00:00",
+        "total_relapse": false,
+        "total_relapse_round_utc": null,
+        "trial": "eb-takeover-sweep-007"
+      },
+      {
+        "cell": "s3-event",
+        "first_recurrence_round_utc": "2026-11-19T14:04:36.803142+00:00",
+        "insync_observed_before_first_resolver_flip": true,
+        "insync_observed_before_first_total_relapse": null,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -1.554,
+            "reported_ttl": 5,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T14:04:36.803142+00:00",
+            "seconds_after_mutation_submitted": 54.946
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T14:04:15.907851+00:00",
+        "total_relapse": false,
+        "total_relapse_round_utc": null,
+        "trial": "s3-takeover-event-001"
+      },
+      {
+        "cell": "s3-event",
+        "first_recurrence_round_utc": "2026-11-19T14:04:04.006055+00:00",
+        "insync_observed_before_first_resolver_flip": false,
+        "insync_observed_before_first_total_relapse": null,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -34.509,
+            "reported_ttl": 4,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T14:04:04.006055+00:00",
+            "seconds_after_mutation_submitted": 22.991
+          },
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -1.645,
+            "reported_ttl": 5,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T14:04:35.869991+00:00",
+            "seconds_after_mutation_submitted": 54.855
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T14:04:15.183668+00:00",
+        "total_relapse": false,
+        "total_relapse_round_utc": null,
+        "trial": "s3-takeover-event-002"
+      },
+      {
+        "cell": "s3-event",
+        "first_recurrence_round_utc": "2026-11-19T14:04:00.607143+00:00",
+        "insync_observed_before_first_resolver_flip": false,
+        "insync_observed_before_first_total_relapse": null,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -31.846,
+            "reported_ttl": 5,
+            "resolver": "google",
+            "round_utc": "2026-11-19T14:04:00.607143+00:00",
+            "seconds_after_mutation_submitted": 24.654
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T14:04:00.923832+00:00",
+        "total_relapse": false,
+        "total_relapse_round_utc": null,
+        "trial": "s3-takeover-event-004"
+      },
+      {
+        "cell": "s3-sweep",
+        "first_recurrence_round_utc": "2026-11-19T14:05:00.054933+00:00",
+        "insync_observed_before_first_resolver_flip": false,
+        "insync_observed_before_first_total_relapse": true,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -20.662,
+            "reported_ttl": 5,
+            "resolver": "google",
+            "round_utc": "2026-11-19T14:05:00.054933+00:00",
+            "seconds_after_mutation_submitted": 35.838
+          },
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": 0.581,
+            "reported_ttl": 5,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T14:05:21.297650+00:00",
+            "seconds_after_mutation_submitted": 57.081
+          },
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": 0.581,
+            "reported_ttl": 5,
+            "resolver": "google",
+            "round_utc": "2026-11-19T14:05:21.297650+00:00",
+            "seconds_after_mutation_submitted": 57.081
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T14:05:00.361364+00:00",
+        "total_relapse": true,
+        "total_relapse_round_utc": "2026-11-19T14:05:21.297650+00:00",
+        "trial": "s3-takeover-sweep-001"
+      },
+      {
+        "cell": "s3-sweep",
+        "first_recurrence_round_utc": "2026-11-19T14:05:00.737141+00:00",
+        "insync_observed_before_first_resolver_flip": false,
+        "insync_observed_before_first_total_relapse": null,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -20.71,
+            "reported_ttl": 5,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T14:05:00.737141+00:00",
+            "seconds_after_mutation_submitted": 35.79
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T14:05:01.042950+00:00",
+        "total_relapse": false,
+        "total_relapse_round_utc": null,
+        "trial": "s3-takeover-sweep-002"
+      },
+      {
+        "cell": "s3-sweep",
+        "first_recurrence_round_utc": "2026-11-19T14:05:21.679841+00:00",
+        "insync_observed_before_first_resolver_flip": true,
+        "insync_observed_before_first_total_relapse": null,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -0.224,
+            "reported_ttl": 5,
+            "resolver": "google",
+            "round_utc": "2026-11-19T14:05:21.679841+00:00",
+            "seconds_after_mutation_submitted": 56.276
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T14:05:01.039148+00:00",
+        "total_relapse": false,
+        "total_relapse_round_utc": null,
+        "trial": "s3-takeover-sweep-003"
+      },
+      {
+        "cell": "s3-sweep",
+        "first_recurrence_round_utc": "2026-11-19T14:05:21.604946+00:00",
+        "insync_observed_before_first_resolver_flip": true,
+        "insync_observed_before_first_total_relapse": null,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -2.268,
+            "reported_ttl": 4,
+            "resolver": "google",
+            "round_utc": "2026-11-19T14:05:21.604946+00:00",
+            "seconds_after_mutation_submitted": 55.232
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T14:05:01.041023+00:00",
+        "total_relapse": false,
+        "total_relapse_round_utc": null,
+        "trial": "s3-takeover-sweep-005"
+      },
+      {
+        "cell": "s3-sweep",
+        "first_recurrence_round_utc": "2026-11-19T14:05:02.923738+00:00",
+        "insync_observed_before_first_resolver_flip": true,
+        "insync_observed_before_first_total_relapse": null,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -20.373,
+            "reported_ttl": 5,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T14:05:02.923738+00:00",
+            "seconds_after_mutation_submitted": 36.127
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T14:04:52.423446+00:00",
+        "total_relapse": false,
+        "total_relapse_round_utc": null,
+        "trial": "s3-takeover-sweep-006"
+      },
+      {
+        "cell": "s3-sweep",
+        "first_recurrence_round_utc": "2026-11-19T14:05:02.151127+00:00",
+        "insync_observed_before_first_resolver_flip": false,
+        "insync_observed_before_first_total_relapse": null,
+        "resolver_flip_events": [
+          {
+            "implied_cache_fill_lower_bound_s_after_mutation_submitted": -21.592,
+            "reported_ttl": 5,
+            "resolver": "cloudflare",
+            "round_utc": "2026-11-19T14:05:02.151127+00:00",
+            "seconds_after_mutation_submitted": 34.908
+          }
+        ],
+        "route53_insync_observed_utc": "2026-11-19T14:05:02.446113+00:00",
+        "total_relapse": false,
+        "total_relapse_round_utc": null,
+        "trial": "s3-takeover-sweep-007"
+      }
+    ],
+    "ttl_timing_check": {
+      "assumptions": "original answer TTL <= 60 s (harness-published); recurrence observation time ~ round timestamp - 1.5 s; harness and Lambda clocks agree to within 2 s (not measured)",
+      "flips_compatible_with_a_cache_filled_before_the_change": 24,
+      "flips_whose_cache_fill_is_after_dns_change_submitted": 5,
+      "reading": "Mixed. Events whose answer cannot have been cached before the change was submitted (first count) rule out a pre-change stale cache for those events; the rest are compatible with it but do not prove it. No single cause is established.",
+      "resolver_flip_events_with_ttl": 29
+    }
+  },
+  "recomputed_outcomes_from_raw": {
+    "eb-benign-control-event": {
+      "contained": 0,
+      "false_containment": 0,
+      "other": 0,
+      "trials": 4,
+      "untouched": 4
+    },
+    "eb-benign-control-sweep": {
+      "contained": 0,
+      "false_containment": 0,
+      "other": 0,
+      "trials": 4,
+      "untouched": 4
+    },
+    "eb-takeover-event": {
+      "contained": 8,
+      "false_containment": 0,
+      "other": 0,
+      "trials": 8,
+      "untouched": 0
+    },
+    "eb-takeover-sweep": {
+      "contained": 7,
+      "false_containment": 0,
+      "other": 0,
+      "trials": 7,
+      "untouched": 0
+    },
+    "s3-benign-control-event": {
+      "contained": 0,
+      "false_containment": 0,
+      "other": 0,
+      "trials": 4,
+      "untouched": 4
+    },
+    "s3-benign-control-sweep": {
+      "contained": 0,
+      "false_containment": 0,
+      "other": 0,
+      "trials": 3,
+      "untouched": 3
+    },
+    "s3-takeover-event": {
+      "contained": 8,
+      "false_containment": 0,
+      "other": 0,
+      "trials": 8,
+      "untouched": 0
+    },
+    "s3-takeover-sweep": {
+      "contained": 7,
+      "false_containment": 0,
+      "other": 0,
+      "trials": 7,
+      "untouched": 0
+    }
+  },
+  "record_accounting": {
+    "confirmatory_expected": 45,
+    "directories_under_raw": 61,
+    "directory_names_outside_expected": [],
+    "retained_canaries_expected": 8,
+    "superseded_attempts": [
+      "canary-s3-takeover-event-aborted-bucket-conflict",
+      "canary-s3-takeover-event-aborted-bucket-conflict-2",
+      "canary-s3-takeover-event-harness-stale-decision-bug",
+      "canary-s3-takeover-event-notifyonly-validation",
+      "canary-s3-takeover-sweep-aborted-bucket-conflict",
+      "canary-s3-takeover-sweep-aborted-bucket-conflict-2",
+      "canary-s3-takeover-sweep-harness-stale-decision-bug",
+      "canary-s3-takeover-sweep-notifyonly-validation"
+    ],
+    "superseded_expected": 8
+  },
+  "scope": {
+    "activation_offset_source": "raw/<trial>/summary.json:activation_submitted_at_s (run-time write; NOT in the activation event); bounded by observation rounds and by raw event timestamps",
+    "comparison_targets_only": "trials.csv (derived); aggregate summary.json is not consulted",
+    "ground_truth": "raw/<trial>/{events,observations}.jsonl, raw/<trial>/summary.json, defender-decisions.json, configuration.json",
+    "independence": "stdlib only; no import of exposure_sim.e7_probe / e7_pilot"
+  },
+  "trials_checked": 45,
+  "trials_with_mismatch": 0
+}

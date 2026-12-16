@@ -1,0 +1,17 @@
+{
+  "bucket": "coll-s3-release-e1-f9c4e530c0f74808a7f4",
+  "region": "eu-west-1",
+  "label": "canary",
+  "created_utc": "2026-10-27T05:41:44.834786+00:00",
+  "status": "success",
+  "cleanup": "verified_absent",
+  "attempts": 1,
+  "first_attempt_success": true,
+  "delete_api_s": 0.5146217859983153,
+  "reclaim_call_s": 0.6116906440001912,
+  "request_origin_completion_s": 1.1265172739986156,
+  "response_origin_completion_s": 0.6118954880003002,
+  "eligibility_lower_s": 0.0,
+  "eligibility_upper_s": 1.1265172739986156,
+  "censoring": "left"
+}

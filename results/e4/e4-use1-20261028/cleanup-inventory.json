@@ -1,0 +1,25 @@
+{
+  "SUPERSEDED": "This record is retained unchanged for provenance. Its generated_at_utc (2026-10-28T09:35:00Z) was a hardcoded placeholder written by the finalize script and predates the final trial eb-adaptive-rerun-005, whose ownership check and cleanup are timestamped 2026-10-28T09:47:18Z and 09:47:20Z in raw/eb-adaptive-rerun-005/api-events.jsonl. The timestamp was therefore too early to establish cleanup after the final trial; it was NOT corrected in place. The authoritative post-final-trial, read-only, cross-account verification is cleanup-inventory-final.json (with raw responses under cleanup-evidence/). This file also covered only episode-resource categories; the final inventory additionally verifies the responder framework (Lambda, DynamoDB, Step Functions, EventBridge, IAM roles, log groups).",
+  "superseded_by": "cleanup-inventory-final.json",
+  "attacker_account": {
+    "residual_applications": [],
+    "residual_buckets": [],
+    "residual_environments": [],
+    "residual_instances": []
+  },
+  "fully_clean": true,
+  "generated_at_utc": "2026-10-28T09:35:00Z",
+  "history_table_residuals": {
+    "inventory_records": 0,
+    "policy_records": 0,
+    "note": "team-e4-d-history table destroyed with the owner stack (terraform destroy)"
+  },
+  "note": "Final post-teardown state after the adaptive-EB re-verification run. Both Terraform stacks were redeployed to re-run the adaptive EB cell (1 canary + 8 confirmatory, eb-adaptive-rerun-*) under the strengthened DNS+instance-IP ownership check, then destroyed again (owner: 23 resources; attacker: 3). All 9 re-run episodes completed with cleanup_status=complete and error_count=0. Final cross-account re-list confirms zero team-e4 buckets/EB apps/EB envs/DynamoDB tables/state machines in both 111111111111 and 222222222222. (Earlier phases: original 10-cell campaign and the S3 active-defence re-run, also verified clean.)",
+  "owner_account": {
+    "residual_applications": [],
+    "residual_buckets": [],
+    "residual_environments": [],
+    "residual_instances": []
+  },
+  "region": "us-east-1"
+}

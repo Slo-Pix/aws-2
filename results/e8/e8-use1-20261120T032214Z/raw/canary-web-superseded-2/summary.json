@@ -1,0 +1,27 @@
+{
+  "blocked_by_public_access": false,
+  "cleanup_status": "complete",
+  "code_fingerprint": "a30f976f3b8803d1",
+  "config_accepted": true,
+  "config_fingerprint": "832339cc09224727",
+  "control_config_accepted": true,
+  "control_custom_outcome": "http_307",
+  "control_hostname": "e8-w-cw2-7e618a-ctl.e3-lab.example-testbed.tld",
+  "ended_utc": "2026-11-20T04:22:49.953780Z",
+  "error_count": 0,
+  "failure_reason": "",
+  "kind": "canary",
+  "marker_sha256": "ae62d896d3028afd886c44ab0d7682e2b428fa19c85ab15acc576870edbb1a66",
+  "naming_probes": {
+    "no_header_name_with_an_suffix": "MissingNamespaceHeader",
+    "ns_header_hostname_style_name_without_suffix": "InvalidNamespaceHeader"
+  },
+  "ns_bucket": "e8-w-cw2-7e618a-111111111111-us-east-1-an",
+  "ns_custom_consistent_negative": false,
+  "ns_custom_outcome": "http_307",
+  "ns_hostname": "e8-w-cw2-7e618a-ns.e3-lab.example-testbed.tld",
+  "ns_native_outcome": "served",
+  "started_utc": "2026-11-20T03:51:15.524918Z",
+  "status": "invalid",
+  "trial_id": "canary-web"
+}

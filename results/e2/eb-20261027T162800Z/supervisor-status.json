@@ -1,0 +1,10 @@
+{
+  "status": "stopped",
+  "pid": 2796170,
+  "error": "Deployed workflow failed: FAILED; see execution.json",
+  "teardown": "complete_after_retry",
+  "initial_teardown_error": "Detached credential export lacked an explicit region (NoRegion); see terraform-teardown.log. Region is now explicit in both teardown and audit credential exports.",
+  "teardown_retry_log": "terraform-teardown-retry.log",
+  "cleanup_audit": "verified_no_scoped_residuals",
+  "cleanup_audit_utc": "2026-10-27T16:42:59Z"
+}

@@ -1,0 +1,50 @@
+# Local environments and generated dependency metadata
+.venv/
+.venv-*/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Nested repositories are published as source snapshots, never with old history.
+.git/
+
+# Credentials, local configuration, and infrastructure state
+.aws/
+.env
+.env.*
+!.env.example
+!.env.template
+credentials
+credentials.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.plan
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# Reproducible build products and editor/OS metadata
+build/
+dist/
+.DS_Store
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz

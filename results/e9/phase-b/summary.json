@@ -1,0 +1,333 @@
+{
+  "assumptions": {
+    "action_A_s": [
+      0.0,
+      60.0
+    ],
+    "attacker_poll_s": {
+      "15s_E4": 15.0,
+      "20s_E3": 20.0,
+      "60s_E7": 60.0
+    },
+    "detection_lag_L_s": [
+      0.0,
+      60.0,
+      300.0
+    ],
+    "domain_protect_eligibility": "D_cross (protective resource in a separate security account)",
+    "retry": {
+      "R1": "attempt at every scan (optimistic)",
+      "R2": "single attempt on first detection (pessimistic)"
+    },
+    "scan_phase": "deletion uniform within the scan period"
+  },
+  "aws_sample": {
+    "eb": {
+      "1h": {
+        "P_alert_before_claimable": 0.046,
+        "detection_s": {
+          "p50": 1793.0432,
+          "p95": 3422.3438
+        },
+        "protection": "not applicable: detection and alerting only"
+      },
+      "24h": {
+        "P_alert_before_claimable": 0.002,
+        "detection_s": {
+          "p50": 43091.515,
+          "p95": 82144.6859
+        },
+        "protection": "not applicable: detection and alerting only"
+      }
+    },
+    "s3": {
+      "1h": {
+        "P_alert_before_claimable": 0.9989,
+        "detection_s": {
+          "p50": 1803.6313,
+          "p95": 3421.0766
+        },
+        "protection": "not applicable: detection and alerting only"
+      },
+      "24h": {
+        "P_alert_before_claimable": 0.0425,
+        "detection_s": {
+          "p50": 43215.643,
+          "p95": 82101.1263
+        },
+        "protection": "not applicable: detection and alerting only"
+      }
+    }
+  },
+  "bootstrap": {
+    "n_each": 20000,
+    "replicates": 200
+  },
+  "domain_protect": {
+    "eb": {
+      "10min": {
+        "P_alert_before_claimable": 0.27,
+        "P_protect_15s_R1_bootstrap95": [
+          0.011,
+          0.0138
+        ],
+        "P_protect_vs_attacker": {
+          "15s_E4_R1": 0.0125,
+          "15s_E4_R2": 0.0124,
+          "20s_E3_R1": 0.0166,
+          "20s_E3_R2": 0.0161,
+          "60s_E7_R1": 0.0506,
+          "60s_E7_R2": 0.051
+        },
+        "detection_s": {
+          "p50": 300.6444,
+          "p95": 570.0164
+        },
+        "protection_time_no_attacker_R1_s": {
+          "p50": 461.8102,
+          "p95": 733.9102
+        }
+      },
+      "1h": {
+        "P_alert_before_claimable": 0.0449,
+        "P_protect_15s_R1_bootstrap95": [
+          0.0015,
+          0.0028
+        ],
+        "P_protect_vs_attacker": {
+          "15s_E4_R1": 0.002,
+          "15s_E4_R2": 0.0019,
+          "20s_E3_R1": 0.0029,
+          "20s_E3_R2": 0.0027,
+          "60s_E7_R1": 0.0086,
+          "60s_E7_R2": 0.0084
+        },
+        "detection_s": {
+          "p50": 1800.2692,
+          "p95": 3419.5532
+        },
+        "protection_time_no_attacker_R1_s": {
+          "p50": 1960.9392,
+          "p95": 3581.8059
+        }
+      },
+      "24h": {
+        "P_alert_before_claimable": 0.002,
+        "P_protect_15s_R1_bootstrap95": [
+          0.0,
+          0.0003
+        ],
+        "P_protect_vs_attacker": {
+          "15s_E4_R1": 0.0001,
+          "15s_E4_R2": 0.0001,
+          "20s_E3_R1": 0.0001,
+          "20s_E3_R2": 0.0001,
+          "60s_E7_R1": 0.0004,
+          "60s_E7_R2": 0.0003
+        },
+        "detection_s": {
+          "p50": 43173.4527,
+          "p95": 81988.3938
+        },
+        "protection_time_no_attacker_R1_s": {
+          "p50": 43341.7593,
+          "p95": 82135.2381
+        }
+      }
+    },
+    "s3": {
+      "10min": {
+        "P_alert_before_claimable": 1.0,
+        "P_protect_15s_R1_bootstrap95": [
+          0.0111,
+          0.0138
+        ],
+        "P_protect_vs_attacker": {
+          "15s_E4_R1": 0.0124,
+          "15s_E4_R2": 0.0,
+          "20s_E3_R1": 0.0165,
+          "20s_E3_R2": 0.0,
+          "60s_E7_R1": 0.05,
+          "60s_E7_R2": 0.0
+        },
+        "detection_s": {
+          "p50": 301.0184,
+          "p95": 570.5373
+        },
+        "protection_time_no_attacker_R1_s": {
+          "p50": 3909.3836,
+          "p95": 4179.0875
+        }
+      },
+      "1h": {
+        "P_alert_before_claimable": 0.999,
+        "P_protect_15s_R1_bootstrap95": [
+          0.0015,
+          0.0027
+        ],
+        "P_protect_vs_attacker": {
+          "15s_E4_R1": 0.0019,
+          "15s_E4_R2": 0.0005,
+          "20s_E3_R1": 0.0029,
+          "20s_E3_R2": 0.0006,
+          "60s_E7_R1": 0.0082,
+          "60s_E7_R2": 0.0009
+        },
+        "detection_s": {
+          "p50": 1797.6709,
+          "p95": 3421.228
+        },
+        "protection_time_no_attacker_R1_s": {
+          "p50": 5407.9817,
+          "p95": 7030.1196
+        }
+      },
+      "24h": {
+        "P_alert_before_claimable": 0.0418,
+        "P_protect_15s_R1_bootstrap95": [
+          0.0,
+          0.0003
+        ],
+        "P_protect_vs_attacker": {
+          "15s_E4_R1": 0.0001,
+          "15s_E4_R2": 0.0001,
+          "20s_E3_R1": 0.0001,
+          "20s_E3_R2": 0.0001,
+          "60s_E7_R1": 0.0003,
+          "60s_E7_R2": 0.0003
+        },
+        "detection_s": {
+          "p50": 43209.6381,
+          "p95": 82047.1636
+        },
+        "protection_time_no_attacker_R1_s": {
+          "p50": 46790.1694,
+          "p95": 85697.1736
+        }
+      }
+    }
+  },
+  "inputs": {
+    "dcross_bracket_ranges_s": {
+      "eb": [
+        123.1243,
+        206.2995
+      ],
+      "s3": [
+        3575.0044,
+        3647.5639
+      ]
+    },
+    "dcross_eb": "E3 release brackets (15 trials)",
+    "dcross_s3": "E7 second-account acquisition offset t, bracket [t-60, t] (15 trials)",
+    "sha256": {
+      "e3/e3-use1-20261028/trials.csv": "b5e404ceaf436117c5ce3482911b1632e5ad078cf4dce05e1c682a3f9aab448c",
+      "e4/e4-use1-20261028/summary.json": "858a4a808d762b1be3e85070da53c852da4dcc082a53cbc85fdab38f871dce49",
+      "e6/e6-use1-20261028/trials.csv": "f2f9e2d4531add321e167c89c06f112ae5bd242fdd12362e1bda0c25b97d47a0",
+      "e7/e7-use1-20261119-rerun-20261119T062528Z/trials.csv": "cbcb6b91b32d85575841d527e49b8a60c3290df4a072148417802d6c491b00bc"
+    }
+  },
+  "n": 200000,
+  "ours_measured": {
+    "e4_live_reference": "results/e4/e4-use1-20261028/summary.json",
+    "e4_live_takeovers": {
+      "eb-adaptive": "0/8",
+      "eb-immediate": "5/8",
+      "eb-no_defence": "8/8",
+      "eb-p95_wait": "8/8",
+      "eb-static_wait": "8/8",
+      "s3-adaptive": "0/8",
+      "s3-immediate": "0/8",
+      "s3-no_defence": "0/8",
+      "s3-p95_wait": "0/8",
+      "s3-static_wait": "0/8"
+    },
+    "eb": {
+      "deletion_to_acquisition_s": {
+        "p50": 264.5816,
+        "p95": 274.0538
+      },
+      "deletion_to_first_action_s": {
+        "p50": 21.1606,
+        "p95": 29.9859
+      },
+      "n_e6": 18
+    },
+    "missed_event_sensitivity": {
+      "0.00": "P(protect) <= (1 - m) x live rate; a missed deletion event is never retried (no discovery): the record stays unprotected",
+      "0.01": "P(protect) <= (1 - m) x live rate; a missed deletion event is never retried (no discovery): the record stays unprotected",
+      "0.05": "P(protect) <= (1 - m) x live rate; a missed deletion event is never retried (no discovery): the record stays unprotected"
+    },
+    "s3": {
+      "deletion_to_acquisition_s": {
+        "p50": 8.1873,
+        "p95": 10.3303
+      },
+      "deletion_to_first_action_s": {
+        "p50": 7.5454,
+        "p95": 9.7948
+      },
+      "n_e6": 18
+    }
+  },
+  "seed": 20261121,
+  "sensitivity": {
+    "eb": {
+      "domain_protect_10min_attacker15s_R1": {
+        "L0_A0_lower": 0.0127,
+        "L0_A0_midpoint": 0.0124,
+        "L0_A0_uniform": 0.0121,
+        "L0_A0_upper": 0.0123,
+        "L0_A60_lower": 0.0,
+        "L0_A60_midpoint": 0.0,
+        "L0_A60_uniform": 0.0,
+        "L0_A60_upper": 0.0,
+        "L300_A0_lower": 0.0,
+        "L300_A0_midpoint": 0.0,
+        "L300_A0_uniform": 0.0,
+        "L300_A0_upper": 0.0,
+        "L300_A60_lower": 0.0,
+        "L300_A60_midpoint": 0.0,
+        "L300_A60_uniform": 0.0,
+        "L300_A60_upper": 0.0,
+        "L60_A0_lower": 0.0123,
+        "L60_A0_midpoint": 0.0125,
+        "L60_A0_uniform": 0.0124,
+        "L60_A0_upper": 0.0121,
+        "L60_A60_lower": 0.0,
+        "L60_A60_midpoint": 0.0,
+        "L60_A60_uniform": 0.0,
+        "L60_A60_upper": 0.0
+      }
+    },
+    "s3": {
+      "domain_protect_10min_attacker15s_R1": {
+        "L0_A0_lower": 0.0123,
+        "L0_A0_midpoint": 0.0122,
+        "L0_A0_uniform": 0.0126,
+        "L0_A0_upper": 0.0123,
+        "L0_A60_lower": 0.0,
+        "L0_A60_midpoint": 0.0,
+        "L0_A60_uniform": 0.0,
+        "L0_A60_upper": 0.0,
+        "L300_A0_lower": 0.0129,
+        "L300_A0_midpoint": 0.0127,
+        "L300_A0_uniform": 0.0122,
+        "L300_A0_upper": 0.0126,
+        "L300_A60_lower": 0.0,
+        "L300_A60_midpoint": 0.0,
+        "L300_A60_uniform": 0.0,
+        "L300_A60_upper": 0.0,
+        "L60_A0_lower": 0.0125,
+        "L60_A0_midpoint": 0.0123,
+        "L60_A0_uniform": 0.0126,
+        "L60_A0_upper": 0.0125,
+        "L60_A60_lower": 0.0,
+        "L60_A60_midpoint": 0.0,
+        "L60_A60_uniform": 0.0,
+        "L60_A60_upper": 0.0
+      }
+    }
+  },
+  "status": "MODEL OUTPUT - analytical comparison, not a live measurement"
+}

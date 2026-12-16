@@ -1,0 +1,73 @@
+{
+  "cleanup": {
+    "note": "async EB termination; final absence confirmed by inventory sweep",
+    "terminated_environment_ids": [
+      "e-srvemrfqck"
+    ],
+    "verified_absent": true
+  },
+  "cloudtrail_event_id": "21b763be-d2ed-486e-9432-c1bc84bea4d1",
+  "cloudtrail_source": "lookup_events (authoritative)",
+  "delete": {
+    "environment_id": "e-kbaptfuv7d",
+    "latency_s": 0.49454359999981534,
+    "operation": "TerminateEnvironment"
+  },
+  "duplicate_execution_started": false,
+  "durations_s": {
+    "accepted_to_verified_ready_s": 112.96928000450134,
+    "cloudtrail_to_workflow_start_s": 5.2850000858306885,
+    "delete_api_s": 0.4945640563964844,
+    "delete_to_cloudtrail_s": -0.6472249031066895,
+    "deletion_to_acquisition_s": 248.5378110408783,
+    "deletion_to_first_action_s": 4.859775066375732,
+    "deletion_to_verified_ready_s": 361.50709104537964,
+    "first_action_to_accepted_s": 243.67803597450256,
+    "handler_entry_to_first_action_s": 26.77999997138977,
+    "negative_or_unordered": [
+      "delete_to_cloudtrail_s",
+      "workflow_start_to_handler_entry_s"
+    ],
+    "workflow_start_to_handler_entry_s": -26.558000087738037
+  },
+  "error_count": 0,
+  "estimated_cost_usd": 0.03,
+  "execution_arn": "arn:aws:states:us-east-1:111111111111:execution:team-e6-reclaim:eb-ebf5d02c4dec45aa96cee2718ac3d24110b03982",
+  "is_canary": false,
+  "lambda_request_id": "dbc9e7fd-a5d9-4b66-814b-06d159724d61",
+  "notes": [],
+  "provision": {
+    "cname": "team-e6-eb-eb-018.us-east-1.elasticbeanstalk.com",
+    "elapsed_s": 190.88042419999965,
+    "environment_id": "e-kbaptfuv7d",
+    "operation": "CreateEnvironment"
+  },
+  "reclaim_attempts": 2,
+  "region": "us-east-1",
+  "resource_name": "team-e6-eb-eb-018",
+  "route53_note": "The preventive reclaim recreates the resource under the same name and makes no Route 53 change, so there is no DNS-propagation stage on this remediation path.",
+  "route53_stage": "not_applicable",
+  "schedule": {
+    "delta_seconds": 240,
+    "max_attempts": 5,
+    "start_offset_seconds": 0
+  },
+  "service": "eb",
+  "sfn_status": "SUCCEEDED",
+  "stages_utc": {
+    "cloudtrail_event_time_utc": 1793213535.0,
+    "create_accepted_utc": 1793213784.185036,
+    "delete_request_start_utc": 1793213535.647225,
+    "delete_response_utc": 1793213536.141789,
+    "eventbridge_started_at_utc": 1793213535.0,
+    "execution_started_utc": 1793213540.285,
+    "first_reclaim_entered_utc": 1793213540.464,
+    "first_reclaim_task_started_utc": 1793213540.507,
+    "lambda_handler_entry_utc": 1793213513.727,
+    "verified_ready_utc": 1793213897.154316
+  },
+  "state_transitions": 11,
+  "status": "valid",
+  "terminal_state": "AcceptedForE6",
+  "trial_id": "eb-018"
+}

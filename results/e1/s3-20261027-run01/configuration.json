@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-10-27T05:38:46.792674+00:00",
+  "regions": [
+    "us-east-1",
+    "ap-south-1",
+    "eu-west-1"
+  ],
+  "account_fingerprint_sha256": "d4580706e9bf75960eec584ed5945b6158dab5d366d3db4870f4e06db6752a6f",
+  "profile": "coll-attacker",
+  "sdk_version": "1.43.114",
+  "retry_interval_s": 2,
+  "observation_timeout_s": 60,
+  "sdk_total_max_attempts": 1,
+  "canaries_excluded_from_analysis": true,
+  "target_per_region": 15
+}

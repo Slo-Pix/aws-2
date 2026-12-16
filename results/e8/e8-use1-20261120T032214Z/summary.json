@@ -1,0 +1,132 @@
+{
+  "campaign": "e8-use1-20261120T032214Z",
+  "canaries": {
+    "canary-ns": {
+      "cleanup": "complete",
+      "status": "rejected_control_validated"
+    },
+    "canary-web": {
+      "cleanup": "complete",
+      "status": "valid"
+    }
+  },
+  "namespace_mode": "account-regional",
+  "namespace_trials": {
+    "acquired": 0,
+    "acquisition_rate": 0.0,
+    "acquisition_wilson95": [
+      0.0,
+      0.20388926630434784
+    ],
+    "attempted": 15,
+    "control_end_ok": 15,
+    "control_start_ok": 15,
+    "other_mode_code_histograms": {
+      "m2_no_header": {
+        "MissingNamespaceHeader": 146
+      },
+      "m3_header_global": {
+        "InvalidNamespaceHeader": 146
+      }
+    },
+    "owner_recreate_ok": 15,
+    "primary_mode_code_histogram": {
+      "InvalidBucketNamespace": 146
+    },
+    "status_counts": {
+      "rejected_control_validated": 15
+    },
+    "valid": 15
+  },
+  "record_accounting": {
+    "confirmatory_namespace": 15,
+    "confirmatory_website": 3,
+    "total_summaries": 20
+  },
+  "region": "us-east-1",
+  "scenario_matrix": [
+    {
+      "access_path": "S3 API (CreateBucket)",
+      "namespace": "account-regional",
+      "scenario": "Account-regional namespace bucket, delete then cross-account exact-name recreation",
+      "status": "measured (E8a)"
+    },
+    {
+      "access_path": "S3 API (CreateBucket)",
+      "namespace": "global",
+      "scenario": "Shared-global-namespace bucket, delete then cross-account recreation",
+      "status": "not re-measured in E8; AWS documents re-creation by anyone, E4/E7 measured ~3600 s release"
+    },
+    {
+      "access_path": "native website endpoint",
+      "namespace": "account-regional",
+      "scenario": "Namespaced bucket, native S3 website endpoint",
+      "status": "measured (E8b-B)"
+    },
+    {
+      "access_path": "custom hostname CNAME -> website endpoint",
+      "namespace": "account-regional",
+      "scenario": "Namespaced bucket, direct CNAME custom hostname under the authorized domain",
+      "status": "measured (E8b-C); naming constraint, see findings"
+    },
+    {
+      "access_path": "custom hostname CNAME -> website endpoint",
+      "namespace": "global",
+      "scenario": "Ordinary bucket named exactly like the hostname, direct CNAME (positive control)",
+      "status": "measured (E8b control)"
+    },
+    {
+      "access_path": "proxy or CDN",
+      "namespace": "account-regional",
+      "scenario": "HTTPS / CloudFront / proxy in front of a namespaced bucket",
+      "status": "unmeasured (documentation only; no CDN or proxy was authorized or deployed)"
+    }
+  ],
+  "superseded_attempts": {
+    "canary-ns-superseded-1": "rejected_control_validated",
+    "canary-ns-superseded-2": "rejected_control_validated",
+    "canary-web-superseded-1": "invalid",
+    "canary-web-superseded-2": "invalid"
+  },
+  "trial_fingerprints": {
+    "canary": {
+      "code": [
+        "4d143f2d70daa947"
+      ],
+      "config": [
+        "832339cc09224727"
+      ]
+    },
+    "confirmatory": {
+      "code": [
+        "4d143f2d70daa947"
+      ],
+      "config": [
+        "832339cc09224727"
+      ]
+    }
+  },
+  "website_checks": {
+    "attempted": 3,
+    "config_accepted": 3,
+    "control_custom_hostname_outcomes": {
+      "served": 3
+    },
+    "naming_probe_outcomes": {
+      "no_header_name_with_an_suffix": {
+        "MissingNamespaceHeader": 3
+      },
+      "ns_header_hostname_style_name_without_suffix": {
+        "InvalidNamespaceHeader": 3
+      }
+    },
+    "ns_custom_consistent_negative": 0,
+    "ns_custom_hostname_outcomes": {
+      "not_found": 3
+    },
+    "ns_native_outcomes": {
+      "served": 3
+    },
+    "valid": 3
+  }
+}

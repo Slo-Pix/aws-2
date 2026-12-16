@@ -1,0 +1,2 @@
+{"actor":"owner","name":"e009.e3-lab.example-testbed.tld","observed_cname":"e3-e009.us-east-1.elasticbeanstalk.com","timestamp_utc":"2026-10-27T21:14:07.405848Z"}
+{"actor":"attacker","name":"e009.e3-lab.example-testbed.tld","observed_cname":"e3-e009.us-east-1.elasticbeanstalk.com","timestamp_utc":"2026-10-27T21:18:32.845511Z"}

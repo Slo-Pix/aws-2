@@ -1,0 +1,79 @@
+{
+  "acquisition_offset_s": 3647.5638622000006,
+  "action": "delete_record",
+  "activation_submitted_at_s": 3675.7239917999977,
+  "activation_utc": "2026-11-19T14:03:29.891593Z",
+  "attacker_attempts": 60,
+  "censored": false,
+  "classification": "external_confirmed",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-19T14:03:42.211519+00:00",
+  "decision_started_utc": "2026-11-19T14:03:41.057220+00:00",
+  "error_count": 0,
+  "external_control_verified": true,
+  "external_control_verified_at_s": 3652.2973867,
+  "failure_reason": "",
+  "false_containment": false,
+  "first_cessation_s": 20.384134700001596,
+  "hostname": "e7-s3-takeover-event-003.e3-lab.example-testbed.tld",
+  "mutation_submitted_utc": "2026-11-19T14:03:42.300840+00:00",
+  "observations_recomputed_match": true,
+  "raw": {
+    "decision": {
+      "action": "delete_record",
+      "basis": "head-bucket 403 plus a CreateBucket probe returning BucketAlreadyExists: the name is held by a different account",
+      "classification": "external_confirmed",
+      "decided_at": "2026-11-19T14:03:42.211519+00:00",
+      "dedupe_key": "62b06aab-2b0f-244a-35c6-6defc636896c",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "body_sha256": "ff05888b3799d54028bd1aa62b81a85ffb17856ea1a09d4f876555435fd25ece",
+          "checked": true,
+          "http_status": 200,
+          "matches_registered_owner_body": false
+        },
+        "record": {
+          "Name": "e7-s3-takeover-event-003.e3-lab.example-testbed.tld.",
+          "ResourceRecords": [
+            {
+              "Value": "e7-s3-takeover-event-003.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+            }
+          ],
+          "TTL": 60,
+          "Type": "CNAME"
+        },
+        "resource": {
+          "head": "foreign_confirmed",
+          "method": "s3-head-bucket-expected-owner+create-bucket-probe",
+          "probe": "BucketAlreadyExists"
+        }
+      },
+      "finished_at": "2026-11-19T14:03:42.577254+00:00",
+      "hostname": "e7-s3-takeover-event-003.e3-lab.example-testbed.tld",
+      "mutation": {
+        "change_id": "/change/C03443702ZBOG9R28A7MM",
+        "outcome": "submitted",
+        "submitted_at": "2026-11-19T14:03:42.300840+00:00"
+      },
+      "notification": {
+        "message_id": "0e090e6e-bb06-5619-b59b-6d17b8f89a59",
+        "status": "sent"
+      },
+      "policy": "delete_record",
+      "retries": [],
+      "started_at": "2026-11-19T14:03:41.057220+00:00",
+      "trigger": "event"
+    }
+  },
+  "reappeared": false,
+  "record_unchanged": false,
+  "route53_insync_observed_utc": "2026-11-19T14:04:10.329787Z",
+  "scenario": "takeover",
+  "service": "s3",
+  "status": "contained",
+  "sustained_cessation_s": 32.28790460000164,
+  "trial_id": "s3-takeover-event-003",
+  "trigger": "event",
+  "unavailable_resolver_observations": 0
+}

@@ -1,0 +1,27 @@
+{
+  "blocked_by_public_access": false,
+  "cleanup_status": "complete",
+  "code_fingerprint": "4d143f2d70daa947",
+  "config_accepted": true,
+  "config_fingerprint": "832339cc09224727",
+  "control_config_accepted": true,
+  "control_custom_outcome": "served",
+  "control_hostname": "e8-w-w002-7e618a-ctl.e3-lab.example-testbed.tld",
+  "ended_utc": "2026-11-20T06:24:16.265682Z",
+  "error_count": 0,
+  "failure_reason": "",
+  "kind": "confirmatory",
+  "marker_sha256": "b71356a9948d3c06065f39c51ba259ae33496a726b5bd0a66affa8da78c1fc2f",
+  "naming_probes": {
+    "no_header_name_with_an_suffix": "MissingNamespaceHeader",
+    "ns_header_hostname_style_name_without_suffix": "InvalidNamespaceHeader"
+  },
+  "ns_bucket": "e8-w-w002-7e618a-111111111111-us-east-1-an",
+  "ns_custom_consistent_negative": false,
+  "ns_custom_outcome": "not_found",
+  "ns_hostname": "e8-w-w002-7e618a-ns.e3-lab.example-testbed.tld",
+  "ns_native_outcome": "served",
+  "started_utc": "2026-11-20T06:07:58.590993Z",
+  "status": "valid",
+  "trial_id": "web-002"
+}

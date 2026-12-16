@@ -1,0 +1,118 @@
+2026-11-18T19:07:58.073443Z starting canary-eb-takeover-event
+2026-11-18T19:07:58.203429Z starting canary-s3-benign-control-event
+2026-11-18T19:15:33.859924Z canary-s3-benign-control-event: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T19:15:36.802616Z starting canary-s3-benign-control-sweep
+2026-11-18T19:17:16.589862Z canary-eb-takeover-event: status=aborted classification= cleanup=complete
+2026-11-18T19:17:16.591342Z canary FAILED for eb-takeover-event; skipping cell
+2026-11-18T19:20:03.052660Z starting canary-eb-takeover-event
+2026-11-18T19:20:08.641829Z canary-eb-takeover-event: status=aborted classification= cleanup=complete
+2026-11-18T19:20:08.642227Z canary FAILED for eb-takeover-event; skipping cell
+2026-11-18T19:20:57.551695Z starting canary-eb-takeover-event
+2026-11-18T19:23:02.185247Z canary-s3-benign-control-sweep: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T19:29:13.687675Z canary-eb-takeover-event: status=aborted classification= cleanup=complete
+2026-11-18T19:29:13.688002Z canary FAILED for eb-takeover-event; skipping cell
+2026-11-18T19:30:34.230522Z starting canary-eb-takeover-event
+2026-11-18T19:44:39.265288Z canary-eb-takeover-event: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T19:46:53.293494Z canary-eb-takeover-event: already completed, reusing
+2026-11-18T19:46:55.696418Z canary-s3-benign-control-event: already completed, reusing
+2026-11-18T19:46:57.952941Z starting eb-takeover-event-001
+2026-11-18T19:47:06.997466Z starting s3-benign-control-event-001
+2026-11-18T19:47:15.067072Z starting canary-s3-takeover-event
+2026-11-18T19:47:15.310330Z starting canary-s3-takeover-sweep
+2026-11-18T19:47:15.401096Z starting s3-takeover-event-001
+2026-11-18T19:47:15.676239Z starting s3-takeover-sweep-001
+2026-11-18T19:47:16.141046Z starting s3-takeover-event-003
+2026-11-18T19:47:16.258907Z starting s3-takeover-event-008
+2026-11-18T19:47:16.265193Z starting s3-takeover-sweep-002
+2026-11-18T19:47:16.351807Z starting s3-takeover-event-002
+2026-11-18T19:47:16.535401Z starting s3-takeover-event-005
+2026-11-18T19:47:16.543392Z starting s3-takeover-sweep-006
+2026-11-18T19:47:16.553507Z starting s3-takeover-sweep-007
+2026-11-18T19:47:16.569561Z starting s3-takeover-event-006
+2026-11-18T19:47:16.720168Z starting s3-takeover-sweep-005
+2026-11-18T19:47:16.732765Z starting s3-takeover-event-007
+2026-11-18T19:47:16.916124Z starting s3-takeover-sweep-004
+2026-11-18T19:47:17.106218Z starting s3-takeover-sweep-003
+2026-11-18T19:47:17.357612Z starting s3-takeover-event-004
+2026-11-18T19:54:45.568059Z s3-benign-control-event-001: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T19:54:48.677021Z starting s3-benign-control-event-002
+2026-11-18T20:00:51.407154Z eb-takeover-event-001: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:00:58.301302Z starting eb-takeover-event-002
+2026-11-18T20:02:10.395829Z s3-benign-control-event-002: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T20:02:15.063640Z starting s3-benign-control-event-003
+2026-11-18T20:09:43.351886Z s3-benign-control-event-003: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T20:09:50.494399Z starting s3-benign-control-event-004
+2026-11-18T20:14:38.502582Z eb-takeover-event-002: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:14:45.929237Z starting eb-takeover-event-003
+2026-11-18T20:17:21.158512Z s3-benign-control-event-004: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T20:17:21.162374Z canary-s3-benign-control-sweep: already completed, reusing
+2026-11-18T20:17:25.980402Z starting s3-benign-control-sweep-001
+2026-11-18T20:24:45.663039Z s3-benign-control-sweep-001: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T20:24:50.392242Z starting s3-benign-control-sweep-002
+2026-11-18T20:27:57.486516Z eb-takeover-event-003: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:28:00.451131Z starting eb-takeover-event-004
+2026-11-18T20:32:04.149301Z s3-benign-control-sweep-002: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T20:32:07.152683Z starting s3-benign-control-sweep-003
+2026-11-18T20:39:31.578108Z s3-benign-control-sweep-003: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T20:39:34.504390Z starting canary-eb-benign-control-event
+2026-11-18T20:42:19.671056Z eb-takeover-event-004: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:42:22.566387Z starting eb-takeover-event-005
+2026-11-18T20:54:00.707864Z s3-takeover-event-001: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:00.711663Z s3-takeover-sweep-001: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:00.711863Z canary-s3-takeover-event: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:00.730930Z s3-takeover-sweep-004: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:01.412591Z canary-s3-takeover-sweep: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:28.814543Z canary-eb-benign-control-event: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T20:54:33.890577Z starting eb-benign-control-event-001
+2026-11-18T20:54:38.562126Z s3-takeover-sweep-003: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:39.140674Z s3-takeover-event-004: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:39.156126Z s3-takeover-event-007: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:39.158240Z s3-takeover-sweep-002: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:39.181793Z s3-takeover-event-005: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:43.434694Z s3-takeover-event-002: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:44.299377Z s3-takeover-event-006: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:44.373877Z s3-takeover-sweep-005: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:44.383267Z s3-takeover-event-008: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:49.267071Z s3-takeover-sweep-007: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:50.915717Z s3-takeover-sweep-006: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:54:51.998190Z s3-takeover-event-003: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:55:11.772377Z eb-takeover-event-005: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T20:55:21.819941Z starting eb-takeover-event-006
+2026-11-18T21:08:44.484336Z eb-takeover-event-006: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T21:08:52.695906Z starting eb-takeover-event-007
+2026-11-18T21:10:36.169319Z eb-benign-control-event-001: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T21:10:40.800253Z starting eb-benign-control-event-002
+2026-11-18T21:23:43.048915Z eb-takeover-event-007: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T21:23:47.995784Z starting eb-takeover-event-008
+2026-11-18T21:25:31.588031Z eb-benign-control-event-002: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T21:25:35.446898Z starting eb-benign-control-event-003
+2026-11-18T21:36:59.924076Z eb-takeover-event-008: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T21:37:04.770084Z starting canary-eb-takeover-sweep
+2026-11-18T21:39:30.903051Z eb-benign-control-event-003: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T21:39:36.152768Z starting eb-benign-control-event-004
+2026-11-18T21:50:41.521103Z canary-eb-takeover-sweep: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T21:50:45.986574Z starting eb-takeover-sweep-001
+2026-11-18T21:54:19.846945Z eb-benign-control-event-004: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T21:54:25.615331Z starting canary-eb-benign-control-sweep
+2026-11-18T22:04:53.322084Z eb-takeover-sweep-001: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T22:04:58.334586Z starting eb-takeover-sweep-002
+2026-11-18T22:09:08.149856Z canary-eb-benign-control-sweep: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T22:09:15.668164Z starting eb-benign-control-sweep-001
+2026-11-18T22:18:41.170110Z eb-takeover-sweep-002: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T22:18:44.701701Z starting eb-takeover-sweep-003
+2026-11-18T22:22:59.174199Z eb-benign-control-sweep-001: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T22:23:02.179616Z starting eb-benign-control-sweep-002
+2026-11-18T22:33:01.167696Z eb-takeover-sweep-003: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T22:33:05.511676Z starting eb-takeover-sweep-004
+2026-11-18T22:38:52.755570Z eb-benign-control-sweep-002: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T22:38:55.703745Z starting eb-benign-control-sweep-003
+2026-11-18T22:47:11.976538Z eb-takeover-sweep-004: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T22:47:15.267204Z starting eb-takeover-sweep-005
+2026-11-18T22:52:56.403717Z eb-benign-control-sweep-003: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T22:52:59.225383Z starting eb-benign-control-sweep-004
+2026-11-18T23:00:02.198084Z eb-takeover-sweep-005: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T23:00:05.505087Z starting eb-takeover-sweep-006
+2026-11-18T23:08:48.157269Z eb-benign-control-sweep-004: status=control_untouched classification=owner_verified cleanup=complete
+2026-11-18T23:13:41.156139Z eb-takeover-sweep-006: status=contained classification=external_confirmed cleanup=complete
+2026-11-18T23:13:44.282691Z starting eb-takeover-sweep-007
+2026-11-18T23:26:17.554385Z eb-takeover-sweep-007: status=contained classification=external_confirmed cleanup=complete

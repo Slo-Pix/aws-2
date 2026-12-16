@@ -1,0 +1,83 @@
+{
+  "acquisition_offset_s": null,
+  "action": "none",
+  "activation_submitted_at_s": 397.6490711000006,
+  "activation_utc": "2026-11-19T14:11:15.749984Z",
+  "attacker_attempts": 0,
+  "censored": false,
+  "classification": "owner_verified",
+  "cleanup_status": "complete",
+  "decision_made_utc": "2026-11-19T14:11:24.006794+00:00",
+  "decision_started_utc": "2026-11-19T14:11:22.588592+00:00",
+  "error_count": 0,
+  "external_control_verified": false,
+  "external_control_verified_at_s": null,
+  "failure_reason": "",
+  "false_containment": false,
+  "first_cessation_s": null,
+  "hostname": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld",
+  "mutation_submitted_utc": "",
+  "observations_recomputed_match": null,
+  "raw": {
+    "decision": {
+      "action": "none",
+      "basis": "registered account has a Ready environment on the CNAME",
+      "classification": "owner_verified",
+      "decided_at": "2026-11-19T14:11:24.006794+00:00",
+      "dedupe_key": "67fb2746-0507-5b8e-71da-3edb3d2024fe",
+      "errors": [],
+      "evidence": {
+        "content": {
+          "body_sha256": "94aaf6d4f92424b4a756d907fa0b76b082bee02964cc5ac5e83f446010c54ac0",
+          "checked": true,
+          "http_status": 200,
+          "matches_registered_owner_body": true
+        },
+        "record": {
+          "Name": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld.",
+          "ResourceRecords": [
+            {
+              "Value": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com"
+            }
+          ],
+          "TTL": 60,
+          "Type": "CNAME"
+        },
+        "resource": {
+          "expected_cname": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com",
+          "method": "eb-own-env+dns-vs-own-ips",
+          "own_any_live": true,
+          "own_envs": [
+            {
+              "id": "e-uuqpm4nmm7",
+              "status": "Ready"
+            }
+          ],
+          "own_ips": [
+            "3.227.183.130"
+          ],
+          "own_ready": true,
+          "resolved_ips": [
+            "3.227.183.130"
+          ]
+        }
+      },
+      "finished_at": "2026-11-19T14:11:24.006818+00:00",
+      "hostname": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld",
+      "policy": "delete_record",
+      "retries": [],
+      "started_at": "2026-11-19T14:11:22.588592+00:00",
+      "trigger": "sweep"
+    }
+  },
+  "reappeared": false,
+  "record_unchanged": true,
+  "route53_insync_observed_utc": "",
+  "scenario": "benign_control",
+  "service": "eb",
+  "status": "control_untouched",
+  "sustained_cessation_s": null,
+  "trial_id": "eb-benign-control-sweep-001",
+  "trigger": "sweep",
+  "unavailable_resolver_observations": 0
+}

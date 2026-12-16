@@ -1,0 +1,22 @@
+{
+  "acquisition_horizon_s": 600.0,
+  "attacker_account_id": "222222222222",
+  "attacker_profile": "e3-second",
+  "attempt_interval_s": 15.0,
+  "budget_ceiling_usd": 25.0,
+  "campaign": "e7-use1-20261119",
+  "containment_wait_s": 300.0,
+  "observation_interval_s": 10.0,
+  "observation_rounds_before": 2,
+  "per_trial_cost_usd": 0.1,
+  "region": "us-east-1",
+  "results_root": "results/e7",
+  "runtime_cap_s": 43200.0,
+  "s3_acquisition_horizon_s": 14400.0,
+  "s3_attempt_interval_s": 60.0,
+  "subtree": "e3-lab.example-testbed.tld",
+  "sustain_rounds": 3,
+  "victim_account_id": "111111111111",
+  "victim_profile": "e3-owner",
+  "zone_id": "Z07762652U5SXI7ZJLIJ7"
+}

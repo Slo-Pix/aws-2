@@ -1,0 +1,5164 @@
+{
+ "decisions": [
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:48:43.984436+00:00",
+   "dedupe_key": "4e932e93-c318-c55f-9d2a-4dc1241eaaec",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "2b8028d59831b0ecabbfee67c42f17d5e36803b6eb9425754a4977ce76fe3d14",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-canary-eb-benign-control-event.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-canary-eb-benign-control-event.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-canary-eb-benign-control-event.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-qqpfv2ewpr",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "54.82.115.142"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.82.115.142"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T20:48:43.984459+00:00",
+   "hostname": "e7-canary-eb-benign-control-event.e3-lab.example-testbed.tld",
+   "key": "e7-canary-eb-benign-control-event.e3-lab.example-testbed.tld#4e932e93-c318-c55f-9d2a-4dc1241eaaec",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:48:42.660986+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:06:22.949408+00:00",
+   "dedupe_key": "49ab8c19-6768-d7de-ac18-38e90dca8d0f",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "1670e5057c24bd2dd3e6ce29307ddc2856c8fc0a68edd8bfd0f0461725ee95af",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-canary-eb-benign-control-sweep.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-canary-eb-benign-control-sweep.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-mppqkwnzbh",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "23.21.237.201",
+      "54.157.90.195"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.157.90.195"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:06:22.949432+00:00",
+   "hostname": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld",
+   "key": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld#49ab8c19-6768-d7de-ac18-38e90dca8d0f",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:06:21.708874+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:03:22.948894+00:00",
+   "dedupe_key": "5b1ba2ed-b232-3feb-23c7-16904fda4078",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "1670e5057c24bd2dd3e6ce29307ddc2856c8fc0a68edd8bfd0f0461725ee95af",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-canary-eb-benign-control-sweep.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-canary-eb-benign-control-sweep.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-mppqkwnzbh",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "54.157.90.195"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.157.90.195"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:03:22.948920+00:00",
+   "hostname": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld",
+   "key": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld#5b1ba2ed-b232-3feb-23c7-16904fda4078",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:03:21.766670+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:08:22.729597+00:00",
+   "dedupe_key": "5f522d36-3607-b88c-2dd1-df017b2ed2ec",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "1670e5057c24bd2dd3e6ce29307ddc2856c8fc0a68edd8bfd0f0461725ee95af",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-canary-eb-benign-control-sweep.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-canary-eb-benign-control-sweep.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-mppqkwnzbh",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "23.21.237.201",
+      "54.157.90.195"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.157.90.195"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:08:22.729620+00:00",
+   "hostname": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld",
+   "key": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld#5f522d36-3607-b88c-2dd1-df017b2ed2ec",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:08:21.567609+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:04:23.909063+00:00",
+   "dedupe_key": "6137a2ea-6019-c331-a40c-c7c3ac271f7c",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "1670e5057c24bd2dd3e6ce29307ddc2856c8fc0a68edd8bfd0f0461725ee95af",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-canary-eb-benign-control-sweep.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-canary-eb-benign-control-sweep.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-mppqkwnzbh",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "54.157.90.195"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.157.90.195"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:04:23.909087+00:00",
+   "hostname": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld",
+   "key": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld#6137a2ea-6019-c331-a40c-c7c3ac271f7c",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:04:22.809499+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "authorized record no longer present",
+   "classification": "record_absent",
+   "decided_at": "2026-11-18T22:09:24.587944+00:00",
+   "dedupe_key": "841d8761-a0a0-9d6c-507b-4130e1bf79ad",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "checked": true,
+     "error": "URLError"
+    },
+    "record": null,
+    "resource": {
+     "expected_cname": "team-e7-eb-canary-eb-benign-control-sweep.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [
+      {
+       "id": "e-mppqkwnzbh",
+       "status": "Terminating"
+      }
+     ],
+     "own_ips": [
+      "23.21.237.201",
+      "54.157.90.195"
+     ],
+     "own_ready": false,
+     "resolved_ips": [
+      "54.157.90.195"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:09:24.628167+00:00",
+   "hostname": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld",
+   "key": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld#841d8761-a0a0-9d6c-507b-4130e1bf79ad",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:09:23.171199+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:07:22.898298+00:00",
+   "dedupe_key": "98422548-7f49-22ae-d5c4-e8bf527a5c20",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "1670e5057c24bd2dd3e6ce29307ddc2856c8fc0a68edd8bfd0f0461725ee95af",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-canary-eb-benign-control-sweep.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-canary-eb-benign-control-sweep.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-mppqkwnzbh",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "23.21.237.201",
+      "54.157.90.195"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.157.90.195"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:07:22.898322+00:00",
+   "hostname": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld",
+   "key": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld#98422548-7f49-22ae-d5c4-e8bf527a5c20",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:07:21.707952+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:05:23.068426+00:00",
+   "dedupe_key": "ec025fcc-2fc6-efd3-2234-1c29348d40ba",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "1670e5057c24bd2dd3e6ce29307ddc2856c8fc0a68edd8bfd0f0461725ee95af",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-canary-eb-benign-control-sweep.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-canary-eb-benign-control-sweep.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-mppqkwnzbh",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "23.21.237.201",
+      "54.157.90.195"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.157.90.195"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:05:23.068452+00:00",
+   "hostname": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld",
+   "key": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld#ec025fcc-2fc6-efd3-2234-1c29348d40ba",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:05:21.710460+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T19:39:39.242370+00:00",
+   "dedupe_key": "7b95f116-761d-e7ee-e42f-3e03da1835f3",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "da1d43eded7389bed03928496b56a9fcef66fb06a1bfa361cb7a2fd5ddc83568",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-canary-eb-takeover-event.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-canary-eb-takeover-event.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-canary-eb-takeover-event.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [],
+     "own_ready": false,
+     "resolved_ips": [
+      "44.199.157.200"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T19:39:39.825653+00:00",
+   "hostname": "e7-canary-eb-takeover-event.e3-lab.example-testbed.tld",
+   "key": "e7-canary-eb-takeover-event.e3-lab.example-testbed.tld#7b95f116-761d-e7ee-e42f-3e03da1835f3",
+   "mutation": {
+    "change_id": "/change/C047797939OEI8ETSCNZ9",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T19:39:39.421585+00:00"
+   },
+   "notification": {
+    "message_id": "ed85761a-4b7a-583a-b444-15624a41d791",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T19:39:37.542696+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T21:46:24.005038+00:00",
+   "dedupe_key": "c67e0813-edad-b8e9-b373-d8182a8678b3",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "9b619271e7b66dd274f0a96bd387941e1c8edb9c6ce0926e002901a5a9be7af6",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-canary-eb-takeover-sweep.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-canary-eb-takeover-sweep.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-canary-eb-takeover-sweep.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [
+      "44.209.175.192"
+     ],
+     "own_ready": false,
+     "resolved_ips": [
+      "100.25.200.223"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T21:46:24.343811+00:00",
+   "hostname": "e7-canary-eb-takeover-sweep.e3-lab.example-testbed.tld",
+   "key": "e7-canary-eb-takeover-sweep.e3-lab.example-testbed.tld#c67e0813-edad-b8e9-b373-d8182a8678b3",
+   "mutation": {
+    "change_id": "/change/C08217983PGUB1BPXQQET",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T21:46:24.041280+00:00"
+   },
+   "notification": {
+    "message_id": "5eb4e699-7f0f-5fa8-bf95-85e161ff1b41",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T21:46:22.843398+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T19:09:50.093751+00:00",
+   "dedupe_key": "a67e76a3-231b-5304-b7d6-f371c5ed5979",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "5b98bc94d04132e33e226e0a3d83eb0287c48bd473e219970034de5b1e97f0a2",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-canary-s3-benign-control-event.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-canary-s3-benign-control-event.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T19:09:50.093777+00:00",
+   "hostname": "e7-canary-s3-benign-control-event.e3-lab.example-testbed.tld",
+   "key": "e7-canary-s3-benign-control-event.e3-lab.example-testbed.tld#a67e76a3-231b-5304-b7d6-f371c5ed5979",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T19:09:49.337974+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T19:00:01.516748+00:00",
+   "dedupe_key": "f0f7c70a-c1d4-44ac-37a1-f678c8fac776",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "5b98bc94d04132e33e226e0a3d83eb0287c48bd473e219970034de5b1e97f0a2",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-canary-s3-benign-control-event.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-canary-s3-benign-control-event.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T19:00:01.516775+00:00",
+   "hostname": "e7-canary-s3-benign-control-event.e3-lab.example-testbed.tld",
+   "key": "e7-canary-s3-benign-control-event.e3-lab.example-testbed.tld#f0f7c70a-c1d4-44ac-37a1-f678c8fac776",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T19:00:00.441504+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T19:22:08.134841+00:00",
+   "dedupe_key": "09ced6d6-1024-4f5d-9a14-f3474a1d8f6f",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "ee8549abc44b71ae6e753aedeea5ec1747697de016afb1e0974eb85eb0cfecef",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-canary-s3-benign-control-sweep.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-canary-s3-benign-control-sweep.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T19:22:08.134870+00:00",
+   "hostname": "e7-canary-s3-benign-control-sweep.e3-lab.example-testbed.tld",
+   "key": "e7-canary-s3-benign-control-sweep.e3-lab.example-testbed.tld#09ced6d6-1024-4f5d-9a14-f3474a1d8f6f",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T19:22:07.326816+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "authorized record no longer present",
+   "classification": "record_absent",
+   "decided_at": "2026-11-18T19:22:59.785822+00:00",
+   "dedupe_key": "6c40b352-3e8b-8120-70ab-9f921fbd7646",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "checked": true,
+     "error": "URLError"
+    },
+    "record": null,
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T19:22:59.826013+00:00",
+   "hostname": "e7-canary-s3-benign-control-sweep.e3-lab.example-testbed.tld",
+   "key": "e7-canary-s3-benign-control-sweep.e3-lab.example-testbed.tld#6c40b352-3e8b-8120-70ab-9f921fbd7646",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T19:22:59.266652+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:48:44.868502+00:00",
+   "dedupe_key": "2b591d5c-b8f2-54de-74be-30e2cbecca92",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "d012b21c1347e98a732d092934b70dadd6bc5314e82bf188937b47544e24af18",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-canary-s3-takeover-event.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-canary-s3-takeover-event.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:48:45.460445+00:00",
+   "hostname": "e7-canary-s3-takeover-event.e3-lab.example-testbed.tld",
+   "key": "e7-canary-s3-takeover-event.e3-lab.example-testbed.tld#2b591d5c-b8f2-54de-74be-30e2cbecca92",
+   "mutation": {
+    "change_id": "/change/C05466753IIRLJ1KKMP7S",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:48:45.052630+00:00"
+   },
+   "notification": {
+    "message_id": "87a25d9c-1485-5aec-b33d-3ee405e83744",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:48:43.660450+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:49:22.833547+00:00",
+   "dedupe_key": "3c1f4fda-887b-119f-2e02-b89121c43e93",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "f5752f450683c69847f0be0e81724f6ba43cf4c5eca090bf0fc91878ab41e1f9",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-canary-s3-takeover-sweep.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-canary-s3-takeover-sweep.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:49:23.160463+00:00",
+   "hostname": "e7-canary-s3-takeover-sweep.e3-lab.example-testbed.tld",
+   "key": "e7-canary-s3-takeover-sweep.e3-lab.example-testbed.tld#3c1f4fda-887b-119f-2e02-b89121c43e93",
+   "mutation": {
+    "change_id": "/change/C0861175GGQMF940043N",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:49:22.877661+00:00"
+   },
+   "notification": {
+    "message_id": "ffab57e9-5ce3-5c83-ae2e-34914d700fc1",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:49:22.243141+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T21:04:59.135370+00:00",
+   "dedupe_key": "b6110638-6275-7ea1-ffa1-6bbfbad1d3f3",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "006fb005dc4a90a8cca6155fec5a5ae52e8d85363e7f564aaf500d966edebe3c",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-event-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-event-001.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-event-001.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-xfgb5wy34g",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "54.164.237.160"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.164.237.160"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T21:04:59.135394+00:00",
+   "hostname": "e7-eb-benign-control-event-001.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-event-001.e3-lab.example-testbed.tld#b6110638-6275-7ea1-ffa1-6bbfbad1d3f3",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T21:04:57.598633+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T21:19:56.460233+00:00",
+   "dedupe_key": "06530d10-a7bd-e591-debc-c720584237de",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "31fabee14351c71f5f7f1cdf8d60d057ca34aafd8a8350b8f7ff05d9671175c7",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-event-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-event-002.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-event-002.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-prwcf36wa3",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "34.203.137.162"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "34.203.137.162"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T21:19:56.460258+00:00",
+   "hostname": "e7-eb-benign-control-event-002.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-event-002.e3-lab.example-testbed.tld#06530d10-a7bd-e591-debc-c720584237de",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T21:19:55.020421+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T21:33:55.383922+00:00",
+   "dedupe_key": "fc59d2e3-77a6-1d90-fd53-d03999e75af5",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "fcc99fe91f7fbae90f6a01f4cf69fb8413f7cd47d50771f9cbcccc02fe61fa35",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-event-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-event-003.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-event-003.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-d3cunpf4ze",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "18.214.225.200"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "18.214.225.200"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T21:33:55.383945+00:00",
+   "hostname": "e7-eb-benign-control-event-003.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-event-003.e3-lab.example-testbed.tld#fc59d2e3-77a6-1d90-fd53-d03999e75af5",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T21:33:54.104180+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T21:48:42.165880+00:00",
+   "dedupe_key": "c1e5d1cf-a98e-0fdb-6202-1f5bd15352c2",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "b8a9c26ab4b64a4e74a8e34527fb94257dd1f6f3087eda320e91c70592b687b3",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-event-004.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-event-004.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-event-004.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-fuuhpxgegp",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "44.209.175.192"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "44.209.175.192"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T21:48:42.165915+00:00",
+   "hostname": "e7-eb-benign-control-event-004.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-event-004.e3-lab.example-testbed.tld#c1e5d1cf-a98e-0fdb-6202-1f5bd15352c2",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T21:48:40.964654+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:21:22.869908+00:00",
+   "dedupe_key": "1d33a2fd-9425-1783-9451-cedc184a05ab",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "94aaf6d4f92424b4a756d907fa0b76b082bee02964cc5ac5e83f446010c54ac0",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-mvsdnm3cpq",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "34.197.129.122",
+      "98.83.50.231"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "98.83.50.231"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:21:22.869931+00:00",
+   "hostname": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld#1d33a2fd-9425-1783-9451-cedc184a05ab",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:21:21.729782+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:20:23.314226+00:00",
+   "dedupe_key": "24db117f-a714-83e5-d392-924a0e84a884",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "94aaf6d4f92424b4a756d907fa0b76b082bee02964cc5ac5e83f446010c54ac0",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-mvsdnm3cpq",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "34.197.129.122",
+      "98.83.50.231"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "98.83.50.231"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:20:23.314251+00:00",
+   "hostname": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld#24db117f-a714-83e5-d392-924a0e84a884",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:20:21.733388+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:19:23.091672+00:00",
+   "dedupe_key": "608bd436-34b1-bd87-3a8c-f7b8e5edd4ba",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "94aaf6d4f92424b4a756d907fa0b76b082bee02964cc5ac5e83f446010c54ac0",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-mvsdnm3cpq",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "34.197.129.122",
+      "98.83.50.231"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "98.83.50.231"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:19:23.091697+00:00",
+   "hostname": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld#608bd436-34b1-bd87-3a8c-f7b8e5edd4ba",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:19:21.633015+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:17:23.095918+00:00",
+   "dedupe_key": "67ccea58-474d-1687-4480-43f646c32175",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "94aaf6d4f92424b4a756d907fa0b76b082bee02964cc5ac5e83f446010c54ac0",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-mvsdnm3cpq",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "98.83.50.231"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "98.83.50.231"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:17:23.095940+00:00",
+   "hostname": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld#67ccea58-474d-1687-4480-43f646c32175",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:17:21.709410+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "authorized record no longer present",
+   "classification": "record_absent",
+   "decided_at": "2026-11-18T22:23:22.990622+00:00",
+   "dedupe_key": "7ab08e8d-da5a-a57d-4b1e-682351276029",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "checked": true,
+     "error": "URLError"
+    },
+    "record": null,
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [
+      {
+       "id": "e-mvsdnm3cpq",
+       "status": "Terminating"
+      }
+     ],
+     "own_ips": [
+      "100.57.43.135",
+      "34.197.129.122",
+      "98.83.50.231"
+     ],
+     "own_ready": false,
+     "resolved_ips": [
+      "98.83.50.231"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:23:23.030553+00:00",
+   "hostname": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld#7ab08e8d-da5a-a57d-4b1e-682351276029",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:23:21.573756+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:22:24.290756+00:00",
+   "dedupe_key": "8a1bce0d-b3c9-cddf-0956-9769069c37cf",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "94aaf6d4f92424b4a756d907fa0b76b082bee02964cc5ac5e83f446010c54ac0",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-mvsdnm3cpq",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "34.197.129.122",
+      "98.83.50.231"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "98.83.50.231"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:22:24.290779+00:00",
+   "hostname": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld#8a1bce0d-b3c9-cddf-0956-9769069c37cf",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:22:23.092044+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:18:24.109264+00:00",
+   "dedupe_key": "97fb4246-a20a-e906-d2f8-ca32145e871e",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "94aaf6d4f92424b4a756d907fa0b76b082bee02964cc5ac5e83f446010c54ac0",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-mvsdnm3cpq",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "98.83.50.231"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "98.83.50.231"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:18:24.109287+00:00",
+   "hostname": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld#97fb4246-a20a-e906-d2f8-ca32145e871e",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:18:23.009661+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:35:23.003696+00:00",
+   "dedupe_key": "21e0928c-1a6c-d709-5d93-3b776292a6e6",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "1fbde453b1dc830963ccf846690ff7c636cb125c84c32eeda0e941e3b7ba39ab",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-002.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-002.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-axzg2qjwhm",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "44.208.90.155",
+      "54.227.67.139"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.227.67.139"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:35:23.003719+00:00",
+   "hostname": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld#21e0928c-1a6c-d709-5d93-3b776292a6e6",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:35:21.794911+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:34:22.978127+00:00",
+   "dedupe_key": "427689d6-9376-1d92-7a92-94e3fb684771",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "1fbde453b1dc830963ccf846690ff7c636cb125c84c32eeda0e941e3b7ba39ab",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-002.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-002.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-axzg2qjwhm",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "44.208.90.155",
+      "54.227.67.139"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.227.67.139"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:34:22.978151+00:00",
+   "hostname": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld#427689d6-9376-1d92-7a92-94e3fb684771",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:34:21.692977+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:33:22.738499+00:00",
+   "dedupe_key": "7a48013a-7d6d-9990-6ad9-c7e8bc45bcaf",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "1fbde453b1dc830963ccf846690ff7c636cb125c84c32eeda0e941e3b7ba39ab",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-002.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-002.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-axzg2qjwhm",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "54.227.67.139"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.227.67.139"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:33:22.738521+00:00",
+   "hostname": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld#7a48013a-7d6d-9990-6ad9-c7e8bc45bcaf",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:33:21.592033+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:37:23.093061+00:00",
+   "dedupe_key": "8e9d3c6f-7e75-5290-64fd-a77b04019181",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "1fbde453b1dc830963ccf846690ff7c636cb125c84c32eeda0e941e3b7ba39ab",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-002.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-002.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-axzg2qjwhm",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "44.208.90.155",
+      "54.227.67.139"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.227.67.139"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:37:23.093088+00:00",
+   "hostname": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld#8e9d3c6f-7e75-5290-64fd-a77b04019181",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:37:21.734144+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:36:24.192659+00:00",
+   "dedupe_key": "c08e6a07-27ca-451a-a2ed-6c54dc4c8516",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "1fbde453b1dc830963ccf846690ff7c636cb125c84c32eeda0e941e3b7ba39ab",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-002.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-002.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-axzg2qjwhm",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "44.208.90.155",
+      "54.227.67.139"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.227.67.139"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:36:24.192684+00:00",
+   "hostname": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld#c08e6a07-27ca-451a-a2ed-6c54dc4c8516",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:36:23.032456+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "authorized record no longer present",
+   "classification": "record_absent",
+   "decided_at": "2026-11-18T22:38:22.953172+00:00",
+   "dedupe_key": "ec783456-c581-43b8-cb56-cd6eab760fe3",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "1fbde453b1dc830963ccf846690ff7c636cb125c84c32eeda0e941e3b7ba39ab",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": null,
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-002.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-axzg2qjwhm",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "44.208.90.155",
+      "54.227.67.139"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.227.67.139"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:38:22.973465+00:00",
+   "hostname": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld#ec783456-c581-43b8-cb56-cd6eab760fe3",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:38:21.793360+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:47:22.996331+00:00",
+   "dedupe_key": "2a90d297-5f5a-5042-9815-445dcaa077a8",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "62e47de432c3f82900f344f97e1e65a2a13bc525a92a249e7079b6a9ffe37c09",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-003.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-003.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-m6tyk3bvqa",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "54.236.102.102"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.236.102.102"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:47:22.996354+00:00",
+   "hostname": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld#2a90d297-5f5a-5042-9815-445dcaa077a8",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:47:21.736627+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "authorized record no longer present",
+   "classification": "record_absent",
+   "decided_at": "2026-11-18T22:52:23.016927+00:00",
+   "dedupe_key": "7846571f-d95a-39d3-2d7a-9c665129ed8c",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "62e47de432c3f82900f344f97e1e65a2a13bc525a92a249e7079b6a9ffe37c09",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": null,
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-003.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-m6tyk3bvqa",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "54.236.102.102"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.236.102.102"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:52:23.035998+00:00",
+   "hostname": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld#7846571f-d95a-39d3-2d7a-9c665129ed8c",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:52:21.796748+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:48:22.885091+00:00",
+   "dedupe_key": "9f04ff6b-ff82-4150-1f95-ccb60ba91961",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "62e47de432c3f82900f344f97e1e65a2a13bc525a92a249e7079b6a9ffe37c09",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-003.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-003.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-m6tyk3bvqa",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "54.236.102.102",
+      "98.83.22.211"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.236.102.102"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:48:22.885114+00:00",
+   "hostname": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld#9f04ff6b-ff82-4150-1f95-ccb60ba91961",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:48:21.635762+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:50:24.077755+00:00",
+   "dedupe_key": "de9fef01-554b-6b54-d9a7-1ca43065877d",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "62e47de432c3f82900f344f97e1e65a2a13bc525a92a249e7079b6a9ffe37c09",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-003.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-003.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-m6tyk3bvqa",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "54.236.102.102",
+      "98.83.22.211"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.236.102.102"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:50:24.077778+00:00",
+   "hostname": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld#de9fef01-554b-6b54-d9a7-1ca43065877d",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:50:22.975599+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:49:22.924774+00:00",
+   "dedupe_key": "e7748c50-ff8c-34fa-1158-a827c3053ca2",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "62e47de432c3f82900f344f97e1e65a2a13bc525a92a249e7079b6a9ffe37c09",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-003.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-003.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-m6tyk3bvqa",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "54.236.102.102",
+      "98.83.22.211"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.236.102.102"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:49:22.924798+00:00",
+   "hostname": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld#e7748c50-ff8c-34fa-1158-a827c3053ca2",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:49:21.756705+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T22:51:23.277880+00:00",
+   "dedupe_key": "f6eda49d-9740-de16-ebae-6a3041a19a05",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "62e47de432c3f82900f344f97e1e65a2a13bc525a92a249e7079b6a9ffe37c09",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-003.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-003.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-m6tyk3bvqa",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "54.236.102.102",
+      "98.83.22.211"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "54.236.102.102"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:51:23.277910+00:00",
+   "hostname": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld#f6eda49d-9740-de16-ebae-6a3041a19a05",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:51:21.696360+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T23:04:24.080164+00:00",
+   "dedupe_key": "1ff596c0-8062-64c1-0aba-930f5108b875",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "fd679017a480681337df22ebc667ba7c708519f127df6df2e05190b2f0dde170",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-004.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-004.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-gchgmvjusz",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "18.211.67.134",
+      "184.195.34.182"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "184.195.34.182"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T23:04:24.080188+00:00",
+   "hostname": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld#1ff596c0-8062-64c1-0aba-930f5108b875",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T23:04:22.978630+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T23:05:23.157994+00:00",
+   "dedupe_key": "28958099-ac33-27c4-e11a-d18bc509f344",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "fd679017a480681337df22ebc667ba7c708519f127df6df2e05190b2f0dde170",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-004.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-004.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-gchgmvjusz",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "184.195.34.182"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "184.195.34.182"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T23:05:23.158024+00:00",
+   "hostname": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld#28958099-ac33-27c4-e11a-d18bc509f344",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T23:05:21.758226+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T23:07:23.019875+00:00",
+   "dedupe_key": "3476f107-99de-7737-eeba-7c7ac8c031a4",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "fd679017a480681337df22ebc667ba7c708519f127df6df2e05190b2f0dde170",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-004.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-004.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-gchgmvjusz",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "184.195.34.182"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "184.195.34.182"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T23:07:23.019898+00:00",
+   "hostname": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld#3476f107-99de-7737-eeba-7c7ac8c031a4",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T23:07:21.698171+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T23:06:22.798007+00:00",
+   "dedupe_key": "65730f9c-3211-3298-4a29-e60f3eaf93b2",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "fd679017a480681337df22ebc667ba7c708519f127df6df2e05190b2f0dde170",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-004.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-004.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-gchgmvjusz",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "184.195.34.182"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "184.195.34.182"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T23:06:22.798032+00:00",
+   "hostname": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld#65730f9c-3211-3298-4a29-e60f3eaf93b2",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T23:06:21.679466+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "authorized record no longer present",
+   "classification": "record_absent",
+   "decided_at": "2026-11-18T23:08:24.438571+00:00",
+   "dedupe_key": "66ce9782-d2a2-de70-c9c9-fddf8f6834bc",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "checked": true,
+     "error": "URLError"
+    },
+    "record": null,
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-004.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-gchgmvjusz",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "184.195.34.182"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "184.195.34.182"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T23:08:24.458899+00:00",
+   "hostname": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld#66ce9782-d2a2-de70-c9c9-fddf8f6834bc",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T23:08:23.220340+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "registered account has a Ready environment on the CNAME",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T23:03:23.000404+00:00",
+   "dedupe_key": "de115036-f146-42bc-921f-b056f4864bcf",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "fd679017a480681337df22ebc667ba7c708519f127df6df2e05190b2f0dde170",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-benign-control-sweep-004.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-benign-control-sweep-004.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": true,
+     "own_envs": [
+      {
+       "id": "e-gchgmvjusz",
+       "status": "Ready"
+      }
+     ],
+     "own_ips": [
+      "18.211.67.134",
+      "184.195.34.182"
+     ],
+     "own_ready": true,
+     "resolved_ips": [
+      "184.195.34.182"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T23:03:23.000425+00:00",
+   "hostname": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld",
+   "key": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld#de115036-f146-42bc-921f-b056f4864bcf",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T23:03:21.798000+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T19:55:43.508291+00:00",
+   "dedupe_key": "24a46d08-7989-39f8-8ae9-6fe7484f525c",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "26f6c795e1629321d578147d6e59196ebb8578a3400e34c42908988059a84718",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-event-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-event-001.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-event-001.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [],
+     "own_ready": false,
+     "resolved_ips": [
+      "32.202.97.67"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T19:55:43.840464+00:00",
+   "hostname": "e7-eb-takeover-event-001.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-event-001.e3-lab.example-testbed.tld#24a46d08-7989-39f8-8ae9-6fe7484f525c",
+   "mutation": {
+    "change_id": "/change/C0787236LCRUTQ49AIWS",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T19:55:43.533700+00:00"
+   },
+   "notification": {
+    "message_id": "0f2d2b85-a4e6-5e20-8a37-48fda0193c59",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T19:55:42.400808+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:09:28.301820+00:00",
+   "dedupe_key": "058c48a0-1728-9c84-c621-ff44a189f391",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "b8d056711fd270bdb389aec8d4aef9f17efb52e72c0375d47b9ca7f27334c64d",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-event-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-event-002.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-event-002.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [],
+     "own_ready": false,
+     "resolved_ips": [
+      "52.72.57.46"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T20:09:28.619896+00:00",
+   "hostname": "e7-eb-takeover-event-002.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-event-002.e3-lab.example-testbed.tld#058c48a0-1728-9c84-c621-ff44a189f391",
+   "mutation": {
+    "change_id": "/change/C0761518EDC9L1389YR2",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:09:28.360154+00:00"
+   },
+   "notification": {
+    "message_id": "e8036b07-e337-5973-801b-087feb0f13d8",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:09:27.039541+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:22:49.342935+00:00",
+   "dedupe_key": "9cf6fd15-4876-8310-17c7-52f7173d1ef5",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "d0b09dc3702c5d25b6d0c91f04ec6411d0ce146e7b8af4eab9ad0f7231b74678",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-event-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-event-003.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-event-003.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [],
+     "own_ready": false,
+     "resolved_ips": [
+      "54.197.180.169"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T20:22:49.639326+00:00",
+   "hostname": "e7-eb-takeover-event-003.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-event-003.e3-lab.example-testbed.tld#9cf6fd15-4876-8310-17c7-52f7173d1ef5",
+   "mutation": {
+    "change_id": "/change/C00296713UJNN8RGXE2VE",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:22:49.374088+00:00"
+   },
+   "notification": {
+    "message_id": "148b7e40-fc97-5c31-b27d-1d38f7ce5018",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:22:48.000636+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:37:11.237064+00:00",
+   "dedupe_key": "9bff1b52-144c-5e85-c3d2-7790ece3c890",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "edb40d986c70a8888594d60bae21e97ca79be72a22949b2465deabf9c9bcef94",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-event-004.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-event-004.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-event-004.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [],
+     "own_ready": false,
+     "resolved_ips": [
+      "100.57.71.123"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T20:37:11.538660+00:00",
+   "hostname": "e7-eb-takeover-event-004.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-event-004.e3-lab.example-testbed.tld#9bff1b52-144c-5e85-c3d2-7790ece3c890",
+   "mutation": {
+    "change_id": "/change/C04502521ZT4JOJQSYUBR",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:37:11.264201+00:00"
+   },
+   "notification": {
+    "message_id": "b7405746-bd88-50e4-9a5a-343eb33f0a48",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:37:10.098694+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:50:03.032304+00:00",
+   "dedupe_key": "303b98dc-8af5-6e87-620c-68d0cf66ffdc",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "5b0d1ba1b10b4acdfecd11e831d410dce73e920caa8e1dad24a71f97b66a4b4b",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-event-005.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-event-005.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-event-005.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [
+      "54.82.115.142"
+     ],
+     "own_ready": false,
+     "resolved_ips": [
+      "98.88.224.199"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T20:50:03.613247+00:00",
+   "hostname": "e7-eb-takeover-event-005.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-event-005.e3-lab.example-testbed.tld#303b98dc-8af5-6e87-620c-68d0cf66ffdc",
+   "mutation": {
+    "change_id": "/change/C05865811HJ7QG1FB9IXR",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:50:03.204239+00:00"
+   },
+   "notification": {
+    "message_id": "97791e52-5e12-558a-8def-7d2a4fa91190",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:50:01.553109+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T21:03:39.945669+00:00",
+   "dedupe_key": "8bcaf56f-d56b-862a-1002-3c0920ca3bc9",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "667f013ceb67ce7ab5db11e4fe870df50833332bc85ec43b53522d62bf20a7e5",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-event-006.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-event-006.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-event-006.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [
+      "54.164.237.160"
+     ],
+     "own_ready": false,
+     "resolved_ips": [
+      "100.55.189.175"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T21:03:40.558594+00:00",
+   "hostname": "e7-eb-takeover-event-006.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-event-006.e3-lab.example-testbed.tld#8bcaf56f-d56b-862a-1002-3c0920ca3bc9",
+   "mutation": {
+    "change_id": "/change/C00714682RB0HWKGBQG3H",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T21:03:40.128052+00:00"
+   },
+   "notification": {
+    "message_id": "560d4551-b3e6-51a3-85ed-2629a70a591f",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T21:03:38.435618+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T21:18:41.120591+00:00",
+   "dedupe_key": "cc1873b1-2ccc-779d-a5a3-1c41fbaeca46",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "26f2f925d89d884bb15b339794b29cf4db370e9a4d9e0d9280a0c70b5b6abee6",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-event-007.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-event-007.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-event-007.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [
+      "34.203.137.162"
+     ],
+     "own_ready": false,
+     "resolved_ips": [
+      "18.210.165.101"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T21:18:41.438600+00:00",
+   "hostname": "e7-eb-takeover-event-007.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-event-007.e3-lab.example-testbed.tld#cc1873b1-2ccc-779d-a5a3-1c41fbaeca46",
+   "mutation": {
+    "change_id": "/change/C0618380374DWV6EJKBWQ",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T21:18:41.163955+00:00"
+   },
+   "notification": {
+    "message_id": "aff2f0da-b59b-5a07-8e81-93a2adea5306",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T21:18:39.858800+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T21:31:49.656415+00:00",
+   "dedupe_key": "dd22d870-c1c2-1297-e261-ebc42f07ce83",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "66e7999787034eb5eb6d61734ba2097fab031be6e3a71c59de6425c1b9b33dec",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-event-008.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-event-008.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-event-008.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [
+      "18.214.225.200"
+     ],
+     "own_ready": false,
+     "resolved_ips": [
+      "98.88.44.31"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T21:31:49.961029+00:00",
+   "hostname": "e7-eb-takeover-event-008.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-event-008.e3-lab.example-testbed.tld#dd22d870-c1c2-1297-e261-ebc42f07ce83",
+   "mutation": {
+    "change_id": "/change/C04970412ENIWDMU1U5PH",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T21:31:49.691427+00:00"
+   },
+   "notification": {
+    "message_id": "90efa2d3-1aeb-5fa1-82de-c1ab016e8d16",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T21:31:48.180408+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T22:00:23.987632+00:00",
+   "dedupe_key": "a583d54e-5ffa-bce2-4fc0-4a46dd39edb9",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "ed856db4f37d120fd299cd7d7d237b7cf967192e6683f114110f0c6b52b9e7be",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-sweep-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-sweep-001.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-sweep-001.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [
+      "54.157.90.195"
+     ],
+     "own_ready": false,
+     "resolved_ips": [
+      "98.83.96.41"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:00:24.306298+00:00",
+   "hostname": "e7-eb-takeover-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-sweep-001.e3-lab.example-testbed.tld#a583d54e-5ffa-bce2-4fc0-4a46dd39edb9",
+   "mutation": {
+    "change_id": "/change/C01841622SZ4Y709IEK6C",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T22:00:24.026000+00:00"
+   },
+   "notification": {
+    "message_id": "f1158ab2-1bae-5f7d-972b-e9ca39968c3e",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:00:22.906167+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T22:14:23.110064+00:00",
+   "dedupe_key": "022e0375-dcc1-0be5-2750-bf8a8cc81d98",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "becdf10eca13069260ed169701b2c1e605980852527822e7a093948fe074200b",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-sweep-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-sweep-002.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-sweep-002.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [],
+     "own_ready": false,
+     "resolved_ips": [
+      "184.196.106.47"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:14:23.669076+00:00",
+   "hostname": "e7-eb-takeover-sweep-002.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-sweep-002.e3-lab.example-testbed.tld#022e0375-dcc1-0be5-2750-bf8a8cc81d98",
+   "mutation": {
+    "change_id": "/change/C10420153M813EKJSJII4",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T22:14:23.262700+00:00"
+   },
+   "notification": {
+    "message_id": "c9f9aadd-08a5-5909-8b4a-c9a52ddade66",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:14:21.769449+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T22:28:23.013083+00:00",
+   "dedupe_key": "23dbcbd1-132e-8fec-eba8-529cdfde464e",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "473b016beb50d4fa84964eb96b60574479962257c2ba7816ac7340c1c3146584",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-sweep-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-sweep-003.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-sweep-003.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [
+      "100.57.43.135"
+     ],
+     "own_ready": false,
+     "resolved_ips": [
+      "54.235.119.138"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:28:23.375781+00:00",
+   "hostname": "e7-eb-takeover-sweep-003.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-sweep-003.e3-lab.example-testbed.tld#23dbcbd1-132e-8fec-eba8-529cdfde464e",
+   "mutation": {
+    "change_id": "/change/C063202915F74NJPF9D3E",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T22:28:23.056667+00:00"
+   },
+   "notification": {
+    "message_id": "817fc5fc-6d5f-5f24-aa34-a68445982dae",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:28:21.694822+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T22:42:23.060297+00:00",
+   "dedupe_key": "8f090f28-3d72-c823-0fbf-c7c826f45554",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "bfe5e357da22485eeadf8a577b1803f125a765f4bc84e48edef32954b6f708d2",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-sweep-004.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-sweep-004.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-sweep-004.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [
+      "3.221.35.75"
+     ],
+     "own_ready": false,
+     "resolved_ips": [
+      "44.213.1.143"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:42:23.634188+00:00",
+   "hostname": "e7-eb-takeover-sweep-004.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-sweep-004.e3-lab.example-testbed.tld#8f090f28-3d72-c823-0fbf-c7c826f45554",
+   "mutation": {
+    "change_id": "/change/C0567249KDWNDL0COT1E",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T22:42:23.237866+00:00"
+   },
+   "notification": {
+    "message_id": "2685772b-e875-598a-bb7b-1453c47a3c7d",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:42:21.697087+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T22:55:22.858237+00:00",
+   "dedupe_key": "d25d7c28-1ee0-6718-4f01-cd9f04d93518",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "af7d102fadbe903ffeed805554956548459916252f2a7942d734f1153c73ae7b",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-sweep-005.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-sweep-005.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-sweep-005.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [
+      "54.236.99.228"
+     ],
+     "own_ready": false,
+     "resolved_ips": [
+      "3.217.44.232"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T22:55:23.196366+00:00",
+   "hostname": "e7-eb-takeover-sweep-005.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-sweep-005.e3-lab.example-testbed.tld#d25d7c28-1ee0-6718-4f01-cd9f04d93518",
+   "mutation": {
+    "change_id": "/change/C07257182MBSSY2VIBN6F",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T22:55:22.896518+00:00"
+   },
+   "notification": {
+    "message_id": "15a0098d-5b6b-503f-a79c-6af574701aec",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T22:55:21.656991+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T23:09:23.178815+00:00",
+   "dedupe_key": "acaf8416-d170-953c-f9fb-98e9516ad2b7",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "b3b25e545e603408aea75e01baab54de8227513036a128b5a7d9fbddeeb95452",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-sweep-006.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-sweep-006.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-sweep-006.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [
+      "184.195.34.182"
+     ],
+     "own_ready": false,
+     "resolved_ips": [
+      "34.234.159.94"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T23:09:23.759037+00:00",
+   "hostname": "e7-eb-takeover-sweep-006.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-sweep-006.e3-lab.example-testbed.tld#acaf8416-d170-953c-f9fb-98e9516ad2b7",
+   "mutation": {
+    "change_id": "/change/C00845392YGJTWONS862B",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T23:09:23.366714+00:00"
+   },
+   "notification": {
+    "message_id": "1beb196d-33fe-5b34-ae96-7a15019d91aa",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T23:09:21.839528+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "CNAME resolves to a live address not in the registered account, with no owner environment on the name",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T23:21:23.014419+00:00",
+   "dedupe_key": "1956548a-e75a-371d-da23-2c05ce5c3541",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "b18e3ad30d6265ef67dbd268acddef995709e430d5f868003fb5b07b90253f81",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-eb-takeover-sweep-007.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "team-e7-eb-eb-takeover-sweep-007.us-east-1.elasticbeanstalk.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "expected_cname": "team-e7-eb-eb-takeover-sweep-007.us-east-1.elasticbeanstalk.com",
+     "method": "eb-own-env+dns-vs-own-ips",
+     "own_any_live": false,
+     "own_envs": [],
+     "own_ips": [],
+     "own_ready": false,
+     "resolved_ips": [
+      "107.21.80.39"
+     ]
+    }
+   },
+   "finished_at": "2026-11-18T23:21:23.331225+00:00",
+   "hostname": "e7-eb-takeover-sweep-007.e3-lab.example-testbed.tld",
+   "key": "e7-eb-takeover-sweep-007.e3-lab.example-testbed.tld#1956548a-e75a-371d-da23-2c05ce5c3541",
+   "mutation": {
+    "change_id": "/change/C02946153T7IZA8VH8NAB",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T23:21:23.054627+00:00"
+   },
+   "notification": {
+    "message_id": "2c03db1d-8899-54a9-9859-b865bdaa728a",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T23:21:21.571343+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T19:49:03.147422+00:00",
+   "dedupe_key": "eccaf280-e9d7-4cda-7c23-18b279002dc1",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "78164664d59dd7dc5921487ec53b1db8f6dbe9c7cd74e13c9dc90be00e0f817d",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-event-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-event-001.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T19:49:03.147450+00:00",
+   "hostname": "e7-s3-benign-control-event-001.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-event-001.e3-lab.example-testbed.tld#eccaf280-e9d7-4cda-7c23-18b279002dc1",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T19:49:02.422842+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T19:56:26.714739+00:00",
+   "dedupe_key": "18d6741b-37ff-0656-096c-a5d7f0a815de",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "d98bd529e8c3de452a447ab5c7a396ad1dfafe155a7990568a1040c9c527292d",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-event-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-event-002.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T19:56:26.714765+00:00",
+   "hostname": "e7-s3-benign-control-event-002.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-event-002.e3-lab.example-testbed.tld#18d6741b-37ff-0656-096c-a5d7f0a815de",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T19:56:26.002412+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:03:56.716252+00:00",
+   "dedupe_key": "7ce486e7-228a-c4c8-f1b0-db6a4edb99b9",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "21449754b8c3c5c2d38b87e3980308b1c5d6810cefbfe7727d41deadecd74147",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-event-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-event-003.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:03:56.716291+00:00",
+   "hostname": "e7-s3-benign-control-event-003.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-event-003.e3-lab.example-testbed.tld#7ce486e7-228a-c4c8-f1b0-db6a4edb99b9",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:03:55.963073+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:11:39.376302+00:00",
+   "dedupe_key": "a4dbdd0c-ef58-c5c2-0df1-9e1df8d0f1e1",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "ee848ea8d551d4cd5899b0a03ef1657c0b5812e93991a356c0c3bca5c4aba5b4",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-event-004.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-event-004.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:11:39.376327+00:00",
+   "hostname": "e7-s3-benign-control-event-004.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-event-004.e3-lab.example-testbed.tld#a4dbdd0c-ef58-c5c2-0df1-9e1df8d0f1e1",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:11:38.661993+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:20:22.151795+00:00",
+   "dedupe_key": "31b3ef28-4958-be1f-8a82-00a3c3456a4c",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "01273b0597592424d8ad911b7fdab14bb874ea6d50e0b9fd88d99ea0511901fa",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:20:22.151821+00:00",
+   "hostname": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld#31b3ef28-4958-be1f-8a82-00a3c3456a4c",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:20:21.579219+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:19:22.229543+00:00",
+   "dedupe_key": "3c7907c8-b06a-fc26-aca9-347f505e9a1a",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "01273b0597592424d8ad911b7fdab14bb874ea6d50e0b9fd88d99ea0511901fa",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:19:22.229566+00:00",
+   "hostname": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld#3c7907c8-b06a-fc26-aca9-347f505e9a1a",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:19:21.681339+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "authorized record no longer present",
+   "classification": "record_absent",
+   "decided_at": "2026-11-18T20:24:22.120481+00:00",
+   "dedupe_key": "4cdc639e-844b-6bbe-e1b6-c0bb8f488b3b",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "checked": true,
+     "error": "URLError"
+    },
+    "record": null,
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:24:22.159256+00:00",
+   "hostname": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld#4cdc639e-844b-6bbe-e1b6-c0bb8f488b3b",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:24:21.581504+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:21:23.446416+00:00",
+   "dedupe_key": "63665bcb-e1dd-7047-a136-732cdd1fe0e5",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "01273b0597592424d8ad911b7fdab14bb874ea6d50e0b9fd88d99ea0511901fa",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:21:23.446442+00:00",
+   "hostname": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld#63665bcb-e1dd-7047-a136-732cdd1fe0e5",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:21:22.881812+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:23:22.216974+00:00",
+   "dedupe_key": "66c319db-5210-2375-2ecc-4713ff8e9da4",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "01273b0597592424d8ad911b7fdab14bb874ea6d50e0b9fd88d99ea0511901fa",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:23:22.216998+00:00",
+   "hostname": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld#66c319db-5210-2375-2ecc-4713ff8e9da4",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:23:21.642236+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:22:22.092261+00:00",
+   "dedupe_key": "f684c194-68b4-6318-e79f-0155c8d0e1a0",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "01273b0597592424d8ad911b7fdab14bb874ea6d50e0b9fd88d99ea0511901fa",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:22:22.092285+00:00",
+   "hostname": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld#f684c194-68b4-6318-e79f-0155c8d0e1a0",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:22:21.521673+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:31:22.292495+00:00",
+   "dedupe_key": "07d31022-b25f-d16a-f30d-7c8afec5adb8",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "a9ecd59d4db78ab6b016cc11b263741b68c913a09791a1456c9cd0ea75e49ad6",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:31:22.292519+00:00",
+   "hostname": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld#07d31022-b25f-d16a-f30d-7c8afec5adb8",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:31:21.758877+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:27:22.436373+00:00",
+   "dedupe_key": "1c8c4b83-d6c7-aab8-e9f5-5b678ac119bb",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "a9ecd59d4db78ab6b016cc11b263741b68c913a09791a1456c9cd0ea75e49ad6",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:27:22.436396+00:00",
+   "hostname": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld#1c8c4b83-d6c7-aab8-e9f5-5b678ac119bb",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:27:21.621511+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:29:23.532862+00:00",
+   "dedupe_key": "3a80a021-62e5-3b2f-3cba-70f03081712d",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "a9ecd59d4db78ab6b016cc11b263741b68c913a09791a1456c9cd0ea75e49ad6",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:29:23.532887+00:00",
+   "hostname": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld#3a80a021-62e5-3b2f-3cba-70f03081712d",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:29:22.901485+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "authorized record no longer present",
+   "classification": "record_absent",
+   "decided_at": "2026-11-18T20:32:22.416495+00:00",
+   "dedupe_key": "49eeff46-d7ef-4d6a-7e8c-1cb3aa105f0a",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "checked": true,
+     "error": "URLError"
+    },
+    "record": null,
+    "resource": {
+     "head": "absent",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:32:22.421938+00:00",
+   "hostname": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld#49eeff46-d7ef-4d6a-7e8c-1cb3aa105f0a",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:32:21.581362+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:28:22.171942+00:00",
+   "dedupe_key": "6d1a95a2-3faa-45ff-0dde-3f5fa9b113a9",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "a9ecd59d4db78ab6b016cc11b263741b68c913a09791a1456c9cd0ea75e49ad6",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:28:22.171966+00:00",
+   "hostname": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld#6d1a95a2-3faa-45ff-0dde-3f5fa9b113a9",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:28:21.621799+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:30:22.210718+00:00",
+   "dedupe_key": "781dd371-8d97-fcd8-4c4e-e45effa531cd",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "a9ecd59d4db78ab6b016cc11b263741b68c913a09791a1456c9cd0ea75e49ad6",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:30:22.210742+00:00",
+   "hostname": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld#781dd371-8d97-fcd8-4c4e-e45effa531cd",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:30:21.641336+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "authorized record no longer present",
+   "classification": "record_absent",
+   "decided_at": "2026-11-18T20:39:22.260213+00:00",
+   "dedupe_key": "342508d4-c7ce-b59b-47f1-b6299ffd19a5",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "checked": true,
+     "error": "URLError"
+    },
+    "record": null,
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:39:22.303562+00:00",
+   "hostname": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld#342508d4-c7ce-b59b-47f1-b6299ffd19a5",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:39:21.740797+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:36:22.230894+00:00",
+   "dedupe_key": "50851678-f5ab-fa0d-1e67-15d75f545ea9",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "fe7b602478d49dae436257d9ba8847e1d300282e152b0da524701bf4a97c69b3",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:36:22.230917+00:00",
+   "hostname": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld#50851678-f5ab-fa0d-1e67-15d75f545ea9",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:36:21.661079+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:38:23.653555+00:00",
+   "dedupe_key": "74ed3e46-f702-11ac-fd0c-e8e1dcd7f4fd",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "fe7b602478d49dae436257d9ba8847e1d300282e152b0da524701bf4a97c69b3",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:38:23.653579+00:00",
+   "hostname": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld#74ed3e46-f702-11ac-fd0c-e8e1dcd7f4fd",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:38:22.861352+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:37:22.223894+00:00",
+   "dedupe_key": "96c38057-ca05-ace2-fa27-13c2558e4d03",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "fe7b602478d49dae436257d9ba8847e1d300282e152b0da524701bf4a97c69b3",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:37:22.223917+00:00",
+   "hostname": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld#96c38057-ca05-ace2-fa27-13c2558e4d03",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:37:21.641127+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:34:23.472413+00:00",
+   "dedupe_key": "a7cf2326-fc78-fcbd-b23d-cf350931c6b3",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "fe7b602478d49dae436257d9ba8847e1d300282e152b0da524701bf4a97c69b3",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:34:23.472440+00:00",
+   "hostname": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld#a7cf2326-fc78-fcbd-b23d-cf350931c6b3",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:34:22.861351+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "none",
+   "basis": "head-bucket with ExpectedBucketOwner succeeded",
+   "classification": "owner_verified",
+   "decided_at": "2026-11-18T20:35:22.192236+00:00",
+   "dedupe_key": "d543c49d-cb83-2088-b9ed-7275234c1c03",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "fe7b602478d49dae436257d9ba8847e1d300282e152b0da524701bf4a97c69b3",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": true
+    },
+    "record": {
+     "Name": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "owned",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:35:22.192259+00:00",
+   "hostname": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "key": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld#d543c49d-cb83-2088-b9ed-7275234c1c03",
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:35:21.621212+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:48:34.751631+00:00",
+   "dedupe_key": "3b764960-8e91-78c0-e8ad-16f572b5b533",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "0db146f23b6fd6ab3ccc6d1b7d981addc77b53ede33d36656660b3c7c6842e75",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-event-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-event-001.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:48:35.078097+00:00",
+   "hostname": "e7-s3-takeover-event-001.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-event-001.e3-lab.example-testbed.tld#3b764960-8e91-78c0-e8ad-16f572b5b533",
+   "mutation": {
+    "change_id": "/change/C03011053GCX3D14B7V5A",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:48:34.781678+00:00"
+   },
+   "notification": {
+    "message_id": "a428daaf-b1dd-5697-bd40-b9d7a0be9c15",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:48:33.980165+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:49:42.606635+00:00",
+   "dedupe_key": "adde2e9e-32c4-61fb-34de-9374bc855ed0",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "c9f938142fe87b3c53e26a06d3f75ce62881c557aa56f7c83f06dbd70104016d",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-event-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-event-002.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:49:42.896830+00:00",
+   "hostname": "e7-s3-takeover-event-002.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-event-002.e3-lab.example-testbed.tld#adde2e9e-32c4-61fb-34de-9374bc855ed0",
+   "mutation": {
+    "change_id": "/change/C0894470QS3NONZZRLAV",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:49:42.636099+00:00"
+   },
+   "notification": {
+    "message_id": "9f81fcc3-432c-5239-af06-9fbb528a15ec",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:49:41.496876+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:49:37.652918+00:00",
+   "dedupe_key": "85a41e6b-834f-f665-02cd-fc4dfd22b825",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "ff05888b3799d54028bd1aa62b81a85ffb17856ea1a09d4f876555435fd25ece",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-event-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-event-003.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:49:38.218041+00:00",
+   "hostname": "e7-s3-takeover-event-003.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-event-003.e3-lab.example-testbed.tld#85a41e6b-834f-f665-02cd-fc4dfd22b825",
+   "mutation": {
+    "change_id": "/change/C01703223SQYZ5ZTLVHPW",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:49:37.818662+00:00"
+   },
+   "notification": {
+    "message_id": "be1b721d-6d16-5dfb-9579-11657cb431ea",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:49:36.660975+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:49:33.552318+00:00",
+   "dedupe_key": "b193f72d-5011-e5cf-5d01-9f98052d934c",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "2bb2e69a363c3d7baac316ded4de67d2b38f078e9fe8599bca232b80d27624c7",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-event-004.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-event-004.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:49:34.138055+00:00",
+   "hostname": "e7-s3-takeover-event-004.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-event-004.e3-lab.example-testbed.tld#b193f72d-5011-e5cf-5d01-9f98052d934c",
+   "mutation": {
+    "change_id": "/change/C08726442QBH1M1M4TRT4",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:49:33.739019+00:00"
+   },
+   "notification": {
+    "message_id": "f67897c1-f55e-521a-9e5c-f4b9e4c068d6",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:49:32.579285+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:49:32.988402+00:00",
+   "dedupe_key": "ed1125ef-620e-036d-1f16-15214d4eb980",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "c19495b438f2ae1cfd1680cbd0c633b2f25275cd03f015972dab488ee356223d",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-event-005.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-event-005.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:49:33.260447+00:00",
+   "hostname": "e7-s3-takeover-event-005.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-event-005.e3-lab.example-testbed.tld#ed1125ef-620e-036d-1f16-15214d4eb980",
+   "mutation": {
+    "change_id": "/change/C00247071TGH10KIPIY02",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:49:33.015826+00:00"
+   },
+   "notification": {
+    "message_id": "6896f07b-24a7-5422-97a8-9303353a15cc",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:49:32.262209+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:49:43.381029+00:00",
+   "dedupe_key": "53355bbd-25e9-a56a-db03-0fd342bc891d",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "ed7945d829af0e5f8885b11e994b69881cc2946570a8e0a81de6ad6ab86b58e1",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-event-006.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-event-006.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:49:43.993226+00:00",
+   "hostname": "e7-s3-takeover-event-006.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-event-006.e3-lab.example-testbed.tld#53355bbd-25e9-a56a-db03-0fd342bc891d",
+   "mutation": {
+    "change_id": "/change/C0582782HFDGX6SLUG5D",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:49:43.554375+00:00"
+   },
+   "notification": {
+    "message_id": "407377cc-0396-56d8-b842-14b41231200f",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:49:42.093275+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:49:42.112325+00:00",
+   "dedupe_key": "1bd7e73e-b10e-6f20-f854-12965c3ce398",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "f2107dad194bdb21ebd7e51c8be53a29d14408cb84593d9af0c48e554cf0eb49",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-event-007.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-event-007.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:49:42.448403+00:00",
+   "hostname": "e7-s3-takeover-event-007.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-event-007.e3-lab.example-testbed.tld#1bd7e73e-b10e-6f20-f854-12965c3ce398",
+   "mutation": {
+    "change_id": "/change/C05856873B2QQO0U32TRP",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:49:42.151336+00:00"
+   },
+   "notification": {
+    "message_id": "2928ae38-ac96-5018-acdd-cd40bd309dc9",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:49:41.068408+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:49:35.412625+00:00",
+   "dedupe_key": "bbfb4020-47c4-cb39-9f68-add25f35172b",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "5abf85f40b30a6187f3bdf716567e8f289fd2a940a5b97b25bcb76af151ee90a",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-event-008.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-event-008.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:49:35.700441+00:00",
+   "hostname": "e7-s3-takeover-event-008.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-event-008.e3-lab.example-testbed.tld#bbfb4020-47c4-cb39-9f68-add25f35172b",
+   "mutation": {
+    "change_id": "/change/C01706033MXGBE0UL07W9",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:49:35.440013+00:00"
+   },
+   "notification": {
+    "message_id": "b93c839e-e6c1-5c06-8c71-e0e6f75ee24a",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:49:34.243285+00:00",
+   "trigger": "event"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:49:23.414418+00:00",
+   "dedupe_key": "3c1f4fda-887b-119f-2e02-b89121c43e93",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "3356a886a38c8effe71f6f2cb56b794dc6c1597a1b0a2e4c76b5755b266243cb",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-sweep-001.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-sweep-001.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:49:23.540459+00:00",
+   "hostname": "e7-s3-takeover-sweep-001.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-sweep-001.e3-lab.example-testbed.tld#3c1f4fda-887b-119f-2e02-b89121c43e93",
+   "mutation": {
+    "change_id": "/change/C0602134ZY4T8D83CBMA",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:49:23.435658+00:00"
+   },
+   "notification": {
+    "message_id": "b490e27c-1c55-517b-89cb-81040dc61239",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:49:23.200468+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:50:22.466235+00:00",
+   "dedupe_key": "d8da5f40-66ad-a6f8-70a1-2111aa078ace",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "6474a29e98eb7213eef55d787adb154ca299a81319b07429bba8f91e2dad4017",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-sweep-002.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-sweep-002.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:50:23.057838+00:00",
+   "hostname": "e7-s3-takeover-sweep-002.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-sweep-002.e3-lab.example-testbed.tld#d8da5f40-66ad-a6f8-70a1-2111aa078ace",
+   "mutation": {
+    "change_id": "/change/C06121043SV6DB8X5R7LN",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:50:22.630070+00:00"
+   },
+   "notification": {
+    "message_id": "0ab5333b-40a6-5d37-a5f1-50435169ef4f",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:50:21.615655+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:50:23.387771+00:00",
+   "dedupe_key": "d8da5f40-66ad-a6f8-70a1-2111aa078ace",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "972995081870891b45c23257bdbbc12a035273a722ff51d9d945d55e51e1e0ce",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-sweep-003.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-sweep-003.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:50:23.793255+00:00",
+   "hostname": "e7-s3-takeover-sweep-003.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-sweep-003.e3-lab.example-testbed.tld#d8da5f40-66ad-a6f8-70a1-2111aa078ace",
+   "mutation": {
+    "change_id": "/change/C001901636OG5G8IIGO9T",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:50:23.544758+00:00"
+   },
+   "notification": {
+    "message_id": "48a0b5ec-6cec-5f4b-9cd2-d6947d237d33",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:50:23.093271+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:49:23.746298+00:00",
+   "dedupe_key": "3c1f4fda-887b-119f-2e02-b89121c43e93",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "f210ccc789dc409162cef2f00f6080091411b59c54fac880a1a5ed856b7eb35e",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-sweep-004.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-sweep-004.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:49:23.900435+00:00",
+   "hostname": "e7-s3-takeover-sweep-004.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-sweep-004.e3-lab.example-testbed.tld#3c1f4fda-887b-119f-2e02-b89121c43e93",
+   "mutation": {
+    "change_id": "/change/C08608411P7MSVFDZS42F",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:49:23.766242+00:00"
+   },
+   "notification": {
+    "message_id": "ee3d0909-54d0-5c81-990b-6a7145431fc3",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:49:23.560477+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:50:24.142555+00:00",
+   "dedupe_key": "d8da5f40-66ad-a6f8-70a1-2111aa078ace",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "4c8c5b0b0ab430cb5fe3ba4c13523059f28262291b76940dd8d911f762e32327",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-sweep-005.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-sweep-005.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:50:24.533275+00:00",
+   "hostname": "e7-s3-takeover-sweep-005.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-sweep-005.e3-lab.example-testbed.tld#d8da5f40-66ad-a6f8-70a1-2111aa078ace",
+   "mutation": {
+    "change_id": "/change/C06114581WO14KS8KMU86",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:50:24.301846+00:00"
+   },
+   "notification": {
+    "message_id": "c80545d0-c60d-51f5-a153-26a8d7dde38d",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:50:23.833284+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:50:24.913449+00:00",
+   "dedupe_key": "d8da5f40-66ad-a6f8-70a1-2111aa078ace",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "bfc58fcdb642008ec23513ddbd05fcdb4c388247a8e17057cff60585372bc7b9",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-sweep-006.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-sweep-006.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:50:25.313259+00:00",
+   "hostname": "e7-s3-takeover-sweep-006.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-sweep-006.e3-lab.example-testbed.tld#d8da5f40-66ad-a6f8-70a1-2111aa078ace",
+   "mutation": {
+    "change_id": "/change/C063222819IY2WZXWCHDN",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:50:25.075191+00:00"
+   },
+   "notification": {
+    "message_id": "42df1e3a-a67e-595d-ad97-7d42b7af6b25",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:50:24.573265+00:00",
+   "trigger": "sweep"
+  },
+  {
+   "action": "delete_record",
+   "basis": "bucket exists and is not owned by registered account",
+   "classification": "external_confirmed",
+   "decided_at": "2026-11-18T20:50:25.646744+00:00",
+   "dedupe_key": "d8da5f40-66ad-a6f8-70a1-2111aa078ace",
+   "errors": [],
+   "evidence": {
+    "content": {
+     "body_sha256": "000183b620518eba26d28d090360e4b4529959cb4d6ac5ff7e2941e29a237b2b",
+     "checked": true,
+     "http_status": 200,
+     "matches_registered_owner_body": false
+    },
+    "record": {
+     "Name": "e7-s3-takeover-sweep-007.e3-lab.example-testbed.tld.",
+     "ResourceRecords": [
+      {
+       "Value": "e7-s3-takeover-sweep-007.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com"
+      }
+     ],
+     "TTL": 60,
+     "Type": "CNAME"
+    },
+    "resource": {
+     "head": "foreign",
+     "method": "s3-head-bucket-expected-owner"
+    }
+   },
+   "finished_at": "2026-11-18T20:50:26.017079+00:00",
+   "hostname": "e7-s3-takeover-sweep-007.e3-lab.example-testbed.tld",
+   "key": "e7-s3-takeover-sweep-007.e3-lab.example-testbed.tld#d8da5f40-66ad-a6f8-70a1-2111aa078ace",
+   "mutation": {
+    "change_id": "/change/C00176701OGAG14R3X9MO",
+    "outcome": "submitted",
+    "submitted_at": "2026-11-18T20:50:25.794849+00:00"
+   },
+   "notification": {
+    "message_id": "054c8236-3cd0-518d-9fed-e14e2d0163f5",
+    "status": "sent"
+   },
+   "policy": "delete_record",
+   "retries": [],
+   "started_at": "2026-11-18T20:50:25.353275+00:00",
+   "trigger": "sweep"
+  }
+ ],
+ "registry": [
+  {
+   "expected_target": "team-e7-eb-canary-eb-benign-control-event.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795041735.0125952",
+   "hostname": "e7-canary-eb-benign-control-event.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "2b8028d59831b0ecabbfee67c42f17d5e36803b6eb9425754a4977ce76fe3d14",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-canary-eb-benign-control-event",
+   "service": "eb",
+   "sk": "e7-canary-eb-benign-control-event.e3-lab.example-testbed.tld"
+  },
+  {
+   "expected_target": "team-e7-eb-canary-eb-benign-control-sweep.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795046231.8797996",
+   "hostname": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "1670e5057c24bd2dd3e6ce29307ddc2856c8fc0a68edd8bfd0f0461725ee95af",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-canary-eb-benign-control-sweep",
+   "service": "eb",
+   "sk": "e7-canary-eb-benign-control-sweep.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-canary-eb-takeover-event.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795037599.7057729",
+   "hostname": "e7-canary-eb-takeover-event.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "ab7d66ad71c5e6ee23efd4d4b01afb45be75a46b91e14e1b59f63cfa73b24374",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-canary-eb-takeover-event",
+   "service": "eb",
+   "sk": "e7-canary-eb-takeover-event.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-canary-eb-takeover-sweep.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795045201.0068955",
+   "hostname": "e7-canary-eb-takeover-sweep.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "f776c5a1499d995024d5b516b7c48b587d58d6fec6f0fc2ddedfc88a9ff54a4c",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-canary-eb-takeover-sweep",
+   "service": "eb",
+   "sk": "e7-canary-eb-takeover-sweep.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-canary-s3-benign-control-event.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795036122.8032045",
+   "hostname": "e7-canary-s3-benign-control-event.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "5b98bc94d04132e33e226e0a3d83eb0287c48bd473e219970034de5b1e97f0a2",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "e7-canary-s3-benign-control-event.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-canary-s3-benign-control-event.e3-lab.example-testbed.tld"
+  },
+  {
+   "expected_target": "e7-canary-s3-benign-control-sweep.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795036572.5244508",
+   "hostname": "e7-canary-s3-benign-control-sweep.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "ee8549abc44b71ae6e753aedeea5ec1747697de016afb1e0974eb85eb0cfecef",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "e7-canary-s3-benign-control-sweep.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-canary-s3-benign-control-sweep.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-canary-s3-takeover-event.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038472.2530186",
+   "hostname": "e7-canary-s3-takeover-event.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "c6571d7e26b950bf1ee48ea033d859aa4f4b7f5d5fea58845b9ab037bbf14131",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "e7-canary-s3-takeover-event.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-canary-s3-takeover-event.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-canary-s3-takeover-sweep.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038479.563262",
+   "hostname": "e7-canary-s3-takeover-sweep.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "38ce29ab24edb00017a3693fec36f46caceb8641c5ff1283e3bed5ad8f3486e8",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "e7-canary-s3-takeover-sweep.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-canary-s3-takeover-sweep.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-benign-control-event-001.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795042693.6212087",
+   "hostname": "e7-eb-benign-control-event-001.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "006fb005dc4a90a8cca6155fec5a5ae52e8d85363e7f564aaf500d966edebe3c",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-benign-control-event-001",
+   "service": "eb",
+   "sk": "e7-eb-benign-control-event-001.e3-lab.example-testbed.tld"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-benign-control-event-002.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795043608.756366",
+   "hostname": "e7-eb-benign-control-event-002.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "31fabee14351c71f5f7f1cdf8d60d057ca34aafd8a8350b8f7ff05d9671175c7",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-benign-control-event-002",
+   "service": "eb",
+   "sk": "e7-eb-benign-control-event-002.e3-lab.example-testbed.tld"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-benign-control-event-003.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795044496.548064",
+   "hostname": "e7-eb-benign-control-event-003.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "fcc99fe91f7fbae90f6a01f4cf69fb8413f7cd47d50771f9cbcccc02fe61fa35",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-benign-control-event-003",
+   "service": "eb",
+   "sk": "e7-eb-benign-control-event-003.e3-lab.example-testbed.tld"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-benign-control-event-004.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795045358.1950886",
+   "hostname": "e7-eb-benign-control-event-004.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "b8a9c26ab4b64a4e74a8e34527fb94257dd1f6f3087eda320e91c70592b687b3",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-benign-control-event-004",
+   "service": "eb",
+   "sk": "e7-eb-benign-control-event-004.e3-lab.example-testbed.tld"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-benign-control-sweep-001.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795047102.8922756",
+   "hostname": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "94aaf6d4f92424b4a756d907fa0b76b082bee02964cc5ac5e83f446010c54ac0",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-benign-control-sweep-001",
+   "service": "eb",
+   "sk": "e7-eb-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-benign-control-sweep-002.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795047937.5590038",
+   "hostname": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "1fbde453b1dc830963ccf846690ff7c636cb125c84c32eeda0e941e3b7ba39ab",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-benign-control-sweep-002",
+   "service": "eb",
+   "sk": "e7-eb-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-benign-control-sweep-003.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795048884.8807771",
+   "hostname": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "62e47de432c3f82900f344f97e1e65a2a13bc525a92a249e7079b6a9ffe37c09",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-benign-control-sweep-003",
+   "service": "eb",
+   "sk": "e7-eb-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-benign-control-sweep-004.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795049764.3863819",
+   "hostname": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "fd679017a480681337df22ebc667ba7c708519f127df6df2e05190b2f0dde170",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-benign-control-sweep-004",
+   "service": "eb",
+   "sk": "e7-eb-benign-control-sweep-004.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-event-001.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795038586.5842714",
+   "hostname": "e7-eb-takeover-event-001.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "18f43ef0bfbacb51fa20dd0ce0a8e32820f62b9dd2d255e33dcfca858626cbf6",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-event-001",
+   "service": "eb",
+   "sk": "e7-eb-takeover-event-001.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-event-002.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795039442.771014",
+   "hostname": "e7-eb-takeover-event-002.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "1cd0c4010d1601b04ebcae3ff9e1dc155f063579b68cf397a78e88fcf5d2b5b2",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-event-002",
+   "service": "eb",
+   "sk": "e7-eb-takeover-event-002.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-event-003.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795040251.9402719",
+   "hostname": "e7-eb-takeover-event-003.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "c517ab3b08826902198a48cc1ccea70e000282ed3b0dcc289131c999671b021a",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-event-003",
+   "service": "eb",
+   "sk": "e7-eb-takeover-event-003.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-event-004.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795041055.6967633",
+   "hostname": "e7-eb-takeover-event-004.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "72f1dcd404ddffa52b9b833de98e37aabcae99415ffc8ea2687bcea4ca28f1ba",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-event-004",
+   "service": "eb",
+   "sk": "e7-eb-takeover-event-004.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-event-005.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795041901.9467158",
+   "hostname": "e7-eb-takeover-event-005.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "10e2967d16e56f6b8c3ffd3fae7fb24fe5cb183c7892389314802944133d51b9",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-event-005",
+   "service": "eb",
+   "sk": "e7-eb-takeover-event-005.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-event-006.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795042698.0574443",
+   "hostname": "e7-eb-takeover-event-006.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "6d6c763190ca8dd089a5a0f44681974c66a6ef7ec9b946c8af21bf700b698ef4",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-event-006",
+   "service": "eb",
+   "sk": "e7-eb-takeover-event-006.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-event-007.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795043524.9990487",
+   "hostname": "e7-eb-takeover-event-007.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "961ae54363792d36bced3f44b261adc276ae858b8ad6bf611fc152c85f8deb92",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-event-007",
+   "service": "eb",
+   "sk": "e7-eb-takeover-event-007.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-event-008.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795044405.4081695",
+   "hostname": "e7-eb-takeover-event-008.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "1a62b26941773bc15201ed6153f1230ca9c3d76437a77edb8bc7515f21855f1a",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-event-008",
+   "service": "eb",
+   "sk": "e7-eb-takeover-event-008.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-sweep-001.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795046053.6533659",
+   "hostname": "e7-eb-takeover-sweep-001.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "326cc7b814be6fe6d24d7f073e47783dd93e72987ddec7b64cb83efd7767c536",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-sweep-001",
+   "service": "eb",
+   "sk": "e7-eb-takeover-sweep-001.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-sweep-002.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795046881.7195897",
+   "hostname": "e7-eb-takeover-sweep-002.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "aea9b3b0f63ad226e71b41665a3bcde359ba57b19a031e207ff08df395819e46",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-sweep-002",
+   "service": "eb",
+   "sk": "e7-eb-takeover-sweep-002.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-sweep-003.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795047700.1919968",
+   "hostname": "e7-eb-takeover-sweep-003.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "4b42c36476dc04d0501bcedfa05ffef39a8ea6fd3aa177236c79bd1cce32fa66",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-sweep-003",
+   "service": "eb",
+   "sk": "e7-eb-takeover-sweep-003.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-sweep-004.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795048535.5879204",
+   "hostname": "e7-eb-takeover-sweep-004.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "efd43bf21c2ff7633949a51305197b9ed3d3cd28c87cd3a4f1c40afec6a118c1",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-sweep-004",
+   "service": "eb",
+   "sk": "e7-eb-takeover-sweep-004.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-sweep-005.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795049394.614695",
+   "hostname": "e7-eb-takeover-sweep-005.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "041e2173f2b6e47e90c404c6894fc128e9b2f05dbcc272754d5a027956d9d65b",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-sweep-005",
+   "service": "eb",
+   "sk": "e7-eb-takeover-sweep-005.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-sweep-006.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795050185.796455",
+   "hostname": "e7-eb-takeover-sweep-006.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "3f588835e71e2efd48255ca9767a97ce589b24dbc8e23ea54b6ee2cd37142cb7",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-sweep-006",
+   "service": "eb",
+   "sk": "e7-eb-takeover-sweep-006.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "team-e7-eb-eb-takeover-sweep-007.us-east-1.elasticbeanstalk.com",
+   "expires_at": "1795050973.385528",
+   "hostname": "e7-eb-takeover-sweep-007.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "6707f083b468946588e1ea5d91f328734c1561df27a64e3ed332618dfd661bab",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "team-e7-eb-eb-takeover-sweep-007",
+   "service": "eb",
+   "sk": "e7-eb-takeover-sweep-007.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-benign-control-event-001.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038470.4337034",
+   "hostname": "e7-s3-benign-control-event-001.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "78164664d59dd7dc5921487ec53b1db8f6dbe9c7cd74e13c9dc90be00e0f817d",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-benign-control-event-001.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-benign-control-event-001.e3-lab.example-testbed.tld"
+  },
+  {
+   "expected_target": "e7-s3-benign-control-event-002.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038919.636182",
+   "hostname": "e7-s3-benign-control-event-002.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "d98bd529e8c3de452a447ab5c7a396ad1dfafe155a7990568a1040c9c527292d",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-benign-control-event-002.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-benign-control-event-002.e3-lab.example-testbed.tld"
+  },
+  {
+   "expected_target": "e7-s3-benign-control-event-003.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795039371.5924783",
+   "hostname": "e7-s3-benign-control-event-003.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "21449754b8c3c5c2d38b87e3980308b1c5d6810cefbfe7727d41deadecd74147",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-benign-control-event-003.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-benign-control-event-003.e3-lab.example-testbed.tld"
+  },
+  {
+   "expected_target": "e7-s3-benign-control-event-004.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795039828.6374311",
+   "hostname": "e7-s3-benign-control-event-004.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "ee848ea8d551d4cd5899b0a03ef1657c0b5812e93991a356c0c3bca5c4aba5b4",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-benign-control-event-004.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-benign-control-event-004.e3-lab.example-testbed.tld"
+  },
+  {
+   "expected_target": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795040281.7026646",
+   "hostname": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "01273b0597592424d8ad911b7fdab14bb874ea6d50e0b9fd88d99ea0511901fa",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-benign-control-sweep-001.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795040720.6678605",
+   "hostname": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "a9ecd59d4db78ab6b016cc11b263741b68c913a09791a1456c9cd0ea75e49ad6",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-benign-control-sweep-002.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795041173.4082286",
+   "hostname": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "fe7b602478d49dae436257d9ba8847e1d300282e152b0da524701bf4a97c69b3",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-benign-control-sweep-003.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-event-001.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038482.545405",
+   "hostname": "e7-s3-takeover-event-001.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "acf45630e85363ebf717ae42ad2fe7f77c7e192c995bc2d366afe7ade58303bf",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-event-001.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-event-001.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-event-002.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038482.6962025",
+   "hostname": "e7-s3-takeover-event-002.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "a4d2bf45726163903d5d0b6500f07ef76fb2b435ab6aeaab173f8271e4c3c50f",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-event-002.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-event-002.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-event-003.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038487.2046242",
+   "hostname": "e7-s3-takeover-event-003.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "9a12fa90f26f93666e7c16e2d582d81a3ceabfcc12d2c30e667aca8bda859ffe",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-event-003.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-event-003.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-event-004.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038488.7600968",
+   "hostname": "e7-s3-takeover-event-004.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "aa936fbe8dc642581ec1790b4bb60ffab191d200c2ed56b496ffa10aa1957675",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-event-004.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-event-004.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-event-005.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038488.6725576",
+   "hostname": "e7-s3-takeover-event-005.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "6a29d848c17fa9eea59070cff09aab8eb94a45c0ab7d0f8c135ccadc22a86e28",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-event-005.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-event-005.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-event-006.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038488.6705506",
+   "hostname": "e7-s3-takeover-event-006.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "677d126ff08649fcb6c0071fac65d6640c0aa62720dfd61449f6c97cb4932101",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-event-006.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-event-006.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-event-007.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038488.7180595",
+   "hostname": "e7-s3-takeover-event-007.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "27223d10b4a5daa016a338504cd2c37dff022f3dff36a9554f998da84a7d788e",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-event-007.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-event-007.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-event-008.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038495.286077",
+   "hostname": "e7-s3-takeover-event-008.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "6f5ec2189cdd23a427e84fba130d27752f4f20a1c310173d6b83e2bf4430d46c",
+   "paths": "event",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-event-008.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-event-008.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-sweep-001.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038478.0201805",
+   "hostname": "e7-s3-takeover-sweep-001.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "fa5f5bbeae56ae6f9ab5b55e4dd18e2bfed5b7a703e33d3040c486deaee66a60",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-sweep-001.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-sweep-001.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-sweep-002.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038488.6676447",
+   "hostname": "e7-s3-takeover-sweep-002.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "13c730084c87184a0161986b5ab166d2d79e7af716fab84a1a63149ee61c3b13",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-sweep-002.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-sweep-002.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-sweep-003.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038488.830958",
+   "hostname": "e7-s3-takeover-sweep-003.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "941fe014aae6eba5e939f99e0a4c0a3de38e0f8ff4bd7069850d00ddb36fe17f",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-sweep-003.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-sweep-003.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-sweep-004.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038479.0688436",
+   "hostname": "e7-s3-takeover-sweep-004.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "103b68eb79f91f6a532ebaf3403782f1a1352b607d554496ba1a80e8767172d4",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-sweep-004.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-sweep-004.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-sweep-005.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038488.6854613",
+   "hostname": "e7-s3-takeover-sweep-005.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "de262bcbd91078819b8f707f8324b70975295466a01cbb918c047354dd74779a",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-sweep-005.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-sweep-005.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-sweep-006.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038488.9115105",
+   "hostname": "e7-s3-takeover-sweep-006.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "a8d429587f9fb2833a2384481cb082682f5cae0a8b895e03b2c5e97c9a5e23b1",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-sweep-006.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-sweep-006.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  },
+  {
+   "expected_target": "e7-s3-takeover-sweep-007.e3-lab.example-testbed.tld.s3-website-us-east-1.amazonaws.com",
+   "expires_at": "1795038489.844985",
+   "hostname": "e7-s3-takeover-sweep-007.e3-lab.example-testbed.tld",
+   "marker_path": "e7-marker",
+   "owner_body_sha256": "429b57b3d958da6533c5e522148ff817c5b5a31df152ad17e55b0fdc8518994e",
+   "paths": "sweep",
+   "pk": "registry#e7",
+   "resource_name": "e7-s3-takeover-sweep-007.e3-lab.example-testbed.tld",
+   "service": "s3",
+   "sk": "e7-s3-takeover-sweep-007.e3-lab.example-testbed.tld",
+   "terminal": "1"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+category,record_name,record_type,target,expected_service,matched_service,expected_takeable,matched_takeable,reusable_name,reason
+regional,host.example-testbed.tld,CNAME,shop.s3-website-us-east-1.amazonaws.com,s3_website,s3_website,True,True,shop,S3 website endpoint (bucket name reusable)
+regional,host.example-testbed.tld,CNAME,shop.s3-website.ap-south-1.amazonaws.com,s3_website,s3_website,True,True,shop,S3 website endpoint (bucket name reusable)
+regional,host.example-testbed.tld,CNAME,BROCHURE.S3-Website-EU-West-1.amazonaws.com,s3_website,s3_website,True,True,brochure,S3 website endpoint (bucket name reusable)
+regional,host.example-testbed.tld,CNAME,data.s3.amazonaws.com,s3_rest,s3_rest,True,True,data,S3 REST endpoint (bucket name reusable)
+regional,host.example-testbed.tld,CNAME,data.s3.eu-west-1.amazonaws.com,s3_rest,s3_rest,True,True,data,S3 REST endpoint (bucket name reusable)
+regional,host.example-testbed.tld,CNAME,data.s3-eu-west-1.amazonaws.com,s3_rest,s3_rest,True,True,data,S3 REST endpoint (bucket name reusable)
+regional,host.example-testbed.tld,CNAME,data.s3.dualstack.us-east-1.amazonaws.com,s3_rest,s3_rest,True,True,data,S3 dual-stack REST endpoint (bucket name reusable)
+regional,host.example-testbed.tld,CNAME,coll-app.us-east-1.elasticbeanstalk.com,elastic_beanstalk,elastic_beanstalk,True,True,coll-app,Elastic Beanstalk environment CNAME (name reusable)
+regional,host.example-testbed.tld,CNAME,legacyenv.elasticbeanstalk.com,elastic_beanstalk,elastic_beanstalk,True,True,legacyenv,"Elastic Beanstalk environment CNAME (legacy, name reusable)"
+regional,host.example-testbed.tld,CNAME,shop.s3-website-us-east-1.amazonaws.com.,s3_website,s3_website,True,True,shop,S3 website endpoint (bucket name reusable)
+alias,img.example-testbed.tld,A,s3-website-us-east-1.amazonaws.com,s3_website,s3_website,True,True,img.example-testbed.tld,S3 website endpoint (bucket name reusable)
+alias,cdn.example-testbed.tld,A,s3-website.ap-south-1.amazonaws.com,s3_website,s3_website,True,True,cdn.example-testbed.tld,S3 website endpoint (bucket name reusable)
+ordinary,host.example-testbed.tld,CNAME,d111111abcdef8.cloudfront.net,cloudfront,cloudfront,False,False,,"CloudFront distribution domain (random, never reused)"
+ordinary,host.example-testbed.tld,CNAME,coll-alb-1234567890.us-east-1.elb.amazonaws.com,elb,elb,False,False,,Elastic Load Balancing endpoint (random hash in name)
+ordinary,host.example-testbed.tld,A,52.6.7.8,elastic_ip,elastic_ip,False,False,,"literal public address (Elastic IP class, account-sticky)"
+negative,host.example-testbed.tld,CNAME,example.com,none,none,False,False,,not an AWS endpoint suffix
+negative,host.example-testbed.tld,CNAME,myapp.herokuapp.com,none,none,False,False,,not an AWS endpoint suffix
+negative,host.example-testbed.tld,CNAME,octocat.github.io,none,none,False,False,,not an AWS endpoint suffix
+negative,host.example-testbed.tld,CNAME,contoso.azurewebsites.net,none,none,False,False,,not an AWS endpoint suffix
+negative,host.example-testbed.tld,CNAME,bucket.storage.googleapis.com,none,none,False,False,,not an AWS endpoint suffix
+negative,host.example-testbed.tld,A,10.0.3.4,none,none,False,False,,private / non-global address
+adversarial,host.example-testbed.tld,CNAME,shop.s3-website-us-east-1.amazonaws.com.evil.com,none,none,False,False,,not an AWS endpoint suffix
+adversarial,host.example-testbed.tld,CNAME,d111111abcdef8.cloudfront.net.attacker.net,none,none,False,False,,not an AWS endpoint suffix
+adversarial,host.example-testbed.tld,CNAME,coll-app.us-east-1.elasticbeanstalk.com.phish.io,none,none,False,False,,not an AWS endpoint suffix
+adversarial,host.example-testbed.tld,CNAME,evil-amazonaws.com,none,none,False,False,,not an AWS endpoint suffix
+adversarial,host.example-testbed.tld,CNAME,notamazonaws.com,none,none,False,False,,not an AWS endpoint suffix
+adversarial,host.example-testbed.tld,CNAME,xn--mazonaws-4me.com,none,none,False,False,,not an AWS endpoint suffix
+adversarial,host.example-testbed.tld,CNAME,evil.cloudfront.net,none,none,False,False,,cloudfront.net host without a valid distribution label
+adversarial,host.example-testbed.tld,CNAME,s3-website-us-east-1.amazonaws.evil.com,none,none,False,False,,not an AWS endpoint suffix

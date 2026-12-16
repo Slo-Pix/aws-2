@@ -1,0 +1,14 @@
+{
+  "attacker_profile": "e3-second",
+  "attempt_interval_s": 15.0,
+  "budget_ceiling_usd": 100.0,
+  "campaign": "e4-use1-20261028",
+  "episodes_per_cell": 8,
+  "observation_horizon_s": 600.0,
+  "region": "us-east-1",
+  "services": [
+    "eb",
+    "s3"
+  ],
+  "victim_profile": "e3-owner"
+}

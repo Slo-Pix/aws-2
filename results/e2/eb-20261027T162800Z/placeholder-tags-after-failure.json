@@ -1,0 +1,29 @@
+{
+    "ResourceArn": "arn:aws:elasticbeanstalk:us-east-1:333333333333:environment/coll-e2-eb-20261027/coll-e2-eb-c61fc1e6b81edf3e",
+    "ResourceTags": [
+        {
+            "Key": "elasticbeanstalk:environment-id",
+            "Value": "e-puzsaiz4uv"
+        },
+        {
+            "Key": "CleanupRequired",
+            "Value": "true"
+        },
+        {
+            "Key": "ManagedBy",
+            "Value": "dart-eb"
+        },
+        {
+            "Key": "elasticbeanstalk:environment-name",
+            "Value": "coll-e2-eb-c61fc1e6b81edf3e"
+        },
+        {
+            "Key": "CnamePrefix",
+            "Value": "coll-e2-db47f43884d649ef"
+        },
+        {
+            "Key": "Name",
+            "Value": "coll-e2-eb-c61fc1e6b81edf3e"
+        }
+    ]
+}

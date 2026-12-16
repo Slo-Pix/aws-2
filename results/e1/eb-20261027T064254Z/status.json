@@ -1,0 +1,43 @@
+{
+  "started_utc": "2026-10-27T06:42:58.045864+00:00",
+  "application": "coll-e1-eb-20261027",
+  "security_group": "sg-0f9bc5e002eeb053a",
+  "target_confirmatory": 10,
+  "canaries": 1,
+  "runtime_limit_hours": 6,
+  "region": "us-east-1",
+  "status": "stopped",
+  "cleanup": "completed",
+  "pid": 1570642,
+  "heartbeat_utc": "2026-10-27T06:48:21.606304+00:00",
+  "environment_names": [
+    "e1-0a47806bcd40-original",
+    "e1-0a47806bcd40-reclaim"
+  ],
+  "trials": [
+    {
+      "index": 0,
+      "label": "canary",
+      "cname_prefix": "coll-e1-0a47806bcd40",
+      "status": "error",
+      "attempts": 1,
+      "original": "e1-0a47806bcd40-original",
+      "recreated": "e1-0a47806bcd40-reclaim",
+      "failures": [
+        {
+          "code": "InvalidParameterValue",
+          "message": "DNS name (coll-e1-0a47806bcd40.us-east-1.elasticbeanstalk.com) is not available.",
+          "start_s": 134.0936610869976,
+          "end_s": 135.5255959770002
+        }
+      ],
+      "error": "An error occurred (InvalidParameterValue) when calling the CreateEnvironment operation: DNS name (coll-e1-0a47806bcd40.us-east-1.elasticbeanstalk.com) is not available."
+    }
+  ],
+  "last_operation": "DeleteSecurityGroupCleanup",
+  "waiting_for": "termination",
+  "observed_environment": "e1-0a47806bcd40-original",
+  "observed_environment_status": "absent",
+  "error": "An error occurred (InvalidParameterValue) when calling the CreateEnvironment operation: DNS name (coll-e1-0a47806bcd40.us-east-1.elasticbeanstalk.com) is not available.",
+  "cleanup_failures": []
+}

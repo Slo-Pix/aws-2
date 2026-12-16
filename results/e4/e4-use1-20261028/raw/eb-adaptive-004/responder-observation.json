@@ -1,0 +1,8 @@
+{
+  "event_ingestion_latency_s": null,
+  "execution_arn": null,
+  "schedule_exhausted": false,
+  "secured": false,
+  "secured_offset_s": null,
+  "workflow_outcome": "NO_EXECUTION"
+}

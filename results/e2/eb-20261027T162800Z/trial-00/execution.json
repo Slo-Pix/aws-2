@@ -1,0 +1,29 @@
+{
+  "executionArn": "arn:aws:states:us-east-1:333333333333:execution:coll-e2-reclaim:eb-96a4296339c25d294e9e0de4edad0fbabeb77495",
+  "stateMachineArn": "arn:aws:states:us-east-1:333333333333:stateMachine:coll-e2-reclaim",
+  "name": "eb-96a4296339c25d294e9e0de4edad0fbabeb77495",
+  "status": "FAILED",
+  "startDate": "2026-10-27 22:00:13.662000+05:30",
+  "stopDate": "2026-10-27 22:03:26.640000+05:30",
+  "input": "{\"cloudtrail_event_id\": \"7bb15c94-e3c1-4cf5-8c61-c3716adc8cd2\", \"name\": \"coll-e2-db47f43884d649ef\", \"original_id\": \"e-uxfnrzfxei\", \"region\": \"us-east-1\", \"resource_class\": \"ebs\", \"started_at\": \"2026-10-27T16:29:58Z\"}",
+  "inputDetails": {
+    "included": true
+  },
+  "traceHeader": "Root=1-6ae0d194-14b845c84ec5f21a00eca944;Parent=32f91d12ad900daf;Sampled=0",
+  "error": "RuntimeError",
+  "cause": "{\"errorMessage\":\"Existing EB environment is not this controller's placeholder\",\"errorType\":\"RuntimeError\",\"requestId\":\"d5df01ea-5686-4f3b-8628-11051878b049\",\"stackTrace\":[\"  File \\\"/var/task/reclaim_lambda.py\\\", line 81, in handler\\n    return reclaim_once(event)\\n\",\"  File \\\"/var/task/reclaim_lambda.py\\\", line 179, in reclaim_once\\n    outcome = _try_reclaim(resource_class, name, region, bool(event.get(\\\"acquired_at\\\")))\\n\",\"  File \\\"/var/task/reclaim_lambda.py\\\", line 226, in _try_reclaim\\n    return _reclaim_ebs(name, region, allow_create=not acquired)\\n\",\"  File \\\"/var/task/reclaim_lambda.py\\\", line 372, in _reclaim_ebs\\n    raise RuntimeError(\\\"Existing EB environment is not this controller's placeholder\\\")\\n\"]}",
+  "redriveCount": 0,
+  "redriveStatus": "REDRIVABLE",
+  "ResponseMetadata": {
+    "RequestId": "45f4f339-91f2-47f0-9bd0-1bdd0404d121",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "x-amzn-requestid": "45f4f339-91f2-47f0-9bd0-1bdd0404d121",
+      "date": "Tue, 27 Oct 2026 16:33:31 GMT",
+      "content-type": "application/x-amz-json-1.0",
+      "content-length": "1652",
+      "connection": "keep-alive"
+    },
+    "RetryAttempts": 0
+  }
+}

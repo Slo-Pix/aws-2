@@ -1,0 +1,25 @@
+{
+  "attacker_acquired_offset_s": 195.3527288999976,
+  "attacker_attempts": 13,
+  "attacker_control_lower_s": 404.6472711000024,
+  "attacker_control_upper_s": null,
+  "censored": true,
+  "cleanup_status": "complete",
+  "defender_secured_offset_s": null,
+  "deletion_api_latency_s": 0.5007105999975465,
+  "error_count": 0,
+  "event_ingestion_latency_s": 6.2462852001190186,
+  "permanent_takeover": true,
+  "policy": "immediate",
+  "schedule": {
+    "delta_seconds": "15",
+    "max_attempts": "40",
+    "policy": "immediate",
+    "start_offset_seconds": "0"
+  },
+  "service": "eb",
+  "status": "permanent_takeover",
+  "takeover": true,
+  "trial_id": "canary-eb-immediate",
+  "winning_actor": "attacker"
+}

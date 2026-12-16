@@ -1,0 +1,24 @@
+{
+    "Environments": [
+        {
+            "EnvironmentName": "e1-586061531429-original",
+            "EnvironmentId": "e-5pddqymbvw",
+            "ApplicationName": "coll-e1-eb-20261027",
+            "SolutionStackName": "64bit Amazon Linux 2023 v4.13.11 running Python 3.12",
+            "PlatformArn": "arn:aws:elasticbeanstalk:us-east-1::platform/Python 3.12 running on 64bit Amazon Linux 2023/4.13.11",
+            "CNAME": "coll-e1-586061531429.us-east-1.elasticbeanstalk.com",
+            "DateCreated": "2026-10-27T05:55:46.432000+00:00",
+            "DateUpdated": "2026-10-27T05:56:00.367000+00:00",
+            "Status": "Terminated",
+            "AbortableOperationInProgress": false,
+            "Health": "Grey",
+            "Tier": {
+                "Name": "WebServer",
+                "Type": "Standard",
+                "Version": "1.0"
+            },
+            "EnvironmentLinks": [],
+            "EnvironmentArn": "arn:aws:elasticbeanstalk:us-east-1:333333333333:environment/coll-e1-eb-20261027/e1-586061531429-original"
+        }
+    ]
+}
